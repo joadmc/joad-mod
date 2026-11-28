@@ -41,15 +41,29 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.0
-          name: Joad Mod v1.0.0 (Minecraft 1.21.1 Fabric)
+          tag_name: v1.1.0
+          name: Joad Mod v1.1.0 (Auras y Efectos Cosméticos)
           body: |
-            ### Joad Cosmetics Mod para Minecraft 1.21.1
-            - Compilado automáticamente mediante GitHub Actions.
-            - Incluye cosméticos: **Alas** y **Auriculares Gamer**.
-            - Compatible con Fabric Loader 1.21.1 en PC y PojavLauncher en móvil.
+            ### Joad Cosmetics Mod v1.1.0 (Minecraft 1.21.1 Fabric)
             
-            Descarga el archivo `.jar` que aparece abajo y colócalo en tu carpeta `mods`.
+            ¡Nueva actualización con sistema de **Auras**, **Estelas (Trails)** y **Menú de Cosméticos**!
+            
+            #### ✨ Novedades:
+            - **Menú de Cosméticos**: Ábrelo presionando la tecla **`J`** o escribiendo **/joad** o **/aura** en el chat (ideal para PojavLauncher en celular).
+            - **Sistema de Auras**:
+              - ✨ Celestial (Estrellas flotantes)
+              - 🔥 Fuego Infernal
+              - ❄️ Fuego de Almas (Azul)
+              - 🌌 Ender Místico (Partículas de portal)
+              - 💖 Corazones
+              - ⚡ Chispas Eléctricas
+              - 🪽 Alas de Ángel (Partículas de luz en tu espalda)
+              - 🪽 Alas de Fuego (Partículas llameantes en tu espalda)
+            - **Estelas al Caminar (Trails)**:
+              - Deja un rastro de estrellas, fuego, flores de sakura o portal mientras caminas o corres.
+            - **Modelos 3D**: Alas y Auriculares Gamer incluidos.
+            
+            Descarga `joad-1.1.0.jar` y colócalo en tu carpeta `mods`.
           files: build/libs/joad-*.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
