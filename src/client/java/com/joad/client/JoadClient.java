@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,7 +27,7 @@ public class JoadClient implements ClientModInitializer {
             "key.joad.cosmetics_menu",
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_J,
-            KeyMapping.Category.register("category.joad.cosmetics")
+            KeyMapping.Category.register(Identifier.fromNamespaceAndPath("joad", "cosmetics"))
         ));
 
         // Client tick for keybind and particle effects
