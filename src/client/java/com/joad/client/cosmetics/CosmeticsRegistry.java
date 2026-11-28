@@ -80,7 +80,7 @@ public class CosmeticsRegistry {
         register(new CosmeticItem("spell_dragon_breath", "Aliento de Dragon",
             "Manto magico de esencia purpura ancestral de dragon",
             CosmeticCategory.SPELLS, CosmeticRarity.LEGENDARY, 850, "🐲",
-            ParticleTypes.DRAGON_BREATH, ParticleTypes.DRAGON_BREATH));
+            ParticleTypes.WITCH, ParticleTypes.PORTAL));
 
         register(new CosmeticItem("spell_soul_vortex", "Vortice de Almas",
             "Torbellino espectral ascendente de fuego azul eterno",

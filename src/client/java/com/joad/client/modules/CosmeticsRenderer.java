@@ -205,7 +205,7 @@ public class CosmeticsRenderer {
                 double dx = player.getX() + Math.cos(angle) * 0.65;
                 double dz = player.getZ() + Math.sin(angle) * 0.65;
                 double dy = player.getY() + 0.70 + (RANDOM.nextDouble() * 0.6);
-                client.level.addParticle(ParticleTypes.DRAGON_BREATH, dx, dy, dz, 0.0, 0.01, 0.0);
+                client.level.addParticle(item.getPrimaryParticle(), dx, dy, dz, 0.0, 0.01, 0.0);
             }
         } else if (id.equals("spell_soul_vortex")) {
             // Vortice ascendente de almas
