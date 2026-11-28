@@ -22,7 +22,7 @@ public class JoadClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Inicializando Joad Cosmetics Client v1.2.0 (Essentials Edition)...");
+        LOGGER.info("Inicializando Joad Cosmetics Client v1.3.0 (Essentials Edition)...");
 
         // Cargar configuracion y monedas
         CosmeticsConfig.getInstance();
@@ -44,7 +44,7 @@ public class JoadClient implements ClientModInitializer {
             AuraManager.onClientTick(client);
         });
 
-        // Registrar comandos (/joad, /joad menu, /joad clear, /joad coins, /aura)
+        // Registrar comandos (/joad, /joad menu, /joad clear, /joad coins, /joad infinite, /aura)
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
             dispatcher.register(ClientCommandManager.literal("joad")
                 .executes(context -> {
@@ -58,9 +58,15 @@ public class JoadClient implements ClientModInitializer {
                     return 1;
                 }))
                 .then(ClientCommandManager.literal("coins").executes(context -> {
-                    int coins = CoinManager.getCoins();
+                    String formatted = CoinManager.getFormattedCoins();
                     String daily = CoinManager.canClaimDailyReward() ? "§a¡Disponible ahora!" : ("§7En " + CoinManager.getDailyCooldownFormatted());
-                    context.getSource().sendFeedback(Component.literal("§6§l[Joad] §eTienes §6" + coins + " Monedas gratis§e. Regalo diario: " + daily));
+                    context.getSource().sendFeedback(Component.literal("§6§l[Joad] §eSaldo: " + formatted + " §7| Regalo diario: " + daily));
+                    return 1;
+                }))
+                .then(ClientCommandManager.literal("infinite").executes(context -> {
+                    CoinManager.toggleInfinite();
+                    boolean inf = CoinManager.isInfinite();
+                    context.getSource().sendFeedback(Component.literal("§6§l[Joad] §eModo Monedas Infinitas: " + (inf ? "§a§lACTIVADO (Todo es gratis)" : "§cDESACTIVADO")));
                     return 1;
                 }))
                 .then(ClientCommandManager.literal("clear").executes(context -> {
@@ -81,6 +87,6 @@ public class JoadClient implements ClientModInitializer {
             );
         });
 
-        LOGGER.info("Joad Cosmetics listo: tecla [J] o comando /joad");
+        LOGGER.info("Joad Cosmetics listo: pulsa [J] o escribe /joad");
     }
 }

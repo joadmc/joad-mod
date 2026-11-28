@@ -22,6 +22,7 @@ public class CosmeticsConfig {
     private static CosmeticsConfig instance;
 
     private int coins = 1000; // Regalo gratis inicial
+    private boolean infiniteCoins = false; // Modo Monedas Infinitas
     private long lastDailyRewardTimestamp = 0L;
     private final Set<String> unlockedIds = new HashSet<>();
     private final Map<CosmeticCategory, String> equipped = new EnumMap<>(CosmeticCategory.class);
@@ -51,11 +52,32 @@ public class CosmeticsConfig {
     }
 
     public int getCoins() {
+        if (infiniteCoins) {
+            return 999999999;
+        }
         return coins;
     }
 
     public void setCoins(int coins) {
         this.coins = Math.max(0, coins);
+        save();
+    }
+
+    public boolean isInfiniteCoins() {
+        return infiniteCoins;
+    }
+
+    public void setInfiniteCoins(boolean infiniteCoins) {
+        this.infiniteCoins = infiniteCoins;
+        save();
+    }
+
+    public void toggleInfiniteCoins() {
+        this.infiniteCoins = !this.infiniteCoins;
+        if (this.infiniteCoins) {
+            this.coins = Math.max(this.coins, 999999);
+        }
+        save();
     }
 
     public long getLastDailyRewardTimestamp() {
@@ -68,6 +90,7 @@ public class CosmeticsConfig {
 
     public boolean isUnlocked(String id) {
         if (id == null || id.isEmpty() || "none".equalsIgnoreCase(id)) return true;
+        if (infiniteCoins) return true; // Con monedas infinitas todo está desbloqueado
         CosmeticItem item = CosmeticsRegistry.getItem(id);
         if (item != null && item.isFree()) return true;
         return unlockedIds.contains(id);
@@ -129,6 +152,9 @@ public class CosmeticsConfig {
             if (json.has("coins")) {
                 this.coins = json.get("coins").getAsInt();
             }
+            if (json.has("infiniteCoins")) {
+                this.infiniteCoins = json.get("infiniteCoins").getAsBoolean();
+            }
             if (json.has("lastDailyReward")) {
                 this.lastDailyRewardTimestamp = json.get("lastDailyReward").getAsLong();
             }
@@ -146,7 +172,7 @@ public class CosmeticsConfig {
                     }
                 }
             }
-            LOGGER.info("Configuracion de cosmeticos Joad cargada.");
+            LOGGER.info("Configuracion de cosmeticos Joad cargada. Modo Infinito: {}", infiniteCoins);
         } catch (Exception e) {
             LOGGER.error("Error al cargar joad_cosmetics.json", e);
         }
@@ -162,6 +188,7 @@ public class CosmeticsConfig {
 
             JsonObject json = new JsonObject();
             json.addProperty("coins", coins);
+            json.addProperty("infiniteCoins", infiniteCoins);
             json.addProperty("lastDailyReward", lastDailyRewardTimestamp);
 
             JsonArray unlockedArr = new JsonArray();
