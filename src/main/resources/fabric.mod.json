@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "joad",
+  "version": "${version}",
+  "name": "Joad Cosmetics",
+  "description": "Mod de cosm\u00e9ticos personalizados (alas y auriculares gamer) para Minecraft 1.21.1",
+  "authors": [
+    "joadmc"
+  ],
+  "contact": {
+    "sources": "https://github.com/joadmc/joad-mod"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/joad/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.joad.JoadMod"
+    ],
+    "client": [
+      "com.joad.client.JoadClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
