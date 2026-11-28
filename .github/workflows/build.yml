@@ -41,19 +41,16 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.1
-          name: Joad Mod v1.1.1 (Minecraft 1.21.11)
+          tag_name: v1.1.2
+          name: Joad Mod v1.1.2 (Minecraft 1.21.11)
           body: |
-            ### Joad Cosmetics Mod v1.1.1 (Minecraft 1.21.11 Fabric)
+            ### Joad Cosmetics Mod v1.1.2 (Minecraft 1.21.11 Fabric)
             
-            Solución al error `NullPointerException: Item id not set` en Minecraft 1.21.11.
+            Solución al cierre del juego al abrir el menú (`J` o `/joad`):
+            - Solucionado error `IllegalStateException: Can only blur once per frame` en `CosmeticsScreen` compatible con Android y GPUs móviles (Mali).
+            - Corregidos los límites de coordenadas en el modelo `auriculares.json`.
             
-            #### Novedades y correcciones:
-            - **Compatibilidad con Minecraft 1.21.11 y Fabric Loader 0.20.1**.
-            - Registro de ítems corregido con `ResourceKey` y `setId` en `Item.Properties`.
-            - Menú de Cosméticos (`J` o `/joad`), Sistema de Auras y Estelas de partículas.
-            
-            Descarga `joad-1.1.1.jar` y colócalo en tu carpeta `mods`.
+            Descarga `joad-1.1.2.jar` y colócalo en tu carpeta `mods`.
           files: build/libs/*.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
