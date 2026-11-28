@@ -41,16 +41,25 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.2
-          name: Joad Mod v1.1.2 (Minecraft 1.21.11)
+          tag_name: v1.2.0
+          name: Joad Mod v1.2.0 (Essentials Edition - 1.21.11)
           body: |
-            ### Joad Cosmetics Mod v1.1.2 (Minecraft 1.21.11 Fabric)
+            ### Joad Cosmetics Mod v1.2.0 (Essentials Edition - Minecraft 1.21.11 Fabric)
             
-            Solución al cierre del juego al abrir el menú (`J` o `/joad`):
-            - Solucionado error `IllegalStateException: Can only blur once per frame` en `CosmeticsScreen` compatible con Android y GPUs móviles (Mali).
-            - Corregidos los límites de coordenadas en el modelo `auriculares.json`.
+            Grandes novedades inspiradas en Essential Mod:
+            - **Sistema Modular de Cosméticos:**
+              - 🪽 **Alas 3D:** Animación y física dinámica de aleteo (Celestiales, Infernales, Vacío, Hadas, Cibernéticas).
+              - 🎩 **Ropa y Accesorios 3D:** Auriculares Gamer RGB con luces LED, Corona Real Dorada flotante, Sombrero Arcano y Halo Angelical.
+              - 🔮 **Hechizos Mágicos:** 3 Orbes Elementales orbitando tu cuerpo, Círculo Rúnico Arcano giratorio bajo los pies, Escudo Celestial y Vórtice de Almas.
+              - ✨ **Auras y Estelas:** Efectos visuales de partículas continuas y rastros al caminar o correr.
+            - **Economía de Monedas 100% Gratis (Estilo Essentials):**
+              - Regalo de bienvenida: 1,000 monedas gratis al iniciar.
+              - Recompensa diaria: Reclama +500 monedas gratis cada 24 horas directamente desde el menú.
+              - Recompensa por tiempo jugado: Gana monedas gratis automáticamente mientras juegas.
+              - Todos los cosméticos se desbloquean con monedas del juego sin gastar dinero real.
+            - **Nueva Interfaz Moderna:** Pestañas de categorías, contador de monedas, tarjetas con rarezas y gestión de equipamiento.
             
-            Descarga `joad-1.1.2.jar` y colócalo en tu carpeta `mods`.
+            Descarga `joad-1.2.0.jar` y colócalo en tu carpeta `mods`.
           files: build/libs/*.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,9 +1,10 @@
 package com.joad.client;
 
+import com.joad.client.economy.CoinManager;
+import com.joad.client.modules.CosmeticsRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 
 import java.util.Random;
 
@@ -37,12 +38,17 @@ public class AuraManager {
         tickCount++;
         LocalPlayer player = client.player;
 
-        // Render Aura
-        if (activeAura != AuraType.NONE) {
-            spawnAuraParticles(client, player);
+        // Renderizado modular de cosméticos 3D (Alas, Ropa/Accesorios, Hechizos, Auras, Estelas)
+        CosmeticsRenderer.onClientTick(client);
+
+        // Sistema de recompensas de monedas gratis por tiempo jugado
+        CoinManager.onClientTick(client);
+
+        // Soporte retrocompatible para Auras y Estelas heredadas
+        if (activeAura != AuraType.NONE && activeAura.getParticleType() != null) {
+            spawnLegacyAura(client, player, activeAura.getParticleType());
         }
 
-        // Render Trail
         if (activeTrail != TrailType.NONE && activeTrail.getParticleType() != null) {
             double motion = player.getDeltaMovement().horizontalDistanceSqr();
             if (motion > 0.0005) {
@@ -54,15 +60,7 @@ public class AuraManager {
         }
     }
 
-    private static void spawnAuraParticles(Minecraft client, LocalPlayer player) {
-        if (activeAura == AuraType.ANGEL_WINGS || activeAura == AuraType.DEMON_WINGS) {
-            spawnWingParticles(client, player, activeAura.getParticleType());
-            return;
-        }
-
-        if (activeAura.getParticleType() == null) return;
-
-        // Double spiral helix
+    private static void spawnLegacyAura(Minecraft client, LocalPlayer player, ParticleOptions particle) {
         double angle = (tickCount * 0.2);
         double radius = 0.85;
 
@@ -70,40 +68,6 @@ public class AuraManager {
         double z1 = player.getZ() + Math.sin(angle) * radius;
         double y1 = player.getY() + (Math.sin(tickCount * 0.12) * 0.6) + 1.0;
 
-        double x2 = player.getX() + Math.cos(angle + Math.PI) * radius;
-        double z2 = player.getZ() + Math.sin(angle + Math.PI) * radius;
-        double y2 = player.getY() + (Math.sin(tickCount * 0.12 + Math.PI) * 0.6) + 1.0;
-
-        client.level.addParticle(activeAura.getParticleType(), x1, y1, z1, 0.0, 0.01, 0.0);
-        client.level.addParticle(activeAura.getParticleType(), x2, y2, z2, 0.0, 0.01, 0.0);
-    }
-
-    private static void spawnWingParticles(Minecraft client, LocalPlayer player, ParticleOptions particle) {
-        if (tickCount % 2 != 0) return;
-
-        double yawRad = Math.toRadians(player.getYRot());
-        double cosY = Math.cos(yawRad);
-        double sinY = Math.sin(yawRad);
-
-        // Behind player
-        double backX = player.getX() - sinY * 0.22;
-        double backZ = player.getZ() + cosY * 0.22;
-        double baseY = player.getY() + 0.95;
-
-        // Wing arc
-        for (int i = 1; i <= 4; i++) {
-            double span = i * 0.22;
-            double height = Math.sin(i * 0.5) * 0.35 + (i * 0.08);
-
-            // Right wing
-            double rx = backX + cosY * span;
-            double rz = backZ + sinY * span;
-            client.level.addParticle(particle, rx, baseY + height, rz, 0.0, 0.0, 0.0);
-
-            // Left wing
-            double lx = backX - cosY * span;
-            double lz = backZ - sinY * span;
-            client.level.addParticle(particle, lx, baseY + height, lz, 0.0, 0.0, 0.0);
-        }
+        client.level.addParticle(particle, x1, y1, z1, 0.0, 0.01, 0.0);
     }
 }

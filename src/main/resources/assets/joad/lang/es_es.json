@@ -2,5 +2,12 @@
   "item.joad.alas": "Alas Joad",
   "item.joad.auriculares": "Auriculares Gamer Joad",
   "category.joad.cosmetics": "Joad Cosmetics",
-  "key.joad.cosmetics_menu": "Abrir Men\u00fa de Cosm\u00e9ticos"
+  "key.joad.cosmetics_menu": "Abrir Menú de Cosméticos",
+  "cosmetics.joad.wings": "Alas 3D",
+  "cosmetics.joad.accessories": "Ropa y Accesorios 3D",
+  "cosmetics.joad.spells": "Hechizos Mágicos",
+  "cosmetics.joad.auras": "Auras",
+  "cosmetics.joad.trails": "Estelas",
+  "cosmetics.joad.coins": "Monedas Gratis",
+  "cosmetics.joad.daily_reward": "Recompensa Diaria"
 }

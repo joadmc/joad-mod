@@ -1,5 +1,7 @@
 package com.joad.client;
 
+import com.joad.client.cosmetics.CosmeticsConfig;
+import com.joad.client.economy.CoinManager;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
@@ -20,9 +22,12 @@ public class JoadClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Inicializando Joad Cosmetics Client...");
+        LOGGER.info("Inicializando Joad Cosmetics Client v1.2.0 (Essentials Edition)...");
 
-        // Register Keybind (Default: J)
+        // Cargar configuracion y monedas
+        CosmeticsConfig.getInstance();
+
+        // Registrar tecla (Default: J)
         OPEN_MENU_KEY = KeyBindingHelper.registerKeyBinding(new KeyMapping(
             "key.joad.cosmetics_menu",
             InputConstants.Type.KEYSYM,
@@ -30,7 +35,7 @@ public class JoadClient implements ClientModInitializer {
             KeyMapping.Category.register(Identifier.fromNamespaceAndPath("joad", "cosmetics"))
         ));
 
-        // Client tick for keybind and particle effects
+        // Tick del cliente para tecla y render de cosméticos/monedas
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_MENU_KEY.consumeClick()) {
                 client.setScreen(new CosmeticsScreen());
@@ -39,7 +44,7 @@ public class JoadClient implements ClientModInitializer {
             AuraManager.onClientTick(client);
         });
 
-        // Register client commands (/joad, /joad menu, /aura)
+        // Registrar comandos (/joad, /joad menu, /joad clear, /joad coins, /aura)
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
             dispatcher.register(ClientCommandManager.literal("joad")
                 .executes(context -> {
@@ -52,10 +57,17 @@ public class JoadClient implements ClientModInitializer {
                     client.execute(() -> client.setScreen(new CosmeticsScreen()));
                     return 1;
                 }))
+                .then(ClientCommandManager.literal("coins").executes(context -> {
+                    int coins = CoinManager.getCoins();
+                    String daily = CoinManager.canClaimDailyReward() ? "§a¡Disponible ahora!" : ("§7En " + CoinManager.getDailyCooldownFormatted());
+                    context.getSource().sendFeedback(Component.literal("§6§l[Joad] §eTienes §6" + coins + " Monedas gratis§e. Regalo diario: " + daily));
+                    return 1;
+                }))
                 .then(ClientCommandManager.literal("clear").executes(context -> {
+                    CosmeticsConfig.getInstance().unequipAll();
                     AuraManager.setActiveAura(AuraType.NONE);
                     AuraManager.setActiveTrail(TrailType.NONE);
-                    context.getSource().sendFeedback(Component.literal("§c[Joad] §fEfectos cosméticos desactivados."));
+                    context.getSource().sendFeedback(Component.literal("§c[Joad] §fTodos los cosméticos desactivados."));
                     return 1;
                 }))
             );

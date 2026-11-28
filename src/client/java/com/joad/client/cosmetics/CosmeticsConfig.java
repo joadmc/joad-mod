@@ -1,0 +1,186 @@
+package com.joad.client.cosmetics;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import net.fabricmc.loader.api.FabricLoader;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.nio.file.Path;
+import java.util.*;
+
+public class CosmeticsConfig {
+    private static final Logger LOGGER = LoggerFactory.getLogger("joad-config");
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static CosmeticsConfig instance;
+
+    private int coins = 1000; // Regalo gratis inicial
+    private long lastDailyRewardTimestamp = 0L;
+    private final Set<String> unlockedIds = new HashSet<>();
+    private final Map<CosmeticCategory, String> equipped = new EnumMap<>(CosmeticCategory.class);
+
+    private CosmeticsConfig() {
+        // Desbloquear cosméticos gratuitos básicos
+        unlockedIds.add("wings_angel");
+        unlockedIds.add("headset_gamer");
+        unlockedIds.add("spell_elemental_orbs");
+        unlockedIds.add("aura_celestial");
+        unlockedIds.add("trail_stars");
+
+        // Equipar por defecto
+        equipped.put(CosmeticCategory.WINGS, "wings_angel");
+        equipped.put(CosmeticCategory.ACCESSORIES, "headset_gamer");
+        equipped.put(CosmeticCategory.SPELLS, "spell_elemental_orbs");
+        equipped.put(CosmeticCategory.AURAS, "aura_celestial");
+        equipped.put(CosmeticCategory.TRAILS, "trail_stars");
+    }
+
+    public static CosmeticsConfig getInstance() {
+        if (instance == null) {
+            instance = new CosmeticsConfig();
+            instance.load();
+        }
+        return instance;
+    }
+
+    public int getCoins() {
+        return coins;
+    }
+
+    public void setCoins(int coins) {
+        this.coins = Math.max(0, coins);
+    }
+
+    public long getLastDailyRewardTimestamp() {
+        return lastDailyRewardTimestamp;
+    }
+
+    public void setLastDailyRewardTimestamp(long timestamp) {
+        this.lastDailyRewardTimestamp = timestamp;
+    }
+
+    public boolean isUnlocked(String id) {
+        if (id == null || id.isEmpty() || "none".equalsIgnoreCase(id)) return true;
+        CosmeticItem item = CosmeticsRegistry.getItem(id);
+        if (item != null && item.isFree()) return true;
+        return unlockedIds.contains(id);
+    }
+
+    public void unlock(String id) {
+        if (id != null && !id.isEmpty()) {
+            unlockedIds.add(id);
+            save();
+        }
+    }
+
+    public String getEquipped(CosmeticCategory category) {
+        return equipped.getOrDefault(category, "none");
+    }
+
+    public void setEquipped(CosmeticCategory category, String id) {
+        if (id == null || id.isEmpty() || "none".equalsIgnoreCase(id)) {
+            equipped.remove(category);
+        } else {
+            equipped.put(category, id);
+        }
+        save();
+    }
+
+    public boolean isEquipped(String id) {
+        if (id == null || id.isEmpty()) return false;
+        return equipped.containsValue(id);
+    }
+
+    public void unequip(CosmeticCategory category) {
+        equipped.remove(category);
+        save();
+    }
+
+    public void unequipAll() {
+        equipped.clear();
+        save();
+    }
+
+    private File getConfigFile() {
+        try {
+            Path configDir = FabricLoader.getInstance().getConfigDir();
+            return configDir.resolve("joad_cosmetics.json").toFile();
+        } catch (Throwable t) {
+            return new File("config/joad_cosmetics.json");
+        }
+    }
+
+    public void load() {
+        File file = getConfigFile();
+        if (!file.exists()) {
+            save();
+            return;
+        }
+
+        try (FileReader reader = new FileReader(file)) {
+            JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+            if (json.has("coins")) {
+                this.coins = json.get("coins").getAsInt();
+            }
+            if (json.has("lastDailyReward")) {
+                this.lastDailyRewardTimestamp = json.get("lastDailyReward").getAsLong();
+            }
+            if (json.has("unlocked") && json.get("unlocked").isJsonArray()) {
+                JsonArray arr = json.getAsJsonArray("unlocked");
+                for (JsonElement el : arr) {
+                    unlockedIds.add(el.getAsString());
+                }
+            }
+            if (json.has("equipped") && json.get("equipped").isJsonObject()) {
+                JsonObject eq = json.getAsJsonObject("equipped");
+                for (CosmeticCategory cat : CosmeticCategory.values()) {
+                    if (eq.has(cat.name())) {
+                        equipped.put(cat, eq.get(cat.name()).getAsString());
+                    }
+                }
+            }
+            LOGGER.info("Configuracion de cosmeticos Joad cargada.");
+        } catch (Exception e) {
+            LOGGER.error("Error al cargar joad_cosmetics.json", e);
+        }
+    }
+
+    public void save() {
+        File file = getConfigFile();
+        try {
+            File parent = file.getParentFile();
+            if (parent != null && !parent.exists()) {
+                parent.mkdirs();
+            }
+
+            JsonObject json = new JsonObject();
+            json.addProperty("coins", coins);
+            json.addProperty("lastDailyReward", lastDailyRewardTimestamp);
+
+            JsonArray unlockedArr = new JsonArray();
+            for (String id : unlockedIds) {
+                unlockedArr.add(id);
+            }
+            json.add("unlocked", unlockedArr);
+
+            JsonObject eqObj = new JsonObject();
+            for (Map.Entry<CosmeticCategory, String> entry : equipped.entrySet()) {
+                eqObj.addProperty(entry.getKey().name(), entry.getValue());
+            }
+            json.add("equipped", eqObj);
+
+            try (FileWriter writer = new FileWriter(file)) {
+                GSON.toJson(json, writer);
+            }
+        } catch (Exception e) {
+            LOGGER.error("Error al guardar joad_cosmetics.json", e);
+        }
+    }
+}
