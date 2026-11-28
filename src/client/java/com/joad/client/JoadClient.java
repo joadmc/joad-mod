@@ -26,7 +26,7 @@ public class JoadClient implements ClientModInitializer {
             "key.joad.cosmetics_menu",
             InputConstants.Type.KEYSYM,
             GLFW.GLFW_KEY_J,
-            "category.joad.cosmetics"
+            KeyMapping.Category.register("category.joad.cosmetics")
         ));
 
         // Client tick for keybind and particle effects
@@ -43,12 +43,12 @@ public class JoadClient implements ClientModInitializer {
             dispatcher.register(ClientCommandManager.literal("joad")
                 .executes(context -> {
                     Minecraft client = Minecraft.getInstance();
-                    client.tell(() -> client.setScreen(new CosmeticsScreen()));
+                    client.execute(() -> client.setScreen(new CosmeticsScreen()));
                     return 1;
                 })
                 .then(ClientCommandManager.literal("menu").executes(context -> {
                     Minecraft client = Minecraft.getInstance();
-                    client.tell(() -> client.setScreen(new CosmeticsScreen()));
+                    client.execute(() -> client.setScreen(new CosmeticsScreen()));
                     return 1;
                 }))
                 .then(ClientCommandManager.literal("clear").executes(context -> {
@@ -62,7 +62,7 @@ public class JoadClient implements ClientModInitializer {
             dispatcher.register(ClientCommandManager.literal("aura")
                 .executes(context -> {
                     Minecraft client = Minecraft.getInstance();
-                    client.tell(() -> client.setScreen(new CosmeticsScreen()));
+                    client.execute(() -> client.setScreen(new CosmeticsScreen()));
                     return 1;
                 })
             );
