@@ -1,8 +1,11 @@
 package com.joad.client.cosmetics;
 
 public enum CosmeticCategory {
-    WINGS("Alas", "Alas pixel art animadas"),
-    ACCESSORIES("Accesorios", "Sombreros, orejas y coronas"),
+    WINGS("Alas", "Alas 3D animadas"),
+    CAPES("Capas", "Capas 3D con tela que ondea"),
+    OUTFITS("Ropa", "Trajes y armaduras 3D con efectos"),
+    ACCESSORIES("Accesorios", "Sombreros, máscaras y coronas"),
+    SPELLS("Hechizos", "Magia 3D que te rodea"),
     AURAS("Auras", "Efectos 3D brillantes"),
     EMOTES("Emotes", "Animaciones para tu personaje");
 

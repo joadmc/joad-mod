@@ -8,6 +8,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -41,16 +42,99 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
         if (mc.player == null || s.id != mc.player.getId() || s.isInvisible || s.isSpectator) return;
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         try {
+            Models.Ctx ctx = new Models.Ctx(s.ageInTicks, Mth.clamp(s.walkAnimationSpeed, 0.0F, 1.0F), s.isFallFlying);
+
+            CosmeticItem outfit = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.OUTFITS));
+            if (outfit != null) renderOutfit(ps, c, light, ctx, outfit.getId());
+
+            CosmeticItem cape = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.CAPES));
+            if (cape != null) {
+                ps.pushPose();
+                getParentModel().body.translateAndRotate(ps);
+                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                ps.translate(0.0F, 0.0F, 2.05F);
+                final String capeId = cape.getId();
+                submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.cape(capeId, m, vc, glow, l, x));
+                ps.popPose();
+            }
+
             CosmeticItem wings = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.WINGS));
-            if (wings != null) renderWings(ps, c, light, s, wings.getIcon());
+            if (wings != null) {
+                if (Models.isProceduralWing(wings.getId())) {
+                    ps.pushPose();
+                    getParentModel().body.translateAndRotate(ps);
+                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                    ps.translate(0.0F, 3.0F, 2.4F);
+                    final String wid = wings.getId();
+                    submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.wings(wid, m, vc, glow, l, x));
+                    ps.popPose();
+                } else {
+                    renderWings(ps, c, light, s, wings.getIcon());
+                }
+            }
 
             CosmeticItem acc = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.ACCESSORIES));
-            if (acc != null) renderAccessory(ps, c, light, acc.getId());
+            if (acc != null) {
+                if (Models.isProceduralAccessory(acc.getId())) {
+                    ps.pushPose();
+                    getParentModel().head.translateAndRotate(ps);
+                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                    final String aid = acc.getId();
+                    submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.accessory(aid, m, vc, glow, l, x));
+                    ps.popPose();
+                } else {
+                    renderAccessory(ps, c, light, acc.getId());
+                }
+            }
+
+            CosmeticItem spell = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.SPELLS));
+            if (spell != null) renderSpell(ps, c, light, ctx, spell.getId());
 
             CosmeticItem aura = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.AURAS));
             if (aura != null) renderAura(ps, c, s, aura.getId());
         } catch (Throwable ignored) {
         }
+    }
+
+    // ========================================================= modelos 3D nuevos
+    private static void submitBoth(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, Models.Part part) {
+        c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(WHITE),
+            (p, vc) -> part.draw(Models.local(p), vc, false, light, ctx));
+        c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE),
+            (p, vc) -> part.draw(Models.local(p), vc, true, Geo.FULL_BRIGHT, ctx));
+    }
+
+    private void renderOutfit(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, String id) {
+        PlayerModel model = getParentModel();
+        ModelPart[] parts = {model.head, model.body, model.rightArm, model.leftArm, model.rightLeg, model.leftLeg};
+        Models.Slot[] slots = Models.Slot.values();
+        for (int i = 0; i < parts.length; i++) {
+            final Models.Slot slot = slots[i];
+            ps.pushPose();
+            parts[i].translateAndRotate(ps);
+            ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+            submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.outfit(id, slot, m, vc, glow, l, x));
+            ps.popPose();
+        }
+    }
+
+    private void renderSpell(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, String id) {
+        if (Models.isHandSpell(id)) {
+            PlayerModel model = getParentModel();
+            ModelPart[] arms = {model.rightArm, model.leftArm};
+            for (int i = 0; i < 2; i++) {
+                final int side = i == 0 ? -1 : 1;
+                ps.pushPose();
+                arms[i].translateAndRotate(ps);
+                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.handSpell(id, m, vc, glow, l, x, side));
+                ps.popPose();
+            }
+        }
+        ps.pushPose();
+        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+        submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.spell(id, m, vc, glow, l, x));
+        ps.popPose();
     }
 
     // ===================================================================== ALAS

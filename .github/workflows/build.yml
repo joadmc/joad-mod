@@ -39,19 +39,20 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.0
-          name: Joad Mod v1.4.0 (Alas pixel art 3D, Auras, Emotes y Guardarropa estilo Essential)
+          tag_name: v1.5.0
+          name: Joad Mod v1.5.0 (Capas, Ropa, Hechizos y Alas 3D nuevas)
           body: |
-            ### Joad Cosmetics v1.4.0 (Minecraft 1.21.11 · Fabric)
+            ### Joad Cosmetics v1.5.0 (Minecraft 1.21.11 · Fabric)
 
-            - 🦋 **7 alas pixel art 3D** (Corazón, Polilla, Warden, Dragón, Ángel, Hada, Vacío) que aletean. Son modelos, no partículas.
-            - 🎩 **6 accesorios 3D**: auriculares de gato, corona, sombrero de mago, cuernos, orejas de zorro y sombrero de copa.
-            - ✨ **7 auras de modelo** (sin partículas): halo, aurora, círculo rúnico, cristales, estrellas, corazones y anillos.
-            - 💃 **10 emotes**: saludar, aplaudir, bailar, floss, dab, T-pose, facepalm, zombie, celebrar y corazón.
-            - 🧥 **Guardarropa nuevo estilo Essential** (tecla **J**): categorías, tarjetas, vista previa 3D que se gira arrastrando.
-            - 🎡 **Rueda de emotes** (tecla **B**) o `/emote <nombre>`.
+            Todo son modelos 3D hechos de cubos, con partes que brillan y animaciones. Sin partículas.
 
-            Necesita Fabric Loader y Fabric API para 1.21.11. Pon `joad-1.4.0.jar` en la carpeta `mods`.
+            - 🪽 **6 alas 3D nuevas**: Bone Dragon, Cyber, Steampunk, Crystal, Phoenix y Mecha Angel.
+            - 🧣 **7 capas 3D** que ondean al moverte: Royal, Void, Inferno, Frost, Emerald, Shadow y Galaxy.
+            - 🛡️ **8 trajes 3D**: Knight, Cyber, Steampunk, Bone, Wizard, Ninja, Frost e Inferno.
+            - 🔮 **8 hechizos 3D**: Fireball, Lightning, Ice Shards, Grimoire, Arcane Swords, Void Portal, Nature Vortex y Shadow Tentacles.
+            - 🎭 **4 accesorios nuevos**: Flame Crown, Cyber Visor, Steam Goggles y Skull Mask.
+
+            Necesita Fabric Loader y Fabric API para 1.21.11. Pon `joad-1.5.0.jar` en la carpeta `mods`.
           files: build/libs/*.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
