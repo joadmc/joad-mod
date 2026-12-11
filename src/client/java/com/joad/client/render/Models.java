@@ -1440,12 +1440,39 @@ public final class Models {
                     }
                 }
             }
+            case "spell_water" -> {
+                float p = 0.9F + 0.1F * Mth.sin(t * 0.4F + side);
+                m.pushPose();
+                m.mulPose(Axis.YP.rotationDegrees(t * 4.0F));
+                cube(m, vc, 0, 0, 0, 1.0F * p, a(0xBFF4FF, 0.85F), l);
+                m.mulPose(Axis.XP.rotationDegrees(45.0F));
+                cube(m, vc, 0, 0, 0, 1.5F * p, a(0x2E9BFF, 0.45F), l);
+                m.mulPose(Axis.ZP.rotationDegrees(45.0F));
+                cube(m, vc, 0, 0, 0, 2.0F * p, a(0x1450C8, 0.22F), l);
+                m.popPose();
+                for (int k = 0; k < 6; k++) {
+                    float ang = t * 0.15F * side + k * (float) (Math.PI / 3);
+                    cube(m, vc, Mth.cos(ang) * 2.6F, Mth.sin(t * 0.2F + k) * 0.6F, Mth.sin(ang) * 2.6F, 0.28F, a(0x8FE8FF, 0.9F), l);
+                }
+            }
+            case "spell_blood" -> {
+                float beat = pulse(t, 0.35F, side);
+                cube(m, vc, 0, 0, 0, 0.8F + 0.25F * beat, a(0xFF4A5A, 0.95F), l);
+                m.pushPose();
+                m.mulPose(Axis.YP.rotationDegrees(45.0F + t * 3.0F));
+                cube(m, vc, 0, 0, 0, 1.5F + 0.3F * beat, a(0x9A0010, 0.4F), l);
+                m.popPose();
+                for (int k = 0; k < 6; k++) {
+                    float u = frac(t * 0.05F + k / 6.0F);
+                    cube(m, vc, Mth.sin(k * 2.7F) * 0.9F, 1.0F + u * 3.5F, Mth.cos(k * 2.7F) * 0.9F, 0.35F * (1 - u) + 0.06F, a(0xC8001E, 1 - u), l);
+                }
+            }
             default -> { }
         }
     }
 
     public static boolean isHandSpell(String id) {
-        return id.equals("spell_fire") || id.equals("spell_lightning");
+        return id.equals("spell_fire") || id.equals("spell_lightning") || id.equals("spell_water") || id.equals("spell_blood");
     }
 
     /** Hechizos alrededor del jugador (origen = raíz del modelo, y=24 en los pies). */
@@ -1626,6 +1653,282 @@ public final class Models {
                         m.translate(0.0F, 0.0F, 1.9F);
                     }
                     if (glow) cube(m, vc, 0, 0, 0, 0.5F, a(0xE0A0FF, 0.9F), l);
+                    m.popPose();
+                }
+            }
+            case "spell_water" -> {
+                if (glow) {
+                    m.pushPose();
+                    m.translate(0.0F, 23.8F, 0.0F);
+                    m.mulPose(Axis.YP.rotationDegrees(t * 2.0F));
+                    ring(m, vc, 9.0F, 10.5F, a(0x2E9BFF, 0.5F), l);
+                    ring(m, vc, 11.5F, 12.0F, a(0xBFF4FF, 0.55F + 0.3F * pulse(t, 0.2F, 0)), l);
+                    m.popPose();
+                    for (int k = 0; k < 10; k++) {
+                        float u = frac(t * 0.02F + k / 10.0F);
+                        float ang = k * 0.628F + t * 0.01F;
+                        cube(m, vc, Mth.cos(ang) * 10.5F, 24.0F - Mth.sin(u * Mth.PI) * 7.0F, Mth.sin(ang) * 10.5F, 0.45F * (1.0F - u * 0.5F), a(0x8FE8FF, 0.9F), l);
+                    }
+                }
+            }
+            case "spell_blood" -> {
+                if (glow) {
+                    for (int i = 0; i < 8; i++) {
+                        float ang = t * 0.06F + i * (float) (Math.PI / 4);
+                        float y = 10.0F + Mth.sin(t * 0.1F + i) * 3.0F;
+                        cube(m, vc, Mth.cos(ang) * 9.0F, y, Mth.sin(ang) * 9.0F, 0.55F, a(0xE0142E, 0.95F), l);
+                        cube(m, vc, Mth.cos(ang) * 9.0F, y, Mth.sin(ang) * 9.0F, 1.0F, a(0x5A0008, 0.35F), l);
+                    }
+                    m.pushPose();
+                    m.translate(0.0F, 23.85F, 0.0F);
+                    m.mulPose(Axis.YP.rotationDegrees(-t * 1.5F));
+                    ring(m, vc, 10.0F, 11.2F, a(0xB0001A, 0.55F + 0.35F * pulse(t, 0.35F, 0)), l);
+                    for (int k = 0; k < 6; k++) {
+                        m.pushPose();
+                        m.mulPose(Axis.YP.rotationDegrees(k * 60.0F));
+                        bx(m, vc, 4.0F, -0.05F, -0.2F, 10.0F, 0.05F, 0.2F, a(0xFF3048, 0.6F), l);
+                        m.popPose();
+                    }
+                    m.popPose();
+                }
+            }
+            case "spell_wind" -> {
+                if (glow) {
+                    for (int i = 0; i < 40; i++) {
+                        float u = i / 40.0F;
+                        float ang = t * 0.25F + u * 14.0F;
+                        float r = 3.0F + u * 9.0F;
+                        m.pushPose();
+                        m.translate(Mth.cos(ang) * r, 24.0F - u * 30.0F, Mth.sin(ang) * r);
+                        m.mulPose(Axis.YP.rotation(-ang));
+                        bx(m, vc, -1.3F, -0.15F, -0.25F, 1.3F, 0.15F, 0.25F, a(i % 5 == 0 ? 0xFFFFFF : 0xCFEFFF, 0.2F + 0.4F * (1.0F - u)), l);
+                        m.popPose();
+                    }
+                    for (int k = 0; k < 5; k++) {
+                        float u = frac(t * 0.015F + k / 5.0F);
+                        float ang = t * 0.3F + k * 1.25F;
+                        float r = 3.5F + u * 8.0F;
+                        m.pushPose();
+                        m.translate(Mth.cos(ang) * r, 24.0F - u * 28.0F, Mth.sin(ang) * r);
+                        m.mulPose(Axis.YP.rotationDegrees(t * 9.0F + k * 40));
+                        m.mulPose(Axis.XP.rotationDegrees(t * 6.0F));
+                        bx(m, vc, -0.7F, -0.08F, -0.4F, 0.7F, 0.08F, 0.4F, a(0x9BE36A, 0.9F * (1 - u)), l);
+                        m.popPose();
+                    }
+                }
+            }
+            case "spell_holy" -> {
+                m.pushPose();
+                m.translate(0.0F, 23.85F, 0.0F);
+                m.mulPose(Axis.YP.rotationDegrees(t * 1.2F));
+                if (glow) {
+                    ring(m, vc, 11.0F, 12.0F, a(0xFFE07A, 0.8F), l);
+                    ring(m, vc, 7.0F, 7.5F, a(0xFFF6C8, 0.7F), l);
+                    for (int k = 0; k < 8; k++) {
+                        m.pushPose();
+                        m.mulPose(Axis.YP.rotationDegrees(k * 45.0F));
+                        bx(m, vc, 7.5F, -0.05F, -0.25F, 11.0F, 0.05F, 0.25F, a(0xFFD54A, 0.7F), l);
+                        m.popPose();
+                    }
+                    for (int k = 0; k < 4; k++) {
+                        float ang = k * (float) (Math.PI / 2);
+                        float x = Mth.cos(ang) * 11.5F, z = Mth.sin(ang) * 11.5F;
+                        float h = 14.0F + 4.0F * pulse(t, 0.12F, k);
+                        bx(m, vc, x - 0.7F, -h, z - 0.7F, x + 0.7F, 0.0F, z + 0.7F, a(0xFFF4B0, 0.22F), l);
+                        bx(m, vc, x - 0.2F, -h, z - 0.2F, x + 0.2F, 0.0F, z + 0.2F, a(0xFFFFFF, 0.6F), l);
+                    }
+                }
+                m.popPose();
+                m.pushPose();
+                m.translate(0.0F, -1.0F + Mth.sin(t * 0.08F) * 0.6F, 7.5F);
+                if (!glow) {
+                    bx(m, vc, -0.5F, -4.0F, -0.4F, 0.5F, 4.0F, 0.4F, 0xFFE8B83A, l);
+                    bx(m, vc, -2.6F, -2.2F, -0.4F, 2.6F, -1.2F, 0.4F, 0xFFE8B83A, l);
+                } else {
+                    float al = 0.35F + 0.3F * pulse(t, 0.15F, 0);
+                    bx(m, vc, -0.9F, -4.4F, -0.2F, 0.9F, 4.4F, 0.2F, a(0xFFF6C8, al), l);
+                    bx(m, vc, -3.0F, -2.6F, -0.2F, 3.0F, -0.8F, 0.2F, a(0xFFF6C8, al), l);
+                    m.pushPose();
+                    m.translate(0.0F, -1.7F, 0.0F);
+                    m.mulPose(Axis.XP.rotationDegrees(90.0F));
+                    m.mulPose(Axis.YP.rotationDegrees(t * 2.0F));
+                    ring(m, vc, 4.5F, 5.0F, a(0xFFE07A, 0.75F), l);
+                    m.popPose();
+                }
+                m.popPose();
+            }
+            case "spell_crystal" -> {
+                for (int i = 0; i < 3; i++) {
+                    m.pushPose();
+                    m.mulPose(Axis.YP.rotationDegrees(i * 120.0F + t * 1.5F));
+                    m.translate(9.0F, -4.0F + Mth.sin(t * 0.1F + i * 2.0F) * 1.5F, 0.0F);
+                    m.mulPose(Axis.YP.rotationDegrees(t * 4.0F));
+                    if (glow) {
+                        crystal(m, vc, 1.6F, 6.0F, a(0xFF6FD8, 0.5F), l);
+                        crystal(m, vc, 0.7F, 4.5F, a(0xFFFFFF, 0.85F), l);
+                    } else {
+                        bx(m, vc, -0.6F, 6.2F, -0.6F, 0.6F, 6.8F, 0.6F, 0xFF4A1E5A, l);
+                    }
+                    m.popPose();
+                }
+                if (glow) {
+                    m.pushPose();
+                    m.translate(0.0F, -4.0F, 0.0F);
+                    m.mulPose(Axis.YP.rotationDegrees(t * 1.5F));
+                    ring(m, vc, 8.6F, 9.4F, a(0xFF9AE8, 0.35F), l);
+                    m.popPose();
+                }
+            }
+            case "spell_meteor" -> {
+                if (glow) {
+                    for (int i = 0; i < 5; i++) {
+                        float cyc = t * 0.012F + i / 5.0F;
+                        float u = frac(cyc);
+                        float ang = i * 1.256F + (float) Math.floor(cyc) * 0.9F;
+                        float r = 8.0F + (i % 2) * 4.0F;
+                        m.pushPose();
+                        m.translate(Mth.cos(ang) * r + (1.0F - u) * 6.0F, -20.0F + u * 44.0F, Mth.sin(ang) * r);
+                        cube(m, vc, 0, 0, 0, 0.9F, a(0xFFF0B0, 0.95F), l);
+                        cube(m, vc, 0, 0, 0, 1.5F, a(0xFF7A1E, 0.5F), l);
+                        for (int s = 1; s < 6; s++) {
+                            cube(m, vc, s * 0.9F, -s * 1.5F, 0, 0.95F - s * 0.15F, a(lerpRgb(0xFF9A2E, 0x5A2A1A, s / 6.0F), 0.75F * (1 - s / 6.0F)), l);
+                        }
+                        m.popPose();
+                        if (u > 0.85F) {
+                            m.pushPose();
+                            m.translate(Mth.cos(ang) * r, 23.85F, Mth.sin(ang) * r);
+                            float e = (u - 0.85F) / 0.15F;
+                            ring(m, vc, e * 3.0F, e * 3.0F + 0.6F, a(0xFF9A2E, 1.0F - e), l);
+                            m.popPose();
+                        }
+                    }
+                }
+            }
+            case "spell_chrono" -> {
+                m.pushPose();
+                m.translate(0.0F, 6.0F, 9.0F);
+                if (!glow) {
+                    for (int k = 0; k < 12; k++) {
+                        m.pushPose();
+                        m.mulPose(Axis.ZP.rotationDegrees(k * 30.0F));
+                        bx(m, vc, -0.3F, 6.6F, -0.3F, 0.3F, k % 3 == 0 ? 8.2F : 7.6F, 0.3F, 0xFFD9A437, l);
+                        m.popPose();
+                    }
+                    m.pushPose();
+                    m.translate(-6.5F, 6.0F, 0.5F);
+                    gear(m, vc, 2.2F, 8, t * 3.0F, 0xFF8A6A2A, 0xFFD9A437, l);
+                    m.popPose();
+                    m.pushPose();
+                    m.translate(6.0F, -6.5F, 0.5F);
+                    gear(m, vc, 1.6F, 6, -t * 4.0F, 0xFF8A6A2A, 0xFFD9A437, l);
+                    m.popPose();
+                } else {
+                    m.pushPose();
+                    m.mulPose(Axis.XP.rotationDegrees(90.0F));
+                    ring(m, vc, 8.4F, 9.0F, a(0xFFD54A, 0.85F), l);
+                    ring(m, vc, 5.5F, 5.8F, a(0x7AE0FF, 0.5F), l);
+                    m.popPose();
+                    m.pushPose();
+                    m.mulPose(Axis.ZP.rotationDegrees(t * 6.0F));
+                    bx(m, vc, -0.2F, -6.5F, -0.3F, 0.2F, 0.0F, -0.1F, a(0xFFFFFF, 0.95F), l);
+                    m.popPose();
+                    m.pushPose();
+                    m.mulPose(Axis.ZP.rotationDegrees(t * 0.5F));
+                    bx(m, vc, -0.35F, -4.5F, -0.3F, 0.35F, 0.0F, -0.1F, a(0x7AE0FF, 0.95F), l);
+                    m.popPose();
+                    cube(m, vc, 0, 0, -0.2F, 0.6F, a(0xFFF4B0, 1.0F), l);
+                }
+                m.popPose();
+            }
+            case "spell_dragon" -> {
+                int seg = 18;
+                for (int s = 0; s < seg; s++) {
+                    float ph = t * 0.05F - s * 0.22F;
+                    float x = Mth.cos(ph) * 12.0F, z = Mth.sin(ph) * 12.0F;
+                    float y = 6.0F + Mth.sin(ph * 2.0F) * 4.0F;
+                    float w = s == 0 ? 1.6F : 1.3F * (1.0F - s / (float) seg * 0.7F);
+                    m.pushPose();
+                    m.translate(x, y, z);
+                    m.mulPose(Axis.YP.rotation(-ph));
+                    if (!glow) {
+                        bx(m, vc, -w, -w, -w, w, w, w, s % 2 == 0 ? 0xFF1E7A4A : 0xFF2E9A5A, l);
+                        bx(m, vc, -w * 0.8F, w - 0.2F, -w * 0.8F, w * 0.8F, w + 0.1F, w * 0.8F, 0xFFE8D7A0, l);
+                        if (s % 3 == 1) bx(m, vc, -0.2F, -w - 0.9F, -0.5F, 0.2F, -w, 0.5F, 0xFFE0C060, l);
+                        if (s == 0) {
+                            bx(m, vc, -1.0F, -0.5F, 1.5F, 1.0F, 0.9F, 3.2F, 0xFF1E7A4A, l);
+                            beam3(m, vc, -0.8F, -1.4F, -0.4F, -1.6F, -3.4F, -1.8F, 0.22F, 0xFFE0C060, l);
+                            beam3(m, vc, 0.8F, -1.4F, -0.4F, 1.6F, -3.4F, -1.8F, 0.22F, 0xFFE0C060, l);
+                        }
+                    } else {
+                        if (s == 0) {
+                            cube(m, vc, -0.9F, -0.6F, 1.2F, 0.3F, a(0xFFF06A, 1.0F), l);
+                            cube(m, vc, 0.9F, -0.6F, 1.2F, 0.3F, a(0xFFF06A, 1.0F), l);
+                        } else if (s % 2 == 0) {
+                            cube(m, vc, 0, 0, 0, w + 0.25F, a(0x5CFFB0, 0.14F), l);
+                        }
+                    }
+                    m.popPose();
+                }
+            }
+            case "spell_blackhole" -> {
+                m.pushPose();
+                m.translate(0.0F, -16.0F + Mth.sin(t * 0.06F) * 0.6F, 0.0F);
+                if (!glow) {
+                    cube(m, vc, 0, 0, 0, 2.2F, 0xFF000000, l);
+                    m.pushPose();
+                    m.mulPose(Axis.YP.rotationDegrees(45.0F));
+                    m.mulPose(Axis.XP.rotationDegrees(35.0F));
+                    cube(m, vc, 0, 0, 0, 2.2F, 0xFF050008, l);
+                    m.popPose();
+                } else {
+                    m.pushPose();
+                    m.mulPose(Axis.XP.rotationDegrees(20.0F));
+                    m.mulPose(Axis.YP.rotationDegrees(t * 5.0F));
+                    ring(m, vc, 3.0F, 4.2F, a(0xFFB347, 0.85F), l);
+                    ring(m, vc, 4.2F, 6.0F, a(0xFF5AC8, 0.45F), l);
+                    ring(m, vc, 6.0F, 7.5F, a(0x7A4CFF, 0.25F), l);
+                    m.popPose();
+                    m.pushPose();
+                    m.mulPose(Axis.XP.rotationDegrees(90.0F));
+                    m.mulPose(Axis.YP.rotationDegrees(-t * 2.0F));
+                    ring(m, vc, 2.7F, 3.1F, a(0xFFFFFF, 0.6F), l);
+                    m.popPose();
+                    for (int k = 0; k < 12; k++) {
+                        float u = frac(t * 0.02F + k / 12.0F);
+                        float ang = k * 0.524F + u * 6.0F;
+                        float r = 12.0F * (1.0F - u) + 2.5F;
+                        cube(m, vc, Mth.cos(ang) * r, Mth.sin(k) * 2.0F * (1.0F - u), Mth.sin(ang) * r, 0.3F, a(hsv(k / 12.0F, 0.5F, 1.0F), 1.0F - u * 0.5F), l);
+                    }
+                }
+                m.popPose();
+            }
+            case "spell_star" -> {
+                if (glow) {
+                    for (int i = 0; i < 10; i++) {
+                        float u = frac(t * 0.01F + i / 10.0F);
+                        float ang = i * 2.4F;
+                        float r = 6.0F + (i % 3) * 3.0F;
+                        float s = 0.5F * (1.0F - u) + 0.15F;
+                        m.pushPose();
+                        m.translate(Mth.cos(ang) * r, -14.0F + u * 38.0F, Mth.sin(ang) * r);
+                        m.mulPose(Axis.YP.rotationDegrees(t * 5.0F + i * 30.0F));
+                        int col = a(0xFFF6C8, 0.95F);
+                        bx(m, vc, -s * 2, -s * 0.4F, -s * 0.4F, s * 2, s * 0.4F, s * 0.4F, col, l);
+                        bx(m, vc, -s * 0.4F, -s * 2, -s * 0.4F, s * 0.4F, s * 2, s * 0.4F, col, l);
+                        bx(m, vc, -s * 0.4F, -s * 0.4F, -s * 2, s * 0.4F, s * 0.4F, s * 2, col, l);
+                        m.popPose();
+                    }
+                    m.pushPose();
+                    m.translate(0.0F, -13.0F, 0.0F);
+                    m.mulPose(Axis.YP.rotationDegrees(t * 0.8F));
+                    float px = 0, py = 0, pz = 0;
+                    for (int k = 0; k < 7; k++) {
+                        float ang = k * 0.9F;
+                        float x = Mth.cos(ang) * 7.0F, y = rnd(k * 7 + 3) * 2.0F, z = Mth.sin(ang) * 7.0F;
+                        if (k > 0) beam3(m, vc, px, py, pz, x, y, z, 0.07F, a(0xBFD8FF, 0.55F), l);
+                        cube(m, vc, x, y, z, 0.3F + 0.15F * pulse(t, 0.3F, k), a(0xFFFFFF, 0.95F), l);
+                        px = x; py = y; pz = z;
+                    }
                     m.popPose();
                 }
             }

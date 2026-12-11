@@ -179,6 +179,14 @@ public final class CosmeticEffects {
             case "spell_portal" -> ParticleTypes.REVERSE_PORTAL;
             case "spell_leaves" -> ParticleTypes.HAPPY_VILLAGER;
             case "spell_shadow" -> ParticleTypes.SMOKE;
+            case "spell_water" -> ParticleTypes.SPLASH;
+            case "spell_blood" -> ParticleTypes.CRIMSON_SPORE;
+            case "spell_wind" -> ParticleTypes.CLOUD;
+            case "spell_holy", "spell_star" -> ParticleTypes.END_ROD;
+            case "spell_crystal", "spell_dragon" -> ParticleTypes.GLOW;
+            case "spell_meteor" -> ParticleTypes.LAVA;
+            case "spell_chrono" -> ParticleTypes.WAX_OFF;
+            case "spell_blackhole" -> ParticleTypes.REVERSE_PORTAL;
             default -> null;
         };
     }
