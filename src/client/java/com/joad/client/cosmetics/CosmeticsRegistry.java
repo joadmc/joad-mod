@@ -1,8 +1,5 @@
 package com.joad.client.cosmetics;
 
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
-
 import java.util.*;
 
 public class CosmeticsRegistry {
@@ -13,152 +10,61 @@ public class CosmeticsRegistry {
         for (CosmeticCategory cat : CosmeticCategory.values()) {
             ITEMS_BY_CATEGORY.put(cat, new ArrayList<>());
         }
+        CosmeticCategory W = CosmeticCategory.WINGS, A = CosmeticCategory.ACCESSORIES,
+            U = CosmeticCategory.AURAS, E = CosmeticCategory.EMOTES;
+        CosmeticRarity C = CosmeticRarity.COMMON, R = CosmeticRarity.RARE,
+            P = CosmeticRarity.EPIC, L = CosmeticRarity.LEGENDARY;
 
-        // ================= WINGS (Alas 3D) =================
-        register(new CosmeticItem("wings_angel", "Alas Celestiales 3D",
-            "Alas sagradas de luz con suave aleteo procedural",
-            CosmeticCategory.WINGS, CosmeticRarity.COMMON, 0, "🪽",
-            ParticleTypes.END_ROD, ParticleTypes.END_ROD));
+        // ===== ALAS (pixel art 3D) =====
+        reg("wings_heart", "Heart Wings", "Alas de mariposa azul y morado", W, P, 0, "wings/heart_wings");
+        reg("wings_moth", "Moth Wings", "Alas de polilla con ojos", W, C, 150, "wings/moth_wings");
+        reg("wings_warden", "Warden Wings", "Alas oscuras con brillo sculk", W, P, 500, "wings/warden_wings");
+        reg("wings_dragon", "Dragon Wings", "Alas de dragón rojo fuego", W, L, 800, "wings/dragon_wings");
+        reg("wings_angel", "Angel Wings", "Alas blancas de plumas", W, R, 300, "wings/angel_wings");
+        reg("wings_fairy", "Fairy Wings", "Alas rosas de hada", W, R, 250, "wings/fairy_wings");
+        reg("wings_void", "Void Wings", "Alas cósmicas del End", W, L, 900, "wings/void_wings");
 
-        register(new CosmeticItem("wings_demon", "Alas Infernales 3D",
-            "Alas igneas de fuego y cenizas vivas del Nether",
-            CosmeticCategory.WINGS, CosmeticRarity.RARE, 300, "🔥",
-            ParticleTypes.FLAME, ParticleTypes.FLAME));
+        // ===== ACCESORIOS =====
+        reg("acc_cat_headset", "Cat Headset", "Auriculares con orejas de gato", A, C, 0, "icons/cat_headset");
+        reg("acc_crown", "Royal Crown", "Corona dorada con gemas", A, P, 500, "icons/crown");
+        reg("acc_top_hat", "Top Hat", "Sombrero de copa elegante", A, R, 250, "icons/top_hat");
+        reg("acc_demon_horns", "Demon Horns", "Cuernos de demonio", A, R, 300, "icons/demon_horns");
+        reg("acc_fox_ears", "Fox Ears", "Orejas de zorro", A, C, 150, "icons/fox_ears");
+        reg("acc_wizard_hat", "Wizard Hat", "Gorro de mago con estrellas", A, P, 400, "icons/wizard_hat");
 
-        register(new CosmeticItem("wings_void", "Alas del Vacio 3D",
-            "Alas cosmicas imbuidas con la energia del End",
-            CosmeticCategory.WINGS, CosmeticRarity.EPIC, 500, "🌌",
-            ParticleTypes.PORTAL, ParticleTypes.PORTAL));
+        // ===== AURAS (modelos brillantes, sin partículas) =====
+        reg("aura_halo", "Angel Halo", "Aro de luz sobre tu cabeza", U, C, 0, "icons/halo");
+        reg("aura_aurora", "Aurora", "Cortina de aurora boreal a tu alrededor", U, L, 900, "icons/aurora");
+        reg("aura_rune_circle", "Rune Circle", "Círculo mágico giratorio a tus pies", U, P, 500, "icons/rune_circle");
+        reg("aura_crystals", "Orbit Crystals", "Cristales que orbitan a tu alrededor", U, P, 450, "icons/crystals");
+        reg("aura_stars", "Star Crown", "Estrellas girando sobre tu cabeza", U, R, 300, "icons/stars");
+        reg("aura_hearts", "Love Orbit", "Corazones que te rodean", U, R, 250, "icons/hearts");
+        reg("aura_rings", "Saturn Rings", "Anillos planetarios brillantes", U, L, 800, "icons/rings");
 
-        register(new CosmeticItem("wings_fairy", "Alas de Hada 3D",
-            "Alas relucientes con destellos de sakura y naturaleza",
-            CosmeticCategory.WINGS, CosmeticRarity.RARE, 400, "🌸",
-            ParticleTypes.CHERRY_LEAVES, ParticleTypes.HEART));
-
-        register(new CosmeticItem("wings_cyber", "Alas Ciberneticas 3D",
-            "Alas de plasma con chispas de alto voltaje y tecnologia",
-            CosmeticCategory.WINGS, CosmeticRarity.LEGENDARY, 800, "⚡",
-            ParticleTypes.ELECTRIC_SPARK, ParticleTypes.SOUL_FIRE_FLAME));
-
-        // ================= ACCESSORIES (Ropa y Accesorios 3D) =================
-        register(new CosmeticItem("headset_gamer", "Auriculares Gamer RGB",
-            "Auriculares estereo 3D con luces dinamicas en las orejas",
-            CosmeticCategory.ACCESSORIES, CosmeticRarity.COMMON, 0, "🎧",
-            ParticleTypes.SOUL_FIRE_FLAME, ParticleTypes.FLAME));
-
-        register(new CosmeticItem("royal_crown", "Corona Real Dorada",
-            "Corona de oro flotante con gemas y destellos de totem",
-            CosmeticCategory.ACCESSORIES, CosmeticRarity.EPIC, 500, "👑",
-            ParticleTypes.TOTEM_OF_UNDYING, ParticleTypes.TOTEM_OF_UNDYING));
-
-        register(new CosmeticItem("wizard_hat", "Sombrero Arcano",
-            "Gorro de hechicero con runas y magia de bruja flotante",
-            CosmeticCategory.ACCESSORIES, CosmeticRarity.RARE, 350, "🧙",
-            ParticleTypes.WITCH, ParticleTypes.WITCH));
-
-        register(new CosmeticItem("divine_halo", "Halo Angelical",
-            "Aro de luz pura giratorio que levita sobre la cabeza",
-            CosmeticCategory.ACCESSORIES, CosmeticRarity.LEGENDARY, 700, "😇",
-            ParticleTypes.END_ROD, ParticleTypes.END_ROD));
-
-        // ================= SPELLS (Hechizos Magicos 3D) =================
-        register(new CosmeticItem("spell_elemental_orbs", "Orbes Elementales",
-            "3 orbes magicos (Fuego, Hielo y Rayo) orbitando tu cuerpo",
-            CosmeticCategory.SPELLS, CosmeticRarity.COMMON, 0, "🔮",
-            ParticleTypes.FLAME, ParticleTypes.SOUL_FIRE_FLAME));
-
-        register(new CosmeticItem("spell_arcane_circle", "Circulo Runico Arcano",
-            "Circulo magico de invocacion giratorio bajo tus pies",
-            CosmeticCategory.SPELLS, CosmeticRarity.EPIC, 400, "🌀",
-            ParticleTypes.ENCHANT, ParticleTypes.ENCHANT));
-
-        register(new CosmeticItem("spell_celestial_shield", "Escudo Celestial",
-            "Barrera orbital sagrada con destellos protectores",
-            CosmeticCategory.SPELLS, CosmeticRarity.EPIC, 600, "🛡️",
-            ParticleTypes.TOTEM_OF_UNDYING, ParticleTypes.END_ROD));
-
-        register(new CosmeticItem("spell_dragon_breath", "Aliento de Dragon",
-            "Manto magico de esencia purpura ancestral de dragon",
-            CosmeticCategory.SPELLS, CosmeticRarity.LEGENDARY, 850, "🐲",
-            ParticleTypes.WITCH, ParticleTypes.PORTAL));
-
-        register(new CosmeticItem("spell_soul_vortex", "Vortice de Almas",
-            "Torbellino espectral ascendente de fuego azul eterno",
-            CosmeticCategory.SPELLS, CosmeticRarity.LEGENDARY, 1000, "👻",
-            ParticleTypes.SOUL_FIRE_FLAME, ParticleTypes.SOUL_FIRE_FLAME));
-
-        // ================= AURAS =================
-        register(new CosmeticItem("aura_celestial", "Aura Celestial",
-            "Doble helice giratoria de luz estelar",
-            CosmeticCategory.AURAS, CosmeticRarity.COMMON, 0, "✨",
-            ParticleTypes.END_ROD, ParticleTypes.END_ROD));
-
-        register(new CosmeticItem("aura_flame", "Fuego Infernal",
-            "Espiral ascendente de fuego vivo",
-            CosmeticCategory.AURAS, CosmeticRarity.RARE, 250, "🔥",
-            ParticleTypes.FLAME, ParticleTypes.FLAME));
-
-        register(new CosmeticItem("aura_soul_flame", "Fuego de Almas",
-            "Fuego espectral azul purificador",
-            CosmeticCategory.AURAS, CosmeticRarity.RARE, 300, "❄️",
-            ParticleTypes.SOUL_FIRE_FLAME, ParticleTypes.SOUL_FIRE_FLAME));
-
-        register(new CosmeticItem("aura_portal", "Ender Mistico",
-            "Particulas oscuras del vacio dimensional",
-            CosmeticCategory.AURAS, CosmeticRarity.EPIC, 400, "🌌",
-            ParticleTypes.PORTAL, ParticleTypes.PORTAL));
-
-        register(new CosmeticItem("aura_heart", "Amor Radiante",
-            "Corazones flotantes llenos de vitalidad",
-            CosmeticCategory.AURAS, CosmeticRarity.COMMON, 200, "💖",
-            ParticleTypes.HEART, ParticleTypes.HEART));
-
-        register(new CosmeticItem("aura_spark", "Sobrecarga Electrica",
-            "Chispas y descargas de estatica constante",
-            CosmeticCategory.AURAS, CosmeticRarity.RARE, 350, "⚡",
-            ParticleTypes.ELECTRIC_SPARK, ParticleTypes.ELECTRIC_SPARK));
-
-        // ================= TRAILS =================
-        register(new CosmeticItem("trail_stars", "Estela de Estrellas",
-            "Rastro estelar en cada uno de tus pasos",
-            CosmeticCategory.TRAILS, CosmeticRarity.COMMON, 0, "✨",
-            ParticleTypes.END_ROD, ParticleTypes.END_ROD));
-
-        register(new CosmeticItem("trail_flame", "Pisadas de Fuego",
-            "Huellas incandescentes de fuego al caminar",
-            CosmeticCategory.TRAILS, CosmeticRarity.COMMON, 200, "🔥",
-            ParticleTypes.FLAME, ParticleTypes.FLAME));
-
-        register(new CosmeticItem("trail_soul_flame", "Pisadas de Almas",
-            "Rastro azul de fuego espectral en el suelo",
-            CosmeticCategory.TRAILS, CosmeticRarity.RARE, 250, "❄️",
-            ParticleTypes.SOUL_FIRE_FLAME, ParticleTypes.SOUL_FIRE_FLAME));
-
-        register(new CosmeticItem("trail_sakura", "Petalos de Sakura",
-            "Rastro primaveral de petalos de cerezo flotando",
-            CosmeticCategory.TRAILS, CosmeticRarity.RARE, 300, "🌸",
-            ParticleTypes.CHERRY_LEAVES, ParticleTypes.CHERRY_LEAVES));
-
-        register(new CosmeticItem("trail_portal", "Rastro Dimensional",
-            "Grietas del vacio y del portal a tus pies",
-            CosmeticCategory.TRAILS, CosmeticRarity.EPIC, 400, "🌌",
-            ParticleTypes.PORTAL, ParticleTypes.PORTAL));
+        // ===== EMOTES =====
+        reg("emote_wave", "Saludar", "Saluda con la mano", E, C, 0, "icons/emote_wave");
+        reg("emote_clap", "Aplaudir", "Aplausos", E, C, 100, "icons/emote_clap");
+        reg("emote_dance", "Bailar", "Baile animado", E, R, 250, "icons/emote_dance");
+        reg("emote_floss", "Floss", "El clásico floss", E, P, 400, "icons/emote_floss");
+        reg("emote_dab", "Dab", "Un dab épico", E, R, 200, "icons/emote_dab");
+        reg("emote_tpose", "T-Pose", "Afirma tu dominio", E, C, 100, "icons/emote_tpose");
+        reg("emote_facepalm", "Facepalm", "Mano en la cara", E, C, 150, "icons/emote_facepalm");
+        reg("emote_zombie", "Zombie", "Camina como zombie", E, R, 200, "icons/emote_zombie");
+        reg("emote_cheer", "Celebrar", "Brazos arriba de alegría", E, R, 200, "icons/emote_cheer");
+        reg("emote_heart", "Corazón", "Haz un corazón con las manos", E, P, 350, "icons/emote_heart");
     }
 
-    private static void register(CosmeticItem item) {
-        ITEMS_BY_ID.put(item.getId(), item);
-        ITEMS_BY_CATEGORY.get(item.getCategory()).add(item);
+    private static void reg(String id, String name, String desc, CosmeticCategory cat, CosmeticRarity rarity, int price, String icon) {
+        CosmeticItem item = new CosmeticItem(id, name, desc, cat, rarity, price, icon);
+        ITEMS_BY_ID.put(id, item);
+        ITEMS_BY_CATEGORY.get(cat).add(item);
     }
 
-    public static CosmeticItem getItem(String id) {
-        return ITEMS_BY_ID.get(id);
-    }
+    public static CosmeticItem getItem(String id) { return id == null ? null : ITEMS_BY_ID.get(id); }
 
     public static List<CosmeticItem> getCategoryItems(CosmeticCategory category) {
         return ITEMS_BY_CATEGORY.getOrDefault(category, Collections.emptyList());
     }
 
-    public static Collection<CosmeticItem> getAllItems() {
-        return ITEMS_BY_ID.values();
-    }
+    public static Collection<CosmeticItem> getAllItems() { return ITEMS_BY_ID.values(); }
 }

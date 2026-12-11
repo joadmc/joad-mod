@@ -1,15 +1,23 @@
 package com.joad.client;
 
+import com.joad.client.cosmetics.CosmeticCategory;
+import com.joad.client.cosmetics.CosmeticItem;
 import com.joad.client.cosmetics.CosmeticsConfig;
+import com.joad.client.cosmetics.CosmeticsRegistry;
 import com.joad.client.economy.CoinManager;
+import com.joad.client.emote.EmoteManager;
+import com.joad.client.render.JoadCosmeticsLayer;
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
@@ -19,74 +27,85 @@ import org.slf4j.LoggerFactory;
 public class JoadClient implements ClientModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger("joad-client");
     public static KeyMapping OPEN_MENU_KEY;
+    public static KeyMapping EMOTE_WHEEL_KEY;
 
     @Override
     public void onInitializeClient() {
-        LOGGER.info("Inicializando Joad Cosmetics Client v1.3.0 (Essentials Edition)...");
-
-        // Cargar configuracion y monedas
         CosmeticsConfig.getInstance();
 
-        // Registrar tecla (Default: J)
+        KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("joad", "cosmetics"));
         OPEN_MENU_KEY = KeyBindingHelper.registerKeyBinding(new KeyMapping(
-            "key.joad.cosmetics_menu",
-            InputConstants.Type.KEYSYM,
-            GLFW.GLFW_KEY_J,
-            KeyMapping.Category.register(Identifier.fromNamespaceAndPath("joad", "cosmetics"))
-        ));
+            "key.joad.cosmetics_menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, cat));
+        EMOTE_WHEEL_KEY = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+            "key.joad.emote_wheel", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, cat));
 
-        // Tick del cliente para tecla y render de cosméticos/monedas
-        ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            while (OPEN_MENU_KEY.consumeClick()) {
-                client.setScreen(new CosmeticsScreen());
+        // Capa 3D de cosméticos sobre el jugador
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
+            if (renderer instanceof AvatarRenderer<?> avatar) {
+                helper.register(new JoadCosmeticsLayer(avatar));
             }
-
-            AuraManager.onClientTick(client);
         });
 
-        // Registrar comandos (/joad, /joad menu, /joad clear, /joad coins, /joad infinite, /aura)
+        ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            while (OPEN_MENU_KEY.consumeClick()) client.setScreen(new CosmeticsScreen());
+            while (EMOTE_WHEEL_KEY.consumeClick()) client.setScreen(new EmoteWheelScreen());
+            EmoteManager.onClientTick(client);
+            if (client.player != null && !client.isPaused()) CoinManager.onClientTick(client);
+        });
+
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
             dispatcher.register(ClientCommandManager.literal("joad")
-                .executes(context -> {
-                    Minecraft client = Minecraft.getInstance();
-                    client.execute(() -> client.setScreen(new CosmeticsScreen()));
-                    return 1;
-                })
-                .then(ClientCommandManager.literal("menu").executes(context -> {
-                    Minecraft client = Minecraft.getInstance();
-                    client.execute(() -> client.setScreen(new CosmeticsScreen()));
+                .executes(ctx -> { openMenu(); return 1; })
+                .then(ClientCommandManager.literal("menu").executes(ctx -> { openMenu(); return 1; }))
+                .then(ClientCommandManager.literal("coins").executes(ctx -> {
+                    ctx.getSource().sendFeedback(Component.literal("§6[Joad] §eSaldo: " + CoinManager.getFormattedCoins()));
                     return 1;
                 }))
-                .then(ClientCommandManager.literal("coins").executes(context -> {
-                    String formatted = CoinManager.getFormattedCoins();
-                    String daily = CoinManager.canClaimDailyReward() ? "§a¡Disponible ahora!" : ("§7En " + CoinManager.getDailyCooldownFormatted());
-                    context.getSource().sendFeedback(Component.literal("§6§l[Joad] §eSaldo: " + formatted + " §7| Regalo diario: " + daily));
-                    return 1;
-                }))
-                .then(ClientCommandManager.literal("infinite").executes(context -> {
+                .then(ClientCommandManager.literal("infinite").executes(ctx -> {
                     CoinManager.toggleInfinite();
-                    boolean inf = CoinManager.isInfinite();
-                    context.getSource().sendFeedback(Component.literal("§6§l[Joad] §eModo Monedas Infinitas: " + (inf ? "§a§lACTIVADO (Todo es gratis)" : "§cDESACTIVADO")));
+                    ctx.getSource().sendFeedback(Component.literal("§6[Joad] §eMonedas infinitas: " + (CoinManager.isInfinite() ? "§aON" : "§cOFF")));
                     return 1;
                 }))
-                .then(ClientCommandManager.literal("clear").executes(context -> {
+                .then(ClientCommandManager.literal("clear").executes(ctx -> {
                     CosmeticsConfig.getInstance().unequipAll();
-                    AuraManager.setActiveAura(AuraType.NONE);
-                    AuraManager.setActiveTrail(TrailType.NONE);
-                    context.getSource().sendFeedback(Component.literal("§c[Joad] §fTodos los cosméticos desactivados."));
+                    EmoteManager.stop();
+                    ctx.getSource().sendFeedback(Component.literal("§c[Joad] §fCosméticos desactivados."));
                     return 1;
-                }))
-            );
+                })));
 
-            dispatcher.register(ClientCommandManager.literal("aura")
-                .executes(context -> {
-                    Minecraft client = Minecraft.getInstance();
-                    client.execute(() -> client.setScreen(new CosmeticsScreen()));
+            dispatcher.register(ClientCommandManager.literal("emote")
+                .executes(ctx -> {
+                    Minecraft mc = Minecraft.getInstance();
+                    mc.execute(() -> mc.setScreen(new EmoteWheelScreen()));
                     return 1;
                 })
-            );
+                .then(ClientCommandManager.argument("nombre", StringArgumentType.word())
+                    .suggests((c, b) -> {
+                        for (CosmeticItem it : CosmeticsRegistry.getCategoryItems(CosmeticCategory.EMOTES))
+                            b.suggest(it.getId().substring("emote_".length()));
+                        return b.buildFuture();
+                    })
+                    .executes(ctx -> {
+                        String id = "emote_" + StringArgumentType.getString(ctx, "nombre");
+                        CosmeticItem it = CosmeticsRegistry.getItem(id);
+                        if (it == null) {
+                            ctx.getSource().sendError(Component.literal("Emote desconocido"));
+                            return 0;
+                        }
+                        if (!CosmeticsConfig.getInstance().isUnlocked(id)) {
+                            ctx.getSource().sendError(Component.literal("Desbloquea este emote en el menú (J)"));
+                            return 0;
+                        }
+                        Minecraft.getInstance().execute(() -> EmoteManager.play(id));
+                        return 1;
+                    })));
         });
 
-        LOGGER.info("Joad Cosmetics listo: pulsa [J] o escribe /joad");
+        LOGGER.info("Joad Cosmetics listo: [J] menú, [B] emotes");
+    }
+
+    private static void openMenu() {
+        Minecraft mc = Minecraft.getInstance();
+        mc.execute(() -> mc.setScreen(new CosmeticsScreen()));
     }
 }

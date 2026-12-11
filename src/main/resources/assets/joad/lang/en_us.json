@@ -2,12 +2,14 @@
   "item.joad.alas": "Joad Wings",
   "item.joad.auriculares": "Joad Gamer Headset",
   "category.joad.cosmetics": "Joad Cosmetics",
-  "key.joad.cosmetics_menu": "Open Cosmetics Menu",
+  "key.joad.cosmetics_menu": "Open Joad Wardrobe",
   "cosmetics.joad.wings": "3D Wings",
   "cosmetics.joad.accessories": "3D Clothing & Accessories",
   "cosmetics.joad.spells": "Magic Spells",
   "cosmetics.joad.auras": "Auras",
   "cosmetics.joad.trails": "Trails",
   "cosmetics.joad.coins": "Free Coins",
-  "cosmetics.joad.daily_reward": "Daily Reward"
+  "cosmetics.joad.daily_reward": "Daily Reward",
+  "key.joad.emote_wheel": "Emote Wheel",
+  "key.category.joad.cosmetics": "Joad Cosmetics"
 }

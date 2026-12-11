@@ -3,7 +3,7 @@
   "id": "joad",
   "version": "${version}",
   "name": "Joad Cosmetics",
-  "description": "Mod de cosméticos personalizados (auras, estelas, alas y auriculares) para Minecraft Fabric",
+  "description": "Cosméticos estilo Essential: alas pixel art 3D, accesorios, auras y emotes para Minecraft Fabric",
   "authors": [
     "joadmc"
   ],
@@ -23,8 +23,14 @@
   },
   "depends": {
     "fabricloader": ">=0.16.0",
-    "minecraft": ">=1.21.1",
+    "minecraft": "~1.21.11",
     "java": ">=21",
     "fabric-api": "*"
-  }
+  },
+  "mixins": [
+    {
+      "config": "joad.client.mixins.json",
+      "environment": "client"
+    }
+  ]
 }

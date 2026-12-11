@@ -28,19 +28,8 @@ public class CosmeticsConfig {
     private final Map<CosmeticCategory, String> equipped = new EnumMap<>(CosmeticCategory.class);
 
     private CosmeticsConfig() {
-        // Desbloquear cosméticos gratuitos básicos
-        unlockedIds.add("wings_angel");
-        unlockedIds.add("headset_gamer");
-        unlockedIds.add("spell_elemental_orbs");
-        unlockedIds.add("aura_celestial");
-        unlockedIds.add("trail_stars");
-
-        // Equipar por defecto
-        equipped.put(CosmeticCategory.WINGS, "wings_angel");
-        equipped.put(CosmeticCategory.ACCESSORIES, "headset_gamer");
-        equipped.put(CosmeticCategory.SPELLS, "spell_elemental_orbs");
-        equipped.put(CosmeticCategory.AURAS, "aura_celestial");
-        equipped.put(CosmeticCategory.TRAILS, "trail_stars");
+        equipped.put(CosmeticCategory.WINGS, "wings_heart");
+        equipped.put(CosmeticCategory.AURAS, "aura_halo");
     }
 
     public static CosmeticsConfig getInstance() {
@@ -164,11 +153,12 @@ public class CosmeticsConfig {
                     unlockedIds.add(el.getAsString());
                 }
             }
-            if (json.has("equipped") && json.get("equipped").isJsonObject()) {
+            if (json.has("equipped") && json.get("equipped").isJsonObject() && json.has("version") && json.get("version").getAsInt() >= 2) {
                 JsonObject eq = json.getAsJsonObject("equipped");
                 for (CosmeticCategory cat : CosmeticCategory.values()) {
                     if (eq.has(cat.name())) {
-                        equipped.put(cat, eq.get(cat.name()).getAsString());
+                        String v = eq.get(cat.name()).getAsString();
+                        if (CosmeticsRegistry.getItem(v) != null) equipped.put(cat, v); else equipped.remove(cat);
                     }
                 }
             }
@@ -187,6 +177,7 @@ public class CosmeticsConfig {
             }
 
             JsonObject json = new JsonObject();
+            json.addProperty("version", 2);
             json.addProperty("coins", coins);
             json.addProperty("infiniteCoins", infiniteCoins);
             json.addProperty("lastDailyReward", lastDailyRewardTimestamp);

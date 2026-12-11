@@ -1,11 +1,10 @@
 package com.joad.client.cosmetics;
 
 public enum CosmeticCategory {
-    WINGS("🪽 Alas 3D", "Alas dinámicas y animadas"),
-    ACCESSORIES("🎩 Ropa y Accesorios", "Auriculares, coronas y prendas"),
-    SPELLS("🔮 Hechizos", "Orbes giratorios y círculos arcanos"),
-    AURAS("✨ Auras", "Efectos místicos continuos"),
-    TRAILS("👣 Estelas", "Rastros mágicos al moverte");
+    WINGS("Alas", "Alas pixel art animadas"),
+    ACCESSORIES("Accesorios", "Sombreros, orejas y coronas"),
+    AURAS("Auras", "Efectos 3D brillantes"),
+    EMOTES("Emotes", "Animaciones para tu personaje");
 
     private final String displayName;
     private final String description;
@@ -15,11 +14,7 @@ public enum CosmeticCategory {
         this.description = description;
     }
 
-    public String getDisplayName() {
-        return displayName;
-    }
-
-    public String getDescription() {
-        return description;
-    }
+    public String getDisplayName() { return displayName; }
+    public String getDescription() { return description; }
+    public boolean isEquippable() { return this != EMOTES; }
 }

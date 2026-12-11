@@ -1,0 +1,308 @@
+package com.joad.client.render;
+
+import com.joad.client.cosmetics.CosmeticCategory;
+import com.joad.client.cosmetics.CosmeticItem;
+import com.joad.client.cosmetics.CosmeticsConfig;
+import com.joad.client.cosmetics.CosmeticsRegistry;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.player.PlayerModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
+import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
+
+/** Dibuja alas, accesorios y auras como modelos 3D reales (sin partículas). */
+public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
+    private static final Identifier WHITE = tex("aura/white");
+    private static final Identifier HALO = tex("aura/halo");
+    private static final Identifier AURORA = tex("aura/aurora");
+    private static final Identifier RUNE = tex("aura/rune_circle");
+    private static final Identifier STAR = tex("aura/star");
+    private static final Identifier HEART = tex("aura/heart");
+    private static final float WING_SIZE = 18.0F; // tamaño de cada ala en píxeles del modelo
+
+    public JoadCosmeticsLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent) {
+        super(parent);
+    }
+
+    private static Identifier tex(String path) {
+        return Identifier.fromNamespaceAndPath("joad", "textures/cosmetics/" + path + ".png");
+    }
+
+    @Override
+    public void submit(PoseStack ps, SubmitNodeCollector c, int light, AvatarRenderState s, float yRot, float xRot) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || s.id != mc.player.getId() || s.isInvisible || s.isSpectator) return;
+        CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+        try {
+            CosmeticItem wings = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.WINGS));
+            if (wings != null) renderWings(ps, c, light, s, wings.getIcon());
+
+            CosmeticItem acc = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.ACCESSORIES));
+            if (acc != null) renderAccessory(ps, c, light, acc.getId());
+
+            CosmeticItem aura = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.AURAS));
+            if (aura != null) renderAura(ps, c, s, aura.getId());
+        } catch (Throwable ignored) {
+        }
+    }
+
+    // ===================================================================== ALAS
+    private void renderWings(PoseStack ps, SubmitNodeCollector c, int light, AvatarRenderState s, Identifier texture) {
+        boolean[][] mask = WingMask.get(texture);
+        float t = s.ageInTicks;
+        float move = Mth.clamp(s.walkAnimationSpeed, 0.0F, 1.0F);
+        boolean air = s.isFallFlying;
+        float speed = air ? 0.55F : 0.12F + move * 0.25F;
+        float amp = air ? 30.0F : 10.0F + move * 14.0F;
+        float open = air ? 10.0F : 20.0F + move * 12.0F;
+        float angle = open + Mth.sin(t * speed) * amp;
+
+        ps.pushPose();
+        getParentModel().body.translateAndRotate(ps);
+        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+        ps.translate(0.0F, 3.0F, 2.6F);
+        for (int side = -1; side <= 1; side += 2) {
+            final int sd = side;
+            ps.pushPose();
+            ps.translate(sd * 0.5F, 0.0F, 0.0F);
+            ps.mulPose(Axis.YP.rotationDegrees(-sd * angle));
+            ps.mulPose(Axis.ZP.rotationDegrees(-sd * 8.0F));
+            c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(texture),
+                (pose, vc) -> drawWing(vc, pose, light, sd, mask));
+            ps.popPose();
+        }
+        ps.popPose();
+    }
+
+    private static void drawWing(VertexConsumer vc, PoseStack.Pose p, int light, int side, boolean[][] mask) {
+        final int n = WingMask.SIZE;
+        final float px = WING_SIZE / n;
+        final float th = 0.45F;           // medio grosor
+        final float yOff = -15.0F * px;   // punto de anclaje en la espalda
+        float x0 = 0.0F, x1 = side * WING_SIZE;
+        float y0 = yOff, y1 = yOff + WING_SIZE;
+        int col = -1;
+        // Caras planas delantera y trasera
+        Geo.quad(vc, p, x0, y0, -th, x0, y1, -th, x1, y1, -th, x1, y0, -th, 0, 0, 1, 1, col, light, 0, 0, -1);
+        Geo.quad(vc, p, x0, y0, th, x0, y1, th, x1, y1, th, x1, y0, th, 0, 0, 1, 1, col, light, 0, 0, 1);
+        if (mask == null) return;
+        // Bordes extruidos por píxel (look voxel como en Essential)
+        for (int j = 0; j < n; j++) {
+            for (int i = 0; i < n; i++) {
+                if (!mask[j][i]) continue;
+                float u = (i + 0.5F) / n, v = (j + 0.5F) / n;
+                float xa = side * i * px, xb = side * (i + 1) * px;
+                float ya = yOff + j * px, yb = yOff + (j + 1) * px;
+                if (i == 0 || !mask[j][i - 1])
+                    Geo.quad(vc, p, xa, ya, -th, xa, yb, -th, xa, yb, th, xa, ya, th, u, v, u, v, col, light, -side, 0, 0);
+                if (i == n - 1 || !mask[j][i + 1])
+                    Geo.quad(vc, p, xb, ya, -th, xb, yb, -th, xb, yb, th, xb, ya, th, u, v, u, v, col, light, side, 0, 0);
+                if (j == 0 || !mask[j - 1][i])
+                    Geo.quad(vc, p, xa, ya, -th, xb, ya, -th, xb, ya, th, xa, ya, th, u, v, u, v, col, light, 0, -1, 0);
+                if (j == n - 1 || !mask[j + 1][i])
+                    Geo.quad(vc, p, xa, yb, -th, xb, yb, -th, xb, yb, th, xa, yb, th, u, v, u, v, col, light, 0, 1, 0);
+            }
+        }
+    }
+
+    // ================================================================ ACCESORIOS
+    private void renderAccessory(PoseStack ps, SubmitNodeCollector c, int light, String id) {
+        ps.pushPose();
+        getParentModel().head.translateAndRotate(ps);
+        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+        c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(WHITE), (p, vc) -> drawAccessory(vc, p, light, id));
+        ps.popPose();
+    }
+
+    private static void drawAccessory(VertexConsumer vc, PoseStack.Pose p, int l, String id) {
+        switch (id) {
+            case "acc_cat_headset" -> {
+                int white = 0xFFF4F4FA, pink = 0xFFFF8CC8, dark = 0xFF2A2A2E, gray = 0xFF9A9AA6;
+                Geo.box(vc, p, -4.6F, -8.9F, -0.8F, 4.6F, -8.0F, 0.8F, white, l);
+                Geo.boxMirror(vc, p, 4.0F, -8.9F, -0.8F, 4.8F, -4.0F, 0.8F, white, l);
+                Geo.boxMirror(vc, p, 4.0F, -5.0F, -2.2F, 5.6F, -1.0F, 2.2F, pink, l);
+                Geo.boxMirror(vc, p, 5.6F, -4.2F, -1.4F, 5.9F, -1.8F, 1.4F, white, l);
+                // orejas de gato
+                Geo.boxMirror(vc, p, 1.6F, -10.2F, -0.6F, 4.4F, -8.9F, 0.6F, pink, l);
+                Geo.boxMirror(vc, p, 2.1F, -11.3F, -0.6F, 4.0F, -10.2F, 0.6F, pink, l);
+                Geo.boxMirror(vc, p, 2.7F, -12.2F, -0.6F, 3.6F, -11.3F, 0.6F, pink, l);
+                Geo.boxMirror(vc, p, 2.3F, -10.6F, -0.75F, 3.7F, -9.0F, -0.6F, white, l);
+                // micrófono
+                Geo.box(vc, p, -5.3F, -2.0F, -5.8F, -4.7F, -1.4F, -1.8F, gray, l);
+                Geo.box(vc, p, -5.5F, -2.3F, -6.8F, -4.5F, -1.1F, -5.8F, dark, l);
+            }
+            case "acc_crown" -> {
+                int gold = 0xFFFFC832, deep = 0xFFD9A11A;
+                Geo.box(vc, p, -4.6F, -10.0F, -4.6F, 4.6F, -8.0F, -4.1F, gold, l);
+                Geo.box(vc, p, -4.6F, -10.0F, 4.1F, 4.6F, -8.0F, 4.6F, gold, l);
+                Geo.boxMirror(vc, p, 4.1F, -10.0F, -4.6F, 4.6F, -8.0F, 4.6F, gold, l);
+                for (float k = -3.5F; k <= 3.6F; k += 3.5F) {
+                    Geo.box(vc, p, k - 0.6F, -11.6F, -4.6F, k + 0.6F, -10.0F, -4.1F, deep, l);
+                    Geo.box(vc, p, k - 0.6F, -11.6F, 4.1F, k + 0.6F, -10.0F, 4.6F, deep, l);
+                    Geo.boxMirror(vc, p, 4.1F, -11.6F, k - 0.6F, 4.6F, -10.0F, k + 0.6F, deep, l);
+                }
+                Geo.box(vc, p, -0.6F, -9.6F, -4.8F, 0.6F, -8.4F, -4.5F, 0xFF3070FF, l);
+                Geo.box(vc, p, -3.1F, -9.6F, -4.8F, -1.9F, -8.4F, -4.5F, 0xFFE0203C, l);
+                Geo.box(vc, p, 1.9F, -9.6F, -4.8F, 3.1F, -8.4F, -4.5F, 0xFF20C060, l);
+            }
+            case "acc_top_hat" -> {
+                int black = 0xFF1E1E24, red = 0xFFC81E32;
+                Geo.box(vc, p, -6.0F, -8.6F, -6.0F, 6.0F, -8.0F, 6.0F, black, l);
+                Geo.box(vc, p, -3.6F, -15.0F, -3.6F, 3.6F, -8.6F, 3.6F, black, l);
+                Geo.box(vc, p, -3.7F, -10.2F, -3.7F, 3.7F, -9.0F, 3.7F, red, l);
+            }
+            case "acc_demon_horns" -> {
+                int a = 0xFF961419, b = 0xFF6E0E12, tip = 0xFF2A0405;
+                Geo.boxMirror(vc, p, 2.0F, -9.6F, -1.0F, 4.0F, -8.0F, 1.0F, a, l);
+                Geo.boxMirror(vc, p, 3.0F, -11.0F, -0.8F, 4.7F, -9.6F, 0.8F, a, l);
+                Geo.boxMirror(vc, p, 4.0F, -12.4F, -0.6F, 5.3F, -11.0F, 0.6F, b, l);
+                Geo.boxMirror(vc, p, 4.9F, -13.6F, -0.4F, 5.8F, -12.4F, 0.4F, tip, l);
+            }
+            case "acc_fox_ears" -> {
+                int o = 0xFFEB7828, w = 0xFFFFEBDC;
+                Geo.boxMirror(vc, p, 1.4F, -10.0F, -0.6F, 4.6F, -8.0F, 0.6F, o, l);
+                Geo.boxMirror(vc, p, 2.0F, -11.6F, -0.6F, 4.0F, -10.0F, 0.6F, o, l);
+                Geo.boxMirror(vc, p, 2.6F, -12.8F, -0.6F, 3.4F, -11.6F, 0.6F, o, l);
+                Geo.boxMirror(vc, p, 2.2F, -10.8F, -0.75F, 3.8F, -8.2F, -0.6F, w, l);
+            }
+            case "acc_wizard_hat" -> {
+                int pu = 0xFF4628A0, pd = 0xFF371E82, st = 0xFFFFE678;
+                Geo.box(vc, p, -6.2F, -8.6F, -6.2F, 6.2F, -8.0F, 6.2F, pd, l);
+                Geo.box(vc, p, -4.2F, -11.0F, -4.2F, 4.2F, -8.6F, 4.2F, pu, l);
+                Geo.box(vc, p, -3.2F, -13.4F, -2.8F, 3.2F, -11.0F, 3.6F, pu, l);
+                Geo.box(vc, p, -2.2F, -15.4F, -1.2F, 2.2F, -13.4F, 3.2F, pu, l);
+                Geo.box(vc, p, -1.2F, -17.0F, 0.6F, 1.2F, -15.4F, 3.0F, pu, l);
+                Geo.box(vc, p, -0.6F, -18.0F, 2.0F, 0.6F, -17.0F, 3.2F, st, l);
+                Geo.box(vc, p, 1.5F, -10.4F, -4.4F, 2.5F, -9.4F, -4.1F, st, l);
+                Geo.box(vc, p, -2.8F, -12.6F, -3.0F, -1.8F, -11.6F, -2.7F, st, l);
+            }
+            default -> { }
+        }
+    }
+
+    // ===================================================================== AURAS
+    private void renderAura(PoseStack ps, SubmitNodeCollector c, AvatarRenderState s, String id) {
+        float t = s.ageInTicks;
+        final int L = Geo.FULL_BRIGHT;
+        ps.pushPose();
+        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+        switch (id) {
+            case "aura_halo" -> {
+                ps.pushPose();
+                ps.scale(16.0F, 16.0F, 16.0F);
+                getParentModel().head.translateAndRotate(ps);
+                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                ps.translate(0.0F, -11.0F + Mth.sin(t * 0.1F) * 0.6F, 0.0F);
+                ps.mulPose(Axis.YP.rotationDegrees(t * 2.0F));
+                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(HALO), (p, vc) ->
+                    Geo.quad(vc, p, -5, 0, -5, -5, 0, 5, 5, 0, 5, 5, 0, -5, 0, 0, 1, 1, 0xFFFFFFFF, L, 0, -1, 0));
+                ps.popPose();
+            }
+            case "aura_aurora" -> c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(AURORA), (p, vc) -> {
+                int seg = 36;
+                for (int k = 0; k < seg; k++) {
+                    float a0 = (float) (k * Math.PI * 2 / seg), a1 = (float) ((k + 1) * Math.PI * 2 / seg);
+                    float r0 = 15.0F + Mth.sin(a0 * 3 + t * 0.06F) * 2.5F, r1 = 15.0F + Mth.sin(a1 * 3 + t * 0.06F) * 2.5F;
+                    float top0 = -8.0F + Mth.sin(a0 * 4 + t * 0.09F) * 3.5F, top1 = -8.0F + Mth.sin(a1 * 4 + t * 0.09F) * 3.5F;
+                    float bot = 20.0F;
+                    float u0 = k / (float) seg * 3 + t * 0.004F, u1 = (k + 1) / (float) seg * 3 + t * 0.004F;
+                    float x0 = Mth.cos(a0) * r0, z0 = Mth.sin(a0) * r0, x1 = Mth.cos(a1) * r1, z1 = Mth.sin(a1) * r1;
+                    Geo.v(vc, p, x0, top0, z0, u0, 0, 0xFFFFFFFF, L, 0, 1, 0);
+                    Geo.v(vc, p, x0, bot, z0, u0, 1, 0xFFFFFFFF, L, 0, 1, 0);
+                    Geo.v(vc, p, x1, bot, z1, u1, 1, 0xFFFFFFFF, L, 0, 1, 0);
+                    Geo.v(vc, p, x1, top1, z1, u1, 0, 0xFFFFFFFF, L, 0, 1, 0);
+                }
+            });
+            case "aura_rune_circle" -> {
+                ps.translate(0.0F, 23.7F, 0.0F);
+                ps.mulPose(Axis.YP.rotationDegrees(t * 1.5F));
+                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(RUNE), (p, vc) ->
+                    Geo.quad(vc, p, -20, 0, -20, -20, 0, 20, 20, 0, 20, 20, 0, -20, 0, 0, 1, 1, 0xFFFFFFFF, L, 0, -1, 0));
+            }
+            case "aura_crystals" -> {
+                for (int i = 0; i < 3; i++) {
+                    ps.pushPose();
+                    float a = t * 3.0F + i * 120.0F;
+                    ps.mulPose(Axis.YP.rotationDegrees(a));
+                    ps.translate(15.0F, 6.0F + Mth.sin(t * 0.1F + i * 2.1F) * 3.0F, 0.0F);
+                    ps.mulPose(Axis.YP.rotationDegrees(t * 6.0F));
+                    int color = i == 0 ? 0xE65AE6FF : (i == 1 ? 0xE6B482FF : 0xE6FF82D2);
+                    c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> crystal(vc, p, color, L));
+                    ps.popPose();
+                }
+            }
+            case "aura_stars" -> {
+                ps.pushPose();
+                ps.scale(16.0F, 16.0F, 16.0F);
+                getParentModel().head.translateAndRotate(ps);
+                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                orbitSprites(ps, c, STAR, 5, 7.5F, -11.0F, t * 3.0F, 3.0F, t, L);
+                ps.popPose();
+            }
+            case "aura_hearts" -> orbitSprites(ps, c, HEART, 4, 14.0F, 2.0F, t * 2.5F, 4.0F, t, L);
+            case "aura_rings" -> {
+                ps.translate(0.0F, 6.0F, 0.0F);
+                ps.pushPose();
+                ps.mulPose(Axis.ZP.rotationDegrees(18.0F));
+                ps.mulPose(Axis.YP.rotationDegrees(t * 2.0F));
+                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 14.5F, 17.0F, 0xC8FFC850, L));
+                ps.popPose();
+                ps.pushPose();
+                ps.mulPose(Axis.XP.rotationDegrees(-14.0F));
+                ps.mulPose(Axis.YP.rotationDegrees(-t * 1.5F));
+                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 18.5F, 20.0F, 0xB4BE78FF, L));
+                ps.popPose();
+            }
+            default -> { }
+        }
+        ps.popPose();
+    }
+
+    private static void orbitSprites(PoseStack ps, SubmitNodeCollector c, Identifier tex, int count, float radius,
+                                     float y, float rot, float size, float t, int light) {
+        for (int i = 0; i < count; i++) {
+            ps.pushPose();
+            ps.mulPose(Axis.YP.rotationDegrees(rot + i * (360.0F / count)));
+            ps.translate(radius, y + Mth.sin(t * 0.12F + i * 1.7F) * 1.2F, 0.0F);
+            ps.mulPose(Axis.YP.rotationDegrees(90.0F));
+            float h = size / 2;
+            c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(tex), (p, vc) ->
+                Geo.quad(vc, p, -h, -h, 0, -h, h, 0, h, h, 0, h, -h, 0, 0, 0, 1, 1, 0xFFFFFFFF, light, 0, 0, -1));
+            ps.popPose();
+        }
+    }
+
+    private static void crystal(VertexConsumer vc, PoseStack.Pose p, int color, int l) {
+        float r = 1.6F, h = 3.0F;
+        float[][] eq = {{r, 0}, {0, r}, {-r, 0}, {0, -r}};
+        for (int k = 0; k < 4; k++) {
+            float[] a = eq[k], b = eq[(k + 1) % 4];
+            for (int sgn = -1; sgn <= 1; sgn += 2) {
+                float tipY = sgn * h;
+                Geo.v(vc, p, a[0], 0, a[1], 0, 0, color, l, 0, sgn, 0);
+                Geo.v(vc, p, b[0], 0, b[1], 1, 0, color, l, 0, sgn, 0);
+                Geo.v(vc, p, 0, tipY, 0, 1, 1, color, l, 0, sgn, 0);
+                Geo.v(vc, p, 0, tipY, 0, 0, 1, color, l, 0, sgn, 0);
+            }
+        }
+    }
+
+    private static void ring(VertexConsumer vc, PoseStack.Pose p, float rIn, float rOut, int color, int l) {
+        int seg = 48;
+        for (int k = 0; k < seg; k++) {
+            float a0 = (float) (k * Math.PI * 2 / seg), a1 = (float) ((k + 1) * Math.PI * 2 / seg);
+            float c0 = Mth.cos(a0), s0 = Mth.sin(a0), c1 = Mth.cos(a1), s1 = Mth.sin(a1);
+            Geo.v(vc, p, c0 * rIn, 0, s0 * rIn, 0, 0, color, l, 0, -1, 0);
+            Geo.v(vc, p, c0 * rOut, 0, s0 * rOut, 0, 1, color, l, 0, -1, 0);
+            Geo.v(vc, p, c1 * rOut, 0, s1 * rOut, 1, 1, color, l, 0, -1, 0);
+            Geo.v(vc, p, c1 * rIn, 0, s1 * rIn, 1, 0, color, l, 0, -1, 0);
+        }
+    }
+}
