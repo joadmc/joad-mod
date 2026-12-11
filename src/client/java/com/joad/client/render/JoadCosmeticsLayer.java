@@ -47,6 +47,20 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
             CosmeticItem outfit = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.OUTFITS));
             if (outfit != null) renderOutfit(ps, c, light, ctx, outfit.getId());
 
+            renderArmor(ps, c, light, ctx, cfg);
+
+            CosmeticItem pet = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.PETS));
+            if (pet != null) {
+                final ArmorData.E[] petModel = ArmorData.get(pet.getId());
+                float t = ctx.t();
+                ps.pushPose();
+                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                ps.translate(-11.0F, -3.0F + Mth.sin(t * 0.08F) * 1.2F, 1.0F);
+                ps.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.03F) * 20.0F));
+                submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> ArmorData.draw(petModel, m, vc, glow, l, x.t()));
+                ps.popPose();
+            }
+
             CosmeticItem cape = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.CAPES));
             if (cape != null) {
                 ps.pushPose();
@@ -102,6 +116,27 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
             (p, vc) -> part.draw(Models.local(p), vc, false, light, ctx));
         c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE),
             (p, vc) -> part.draw(Models.local(p), vc, true, Geo.FULL_BRIGHT, ctx));
+    }
+
+    private void renderArmor(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, CosmeticsConfig cfg) {
+        PlayerModel model = getParentModel();
+        CosmeticCategory[] cats = {CosmeticCategory.HELMETS, CosmeticCategory.CHESTPLATES, CosmeticCategory.ARM_ARMOR, CosmeticCategory.LEG_ARMOR};
+        ModelPart[][] parts = {{model.head}, {model.body}, {model.rightArm, model.leftArm}, {model.rightLeg, model.leftLeg}};
+        for (int i = 0; i < cats.length; i++) {
+            CosmeticItem it = CosmeticsRegistry.getItem(cfg.getEquipped(cats[i]));
+            if (it == null) continue;
+            final ArmorData.E[] es = ArmorData.get(it.getId());
+            if (es == null) continue;
+            for (int k = 0; k < parts[i].length; k++) {
+                final boolean mirror = k == 1;
+                ps.pushPose();
+                parts[i][k].translateAndRotate(ps);
+                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                if (mirror) ps.scale(-1.0F, 1.0F, 1.0F);
+                submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> ArmorData.draw(es, m, vc, glow, l, x.t()));
+                ps.popPose();
+            }
+        }
     }
 
     private void renderOutfit(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, String id) {

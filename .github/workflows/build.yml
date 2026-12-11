@@ -39,20 +39,18 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.0
-          name: Joad Mod v1.5.0 (Capas, Ropa, Hechizos y Alas 3D nuevas)
+          tag_name: v1.6.0
+          name: Joad Mod v1.6.0 (Armaduras 3D por piezas y Mascotas)
           body: |
-            ### Joad Cosmetics v1.5.0 (Minecraft 1.21.11 · Fabric)
+            ### Joad Cosmetics v1.6.0 (Minecraft 1.21.11 · Fabric)
 
-            Todo son modelos 3D hechos de cubos, con partes que brillan y animaciones. Sin partículas.
+            - 🛡️ **10 armaduras 3D por piezas** (casco, torso, brazos y piernas por separado, se pueden mezclar): Dragon, Royal Knight, Void Walker, Mecha, Samurai, Angel, Frost King, Inferno Demon, Druid y Shadow Assassin.
+            - 🔥 Efectos hechos con cubos animados: llamas, propulsores, gemas que laten, cristales y halos flotantes, piezas que giran.
+            - 🐉 **6 mascotas 3D** que flotan a tu lado: Mini Dragon, Ghost, Robo Drone, Slime, Fire Spirit y Crystal Fairy.
+            - 📂 Nuevas categorías en el menú (J): Cascos, Torsos, Brazos, Piernas y Mascotas.
+            - Incluye todo lo de v1.5.0 (alas, capas, ropa, hechizos y accesorios 3D).
 
-            - 🪽 **6 alas 3D nuevas**: Bone Dragon, Cyber, Steampunk, Crystal, Phoenix y Mecha Angel.
-            - 🧣 **7 capas 3D** que ondean al moverte: Royal, Void, Inferno, Frost, Emerald, Shadow y Galaxy.
-            - 🛡️ **8 trajes 3D**: Knight, Cyber, Steampunk, Bone, Wizard, Ninja, Frost e Inferno.
-            - 🔮 **8 hechizos 3D**: Fireball, Lightning, Ice Shards, Grimoire, Arcane Swords, Void Portal, Nature Vortex y Shadow Tentacles.
-            - 🎭 **4 accesorios nuevos**: Flame Crown, Cyber Visor, Steam Goggles y Skull Mask.
-
-            Necesita Fabric Loader y Fabric API para 1.21.11. Pon `joad-1.5.0.jar` en la carpeta `mods`.
+            Necesita Fabric Loader y Fabric API para 1.21.11. Pon `joad-1.6.0.jar` en la carpeta `mods`.
           files: build/libs/*.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

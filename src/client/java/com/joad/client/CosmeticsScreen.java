@@ -158,19 +158,26 @@ public class CosmeticsScreen extends Screen {
         g.fill(0, headerH + 1, sideW, this.height, SIDEBAR);
         g.fill(sideW, headerH + 1, sideW + 1, this.height, LINE);
         int y = headerH + 8;
+        int step = rowStep(), rh = step - 2;
         for (CosmeticCategory cat : CosmeticCategory.values()) {
             boolean sel = cat == category;
-            boolean hov = in(mx, my, 4, y, sideW - 8, 18);
-            if (sel || hov) round(g, 4, y, sideW - 8, 18, sel ? 0xFF2C2C2C : 0xFF1F1F1F);
-            if (sel) g.fill(4, y + 3, 6, y + 15, TEXT);
-            g.drawString(this.font, cat.getDisplayName(), 11, y + 5, sel ? TEXT : MUTED, false);
-            y += 21;
+            boolean hov = in(mx, my, 4, y, sideW - 8, rh);
+            if (sel || hov) round(g, 4, y, sideW - 8, rh, sel ? 0xFF2C2C2C : 0xFF1F1F1F);
+            if (sel) g.fill(4, y + 2, 6, y + rh - 2, TEXT);
+            g.drawString(this.font, cat.getDisplayName(), 11, y + (rh - 8) / 2, sel ? TEXT : MUTED, false);
+            y += step;
         }
         int by = this.height - 26;
         boolean hov = in(mx, my, 4, by, sideW - 8, 18);
         round(g, 4, by, sideW - 8, 18, hov ? 0xFF5A2020 : 0xFF2A1A1A);
         g.drawCenteredString(this.font, "Quitar todo", sideW / 2, by + 5, 0xFFFF8080);
         g.drawCenteredString(this.font, "§8[B] Emotes", sideW / 2, by - 14, MUTED);
+    }
+
+    private int rowStep() {
+        int n = CosmeticCategory.values().length;
+        int avail = this.height - headerH - 8 - 46;
+        return Math.max(11, Math.min(21, avail / n));
     }
 
     private List<CosmeticItem> items() {
@@ -320,15 +327,16 @@ public class CosmeticsScreen extends Screen {
         }
         // categorías
         int cy = headerH + 8;
+        int step = rowStep();
         for (CosmeticCategory cat : CosmeticCategory.values()) {
-            if (in(mx, my, 4, cy, sideW - 8, 18)) {
+            if (in(mx, my, 4, cy, sideW - 8, step - 2)) {
                 click();
                 category = cat;
                 lastCategory = cat;
                 scroll = 0;
                 return true;
             }
-            cy += 21;
+            cy += step;
         }
         if (in(mx, my, 4, this.height - 26, sideW - 8, 18)) {
             click();

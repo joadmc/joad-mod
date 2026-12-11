@@ -12,7 +12,9 @@ public class CosmeticsRegistry {
         }
         CosmeticCategory W = CosmeticCategory.WINGS, A = CosmeticCategory.ACCESSORIES,
             U = CosmeticCategory.AURAS, E = CosmeticCategory.EMOTES, K = CosmeticCategory.CAPES,
-            O = CosmeticCategory.OUTFITS, S = CosmeticCategory.SPELLS;
+            O = CosmeticCategory.OUTFITS, S = CosmeticCategory.SPELLS,
+            H = CosmeticCategory.HELMETS, T = CosmeticCategory.CHESTPLATES, B = CosmeticCategory.ARM_ARMOR,
+            G = CosmeticCategory.LEG_ARMOR, M = CosmeticCategory.PETS;
         CosmeticRarity C = CosmeticRarity.COMMON, R = CosmeticRarity.RARE,
             P = CosmeticRarity.EPIC, L = CosmeticRarity.LEGENDARY;
 
@@ -39,6 +41,54 @@ public class CosmeticsRegistry {
         reg("cape_emerald", "Emerald Cape", "Runas verdes que fluyen por la tela", K, R, 400, "icons/cape_emerald");
         reg("cape_shadow", "Shadow Cape", "Capa rasgada que suelta humo morado", K, P, 600, "icons/cape_shadow");
         reg("cape_galaxy", "Galaxy Cape", "Colores arcoíris que cambian", K, L, 900, "icons/cape_galaxy");
+
+        // ===== ARMADURAS 3D POR PIEZAS + MASCOTAS =====
+        reg("armor_dragon_head", "Dragon Helmet", "Casco · Escamas rojas, cuernos de hueso y llamas en la espalda", H, L, 700, "icons/armor_dragon_head");
+        reg("armor_dragon_chest", "Dragon Chestplate", "Torso · Escamas rojas, cuernos de hueso y llamas en la espalda", T, L, 900, "icons/armor_dragon_chest");
+        reg("armor_dragon_arm", "Dragon Arms", "Brazos · Escamas rojas, cuernos de hueso y llamas en la espalda", B, L, 600, "icons/armor_dragon_arm");
+        reg("armor_dragon_leg", "Dragon Legs", "Piernas · Escamas rojas, cuernos de hueso y llamas en la espalda", G, L, 600, "icons/armor_dragon_leg");
+        reg("armor_royal_head", "Royal Knight Helmet", "Casco · Acero, oro y gemas azules que laten", H, P, 0, "icons/armor_royal_head");
+        reg("armor_royal_chest", "Royal Knight Chestplate", "Torso · Acero, oro y gemas azules que laten", T, P, 0, "icons/armor_royal_chest");
+        reg("armor_royal_arm", "Royal Knight Arms", "Brazos · Acero, oro y gemas azules que laten", B, P, 0, "icons/armor_royal_arm");
+        reg("armor_royal_leg", "Royal Knight Legs", "Piernas · Acero, oro y gemas azules que laten", G, P, 0, "icons/armor_royal_leg");
+        reg("armor_void_head", "Void Walker Helmet", "Casco · Armadura del End con cristales flotantes", H, L, 700, "icons/armor_void_head");
+        reg("armor_void_chest", "Void Walker Chestplate", "Torso · Armadura del End con cristales flotantes", T, L, 900, "icons/armor_void_chest");
+        reg("armor_void_arm", "Void Walker Arms", "Brazos · Armadura del End con cristales flotantes", B, L, 600, "icons/armor_void_arm");
+        reg("armor_void_leg", "Void Walker Legs", "Piernas · Armadura del End con cristales flotantes", G, L, 600, "icons/armor_void_leg");
+        reg("armor_mecha_head", "Mecha Helmet", "Casco · Visor de neón y propulsores que se encienden", H, L, 700, "icons/armor_mecha_head");
+        reg("armor_mecha_chest", "Mecha Chestplate", "Torso · Visor de neón y propulsores que se encienden", T, L, 900, "icons/armor_mecha_chest");
+        reg("armor_mecha_arm", "Mecha Arms", "Brazos · Visor de neón y propulsores que se encienden", B, L, 600, "icons/armor_mecha_arm");
+        reg("armor_mecha_leg", "Mecha Legs", "Piernas · Visor de neón y propulsores que se encienden", G, L, 600, "icons/armor_mecha_leg");
+        reg("armor_samurai_head", "Samurai Helmet", "Casco · Kabuto con cresta dorada y placas lacadas", H, P, 350, "icons/armor_samurai_head");
+        reg("armor_samurai_chest", "Samurai Chestplate", "Torso · Kabuto con cresta dorada y placas lacadas", T, P, 450, "icons/armor_samurai_chest");
+        reg("armor_samurai_arm", "Samurai Arms", "Brazos · Kabuto con cresta dorada y placas lacadas", B, P, 300, "icons/armor_samurai_arm");
+        reg("armor_samurai_leg", "Samurai Legs", "Piernas · Kabuto con cresta dorada y placas lacadas", G, P, 300, "icons/armor_samurai_leg");
+        reg("armor_angel_head", "Angel Helmet", "Casco · Blanco y oro, alitas y halo flotante", H, L, 700, "icons/armor_angel_head");
+        reg("armor_angel_chest", "Angel Chestplate", "Torso · Blanco y oro, alitas y halo flotante", T, L, 900, "icons/armor_angel_chest");
+        reg("armor_angel_arm", "Angel Arms", "Brazos · Blanco y oro, alitas y halo flotante", B, L, 600, "icons/armor_angel_arm");
+        reg("armor_angel_leg", "Angel Legs", "Piernas · Blanco y oro, alitas y halo flotante", G, L, 600, "icons/armor_angel_leg");
+        reg("armor_frost_head", "Frost King Helmet", "Casco · Corona de hielo y cristales que brillan", H, L, 700, "icons/armor_frost_head");
+        reg("armor_frost_chest", "Frost King Chestplate", "Torso · Corona de hielo y cristales que brillan", T, L, 900, "icons/armor_frost_chest");
+        reg("armor_frost_arm", "Frost King Arms", "Brazos · Corona de hielo y cristales que brillan", B, L, 600, "icons/armor_frost_arm");
+        reg("armor_frost_leg", "Frost King Legs", "Piernas · Corona de hielo y cristales que brillan", G, L, 600, "icons/armor_frost_leg");
+        reg("armor_inferno_head", "Inferno Demon Helmet", "Casco · Obsidiana, cuernos y llamas vivas", H, L, 700, "icons/armor_inferno_head");
+        reg("armor_inferno_chest", "Inferno Demon Chestplate", "Torso · Obsidiana, cuernos y llamas vivas", T, L, 900, "icons/armor_inferno_chest");
+        reg("armor_inferno_arm", "Inferno Demon Arms", "Brazos · Obsidiana, cuernos y llamas vivas", B, L, 600, "icons/armor_inferno_arm");
+        reg("armor_inferno_leg", "Inferno Demon Legs", "Piernas · Obsidiana, cuernos y llamas vivas", G, L, 600, "icons/armor_inferno_leg");
+        reg("armor_druid_head", "Druid Helmet", "Casco · Madera, astas, hojas flotantes y runas verdes", H, P, 350, "icons/armor_druid_head");
+        reg("armor_druid_chest", "Druid Chestplate", "Torso · Madera, astas, hojas flotantes y runas verdes", T, P, 450, "icons/armor_druid_chest");
+        reg("armor_druid_arm", "Druid Arms", "Brazos · Madera, astas, hojas flotantes y runas verdes", B, P, 300, "icons/armor_druid_arm");
+        reg("armor_druid_leg", "Druid Legs", "Piernas · Madera, astas, hojas flotantes y runas verdes", G, P, 300, "icons/armor_druid_leg");
+        reg("armor_shadow_head", "Shadow Assassin Helmet", "Casco · Capucha, ojos morados y cuchillas de energía", H, P, 350, "icons/armor_shadow_head");
+        reg("armor_shadow_chest", "Shadow Assassin Chestplate", "Torso · Capucha, ojos morados y cuchillas de energía", T, P, 450, "icons/armor_shadow_chest");
+        reg("armor_shadow_arm", "Shadow Assassin Arms", "Brazos · Capucha, ojos morados y cuchillas de energía", B, P, 300, "icons/armor_shadow_arm");
+        reg("armor_shadow_leg", "Shadow Assassin Legs", "Piernas · Capucha, ojos morados y cuchillas de energía", G, P, 300, "icons/armor_shadow_leg");
+        reg("pet_dragon", "Mini Dragon", "Dragoncito rojo con ojos brillantes", M, P, 600, "icons/pet_dragon");
+        reg("pet_ghost", "Ghost", "Fantasma que brilla y parpadea", M, P, 600, "icons/pet_ghost");
+        reg("pet_drone", "Robo Drone", "Dron con hélice que gira y propulsor", M, P, 600, "icons/pet_drone");
+        reg("pet_slime", "Slime", "Slime gelatinoso que rebota", M, C, 0, "icons/pet_slime");
+        reg("pet_fire", "Fire Spirit", "Espíritu de fuego con llamas vivas", M, P, 600, "icons/pet_fire");
+        reg("pet_fairy", "Crystal Fairy", "Hada de cristal con alas que brillan", M, P, 600, "icons/pet_fairy");
 
         // ===== ROPA 3D =====
         reg("outfit_knight", "Knight Armor", "Armadura de caballero con gema que brilla", O, P, 0, "icons/outfit_knight");
