@@ -39,26 +39,19 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.3.0
-          name: Joad Mod v1.3.0 (Essentials Wardrobe, Alas 3D y Monedas Infinitas)
+          tag_name: v1.4.0
+          name: Joad Mod v1.4.0 (Alas pixel art 3D, Auras, Emotes y Guardarropa estilo Essential)
           body: |
-            ### Joad Cosmetics Mod v1.3.0 (Essentials Edition - Minecraft 1.21.11 Fabric)
-            
-            Grandes mejoras visuales y de economía:
-            - **Nueva Interfaz Idéntica al Estilo Essentials Mod:**
-              - 🧍 **Preview Interactivo 3D en Vivo:** Panel izquierdo con tu personaje en 3D mirando y siguiendo el ratón en tiempo real con sus cosméticos equipados.
-              - 🗂️ **Catálogo Moderno por Tarjetas:** Tarjetas oscuras con bordes de rareza (Común, Raro, Épico, Legendario) y botones directos de Equipar/Quitar/Comprar.
-              - 🏷️ **Header Completo:** Título oficial, saldo destacado de monedas y botones de acción rápida.
-            - **Monedas Infinitas y Saldo Transparente:**
-              - ⚡ **Botón Modo Monedas Infinitas:** Activa/desactiva el modo infinito en 1 clic desde el menú (o con `/joad infinite`) para tener monedas infinitas `∞` y desbloquear todos los cosméticos gratis.
-              - 🪙 **Botón +50k Monedas:** Añade instantáneamente +50,000 monedas gratis a tu saldo.
-              - 📊 **Visualización de Saldo:** Muestra siempre cuántas monedas tienes en pantalla y en el chat.
-            - **Alas 3D Volumétricas de Verdad:**
-              - 🪽 Estructura ósea cinemática con articulación doble (húmero, codo y radio).
-              - 🪶 Plumaje volumétrico multinivel con espesor 3D y pliegue aerodinámico al correr, caer o agacharse.
-              - 🌟 Efectos luminosos en las puntas de las alas según el elemento (Angelical, Infernal, Vacío, Hada, Cibernético).
-            
-            Descarga `joad-1.3.0.jar` y colócalo en tu carpeta `mods`.
+            ### Joad Cosmetics v1.4.0 (Minecraft 1.21.11 · Fabric)
+
+            - 🦋 **7 alas pixel art 3D** (Corazón, Polilla, Warden, Dragón, Ángel, Hada, Vacío) que aletean. Son modelos, no partículas.
+            - 🎩 **6 accesorios 3D**: auriculares de gato, corona, sombrero de mago, cuernos, orejas de zorro y sombrero de copa.
+            - ✨ **7 auras de modelo** (sin partículas): halo, aurora, círculo rúnico, cristales, estrellas, corazones y anillos.
+            - 💃 **10 emotes**: saludar, aplaudir, bailar, floss, dab, T-pose, facepalm, zombie, celebrar y corazón.
+            - 🧥 **Guardarropa nuevo estilo Essential** (tecla **J**): categorías, tarjetas, vista previa 3D que se gira arrastrando.
+            - 🎡 **Rueda de emotes** (tecla **B**) o `/emote <nombre>`.
+
+            Necesita Fabric Loader y Fabric API para 1.21.11. Pon `joad-1.4.0.jar` en la carpeta `mods`.
           files: build/libs/*.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
