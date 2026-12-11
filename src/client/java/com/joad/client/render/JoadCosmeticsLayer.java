@@ -379,6 +379,77 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 18.5F, 20.0F, 0xB4BE78FF, L));
                 ps.popPose();
             }
+            case "aura_frost" -> {
+                for (int i = 0; i < 8; i++) {
+                    ps.pushPose();
+                    ps.mulPose(Axis.YP.rotationDegrees(t * 2.2F + i * 45.0F));
+                    ps.translate(13.0F + Mth.sin(t * 0.07F + i) * 2.0F, -2.0F + ((i * 7) % 20) + Mth.sin(t * 0.1F + i * 1.3F) * 2.0F, 0.0F);
+                    ps.mulPose(Axis.YP.rotationDegrees(t * 5.0F + i * 20.0F));
+                    final int col = i % 2 == 0 ? 0xDDE8FBFF : 0xCC8FD8FF;
+                    c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> {
+                        crystal(vc, p, col, L);
+                        Geo.box(vc, p, -2.4F, -0.15F, -0.15F, 2.4F, 0.15F, 0.15F, 0xAAFFFFFF, L);
+                        Geo.box(vc, p, -0.15F, -0.15F, -2.4F, 0.15F, 0.15F, 2.4F, 0xAAFFFFFF, L);
+                    });
+                    ps.popPose();
+                }
+                ps.pushPose();
+                ps.translate(0.0F, 23.8F, 0.0F);
+                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 9.0F, 14.0F, 0x5590D8FF, L));
+                ps.popPose();
+            }
+            case "aura_inferno" -> {
+                ps.pushPose();
+                ps.translate(0.0F, 24.0F, 0.0F);
+                ps.mulPose(Axis.YP.rotationDegrees(t * 1.2F));
+                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> {
+                    ring(vc, p, 12.0F, 14.5F, 0x99FF4A10, L);
+                    int n = 24;
+                    for (int k = 0; k < n; k++) {
+                        float ang = (float) (k * Math.PI * 2 / n);
+                        float r = 13.2F;
+                        float x = Mth.cos(ang) * r, z = Mth.sin(ang) * r;
+                        float h = 3.0F + 4.0F * Mth.abs(Mth.sin(t * 0.25F + k * 1.7F));
+                        Geo.box(vc, p, x - 0.9F, -h, z - 0.9F, x + 0.9F, 0.0F, z + 0.9F, 0xB4FF5A10, L);
+                        Geo.box(vc, p, x - 0.5F, -h * 0.65F, z - 0.5F, x + 0.5F, 0.0F, z + 0.5F, 0xE6FFD050, L);
+                        float u = (t * 0.04F + k * 0.37F) % 1.0F;
+                        float e = 0.35F * (1 - u);
+                        Geo.box(vc, p, x - e, -h - u * 10.0F - e, z - e, x + e, -h - u * 10.0F + e, z + e,
+                            ((int) ((1 - u) * 255) << 24) | 0xFF8A20, L);
+                    }
+                });
+                ps.popPose();
+            }
+            case "aura_divine" -> {
+                ps.translate(0.0F, 6.0F, 0.0F);
+                final int c1 = 0xC8000000 | com.joad.client.cosmetics.CosmeticRarity.hsv(t * 0.008F, 0.6F, 1.0F);
+                final int c2 = 0xB4000000 | com.joad.client.cosmetics.CosmeticRarity.hsv(t * 0.008F + 0.5F, 0.6F, 1.0F);
+                ps.pushPose();
+                ps.mulPose(Axis.ZP.rotationDegrees(22.0F));
+                ps.mulPose(Axis.YP.rotationDegrees(t * 2.5F));
+                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 15.5F, 17.0F, c1, L));
+                ps.popPose();
+                ps.pushPose();
+                ps.mulPose(Axis.XP.rotationDegrees(-22.0F));
+                ps.mulPose(Axis.YP.rotationDegrees(-t * 2.0F));
+                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 18.0F, 19.2F, c2, L));
+                ps.popPose();
+                for (int i = 0; i < 6; i++) {
+                    ps.pushPose();
+                    ps.mulPose(Axis.YP.rotationDegrees(t * 3.0F + i * 60.0F));
+                    ps.translate(12.0F, Mth.sin(t * 0.1F + i * 1.1F) * 6.0F, 0.0F);
+                    ps.mulPose(Axis.YP.rotationDegrees(t * 6.0F));
+                    final int cc = 0xE6000000 | com.joad.client.cosmetics.CosmeticRarity.hsv(t * 0.008F + i / 6.0F, 0.5F, 1.0F);
+                    c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> crystal(vc, p, cc, L));
+                    ps.popPose();
+                }
+                ps.pushPose();
+                ps.translate(0.0F, 17.8F, 0.0F);
+                ps.mulPose(Axis.YP.rotationDegrees(t * 1.5F));
+                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(RUNE), (p, vc) ->
+                    Geo.quad(vc, p, -20, 0, -20, -20, 0, 20, 20, 0, 20, 20, 0, -20, 0, 0, 1, 1, 0xFFFFFFFF, L, 0, -1, 0));
+                ps.popPose();
+            }
             default -> { }
         }
         ps.popPose();

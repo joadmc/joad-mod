@@ -16,6 +16,8 @@ import net.minecraft.world.entity.LivingEntity;
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
+import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 /** Guardarropa estilo Essential: categorías, cuadrícula de tarjetas y vista previa 3D giratoria. */
@@ -26,6 +28,7 @@ public class CosmeticsScreen extends Screen {
     private static final int TEXT = 0xFFFFFFFF, MUTED = 0xFF8A8A8A, BLUE = 0xFF2F6BEA, GREEN = 0xFF3BD16F;
 
     private static CosmeticCategory lastCategory = CosmeticCategory.WINGS;
+    private static boolean sortByRarity = false;
     private CosmeticCategory category = lastCategory;
     private double scroll = 0;
     private float yaw = 25.0F;
@@ -80,7 +83,8 @@ public class CosmeticsScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float pt) {
         layout();
-        g.fill(0, 0, this.width, this.height, BG);
+        long now = System.currentTimeMillis();
+        g.fillGradient(0, 0, this.width, this.height, 0xF2141218, 0xF2080808);
         renderHeader(g, mx, my);
         renderSidebar(g, mx, my);
         renderGrid(g, mx, my);
@@ -167,22 +171,46 @@ public class CosmeticsScreen extends Screen {
             g.drawString(this.font, cat.getDisplayName(), 11, y + (rh - 8) / 2, sel ? TEXT : MUTED, false);
             y += step;
         }
-        int by = this.height - 26;
-        boolean hov = in(mx, my, 4, by, sideW - 8, 18);
-        round(g, 4, by, sideW - 8, 18, hov ? 0xFF5A2020 : 0xFF2A1A1A);
-        g.drawCenteredString(this.font, "Quitar todo", sideW / 2, by + 5, 0xFFFF8080);
-        g.drawCenteredString(this.font, "§8[B] Emotes", sideW / 2, by - 14, MUTED);
+        long now = System.currentTimeMillis();
+        // Cajas (dorado que late)
+        int cyb = cratesBtnY();
+        boolean hc = in(mx, my, 4, cyb, sideW - 8, 18);
+        float pl = 0.5F + 0.5F * (float) Math.sin(now / 300.0);
+        int gold = CosmeticRarity.lerp(0xC07A00, 0xFFB52E, hc ? 1.0F : pl);
+        round(g, 4, cyb, sideW - 8, 18, 0xFF000000 | gold);
+        UiUtil.shine(g, 5, cyb + 1, sideW - 10, 16, now, 2200L);
+        g.drawCenteredString(this.font, "§l✦ CAJAS ✦", sideW / 2, cyb + 5, TEXT);
+        // Efectos ON/OFF
+        int eyb = effectsBtnY();
+        boolean fx = CosmeticsConfig.getInstance().isEffectsEnabled();
+        boolean he = in(mx, my, 4, eyb, sideW - 8, 14);
+        round(g, 4, eyb, sideW - 8, 14, he ? 0xFF333333 : 0xFF242424);
+        g.drawCenteredString(this.font, "Efectos: " + (fx ? "§aON" : "§cOFF"), sideW / 2, eyb + 3, TEXT);
+        int by = this.height - 22;
+        boolean hov = in(mx, my, 4, by, sideW - 8, 16);
+        round(g, 4, by, sideW - 8, 16, hov ? 0xFF5A2020 : 0xFF2A1A1A);
+        g.drawCenteredString(this.font, "Quitar todo", sideW / 2, by + 4, 0xFFFF8080);
     }
 
     private int rowStep() {
         int n = CosmeticCategory.values().length;
-        int avail = this.height - headerH - 8 - 46;
-        return Math.max(11, Math.min(21, avail / n));
+        int avail = this.height - headerH - 8 - 62;
+        return Math.max(9, Math.min(21, avail / n));
     }
 
+    private int effectsBtnY() { return this.height - 38; }
+
+    private int cratesBtnY() { return this.height - 58; }
+
     private List<CosmeticItem> items() {
-        return CosmeticsRegistry.getCategoryItems(category);
+        List<CosmeticItem> base = CosmeticsRegistry.getCategoryItems(category);
+        if (!sortByRarity) return base;
+        List<CosmeticItem> sorted = new ArrayList<>(base);
+        sorted.sort(Comparator.comparingInt((CosmeticItem it) -> -it.getRarity().getTier()));
+        return sorted;
     }
+
+    private int sortBtnX() { return gridX + gridW - this.font.width("★ Rareza") - 10; }
 
     private int maxScroll() {
         int rows = (items().size() + cols - 1) / cols;
@@ -192,7 +220,22 @@ public class CosmeticsScreen extends Screen {
     private void renderGrid(GuiGraphics g, int mx, int my) {
         g.drawString(this.font, "§l" + category.getDisplayName(), gridX, headerH + 6, TEXT, false);
         String sub = category.getDescription();
-        g.drawString(this.font, sub, gridX + this.font.width("§l" + category.getDisplayName()) + 8, headerH + 6, MUTED, false);
+        int subX = gridX + this.font.width("§l" + category.getDisplayName()) + 8;
+        int sbx = sortBtnX();
+        if (subX + this.font.width(sub) < sbx - 70) g.drawString(this.font, sub, subX, headerH + 6, MUTED, false);
+        // colección
+        CosmeticsConfig cfg0 = CosmeticsConfig.getInstance();
+        int ownedN = cfg0.getOwnedCount(), total = CosmeticsRegistry.getAllItems().size();
+        String col = ownedN + "/" + total;
+        int cw = 60, cx0 = sbx - cw - 6;
+        if (cx0 > subX) {
+            g.fill(cx0, headerH + 12, cx0 + cw, headerH + 15, 0xFF2A2A2A);
+            g.fill(cx0, headerH + 12, cx0 + (int) (cw * (ownedN / (float) Math.max(1, total))), headerH + 15, GREEN);
+            g.drawString(this.font, col, cx0 + (cw - this.font.width(col)) / 2, headerH + 3, MUTED, false);
+        }
+        boolean hs = in(mx, my, sbx, headerH + 3, this.font.width("★ Rareza") + 8, 12);
+        round(g, sbx, headerH + 3, this.font.width("★ Rareza") + 8, 12, sortByRarity ? 0xFF7A3FE0 : (hs ? 0xFF383838 : 0xFF2A2A2A));
+        g.drawString(this.font, "★ Rareza", sbx + 4, headerH + 5, TEXT, false);
 
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         List<CosmeticItem> list = items();
@@ -209,11 +252,13 @@ public class CosmeticsScreen extends Screen {
                 : it.getId().equals(EmoteManager.getCurrent());
             boolean owned = cfg.isUnlocked(it.getId());
 
+            long now = System.currentTimeMillis();
+            CosmeticRarity rar = it.getRarity();
             if (equipped) round(g, cx - 1, cy - 1, cardW + 2, cardH + 2, CARD_SEL);
             round(g, cx, cy, cardW, cardH, hov ? CARD_HOVER : CARD);
             // fondo de miniatura con degradado según rareza
-            int rc = it.getRarity().getColor();
-            g.fillGradient(cx + 2, cy + 2, cx + cardW - 2, cy + cardH - 18, 0x00000000 | 0x10000000, (rc & 0xFFFFFF) | 0x40000000);
+            int rc = rar.getAnimatedColor(now);
+            g.fillGradient(cx + 2, cy + 2, cx + cardW - 2, cy + cardH - 18, 0x10000000, (rc & 0xFFFFFF) | (rar.getTier() >= 4 ? 0x60000000 : 0x40000000));
             // miniatura
             int thumb = Math.min(cardW - 8, cardH - 24);
             int tx = cx + (cardW - thumb) / 2, ty = cy + 4;
@@ -224,8 +269,10 @@ public class CosmeticsScreen extends Screen {
             } else {
                 g.blit(it.getIcon(), tx, ty, tx + thumb, ty + thumb, 0.0F, 1.0F, 0.0F, 1.0F);
             }
+            if (rar.getTier() >= CosmeticRarity.LEGENDARY.getTier()) UiUtil.shine(g, cx + 2, cy + 2, cardW - 4, cardH - 20, now + i * 300L, 2400L);
             // barra inferior de rareza
             g.fill(cx + 1, cy + cardH - 2, cx + cardW - 1, cy + cardH, rc | 0xFF000000);
+            if (!equipped) UiUtil.rarityGlow(g, cx, cy, cardW, cardH, rar, now + i * 120L);
             // nombre
             String name = it.getName();
             while (this.font.width(name) > cardW - 6 && name.length() > 3) name = name.substring(0, name.length() - 2) + "…";
@@ -233,6 +280,11 @@ public class CosmeticsScreen extends Screen {
             // estado
             if (equipped) {
                 g.drawString(this.font, "✔", cx + cardW - 9, cy + 3, GREEN, true);
+            } else if (!owned && it.isCrateOnly()) {
+                String tag = "CAJA";
+                int pw = this.font.width(tag) + 6;
+                round(g, cx + cardW - pw - 2, cy + 2, pw, 11, 0xFF000000 | CosmeticRarity.lerp(rc, 0x000000, 0.35F));
+                g.drawString(this.font, tag, cx + cardW - pw + 1, cy + 4, TEXT, false);
             } else if (!owned) {
                 String price = String.valueOf(it.getCoinPrice());
                 int pw = this.font.width(price) + 12;
@@ -254,7 +306,9 @@ public class CosmeticsScreen extends Screen {
                 g.setTooltipForNextFrame(this.font, List.of(
                     Component.literal(it.getName()).getVisualOrderText(),
                     Component.literal(it.getRarity().getLabel()).getVisualOrderText(),
-                    Component.literal("§7" + it.getDescription()).getVisualOrderText()), mx, my);
+                    Component.literal("§7" + it.getDescription()).getVisualOrderText(),
+                    Component.literal(CosmeticsConfig.getInstance().isUnlocked(it.getId()) ? "§aEn tu colección"
+                        : (it.isCrateOnly() ? "§eSolo en Cajas" : "§b" + it.getCoinPrice() + " monedas")).getVisualOrderText()), mx, my);
             }
         }
     }
@@ -338,7 +392,23 @@ public class CosmeticsScreen extends Screen {
             }
             cy += step;
         }
-        if (in(mx, my, 4, this.height - 26, sideW - 8, 18)) {
+        if (in(mx, my, 4, cratesBtnY(), sideW - 8, 18)) {
+            click();
+            Minecraft.getInstance().setScreen(new CrateScreen(this));
+            return true;
+        }
+        if (in(mx, my, 4, effectsBtnY(), sideW - 8, 14)) {
+            click();
+            CosmeticsConfig.getInstance().toggleEffects();
+            toast(CosmeticsConfig.getInstance().isEffectsEnabled() ? "Efectos activados" : "Efectos desactivados");
+            return true;
+        }
+        if (in(mx, my, sortBtnX(), headerH + 3, this.font.width("★ Rareza") + 8, 12)) {
+            click();
+            sortByRarity = !sortByRarity;
+            return true;
+        }
+        if (in(mx, my, 4, this.height - 22, sideW - 8, 16)) {
             click();
             CosmeticsConfig.getInstance().unequipAll();
             EmoteManager.stop();
@@ -368,6 +438,10 @@ public class CosmeticsScreen extends Screen {
 
     private void onCardClicked(CosmeticItem it) {
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+        if (!cfg.isUnlocked(it.getId()) && it.isCrateOnly()) {
+            toast("§e" + it.getName() + " §7solo sale en las §6Cajas");
+            return;
+        }
         if (!cfg.isUnlocked(it.getId())) {
             if (CoinManager.spendCoins(it.getCoinPrice())) {
                 cfg.unlock(it.getId());

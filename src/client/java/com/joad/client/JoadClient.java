@@ -6,6 +6,7 @@ import com.joad.client.cosmetics.CosmeticsConfig;
 import com.joad.client.cosmetics.CosmeticsRegistry;
 import com.joad.client.economy.CoinManager;
 import com.joad.client.emote.EmoteManager;
+import com.joad.client.fx.CosmeticEffects;
 import com.joad.client.render.JoadCosmeticsLayer;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -50,6 +51,7 @@ public class JoadClient implements ClientModInitializer {
             while (OPEN_MENU_KEY.consumeClick()) client.setScreen(new CosmeticsScreen());
             while (EMOTE_WHEEL_KEY.consumeClick()) client.setScreen(new EmoteWheelScreen());
             EmoteManager.onClientTick(client);
+            try { CosmeticEffects.onClientTick(client); } catch (Throwable ignored) { }
             if (client.player != null && !client.isPaused()) CoinManager.onClientTick(client);
         });
 
@@ -57,6 +59,16 @@ public class JoadClient implements ClientModInitializer {
             dispatcher.register(ClientCommandManager.literal("joad")
                 .executes(ctx -> { openMenu(); return 1; })
                 .then(ClientCommandManager.literal("menu").executes(ctx -> { openMenu(); return 1; }))
+                .then(ClientCommandManager.literal("cajas").executes(ctx -> {
+                    Minecraft mc = Minecraft.getInstance();
+                    mc.execute(() -> mc.setScreen(new CrateScreen(null)));
+                    return 1;
+                }))
+                .then(ClientCommandManager.literal("efectos").executes(ctx -> {
+                    CosmeticsConfig.getInstance().toggleEffects();
+                    ctx.getSource().sendFeedback(Component.literal("§6[Joad] §eEfectos: " + (CosmeticsConfig.getInstance().isEffectsEnabled() ? "§aON" : "§cOFF")));
+                    return 1;
+                }))
                 .then(ClientCommandManager.literal("coins").executes(ctx -> {
                     ctx.getSource().sendFeedback(Component.literal("§6[Joad] §eSaldo: " + CoinManager.getFormattedCoins()));
                     return 1;
@@ -101,7 +113,7 @@ public class JoadClient implements ClientModInitializer {
                     })));
         });
 
-        LOGGER.info("Joad Cosmetics listo: [J] menú, [B] emotes");
+        LOGGER.info("Joad Cosmetics listo: [J] menú, [B] emotes, /joad cajas");
     }
 
     private static void openMenu() {

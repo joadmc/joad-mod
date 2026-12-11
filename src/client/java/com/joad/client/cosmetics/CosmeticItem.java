@@ -30,4 +30,5 @@ public class CosmeticItem {
     public int getCoinPrice() { return coinPrice; }
     public Identifier getIcon() { return icon; }
     public boolean isFree() { return coinPrice <= 0; }
+    public boolean isCrateOnly() { return rarity.isCrateOnly(); }
 }

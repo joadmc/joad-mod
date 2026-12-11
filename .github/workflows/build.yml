@@ -39,18 +39,20 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.6.0
-          name: Joad Mod v1.6.0 (Armaduras 3D por piezas y Mascotas)
+          tag_name: v1.7.0
+          name: Joad Mod v1.7.0 (Cajas, rarezas y efectos)
           body: |
-            ### Joad Cosmetics v1.6.0 (Minecraft 1.21.11 · Fabric)
+            ### Joad Cosmetics v1.7.0 (Minecraft 1.21.11 · Fabric)
 
-            - 🛡️ **10 armaduras 3D por piezas** (casco, torso, brazos y piernas por separado, se pueden mezclar): Dragon, Royal Knight, Void Walker, Mecha, Samurai, Angel, Frost King, Inferno Demon, Druid y Shadow Assassin.
-            - 🔥 Efectos hechos con cubos animados: llamas, propulsores, gemas que laten, cristales y halos flotantes, piezas que giran.
-            - 🐉 **6 mascotas 3D** que flotan a tu lado: Mini Dragon, Ghost, Robo Drone, Slime, Fire Spirit y Crystal Fairy.
-            - 📂 Nuevas categorías en el menú (J): Cascos, Torsos, Brazos, Piernas y Mascotas.
-            - Incluye todo lo de v1.5.0 (alas, capas, ropa, hechizos y accesorios 3D).
+            - 📦 **Cajas sorpresa**: Básica, Épica, Legendaria y Divina, con ruleta animada, sonidos y revelación con rayos y chispas. Los duplicados te devuelven monedas.
+            - 💎 **Nuevas rarezas**: Mítico (rojo que late) y Divino (arcoíris). Solo salen en cajas.
+            - ✨ **Efectos de partículas reales** para alas, capas, auras, hechizos y accesorios, además de brillo y pasos mágicos para objetos Legendarios o mejores. Se apagan con el botón "Efectos" del menú o con `/joad efectos`.
+            - 🎩 **16 accesorios nuevos**: orejas de conejo, gorro de Santa, gorro de chef, cinta ninja, lentes de sol, sombrero pirata, sombrero vaquero, monóculo, casco vikingo, sombrero de bruja, tiara de cristal, máscara oni, auriculares RGB, cuernos de dragón, corona del vacío y corona celestial.
+            - 🪽 **7 alas nuevas** (Emerald, Frost, Golden Seraph, Blood Moon, Abyss, Neon Overdrive y Celestial), **3 capas** (Golden, Blood Moon y Celestial) y **3 auras** (Frost Storm, Inferno Ring y Divine Ascension).
+            - 🖥️ Menú más bonito: tarjetas con brillo según rareza, destellos en Legendarios, barra de colección, orden por rareza y botón de Cajas.
 
-            Necesita Fabric Loader y Fabric API para 1.21.11. Pon `joad-1.6.0.jar` en la carpeta `mods`.
+            Abre el menú con **J** o `/joad`, y las cajas con el botón ✦ CAJAS o `/joad cajas`.
+            Necesita Fabric Loader y Fabric API para 1.21.11. Pon `joad-1.7.0.jar` en la carpeta `mods` (no el `-sources.jar`).
           files: build/libs/*.jar
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

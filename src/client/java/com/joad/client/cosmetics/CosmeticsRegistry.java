@@ -16,7 +16,8 @@ public class CosmeticsRegistry {
             H = CosmeticCategory.HELMETS, T = CosmeticCategory.CHESTPLATES, B = CosmeticCategory.ARM_ARMOR,
             G = CosmeticCategory.LEG_ARMOR, M = CosmeticCategory.PETS;
         CosmeticRarity C = CosmeticRarity.COMMON, R = CosmeticRarity.RARE,
-            P = CosmeticRarity.EPIC, L = CosmeticRarity.LEGENDARY;
+            P = CosmeticRarity.EPIC, L = CosmeticRarity.LEGENDARY,
+            Y = CosmeticRarity.MYTHIC, D = CosmeticRarity.DIVINE;
 
         // ===== ALAS 3D =====
         reg("wings_heart", "Heart Wings", "Alas de mariposa azul y morado", W, P, 0, "wings/heart_wings");
@@ -33,6 +34,14 @@ public class CosmeticsRegistry {
         reg("wings_phoenix", "Phoenix Wings", "Plumas de fuego que brillan", W, L, 1100, "wings/phoenix_wings");
         reg("wings_mecha_angel", "Mecha Angel", "Alas mecánicas blancas y doradas", W, P, 1000, "wings/mecha_angel_wings");
 
+        reg("wings_emerald", "Emerald Wings", "Plumas de esmeralda que brillan con luz verde", W, P, 850, "wings/emerald_wings");
+        reg("wings_frost", "Frost Wings", "Plumas de hielo con escarcha y copos de nieve", W, L, 1300, "wings/frost_wings");
+        reg("wings_gold", "Golden Seraph", "Alas mecánicas de oro con cuchillas de luz", W, L, 1400, "wings/gold_wings");
+        reg("wings_blood", "Blood Moon Wings", "Alas carmesí que laten y sueltan brasas rojas", W, Y, 3000, "wings/blood_wings");
+        reg("wings_shadow", "Abyss Wings", "Plumas del abismo con humo morado y almas", W, Y, 3000, "wings/shadow_wings");
+        reg("wings_neon", "Neon Overdrive", "Cuchillas de neón rosa y cian a toda potencia", W, Y, 3200, "wings/neon_wings");
+        reg("wings_celestial", "Celestial Wings", "Alas arcoíris divinas con estrellas y destellos", W, D, 6000, "wings/celestial_wings");
+
         // ===== CAPAS 3D =====
         reg("cape_royal", "Royal Cape", "Capa real con cuello de piel y emblema dorado", K, P, 0, "icons/cape_royal");
         reg("cape_void", "Void Cape", "Capa del vacío con estrellas que parpadean", K, L, 800, "icons/cape_void");
@@ -41,6 +50,10 @@ public class CosmeticsRegistry {
         reg("cape_emerald", "Emerald Cape", "Runas verdes que fluyen por la tela", K, R, 400, "icons/cape_emerald");
         reg("cape_shadow", "Shadow Cape", "Capa rasgada que suelta humo morado", K, P, 600, "icons/cape_shadow");
         reg("cape_galaxy", "Galaxy Cape", "Colores arcoíris que cambian", K, L, 900, "icons/cape_galaxy");
+
+        reg("cape_gold", "Golden Cape", "Tela dorada con bordes que brillan", K, L, 1100, "icons/cape_gold");
+        reg("cape_blood", "Blood Moon Cape", "Capa carmesí con brasas que suben", K, Y, 2800, "icons/cape_blood");
+        reg("cape_celestial", "Celestial Cape", "Capa divina con colores arcoíris y estrellas", K, D, 5500, "icons/cape_celestial");
 
         // ===== ARMADURAS 3D POR PIEZAS + MASCOTAS =====
         reg("armor_dragon_head", "Dragon Helmet", "Casco · Escamas rojas, cuernos de hueso y llamas en la espalda", H, L, 700, "icons/armor_dragon_head");
@@ -122,6 +135,23 @@ public class CosmeticsRegistry {
         reg("acc_steam_goggles", "Steam Goggles", "Gafas de latón con lentes ámbar", A, R, 350, "icons/acc_steam_goggles");
         reg("acc_skull_mask", "Skull Mask", "Máscara de calavera con ojos rojos", A, P, 450, "icons/acc_skull_mask");
 
+        reg("acc_bunny_ears", "Bunny Ears", "Orejas de conejo esponjosas", A, C, 120, "icons/acc_bunny_ears");
+        reg("acc_santa_hat", "Santa Hat", "Gorro navideño con pompón", A, C, 150, "icons/acc_santa_hat");
+        reg("acc_chef_hat", "Chef Hat", "Gorro de chef bien alto", A, C, 120, "icons/acc_chef_hat");
+        reg("acc_ninja_band", "Ninja Headband", "Cinta ninja con colas que ondean", A, C, 180, "icons/acc_ninja_band");
+        reg("acc_cool_shades", "Cool Shades", "Lentes de sol con reflejo brillante", A, R, 300, "icons/acc_cool_shades");
+        reg("acc_pirate_hat", "Pirate Hat", "Tricornio pirata con calavera", A, R, 350, "icons/acc_pirate_hat");
+        reg("acc_cowboy_hat", "Cowboy Hat", "Sombrero vaquero de cuero", A, R, 320, "icons/acc_cowboy_hat");
+        reg("acc_monocle", "Gold Monocle", "Monóculo dorado elegante", A, R, 260, "icons/acc_monocle");
+        reg("acc_viking_helmet", "Viking Helmet", "Casco vikingo con cuernos", A, P, 550, "icons/acc_viking_helmet");
+        reg("acc_witch_hat", "Witch Hat", "Sombrero de bruja con hebilla mágica", A, P, 500, "icons/acc_witch_hat");
+        reg("acc_crystal_tiara", "Crystal Tiara", "Tiara con cristales que brillan", A, P, 600, "icons/acc_crystal_tiara");
+        reg("acc_oni_mask", "Oni Mask", "Máscara oni con ojos de fuego", A, L, 1100, "icons/acc_oni_mask");
+        reg("acc_rgb_headphones", "RGB Headphones", "Auriculares gamer con luces arcoíris", A, L, 1000, "icons/acc_rgb_headphones");
+        reg("acc_dragon_horns", "Dragon Horns", "Cuernos de dragón con grietas de lava", A, Y, 2600, "icons/acc_dragon_horns");
+        reg("acc_void_crown", "Void Crown", "Corona flotante del vacío con cristales en órbita", A, Y, 3000, "icons/acc_void_crown");
+        reg("acc_celestial_crown", "Celestial Crown", "Corona divina con anillos de luz arcoíris", A, D, 6000, "icons/acc_celestial_crown");
+
         // ===== AURAS (modelos brillantes, sin partículas) =====
         reg("aura_halo", "Angel Halo", "Aro de luz sobre tu cabeza", U, C, 0, "icons/halo");
         reg("aura_aurora", "Aurora", "Cortina de aurora boreal a tu alrededor", U, L, 900, "icons/aurora");
@@ -130,6 +160,10 @@ public class CosmeticsRegistry {
         reg("aura_stars", "Star Crown", "Estrellas girando sobre tu cabeza", U, R, 300, "icons/stars");
         reg("aura_hearts", "Love Orbit", "Corazones que te rodean", U, R, 250, "icons/hearts");
         reg("aura_rings", "Saturn Rings", "Anillos planetarios brillantes", U, L, 800, "icons/rings");
+
+        reg("aura_frost", "Frost Storm", "Cristales de hielo girando a tu alrededor", U, L, 1100, "icons/aura_frost");
+        reg("aura_inferno", "Inferno Ring", "Anillo de llamas vivas a tus pies", U, Y, 2800, "icons/aura_inferno");
+        reg("aura_divine", "Divine Ascension", "Anillos arcoíris y cristales divinos en órbita", U, D, 6000, "icons/aura_divine");
 
         // ===== EMOTES =====
         reg("emote_wave", "Saludar", "Saluda con la mano", E, C, 0, "icons/emote_wave");

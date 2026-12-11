@@ -24,6 +24,8 @@ public class CosmeticsConfig {
     private int coins = 1000; // Regalo gratis inicial
     private boolean infiniteCoins = false; // Modo Monedas Infinitas
     private long lastDailyRewardTimestamp = 0L;
+    private boolean effectsEnabled = true; // Partículas y efectos en el mundo
+    private int cratesOpened = 0;
     private final Set<String> unlockedIds = new HashSet<>();
     private final Map<CosmeticCategory, String> equipped = new EnumMap<>(CosmeticCategory.class);
 
@@ -67,6 +69,32 @@ public class CosmeticsConfig {
             this.coins = Math.max(this.coins, 999999);
         }
         save();
+    }
+
+    public boolean isEffectsEnabled() { return effectsEnabled; }
+
+    public void toggleEffects() {
+        effectsEnabled = !effectsEnabled;
+        save();
+    }
+
+    public int getCratesOpened() { return cratesOpened; }
+
+    public void addCrateOpened() {
+        cratesOpened++;
+        save();
+    }
+
+    public boolean isOwnedForReal(String id) {
+        CosmeticItem item = CosmeticsRegistry.getItem(id);
+        if (item != null && item.isFree()) return true;
+        return unlockedIds.contains(id);
+    }
+
+    public int getOwnedCount() {
+        int n = 0;
+        for (CosmeticItem it : CosmeticsRegistry.getAllItems()) if (isUnlocked(it.getId())) n++;
+        return n;
     }
 
     public long getLastDailyRewardTimestamp() {
@@ -144,6 +172,12 @@ public class CosmeticsConfig {
             if (json.has("infiniteCoins")) {
                 this.infiniteCoins = json.get("infiniteCoins").getAsBoolean();
             }
+            if (json.has("effects")) {
+                this.effectsEnabled = json.get("effects").getAsBoolean();
+            }
+            if (json.has("cratesOpened")) {
+                this.cratesOpened = json.get("cratesOpened").getAsInt();
+            }
             if (json.has("lastDailyReward")) {
                 this.lastDailyRewardTimestamp = json.get("lastDailyReward").getAsLong();
             }
@@ -181,6 +215,8 @@ public class CosmeticsConfig {
             json.addProperty("coins", coins);
             json.addProperty("infiniteCoins", infiniteCoins);
             json.addProperty("lastDailyReward", lastDailyRewardTimestamp);
+            json.addProperty("effects", effectsEnabled);
+            json.addProperty("cratesOpened", cratesOpened);
 
             JsonArray unlockedArr = new JsonArray();
             for (String id : unlockedIds) {

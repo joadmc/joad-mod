@@ -1,0 +1,197 @@
+package com.joad.client.fx;
+
+import com.joad.client.cosmetics.CosmeticCategory;
+import com.joad.client.cosmetics.CosmeticItem;
+import com.joad.client.cosmetics.CosmeticRarity;
+import com.joad.client.cosmetics.CosmeticsConfig;
+import com.joad.client.cosmetics.CosmeticsRegistry;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.core.particles.ParticleOptions;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+
+/** Partículas reales en el mundo para los cosméticos equipados (se pueden apagar en el menú). */
+public final class CosmeticEffects {
+    private static final RandomSource R = RandomSource.create();
+    private static int tick = 0;
+
+    private CosmeticEffects() {}
+
+    public static void onClientTick(Minecraft mc) {
+        LocalPlayer p = mc.player;
+        ClientLevel level = mc.level;
+        if (p == null || level == null || mc.isPaused()) return;
+        CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+        if (!cfg.isEffectsEnabled() || p.isInvisible() || p.isSpectator()) return;
+        tick++;
+        boolean firstPerson = mc.options.getCameraType().isFirstPerson();
+        double moving = p.getDeltaMovement().horizontalDistanceSqr();
+
+        float yaw = p.yBodyRot * Mth.DEG_TO_RAD;
+        double bx = Mth.sin(yaw), bz = -Mth.cos(yaw); // hacia la espalda
+        double rx = -bz, rz = bx;                     // hacia el lado
+
+        // ---------------------------------------------------------------- alas
+        CosmeticItem wings = item(cfg, CosmeticCategory.WINGS);
+        if (wings != null && every(3)) {
+            ParticleOptions o = wingParticle(wings.getId());
+            if (o != null) {
+                for (int s = -1; s <= 1; s += 2) {
+                    double side = 0.5 + R.nextDouble() * 0.9;
+                    double x = p.getX() + bx * (0.35 + R.nextDouble() * 0.2) + rx * side * s;
+                    double y = p.getY() + 1.0 + R.nextDouble() * 0.9;
+                    double z = p.getZ() + bz * (0.35 + R.nextDouble() * 0.2) + rz * side * s;
+                    level.addParticle(o, x, y, z, bx * 0.01, -0.01, bz * 0.01);
+                }
+            }
+        }
+
+        // ---------------------------------------------------------------- capa (estela al caminar)
+        CosmeticItem cape = item(cfg, CosmeticCategory.CAPES);
+        if (cape != null && moving > 0.002 && every(2)) {
+            ParticleOptions o = capeParticle(cape.getId());
+            if (o != null) {
+                level.addParticle(o, p.getX() + bx * 0.45 + (R.nextDouble() - 0.5) * 0.4,
+                    p.getY() + 0.3 + R.nextDouble() * 0.8, p.getZ() + bz * 0.45 + (R.nextDouble() - 0.5) * 0.4, 0, 0.01, 0);
+            }
+        }
+
+        // ---------------------------------------------------------------- auras
+        CosmeticItem aura = item(cfg, CosmeticCategory.AURAS);
+        if (aura != null && every(4)) {
+            ParticleOptions o = auraParticle(aura.getId());
+            if (o != null) {
+                double a = R.nextDouble() * Math.PI * 2, r = 0.7 + R.nextDouble() * 0.3;
+                level.addParticle(o, p.getX() + Math.cos(a) * r, p.getY() + 0.1 + R.nextDouble() * 1.6,
+                    p.getZ() + Math.sin(a) * r, 0, 0.02, 0);
+            }
+        }
+
+        // ---------------------------------------------------------------- hechizos
+        CosmeticItem spell = item(cfg, CosmeticCategory.SPELLS);
+        if (spell != null && every(5)) {
+            ParticleOptions o = spellParticle(spell.getId());
+            if (o != null) {
+                double s = R.nextBoolean() ? 1 : -1;
+                level.addParticle(o, p.getX() + rx * 0.45 * s - bx * 0.2, p.getY() + 0.75, p.getZ() + rz * 0.45 * s - bz * 0.2,
+                    (R.nextDouble() - 0.5) * 0.02, 0.03, (R.nextDouble() - 0.5) * 0.02);
+            }
+        }
+
+        // ---------------------------------------------------------------- accesorio (no en primera persona)
+        CosmeticItem acc = item(cfg, CosmeticCategory.ACCESSORIES);
+        if (acc != null && !firstPerson && every(6)) {
+            ParticleOptions o = accessoryParticle(acc.getId());
+            if (o != null) {
+                level.addParticle(o, p.getX() + (R.nextDouble() - 0.5) * 0.6, p.getEyeY() + 0.45 + R.nextDouble() * 0.3,
+                    p.getZ() + (R.nextDouble() - 0.5) * 0.6, 0, 0.01, 0);
+            }
+        }
+
+        // ---------------------------------------------------------------- brillo por rareza
+        CosmeticRarity best = null;
+        for (CosmeticCategory cat : CosmeticCategory.values()) {
+            CosmeticItem it = item(cfg, cat);
+            if (it != null && (best == null || it.getRarity().getTier() > best.getTier())) best = it.getRarity();
+        }
+        if (best == CosmeticRarity.DIVINE && every(4)) {
+            spawnAround(level, p, ParticleTypes.TOTEM_OF_UNDYING, 0.9);
+            if (every(8)) spawnAround(level, p, ParticleTypes.END_ROD, 0.8);
+        } else if (best == CosmeticRarity.MYTHIC && every(7)) {
+            spawnAround(level, p, ParticleTypes.REVERSE_PORTAL, 0.8);
+        }
+
+        // pasos brillantes al caminar con algo legendario o mejor
+        if (best != null && best.getTier() >= CosmeticRarity.LEGENDARY.getTier() && moving > 0.002 && p.onGround() && every(3)) {
+            level.addParticle(best == CosmeticRarity.DIVINE ? ParticleTypes.END_ROD : ParticleTypes.ENCHANT,
+                p.getX() + (R.nextDouble() - 0.5) * 0.4, p.getY() + 0.05, p.getZ() + (R.nextDouble() - 0.5) * 0.4, 0, 0.02, 0);
+        }
+    }
+
+    private static void spawnAround(ClientLevel level, LocalPlayer p, ParticleOptions o, double r) {
+        double a = R.nextDouble() * Math.PI * 2;
+        level.addParticle(o, p.getX() + Math.cos(a) * r, p.getY() + 0.2 + R.nextDouble() * 1.7, p.getZ() + Math.sin(a) * r,
+            0, 0.03, 0);
+    }
+
+    private static boolean every(int n) { return tick % n == 0; }
+
+    private static CosmeticItem item(CosmeticsConfig cfg, CosmeticCategory cat) {
+        return CosmeticsRegistry.getItem(cfg.getEquipped(cat));
+    }
+
+    private static ParticleOptions wingParticle(String id) {
+        return switch (id) {
+            case "wings_phoenix", "wings_dragon" -> ParticleTypes.FLAME;
+            case "wings_bone" -> ParticleTypes.SOUL_FIRE_FLAME;
+            case "wings_void", "wings_shadow" -> ParticleTypes.PORTAL;
+            case "wings_angel", "wings_mecha_angel", "wings_gold" -> ParticleTypes.END_ROD;
+            case "wings_frost", "wings_crystal" -> ParticleTypes.SNOWFLAKE;
+            case "wings_cyber", "wings_neon" -> ParticleTypes.ELECTRIC_SPARK;
+            case "wings_heart", "wings_fairy" -> R.nextInt(4) == 0 ? ParticleTypes.HEART : ParticleTypes.GLOW;
+            case "wings_warden" -> ParticleTypes.SCULK_SOUL;
+            case "wings_emerald" -> ParticleTypes.HAPPY_VILLAGER;
+            case "wings_steam" -> ParticleTypes.SMOKE;
+            case "wings_blood" -> ParticleTypes.LAVA;
+            case "wings_celestial" -> ParticleTypes.TOTEM_OF_UNDYING;
+            case "wings_moth" -> ParticleTypes.WAX_ON;
+            default -> null;
+        };
+    }
+
+    private static ParticleOptions capeParticle(String id) {
+        return switch (id) {
+            case "cape_fire", "cape_blood" -> ParticleTypes.FLAME;
+            case "cape_void" -> ParticleTypes.PORTAL;
+            case "cape_frost" -> ParticleTypes.SNOWFLAKE;
+            case "cape_emerald" -> ParticleTypes.HAPPY_VILLAGER;
+            case "cape_shadow" -> ParticleTypes.SMOKE;
+            case "cape_galaxy", "cape_celestial" -> ParticleTypes.END_ROD;
+            case "cape_royal", "cape_gold" -> ParticleTypes.WAX_ON;
+            default -> null;
+        };
+    }
+
+    private static ParticleOptions auraParticle(String id) {
+        return switch (id) {
+            case "aura_hearts" -> ParticleTypes.HEART;
+            case "aura_stars", "aura_halo" -> ParticleTypes.END_ROD;
+            case "aura_rune_circle" -> ParticleTypes.ENCHANT;
+            case "aura_crystals", "aura_aurora" -> ParticleTypes.GLOW;
+            case "aura_rings" -> ParticleTypes.WAX_ON;
+            case "aura_frost" -> ParticleTypes.SNOWFLAKE;
+            case "aura_inferno" -> ParticleTypes.FLAME;
+            case "aura_divine" -> ParticleTypes.TOTEM_OF_UNDYING;
+            default -> null;
+        };
+    }
+
+    private static ParticleOptions spellParticle(String id) {
+        return switch (id) {
+            case "spell_fire" -> ParticleTypes.FLAME;
+            case "spell_lightning" -> ParticleTypes.ELECTRIC_SPARK;
+            case "spell_ice" -> ParticleTypes.SNOWFLAKE;
+            case "spell_book" -> ParticleTypes.ENCHANT;
+            case "spell_swords" -> ParticleTypes.CRIT;
+            case "spell_portal" -> ParticleTypes.REVERSE_PORTAL;
+            case "spell_leaves" -> ParticleTypes.HAPPY_VILLAGER;
+            case "spell_shadow" -> ParticleTypes.SMOKE;
+            default -> null;
+        };
+    }
+
+    private static ParticleOptions accessoryParticle(String id) {
+        return switch (id) {
+            case "acc_flame_crown", "acc_oni_mask", "acc_dragon_horns" -> ParticleTypes.FLAME;
+            case "acc_void_crown" -> ParticleTypes.PORTAL;
+            case "acc_celestial_crown", "acc_crystal_tiara" -> ParticleTypes.END_ROD;
+            case "acc_witch_hat", "acc_wizard_hat" -> ParticleTypes.WITCH;
+            case "acc_rgb_headphones" -> ParticleTypes.NOTE;
+            case "acc_crown" -> ParticleTypes.WAX_ON;
+            default -> null;
+        };
+    }
+}

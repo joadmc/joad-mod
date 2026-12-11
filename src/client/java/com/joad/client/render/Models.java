@@ -168,7 +168,8 @@ public final class Models {
     // ===================================================================== ALAS
     public static boolean isProceduralWing(String id) {
         return switch (id) {
-            case "wings_bone", "wings_cyber", "wings_steam", "wings_crystal", "wings_phoenix", "wings_mecha_angel" -> true;
+            case "wings_bone", "wings_cyber", "wings_steam", "wings_crystal", "wings_phoenix", "wings_mecha_angel",
+                 "wings_emerald", "wings_frost", "wings_gold", "wings_blood", "wings_shadow", "wings_neon", "wings_celestial" -> true;
             default -> false;
         };
     }
@@ -182,7 +183,14 @@ public final class Models {
         float angle = open + Mth.sin(t * speed) * amp;
         float fold = Mth.sin(t * speed + 0.6F) * (c.air() ? 6.0F : 3.0F);
 
-        wingCenter(id, m, vc, glow, l, c);
+        String centerId = switch (id) {
+            case "wings_emerald", "wings_frost", "wings_blood", "wings_shadow", "wings_celestial" -> "wings_crystal";
+            case "wings_gold", "wings_neon" -> "wings_cyber";
+            default -> id;
+        };
+        wingCenter(centerId, m, vc, glow, l, c);
+        int rainbowA = hsv(t * 0.008F, 0.6F, 1.0F), rainbowB = hsv(t * 0.008F + 0.33F, 0.7F, 1.0F), rainbowC = hsv(t * 0.008F + 0.66F, 0.8F, 1.0F);
+        float beat = pulse(t, 0.18F, 0);
         for (int side = -1; side <= 1; side += 2) {
             m.pushPose();
             m.translate(side * 1.4F, 0.0F, 0.6F);
@@ -196,6 +204,13 @@ public final class Models {
                 case "wings_steam" -> steamWing(m, vc, glow, l, c);
                 case "wings_crystal" -> crystalWing(m, vc, glow, l, c, 0x6FF6FF, 0x5A6CFF, 0x9A5CFF, 0xFF2C2547);
                 case "wings_phoenix" -> crystalWing(m, vc, glow, l, c, 0xFFE45C, 0xFF8A1E, 0xE8261E, 0xFF5A1A0A);
+                case "wings_emerald" -> crystalWing(m, vc, glow, l, c, 0xB6FFD0, 0x2EE87A, 0x0E9A50, 0xFF0B2A1A);
+                case "wings_frost" -> crystalWing(m, vc, glow, l, c, 0xFFFFFF, 0xA8EEFF, 0x4AA8FF, 0xFFDDEFFF);
+                case "wings_gold" -> cyberWing(m, vc, glow, l, c, 0xFFD84A, 0xFFF6C0);
+                case "wings_neon" -> cyberWing(m, vc, glow, l, c, 0xFF2E9A, 0x2EFFD4);
+                case "wings_blood" -> crystalWing(m, vc, glow, l, c, lerpRgb(0xFF5A5A, 0xFFB0A0, beat), 0xD0102A, 0x5A0012, 0xFF1A0508);
+                case "wings_shadow" -> crystalWing(m, vc, glow, l, c, 0xC89CFF, 0x6A2ACF, 0x1A0830, 0xFF0A0610);
+                case "wings_celestial" -> crystalWing(m, vc, glow, l, c, rainbowA, rainbowB, rainbowC, 0xFFF4F0E6);
                 default -> { }
             }
             m.popPose();
@@ -479,6 +494,9 @@ public final class Models {
             case "cape_emerald" -> { outer = 0xFF0F5E3A; inner = 0xFF083322; trim = 0xFF35FF9A; }
             case "cape_shadow" -> { outer = 0xFF141018; inner = 0xFF0A080C; trim = 0xFF5A2A7A; }
             case "cape_galaxy" -> { outer = 0xFF101028; inner = 0xFF080814; trim = 0xFFFFFFFF; }
+            case "cape_gold" -> { outer = 0xFFE0A420; inner = 0xFF8A5A0A; trim = 0xFFFFF0A0; }
+            case "cape_blood" -> { outer = 0xFF5A0610; inner = 0xFF2A0206; trim = 0xFFFF2A3A; }
+            case "cape_celestial" -> { outer = 0xFFF4F0FF; inner = 0xFFB8C8FF; trim = 0xFFFFE680; }
             default -> { outer = 0xFF333333; inner = 0xFF222222; trim = 0xFF888888; }
         }
         int rows = 8;
@@ -517,6 +535,12 @@ public final class Models {
 
     private static void capeGlow(String id, PoseStack m, VertexConsumer vc, int l, float t, int i, int rows, float rh, boolean last, int trim) {
         float z0 = 0.72F, z1 = 0.8F;
+        id = switch (id) {
+            case "cape_gold" -> "cape_royal";
+            case "cape_blood" -> "cape_fire";
+            case "cape_celestial" -> "cape_galaxy";
+            default -> id;
+        };
         switch (id) {
             case "cape_void" -> {
                 for (int k = 0; k < 3; k++) {
@@ -1019,7 +1043,11 @@ public final class Models {
     // ============================================================== ACCESORIOS 3D
     public static boolean isProceduralAccessory(String id) {
         return switch (id) {
-            case "acc_cyber_visor", "acc_steam_goggles", "acc_flame_crown", "acc_skull_mask" -> true;
+            case "acc_cyber_visor", "acc_steam_goggles", "acc_flame_crown", "acc_skull_mask",
+                 "acc_bunny_ears", "acc_santa_hat", "acc_chef_hat", "acc_ninja_band", "acc_cool_shades",
+                 "acc_pirate_hat", "acc_cowboy_hat", "acc_monocle", "acc_viking_helmet", "acc_witch_hat",
+                 "acc_crystal_tiara", "acc_oni_mask", "acc_rgb_headphones", "acc_dragon_horns",
+                 "acc_void_crown", "acc_celestial_crown" -> true;
             default -> false;
         };
     }
@@ -1057,6 +1085,317 @@ public final class Models {
                     bx(m, vc, -2.5F, -5.1F, -4.75F, -1.6F, -4.3F, -4.71F, eye, l);
                     bx(m, vc, 1.6F, -5.1F, -4.75F, 2.5F, -4.3F, -4.71F, eye, l);
                 }
+            }
+            default -> extraAccessory(id, m, vc, glow, l, c);
+        }
+    }
+
+    // =========================================================== ACCESORIOS v1.7
+    private static void extraAccessory(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
+        float t = c.t();
+        switch (id) {
+            case "acc_bunny_ears" -> {
+                if (glow) return;
+                for (int s = -1; s <= 1; s += 2) {
+                    m.pushPose();
+                    m.translate(s * 2.0F, -8.0F, 0.0F);
+                    m.mulPose(Axis.ZP.rotationDegrees(s * (12.0F + Mth.sin(t * 0.12F + s) * 4.0F)));
+                    bx(m, vc, -0.9F, -7.0F, -0.6F, 0.9F, 0.0F, 0.6F, 0xFFF6F2F0, l);
+                    bx(m, vc, -0.5F, -6.3F, -0.75F, 0.5F, -0.6F, -0.6F, 0xFFFFB4C8, l);
+                    bx(m, vc, -0.6F, -7.5F, -0.5F, 0.6F, -7.0F, 0.5F, 0xFFF6F2F0, l);
+                    m.popPose();
+                }
+            }
+            case "acc_santa_hat" -> {
+                if (glow) {
+                    cube(m, vc, 0.0F, -14.2F, 5.4F, 1.25F, a(0xFFFFFF, 0.25F + 0.15F * pulse(t, 0.1F, 0)), l);
+                    return;
+                }
+                int red = 0xFFC8141E, white = 0xFFF8F8F8;
+                headBand(m, vc, -8.8F, -7.4F, 0.7F, white, l);
+                bx(m, vc, -4.4F, -10.5F, -4.4F, 4.4F, -8.4F, 4.4F, red, l);
+                bx(m, vc, -3.2F, -12.4F, -3.0F, 3.2F, -10.5F, 3.6F, red, l);
+                bx(m, vc, -2.0F, -13.8F, -1.0F, 2.0F, -12.4F, 3.8F, red, l);
+                bx(m, vc, -1.0F, -14.6F, 2.0F, 1.0F, -13.6F, 5.0F, red, l);
+                cube(m, vc, 0.0F, -14.2F, 5.4F, 1.1F, white, l);
+            }
+            case "acc_chef_hat" -> {
+                if (glow) return;
+                int w = 0xFFFAFAFA, sh = 0xFFE4E4EA;
+                bx(m, vc, -4.4F, -10.2F, -4.4F, 4.4F, -8.0F, 4.4F, sh, l);
+                bx(m, vc, -5.2F, -14.0F, -5.2F, 5.2F, -10.2F, 5.2F, w, l);
+                for (int k = 0; k < 4; k++) {
+                    float x = (k % 2 == 0 ? -2.6F : 2.6F), z = (k < 2 ? -2.6F : 2.6F);
+                    cube(m, vc, x, -14.4F, z, 2.0F, w, l);
+                }
+            }
+            case "acc_ninja_band" -> {
+                if (glow) return;
+                int cloth = 0xFF1E2A6A, metal = 0xFFC0C6D0;
+                headBand(m, vc, -6.8F, -5.2F, 0.35F, cloth, l);
+                bx(m, vc, -2.2F, -7.0F, -4.8F, 2.2F, -5.0F, -4.4F, metal, l);
+                bx(m, vc, -1.2F, -6.2F, -4.85F, 1.2F, -5.8F, -4.78F, 0xFF30343C, l);
+                for (int k = 0; k < 6; k++) {
+                    float z = 4.4F + k * 1.0F;
+                    float y = -6.0F + k * 0.45F + Mth.sin(t * 0.3F - k * 0.8F) * (0.3F + k * 0.12F);
+                    for (int s = -1; s <= 1; s += 2) {
+                        float x = s * (0.5F + k * 0.15F);
+                        bx(m, vc, x - 0.45F, y - 0.4F, z, x + 0.45F, y + 0.4F, z + 1.0F, cloth, l);
+                    }
+                }
+            }
+            case "acc_cool_shades" -> {
+                if (!glow) {
+                    int frame = 0xFF141418, lens = 0xFF0C1016;
+                    bx(m, vc, -4.5F, -5.5F, -4.65F, 4.5F, -5.0F, -4.35F, frame, l);
+                    bx(m, vc, -3.9F, -5.0F, -4.6F, -0.6F, -3.2F, -4.38F, lens, l);
+                    bx(m, vc, 0.6F, -5.0F, -4.6F, 3.9F, -3.2F, -4.38F, lens, l);
+                    bx(m, vc, -0.6F, -4.9F, -4.6F, 0.6F, -4.5F, -4.4F, frame, l);
+                    bx(m, vc, -4.65F, -5.5F, -4.4F, -4.35F, -5.0F, 1.0F, frame, l);
+                    bx(m, vc, 4.35F, -5.5F, -4.4F, 4.65F, -5.0F, 1.0F, frame, l);
+                } else {
+                    float u = frac(t * 0.015F);
+                    float x = -3.9F + u * 7.8F;
+                    int g = a(0xFFFFFF, 0.55F * Mth.sin(u * (float) Math.PI));
+                    bx(m, vc, x, -4.9F, -4.66F, Math.min(x + 0.6F, 3.9F), -3.3F, -4.62F, g, l);
+                    bx(m, vc, -3.9F, -5.0F, -4.64F, 3.9F, -4.85F, -4.62F, a(0x9AD8FF, 0.35F), l);
+                }
+            }
+            case "acc_pirate_hat" -> {
+                if (glow) return;
+                int black = 0xFF1A1414, gold = 0xFFD9A11A, bone = 0xFFF0EAD8;
+                bx(m, vc, -6.0F, -8.8F, -5.6F, 6.0F, -8.0F, 5.6F, black, l);
+                bx(m, vc, -4.4F, -11.4F, -4.4F, 4.4F, -8.8F, 4.4F, black, l);
+                bx(m, vc, -6.0F, -11.6F, -5.8F, 6.0F, -8.8F, -5.0F, black, l);
+                bx(m, vc, -6.0F, -11.8F, -5.85F, 6.0F, -11.4F, -5.0F, gold, l);
+                for (int s = -1; s <= 1; s += 2) {
+                    bx(m, vc, s * 5.0F, -11.0F, -5.0F, s * 5.8F, -8.8F, 5.0F, black, l);
+                    bx(m, vc, s * 5.0F, -11.3F, -5.0F, s * 5.85F, -11.0F, 5.0F, gold, l);
+                }
+                bx(m, vc, -1.0F, -10.8F, -5.95F, 1.0F, -9.3F, -5.82F, bone, l);
+                bx(m, vc, -0.6F, -10.3F, -6.0F, -0.2F, -9.9F, -5.94F, black, l);
+                bx(m, vc, 0.2F, -10.3F, -6.0F, 0.6F, -9.9F, -5.94F, black, l);
+            }
+            case "acc_cowboy_hat" -> {
+                if (glow) return;
+                int brown = 0xFF7A4A22, dark = 0xFF5A3416, band = 0xFF2E1A0C, gold = 0xFFE0B040;
+                bx(m, vc, -6.0F, -8.6F, -6.4F, 6.0F, -8.0F, 6.4F, brown, l);
+                for (int s = -1; s <= 1; s += 2) bx(m, vc, s * 6.0F, -10.0F, -6.4F, s * 7.0F, -8.2F, 6.4F, brown, l);
+                bx(m, vc, -4.0F, -12.0F, -3.8F, 4.0F, -8.6F, 3.8F, dark, l);
+                bx(m, vc, -1.0F, -12.4F, -3.0F, 1.0F, -12.0F, 3.0F, dark, l);
+                bx(m, vc, -4.05F, -9.6F, -3.85F, 4.05F, -8.6F, 3.85F, band, l);
+                bx(m, vc, -0.7F, -9.6F, -3.95F, 0.7F, -8.6F, -3.85F, gold, l);
+            }
+            case "acc_monocle" -> {
+                int gold = 0xFFE8B83A;
+                if (!glow) {
+                    float x0 = -3.8F, x1 = -1.2F, y0 = -5.8F, y1 = -3.2F, z0 = -4.65F, z1 = -4.42F;
+                    bx(m, vc, x0, y0, z0, x1, y0 + 0.35F, z1, gold, l);
+                    bx(m, vc, x0, y1 - 0.35F, z0, x1, y1, z1, gold, l);
+                    bx(m, vc, x0, y0, z0, x0 + 0.35F, y1, z1, gold, l);
+                    bx(m, vc, x1 - 0.35F, y0, z0, x1, y1, z1, gold, l);
+                    for (int k = 0; k < 6; k++) cube(m, vc, -1.4F - k * 0.5F, -2.8F + k * 0.45F, -4.5F + k * 0.1F, 0.15F, gold, l);
+                } else {
+                    bx(m, vc, -3.45F, -5.45F, -4.6F, -1.55F, -3.55F, -4.56F, a(0xBFE6FF, 0.3F + 0.2F * pulse(t, 0.08F, 0)), l);
+                }
+            }
+            case "acc_viking_helmet" -> {
+                if (glow) return;
+                int steel = 0xFF8C929C, dark = 0xFF5C626C, gold = 0xFFC8962A, horn = 0xFFEDE3C8, tip = 0xFF8A7A5A;
+                headBand(m, vc, -8.3F, -5.4F, 0.5F, steel, l);
+                bx(m, vc, -4.5F, -9.4F, -4.5F, 4.5F, -8.0F, 4.5F, steel, l);
+                bx(m, vc, -3.4F, -10.3F, -3.4F, 3.4F, -9.4F, 3.4F, steel, l);
+                bx(m, vc, -0.4F, -10.4F, -4.6F, 0.4F, -8.0F, 4.6F, dark, l);
+                headBand(m, vc, -6.1F, -5.5F, 0.6F, gold, l);
+                bx(m, vc, -0.5F, -5.6F, -4.95F, 0.5F, -3.0F, -4.5F, steel, l);
+                for (int s = -1; s <= 1; s += 2) {
+                    for (int k = 0; k < 7; k++) {
+                        float x = s * (4.8F + k * 0.85F);
+                        float y = -8.0F - k * 0.55F - k * k * 0.12F;
+                        float h = 1.05F - k * 0.11F;
+                        cube(m, vc, x, y, 0.0F, h, k >= 5 ? tip : horn, l);
+                    }
+                }
+            }
+            case "acc_witch_hat" -> {
+                int pu = 0xFF2A1A3A, pd = 0xFF1E1028, band = 0xFF6A2A9A, gold = 0xFFE0B040;
+                if (!glow) {
+                    bx(m, vc, -6.8F, -8.6F, -6.8F, 6.8F, -8.0F, 6.8F, pd, l);
+                    bx(m, vc, -4.2F, -11.0F, -4.2F, 4.2F, -8.6F, 4.2F, pu, l);
+                    bx(m, vc, -4.25F, -9.8F, -4.25F, 4.25F, -8.6F, 4.25F, band, l);
+                    bx(m, vc, -3.0F, -13.4F, -2.6F, 3.0F, -11.0F, 3.4F, pu, l);
+                    bx(m, vc, -1.9F, -15.4F, -0.6F, 1.9F, -13.4F, 3.6F, pu, l);
+                    bx(m, vc, -1.0F, -16.8F, 1.6F, 1.0F, -15.4F, 4.6F, pu, l);
+                    bx(m, vc, -0.5F, -17.4F, 3.6F, 0.5F, -16.6F, 6.0F, pu, l);
+                    bx(m, vc, -1.3F, -9.9F, -4.4F, 1.3F, -8.5F, -4.3F, gold, l);
+                } else {
+                    bx(m, vc, -0.7F, -9.5F, -4.48F, 0.7F, -8.9F, -4.42F, a(0x7CFF6A, 0.6F + 0.4F * pulse(t, 0.2F, 0)), l);
+                    for (int k = 0; k < 5; k++) {
+                        float u = frac(t * 0.012F + k * 0.2F);
+                        float ang = u * (float) Math.PI * 2;
+                        float s = 0.12F + 0.22F * pulse(t, 0.3F, k);
+                        float x = Mth.cos(ang) * 5.5F, z = Mth.sin(ang) * 5.5F, y = -10.5F + Mth.sin(t * 0.1F + k) * 1.5F;
+                        bx(m, vc, x - s * 3, y - s * 0.4F, z - s * 0.4F, x + s * 3, y + s * 0.4F, z + s * 0.4F, a(0xB8FF9A, 0.9F), l);
+                        bx(m, vc, x - s * 0.4F, y - s * 3, z - s * 0.4F, x + s * 0.4F, y + s * 3, z + s * 0.4F, a(0xB8FF9A, 0.9F), l);
+                    }
+                }
+            }
+            case "acc_crystal_tiara" -> {
+                float[] xs = {-3.0F, -1.5F, 0.0F, 1.5F, 3.0F};
+                float[] hs = {0.9F, 1.3F, 1.9F, 1.3F, 0.9F};
+                int[] cols = {0x8FF6FF, 0xFF8CE0, 0xC89CFF, 0xFF8CE0, 0x8FF6FF};
+                if (!glow) {
+                    headBand(m, vc, -8.7F, -8.0F, 0.45F, 0xFFE6E8F0, l);
+                    for (float x : xs) bx(m, vc, x - 0.5F, -9.0F, -4.6F, x + 0.5F, -8.6F, -4.3F, 0xFFD0D4E0, l);
+                } else {
+                    for (int k = 0; k < 5; k++) {
+                        m.pushPose();
+                        m.translate(xs[k], -9.0F - hs[k], -4.45F);
+                        m.mulPose(Axis.YP.rotationDegrees(t * 2.0F + k * 30.0F));
+                        crystal(m, vc, 0.55F, hs[k], a(cols[k], 0.7F + 0.3F * pulse(t, 0.15F, k)), l);
+                        m.popPose();
+                    }
+                }
+            }
+            case "acc_oni_mask" -> {
+                int red = 0xFFB8141E, dark = 0xFF2A0608, white = 0xFFF4EEE0, gold = 0xFFE8C860;
+                if (!glow) {
+                    bx(m, vc, -4.4F, -7.6F, -4.7F, 4.4F, -0.6F, -4.25F, red, l);
+                    bx(m, vc, -3.8F, -6.6F, -4.8F, -0.8F, -6.0F, -4.7F, dark, l);
+                    bx(m, vc, 0.8F, -6.6F, -4.8F, 3.8F, -6.0F, -4.7F, dark, l);
+                    bx(m, vc, -3.2F, -5.6F, -4.75F, -1.2F, -4.2F, -4.68F, 0xFF0A0202, l);
+                    bx(m, vc, 1.2F, -5.6F, -4.75F, 3.2F, -4.2F, -4.68F, 0xFF0A0202, l);
+                    bx(m, vc, -0.6F, -4.0F, -4.95F, 0.6F, -2.8F, -4.7F, red, l);
+                    bx(m, vc, -3.0F, -2.2F, -4.78F, 3.0F, -1.0F, -4.7F, dark, l);
+                    for (int k = -2; k <= 2; k++) bx(m, vc, k * 1.1F - 0.4F, -2.2F, -4.82F, k * 1.1F + 0.4F, -1.6F, -4.75F, white, l);
+                    for (int s = -1; s <= 1; s += 2) {
+                        bx(m, vc, s * 2.6F, -2.6F, -4.85F, s * 3.4F, -0.4F, -4.7F, white, l);
+                        bx(m, vc, s * 2.0F, -9.8F, -4.6F, s * 3.2F, -7.6F, -3.4F, gold, l);
+                        bx(m, vc, s * 2.3F, -11.0F, -4.4F, s * 3.0F, -9.8F, -3.6F, gold, l);
+                    }
+                    headBand(m, vc, -7.0F, -6.2F, 0.4F, dark, l);
+                } else {
+                    for (int s = -1; s <= 1; s += 2) {
+                        float cx = s * 2.2F;
+                        bx(m, vc, cx - 0.7F, -5.3F, -4.8F, cx + 0.7F, -4.5F, -4.76F, a(0xFF7A1A, 0.75F + 0.25F * pulse(t, 0.3F, s)), l);
+                        for (int k = 0; k < 4; k++) {
+                            float u = frac(t * 0.04F + k * 0.25F + s * 0.1F);
+                            float sz = 0.45F * (1 - u);
+                            cube(m, vc, cx + Mth.sin(t * 0.2F + k) * 0.3F, -5.2F - u * 4.0F, -4.9F - u * 0.6F, sz, a(u < 0.4F ? 0xFFD060 : 0xFF4A10, 0.9F * (1 - u)), l);
+                        }
+                    }
+                }
+            }
+            case "acc_rgb_headphones" -> {
+                if (!glow) {
+                    int dark = 0xFF1C1C20, pad = 0xFF2C2C32;
+                    bx(m, vc, -4.6F, -8.9F, -0.8F, 4.6F, -8.0F, 0.8F, dark, l);
+                    for (int s = -1; s <= 1; s += 2) {
+                        bx(m, vc, s * 4.0F, -8.9F, -0.8F, s * 4.8F, -4.6F, 0.8F, dark, l);
+                        bx(m, vc, s * 4.0F, -5.4F, -2.3F, s * 5.8F, -0.8F, 2.3F, pad, l);
+                    }
+                    bx(m, vc, -5.6F, -2.0F, -6.0F, -5.0F, -1.4F, -2.0F, dark, l);
+                } else {
+                    for (int s = -1; s <= 1; s += 2) {
+                        int col = a(hsv(t * 0.01F + (s > 0 ? 0.5F : 0.0F), 0.85F, 1.0F), 0.95F);
+                        float x0 = s * 5.82F, x1 = s * 5.95F;
+                        bx(m, vc, x0, -5.2F, -2.1F, x1, -4.8F, 2.1F, col, l);
+                        bx(m, vc, x0, -1.4F, -2.1F, x1, -1.0F, 2.1F, col, l);
+                        bx(m, vc, x0, -5.2F, -2.1F, x1, -1.0F, -1.7F, col, l);
+                        bx(m, vc, x0, -5.2F, 1.7F, x1, -1.0F, 2.1F, col, l);
+                        bx(m, vc, s * 5.83F, -3.6F, -0.6F, s * 5.9F, -2.6F, 0.6F, a(0xFFFFFF, 0.6F), l);
+                    }
+                    for (int k = 0; k < 9; k++) {
+                        float x = -4.0F + k;
+                        bx(m, vc, x, -9.0F, -0.3F, x + 1.0F, -8.92F, 0.3F, a(hsv(t * 0.01F + k * 0.08F, 0.85F, 1.0F), 0.9F), l);
+                    }
+                    cube(m, vc, -5.3F, -1.7F, -6.3F, 0.3F, a(0xFF3040, 0.5F + 0.5F * pulse(t, 0.25F, 0)), l);
+                }
+            }
+            case "acc_dragon_horns" -> {
+                for (int s = -1; s <= 1; s += 2) {
+                    for (int k = 0; k < 9; k++) {
+                        float x = s * (2.4F + k * 0.55F);
+                        float y = -8.2F - k * 0.95F + (k > 5 ? (k - 5) * 0.7F : 0.0F);
+                        float z = 0.5F + k * 0.75F;
+                        float h = 1.15F - k * 0.1F;
+                        if (!glow) {
+                            cube(m, vc, x, y, z, h, k >= 7 ? 0xFF120404 : 0xFF2A0A0A, l);
+                        } else {
+                            int lava = a(lerpRgb(0xFF3A00, 0xFFC040, pulse(t, 0.2F, k * 0.7F)), 0.65F + 0.3F * pulse(t, 0.15F, k));
+                            bx(m, vc, x - h * 0.25F, y - h - 0.02F, z - h * 0.9F, x + h * 0.25F, y - h + 0.08F, z + h * 0.9F, lava, l);
+                            bx(m, vc, x - h - 0.03F, y - h * 0.8F, z - 0.15F, x - h + 0.05F, y + h * 0.8F, z + 0.15F, lava, l);
+                        }
+                    }
+                }
+                if (glow) {
+                    for (int k = 0; k < 4; k++) {
+                        float u = frac(t * 0.03F + k * 0.25F);
+                        int s = k % 2 == 0 ? -1 : 1;
+                        cube(m, vc, s * (5.0F + Mth.sin(k + t * 0.1F)), -14.0F - u * 5.0F, 5.0F, 0.22F * (1 - u) + 0.05F, a(0xFF7A20, 1 - u), l);
+                    }
+                }
+            }
+            case "acc_void_crown" -> {
+                m.pushPose();
+                m.translate(0.0F, -11.0F + Mth.sin(t * 0.08F) * 0.7F, 0.0F);
+                if (!glow) {
+                    headBand(m, vc, -0.6F, 0.6F, 0.7F, 0xFF140A22, l);
+                    for (int k = 0; k < 8; k++) {
+                        float ang = k * (float) (Math.PI / 4);
+                        float x = Mth.cos(ang) * 4.4F, z = Mth.sin(ang) * 4.4F;
+                        bx(m, vc, x - 0.45F, -2.6F, z - 0.45F, x + 0.45F, -0.6F, z + 0.45F, 0xFF1E1032, l);
+                    }
+                } else {
+                    for (int k = 0; k < 8; k++) {
+                        float ang = k * (float) (Math.PI / 4);
+                        float x = Mth.cos(ang) * 4.4F, z = Mth.sin(ang) * 4.4F;
+                        cube(m, vc, x, -2.9F, z, 0.35F, a(0xC08CFF, 0.6F + 0.4F * pulse(t, 0.2F, k)), l);
+                    }
+                    ring(m, vc, 5.4F, 5.8F, a(0x8A3CFF, 0.45F + 0.2F * pulse(t, 0.1F, 0)), l);
+                    for (int k = 0; k < 4; k++) {
+                        m.pushPose();
+                        m.mulPose(Axis.YP.rotationDegrees(t * 3.0F + k * 90.0F));
+                        m.translate(7.0F, Mth.sin(t * 0.12F + k * 1.6F) * 1.2F, 0.0F);
+                        m.mulPose(Axis.YP.rotationDegrees(t * 6.0F));
+                        crystal(m, vc, 0.6F, 1.2F, a(k % 2 == 0 ? 0xB46CFF : 0x5AE6FF, 0.85F), l);
+                        m.popPose();
+                    }
+                }
+                m.popPose();
+            }
+            case "acc_celestial_crown" -> {
+                m.pushPose();
+                m.translate(0.0F, -10.6F + Mth.sin(t * 0.07F) * 0.6F, 0.0F);
+                if (!glow) {
+                    headBand(m, vc, -0.5F, 0.5F, 0.6F, 0xFFFFD24A, l);
+                    for (int k = 0; k < 5; k++) {
+                        float x = -3.2F + k * 1.6F;
+                        float h = k == 2 ? 2.6F : (k % 2 == 1 ? 1.8F : 1.2F);
+                        bx(m, vc, x - 0.35F, -0.5F - h, -4.75F, x + 0.35F, -0.5F, -4.35F, 0xFFFFD24A, l);
+                    }
+                } else {
+                    m.pushPose();
+                    m.mulPose(Axis.YP.rotationDegrees(t * 2.0F));
+                    m.mulPose(Axis.ZP.rotationDegrees(14.0F));
+                    ring(m, vc, 6.2F, 6.7F, a(hsv(t * 0.008F, 0.6F, 1.0F), 0.75F), l);
+                    m.popPose();
+                    m.pushPose();
+                    m.mulPose(Axis.YP.rotationDegrees(-t * 1.6F));
+                    m.mulPose(Axis.XP.rotationDegrees(-16.0F));
+                    ring(m, vc, 7.3F, 7.7F, a(hsv(t * 0.008F + 0.5F, 0.6F, 1.0F), 0.6F), l);
+                    m.popPose();
+                    for (int k = 0; k < 6; k++) {
+                        m.pushPose();
+                        m.mulPose(Axis.YP.rotationDegrees(t * 2.4F + k * 60.0F));
+                        m.translate(5.6F, -1.2F + Mth.sin(t * 0.1F + k) * 0.8F, 0.0F);
+                        m.mulPose(Axis.YP.rotationDegrees(t * 5.0F));
+                        crystal(m, vc, 0.45F, 0.9F, a(hsv(t * 0.008F + k / 6.0F, 0.55F, 1.0F), 0.9F), l);
+                        m.popPose();
+                    }
+                    cube(m, vc, 0.0F, -3.6F, -4.55F, 0.45F, a(0xFFFFFF, 0.6F + 0.4F * pulse(t, 0.25F, 0)), l);
+                }
+                m.popPose();
             }
             default -> { }
         }

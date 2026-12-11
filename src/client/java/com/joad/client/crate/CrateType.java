@@ -1,0 +1,71 @@
+package com.joad.client.crate;
+
+import com.joad.client.cosmetics.CosmeticItem;
+import com.joad.client.cosmetics.CosmeticRarity;
+import com.joad.client.cosmetics.CosmeticsRegistry;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
+/** Tipos de caja con probabilidades por rareza (en %). Orden: Común, Raro, Épico, Legendario, Mítico, Divino. */
+public enum CrateType {
+    BASIC("Caja Básica", "Para empezar tu colección", 250, 0x8C8C8C, 0xC8C8C8, new int[]{55, 32, 11, 2, 0, 0}),
+    EPIC("Caja Épica", "Mejores probabilidades", 750, 0x8A3CFF, 0xD49CFF, new int[]{0, 45, 38, 14, 3, 0}),
+    LEGENDARY("Caja Legendaria", "Legendarios y míticos", 2000, 0xFF9A00, 0xFFE07A, new int[]{0, 0, 45, 42, 11, 2}),
+    DIVINE("Caja Divina", "La única con muchos Divinos", 5000, 0x5AE6FF, 0xFFFFFF, new int[]{0, 0, 0, 50, 38, 12});
+
+    private final String name;
+    private final String subtitle;
+    private final int price;
+    private final int color;
+    private final int accent;
+    private final int[] weights;
+
+    CrateType(String name, String subtitle, int price, int color, int accent, int[] weights) {
+        this.name = name;
+        this.subtitle = subtitle;
+        this.price = price;
+        this.color = color;
+        this.accent = accent;
+        this.weights = weights;
+    }
+
+    public String getName() { return name; }
+    public String getSubtitle() { return subtitle; }
+    public int getPrice() { return price; }
+    public int getColor() { return color; }
+    public int getAccent() { return accent; }
+    public int getChance(CosmeticRarity r) { return weights[r.ordinal()]; }
+
+    /** Objetos que pueden salir (todo menos los que ya son gratis). */
+    public static List<CosmeticItem> pool(CosmeticRarity r) {
+        List<CosmeticItem> list = new ArrayList<>();
+        for (CosmeticItem it : CosmeticsRegistry.getAllItems()) {
+            if (it.getRarity() == r && !it.isFree()) list.add(it);
+        }
+        return list;
+    }
+
+    public CosmeticRarity rollRarity(Random rnd) {
+        int total = 0;
+        for (int w : weights) total += w;
+        int x = rnd.nextInt(Math.max(1, total));
+        CosmeticRarity[] rs = CosmeticRarity.values();
+        for (int i = 0; i < rs.length; i++) {
+            x -= weights[i];
+            if (x < 0) return rs[i];
+        }
+        return CosmeticRarity.COMMON;
+    }
+
+    public CosmeticItem roll(Random rnd) {
+        CosmeticRarity r = rollRarity(rnd);
+        // si no hay objetos de esa rareza, baja una rareza
+        for (int tier = r.ordinal(); tier >= 0; tier--) {
+            List<CosmeticItem> list = pool(CosmeticRarity.values()[tier]);
+            if (!list.isEmpty()) return list.get(rnd.nextInt(list.size()));
+        }
+        return CosmeticsRegistry.getAllItems().iterator().next();
+    }
+}
