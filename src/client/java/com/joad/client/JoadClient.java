@@ -5,6 +5,7 @@ import com.joad.client.cosmetics.CosmeticItem;
 import com.joad.client.cosmetics.CosmeticsConfig;
 import com.joad.client.cosmetics.CosmeticsRegistry;
 import com.joad.client.economy.CoinManager;
+import com.joad.client.economy.MissionManager;
 import com.joad.client.emote.EmoteManager;
 import com.joad.client.fx.CosmeticEffects;
 import com.joad.client.render.JoadCosmeticsLayer;
@@ -16,6 +17,11 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
@@ -54,7 +60,14 @@ public class JoadClient implements ClientModInitializer {
             EmoteManager.onClientTick(client);
             try { com.joad.client.net.RemoteCosmetics.onClientTick(client); } catch (Throwable t) { LOGGER.debug("Joad sync", t); }
             try { CosmeticEffects.onClientTick(client); } catch (Throwable ignored) { }
-            if (client.player != null && !client.isPaused()) CoinManager.onClientTick(client);
+            try { MissionManager.onClientTick(client); } catch (Throwable t) { LOGGER.debug("Joad misiones", t); }
+        });
+
+        // Misiones: bloques rotos y criaturas golpeadas por el jugador local
+        ClientPlayerBlockBreakEvents.AFTER.register((world, player, pos, state) -> MissionManager.onBlockBroken());
+        AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
+            if (player instanceof LocalPlayer && entity instanceof LivingEntity le) MissionManager.onAttack(le);
+            return InteractionResult.PASS;
         });
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
@@ -75,9 +88,9 @@ public class JoadClient implements ClientModInitializer {
                     ctx.getSource().sendFeedback(Component.literal("§6[Joad] §eSaldo: " + CoinManager.getFormattedCoins()));
                     return 1;
                 }))
-                .then(ClientCommandManager.literal("infinite").executes(ctx -> {
-                    CoinManager.toggleInfinite();
-                    ctx.getSource().sendFeedback(Component.literal("§6[Joad] §eMonedas infinitas: " + (CoinManager.isInfinite() ? "§aON" : "§cOFF")));
+                .then(ClientCommandManager.literal("misiones").executes(ctx -> {
+                    Minecraft mc = Minecraft.getInstance();
+                    mc.execute(() -> mc.setScreen(new MissionsScreen(null)));
                     return 1;
                 }))
                 .then(ClientCommandManager.literal("clear").executes(ctx -> {
@@ -115,7 +128,7 @@ public class JoadClient implements ClientModInitializer {
                     })));
         });
 
-        LOGGER.info("Joad Cosmetics listo: [J] menú, [B] emotes, /joad cajas");
+        LOGGER.info("Joad Cosmetics listo: [J] menú, [B] emotes, /joad cajas, /joad misiones");
     }
 
     private static void openMenu() {

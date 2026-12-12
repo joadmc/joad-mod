@@ -28,7 +28,7 @@ public class CosmeticsScreen extends Screen {
     private static final int TEXT = 0xFFFFFFFF, MUTED = 0xFF8A8A8A, BLUE = 0xFF2F6BEA, GREEN = 0xFF3BD16F;
 
     private static CosmeticCategory lastCategory = CosmeticCategory.WINGS;
-    private static boolean sortByRarity = false;
+    private static boolean sortDesc = false; // false: Común → Divino
     private CosmeticCategory category = lastCategory;
     private double scroll = 0;
     private float yaw = 25.0F;
@@ -112,22 +112,18 @@ public class CosmeticsScreen extends Screen {
         int closeX = this.width - 22;
         int coinsW = this.font.width(coinText()) + 18;
         int coinsX = closeX - 6 - coinsW;
-        int infW = this.font.width("∞") + 12;
-        int infX = coinsX - 4 - infW;
-        int addW = this.font.width("+50k") + 12;
-        int addX = infX - 4 - addW;
-        String daily = dailyText();
-        int dayW = this.font.width(daily) + 12;
-        int dayX = addX - 4 - dayW;
-        return new int[]{closeX, coinsX, coinsW, infX, infW, addX, addW, dayX, dayW};
+        int misW = this.font.width(missionText()) + 12;
+        int misX = coinsX - 4 - misW;
+        return new int[]{closeX, coinsX, coinsW, misX, misW};
     }
 
     private String coinText() {
-        return CoinManager.isInfinite() ? "∞" : String.format("%,d", CoinManager.getCoins());
+        return String.format("%,d", CoinManager.getCoins()) + " / 100k";
     }
 
-    private String dailyText() {
-        return CoinManager.canClaimDailyReward() ? "Regalo +500" : CoinManager.getDailyCooldownFormatted();
+    private String missionText() {
+        int n = com.joad.client.economy.MissionManager.claimableCount();
+        return n > 0 ? "★ Misiones (" + n + ")" : "★ Misiones";
     }
 
     private void renderHeader(GuiGraphics g, int mx, int my) {
@@ -142,20 +138,16 @@ public class CosmeticsScreen extends Screen {
         round(g, b[0], y, 16, h, in(mx, my, b[0], y, 16, h) ? 0xFF5A2020 : 0xFF2A2A2A);
         g.drawCenteredString(this.font, "✕", b[0] + 8, y + 4, TEXT);
         // monedas (chip azul como en Essential)
-        round(g, b[1], y, b[2], h, BLUE);
+        round(g, b[1], y, b[2], h, CoinManager.isFull() ? 0xFF8A5A10 : BLUE);
         g.drawString(this.font, coinText(), b[1] + 6, y + 4, TEXT, false);
         g.drawString(this.font, "●", b[1] + b[2] - 10, y + 4, 0xFFFFD34D, false);
-        // infinito
-        boolean inf = CoinManager.isInfinite();
-        round(g, b[3], y, b[4], h, inf ? 0xFF7A3FE0 : (in(mx, my, b[3], y, b[4], h) ? 0xFF383838 : 0xFF2A2A2A));
-        g.drawString(this.font, "∞", b[3] + 6, y + 4, TEXT, false);
-        // +50k
-        round(g, b[5], y, b[6], h, in(mx, my, b[5], y, b[6], h) ? 0xFF383838 : 0xFF2A2A2A);
-        g.drawString(this.font, "+50k", b[5] + 6, y + 4, 0xFFFFD34D, false);
-        // diario
-        boolean can = CoinManager.canClaimDailyReward();
-        round(g, b[7], y, b[8], h, can ? (in(mx, my, b[7], y, b[8], h) ? 0xFF2F7A47 : 0xFF25603A) : 0xFF222222);
-        g.drawString(this.font, dailyText(), b[7] + 6, y + 4, can ? TEXT : MUTED, false);
+        // misiones (verde que late si hay recompensas por reclamar)
+        boolean ready = com.joad.client.economy.MissionManager.claimableCount() > 0;
+        boolean hm = in(mx, my, b[3], y, b[4], h);
+        float pm = 0.5F + 0.5F * (float) Math.sin(System.currentTimeMillis() / 250.0);
+        int mc = ready ? (0xFF000000 | CosmeticRarity.lerp(0x25603A, 0x35A05A, hm ? 1.0F : pm)) : (hm ? 0xFF383838 : 0xFF2A2A2A);
+        round(g, b[3], y, b[4], h, mc);
+        g.drawString(this.font, missionText(), b[3] + 6, y + 4, ready ? TEXT : 0xFFFFD34D, false);
     }
 
     private void renderSidebar(GuiGraphics g, int mx, int my) {
@@ -203,14 +195,16 @@ public class CosmeticsScreen extends Screen {
     private int cratesBtnY() { return this.height - 58; }
 
     private List<CosmeticItem> items() {
-        List<CosmeticItem> base = CosmeticsRegistry.getCategoryItems(category);
-        if (!sortByRarity) return base;
-        List<CosmeticItem> sorted = new ArrayList<>(base);
-        sorted.sort(Comparator.comparingInt((CosmeticItem it) -> -it.getRarity().getTier()));
+        List<CosmeticItem> sorted = new ArrayList<>(CosmeticsRegistry.getCategoryItems(category));
+        Comparator<CosmeticItem> cmp = Comparator.comparingInt((CosmeticItem it) -> it.getRarity().getTier())
+            .thenComparingInt(CosmeticItem::getCoinPrice);
+        sorted.sort(sortDesc ? cmp.reversed() : cmp);
         return sorted;
     }
 
-    private int sortBtnX() { return gridX + gridW - this.font.width("★ Rareza") - 10; }
+    private String sortLabel() { return sortDesc ? "Rareza ▼" : "Rareza ▲"; }
+
+    private int sortBtnX() { return gridX + gridW - this.font.width(sortLabel()) - 10; }
 
     private int maxScroll() {
         int rows = (items().size() + cols - 1) / cols;
@@ -233,9 +227,9 @@ public class CosmeticsScreen extends Screen {
             g.fill(cx0, headerH + 12, cx0 + (int) (cw * (ownedN / (float) Math.max(1, total))), headerH + 15, GREEN);
             g.drawString(this.font, col, cx0 + (cw - this.font.width(col)) / 2, headerH + 3, MUTED, false);
         }
-        boolean hs = in(mx, my, sbx, headerH + 3, this.font.width("★ Rareza") + 8, 12);
-        round(g, sbx, headerH + 3, this.font.width("★ Rareza") + 8, 12, sortByRarity ? 0xFF7A3FE0 : (hs ? 0xFF383838 : 0xFF2A2A2A));
-        g.drawString(this.font, "★ Rareza", sbx + 4, headerH + 5, TEXT, false);
+        boolean hs = in(mx, my, sbx, headerH + 3, this.font.width(sortLabel()) + 8, 12);
+        round(g, sbx, headerH + 3, this.font.width(sortLabel()) + 8, 12, hs ? 0xFF8A4FF0 : 0xFF7A3FE0);
+        g.drawString(this.font, sortLabel(), sbx + 4, headerH + 5, TEXT, false);
 
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         List<CosmeticItem> list = items();
@@ -262,13 +256,7 @@ public class CosmeticsScreen extends Screen {
             // miniatura
             int thumb = Math.min(cardW - 8, cardH - 24);
             int tx = cx + (cardW - thumb) / 2, ty = cy + 4;
-            if (it.getCategory() == CosmeticCategory.WINGS) {
-                int half = thumb / 2;
-                g.blit(it.getIcon(), tx, ty, tx + half, ty + thumb, 1.0F, 0.0F, 0.0F, 1.0F);
-                g.blit(it.getIcon(), tx + half, ty, tx + half * 2, ty + thumb, 0.0F, 1.0F, 0.0F, 1.0F);
-            } else {
-                g.blit(it.getIcon(), tx, ty, tx + thumb, ty + thumb, 0.0F, 1.0F, 0.0F, 1.0F);
-            }
+            UiUtil.icon(g, it, tx, ty, thumb);
             if (rar.getTier() >= CosmeticRarity.LEGENDARY.getTier()) UiUtil.shine(g, cx + 2, cy + 2, cardW - 4, cardH - 20, now + i * 300L, 2400L);
             // barra inferior de rareza
             g.fill(cx + 1, cy + cardH - 2, cx + cardW - 1, cy + cardH, rc | 0xFF000000);
@@ -370,13 +358,7 @@ public class CosmeticsScreen extends Screen {
         if (in(mx, my, b[0], y, 16, h)) { click(); this.onClose(); return true; }
         if (in(mx, my, b[3], y, b[4], h)) {
             click();
-            CoinManager.toggleInfinite();
-            toast(CoinManager.isInfinite() ? "Monedas infinitas activadas" : "Monedas infinitas desactivadas");
-            return true;
-        }
-        if (in(mx, my, b[5], y, b[6], h)) { click(); CoinManager.addCoins(50000, "menu"); toast("+50,000 monedas"); return true; }
-        if (in(mx, my, b[7], y, b[8], h)) {
-            if (CoinManager.claimDailyReward()) { click(); toast("¡+500 monedas reclamadas!"); }
+            Minecraft.getInstance().setScreen(new MissionsScreen(this));
             return true;
         }
         // categorías
@@ -403,9 +385,10 @@ public class CosmeticsScreen extends Screen {
             toast(CosmeticsConfig.getInstance().isEffectsEnabled() ? "Efectos activados" : "Efectos desactivados");
             return true;
         }
-        if (in(mx, my, sortBtnX(), headerH + 3, this.font.width("★ Rareza") + 8, 12)) {
+        if (in(mx, my, sortBtnX(), headerH + 3, this.font.width(sortLabel()) + 8, 12)) {
             click();
-            sortByRarity = !sortByRarity;
+            sortDesc = !sortDesc;
+            scroll = 0;
             return true;
         }
         if (in(mx, my, 4, this.height - 22, sideW - 8, 16)) {
@@ -447,7 +430,7 @@ public class CosmeticsScreen extends Screen {
                 cfg.unlock(it.getId());
                 toast("¡" + it.getName() + " desbloqueado!");
             } else {
-                toast("No tienes suficientes monedas");
+                toast("Te faltan " + String.format("%,d", it.getCoinPrice() - CoinManager.getCoins()) + " monedas · haz misiones");
                 return;
             }
         }

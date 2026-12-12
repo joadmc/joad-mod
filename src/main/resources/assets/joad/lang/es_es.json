@@ -487,5 +487,15 @@
   "cosmetic.joad.emote_ascend": "Ascensión Divina",
   "cosmetic.joad.emote_ascend.desc": "Flota hacia arriba con los brazos abiertos",
   "category.joad.hats": "Sombreros",
-  "category.joad.hats.desc": "Sombreros y gorros 3D"
+  "category.joad.hats.desc": "Sombreros y gorros 3D",
+  "cosmetic.joad.wings_abyss_sovereign": "Soberano del Abismo",
+  "cosmetic.joad.wings_abyss_sovereign.desc": "Marco de energía, halo que gira, runas en órbita y tentáculos",
+  "cosmetic.joad.armor_sovereign_head": "Casco del Soberano del Abismo",
+  "cosmetic.joad.armor_sovereign_head.desc": "Casco · Cuernos de cristal, núcleo que late y líneas de energía turquesa",
+  "cosmetic.joad.armor_sovereign_chest": "Torso del Soberano del Abismo",
+  "cosmetic.joad.armor_sovereign_chest.desc": "Torso · Cuernos de cristal, núcleo que late y líneas de energía turquesa",
+  "cosmetic.joad.armor_sovereign_arm": "Brazos del Soberano del Abismo",
+  "cosmetic.joad.armor_sovereign_arm.desc": "Brazos · Cuernos de cristal, núcleo que late y líneas de energía turquesa",
+  "cosmetic.joad.armor_sovereign_leg": "Piernas del Soberano del Abismo",
+  "cosmetic.joad.armor_sovereign_leg.desc": "Piernas · Cuernos de cristal, núcleo que late y líneas de energía turquesa"
 }

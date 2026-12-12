@@ -487,5 +487,15 @@
   "cosmetic.joad.emote_ascend": "Divine Ascension",
   "cosmetic.joad.emote_ascend.desc": "Float up with open arms",
   "category.joad.hats": "Hats",
-  "category.joad.hats.desc": "3D hats and caps"
+  "category.joad.hats.desc": "3D hats and caps",
+  "cosmetic.joad.wings_abyss_sovereign": "Abyss Sovereign",
+  "cosmetic.joad.wings_abyss_sovereign.desc": "Energy frame, spinning halo, orbiting runes and tentacles",
+  "cosmetic.joad.armor_sovereign_head": "Abyss Sovereign Helmet",
+  "cosmetic.joad.armor_sovereign_head.desc": "Helmet · Crystal horns, pulsing core and teal energy lines",
+  "cosmetic.joad.armor_sovereign_chest": "Abyss Sovereign Chestplate",
+  "cosmetic.joad.armor_sovereign_chest.desc": "Chestplate · Crystal horns, pulsing core and teal energy lines",
+  "cosmetic.joad.armor_sovereign_arm": "Abyss Sovereign Arms",
+  "cosmetic.joad.armor_sovereign_arm.desc": "Arms · Crystal horns, pulsing core and teal energy lines",
+  "cosmetic.joad.armor_sovereign_leg": "Abyss Sovereign Legs",
+  "cosmetic.joad.armor_sovereign_leg.desc": "Legs · Crystal horns, pulsing core and teal energy lines"
 }

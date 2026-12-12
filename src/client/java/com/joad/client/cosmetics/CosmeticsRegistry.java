@@ -55,6 +55,7 @@ public class CosmeticsRegistry {
         reg("wings_seraph", "Seraph Wings", "Seis alas blancas y doradas con aro de luz", W, D, 6000, "icons/wings_seraph");
         reg("wings_archangel", "Archangel Wings", "Alas doradas dobles que brillan con luz arcoíris", W, D, 6000, "icons/wings_archangel");
         reg("wings_cosmic", "Cosmic Wings", "Alas de mariposa arcoíris llenas de estrellas", W, D, 6000, "icons/wings_cosmic");
+        reg("wings_abyss_sovereign", "Abyss Sovereign", "Marco de energía, halo que gira, runas en órbita y tentáculos", W, L, 5000, "icons/wings_abyss_sovereign");
 
         // ===== CAPAS 3D =====
         reg("cape_royal", "Royal Cape", "Capa real con cuello de piel y emblema dorado", K, P, 0, "icons/cape_royal");
@@ -121,6 +122,10 @@ public class CosmeticsRegistry {
         reg("armor_shadow_chest", "Shadow Assassin Chestplate", "Torso · Capucha, ojos morados y cuchillas de energía", T, R, 350, "icons/armor_shadow_chest");
         reg("armor_shadow_arm", "Shadow Assassin Arms", "Brazos · Capucha, ojos morados y cuchillas de energía", B, R, 350, "icons/armor_shadow_arm");
         reg("armor_shadow_leg", "Shadow Assassin Legs", "Piernas · Capucha, ojos morados y cuchillas de energía", G, R, 350, "icons/armor_shadow_leg");
+        reg("armor_sovereign_head", "Abyss Sovereign Helmet", "Casco · Cuernos de cristal, núcleo que late y líneas de energía turquesa", H, L, 2500, "icons/armor_sovereign_head");
+        reg("armor_sovereign_chest", "Abyss Sovereign Chestplate", "Torso · Cuernos de cristal, núcleo que late y líneas de energía turquesa", T, L, 2500, "icons/armor_sovereign_chest");
+        reg("armor_sovereign_arm", "Abyss Sovereign Arms", "Brazos · Cuernos de cristal, núcleo que late y líneas de energía turquesa", B, L, 2500, "icons/armor_sovereign_arm");
+        reg("armor_sovereign_leg", "Abyss Sovereign Legs", "Piernas · Cuernos de cristal, núcleo que late y líneas de energía turquesa", G, L, 2500, "icons/armor_sovereign_leg");
         reg("pet_dragon", "Mini Dragon", "Dragoncito rojo con ojos brillantes", M, L, 1200, "icons/pet_dragon");
         reg("pet_ghost", "Ghost", "Fantasma que brilla y parpadea", M, C, 150, "icons/pet_ghost");
         reg("pet_drone", "Robo Drone", "Dron con hélice que gira y propulsor", M, R, 350, "icons/pet_drone");

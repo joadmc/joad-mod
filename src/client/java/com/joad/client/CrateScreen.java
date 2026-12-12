@@ -96,7 +96,7 @@ public class CrateScreen extends Screen {
     }
 
     private String coinText() {
-        return CoinManager.isInfinite() ? "∞" : String.format("%,d", CoinManager.getCoins());
+        return String.format("%,d", CoinManager.getCoins());
     }
 
     private void renderHeader(GuiGraphics g, int mx, int my) {

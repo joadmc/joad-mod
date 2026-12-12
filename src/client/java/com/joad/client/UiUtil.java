@@ -19,7 +19,7 @@ public final class UiUtil {
     }
 
     public static void icon(GuiGraphics g, CosmeticItem it, int x, int y, int size) {
-        if (it.getCategory() == CosmeticCategory.WINGS) {
+        if (it.isHalfIcon()) {
             int half = size / 2;
             g.blit(it.getIcon(), x, y, x + half, y + size, 1.0F, 0.0F, 0.0F, 1.0F);
             g.blit(it.getIcon(), x + half, y, x + half * 2, y + size, 0.0F, 1.0F, 0.0F, 1.0F);

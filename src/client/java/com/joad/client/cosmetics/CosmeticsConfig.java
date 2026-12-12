@@ -22,8 +22,6 @@ public class CosmeticsConfig {
     private static CosmeticsConfig instance;
 
     private int coins = 1000; // Regalo gratis inicial
-    private boolean infiniteCoins = false; // Modo Monedas Infinitas
-    private long lastDailyRewardTimestamp = 0L;
     private boolean effectsEnabled = true; // Partículas y efectos en el mundo
     private int cratesOpened = 0;
     private final Set<String> unlockedIds = new HashSet<>();
@@ -47,31 +45,11 @@ public class CosmeticsConfig {
     }
 
     public int getCoins() {
-        if (infiniteCoins) {
-            return 999999999;
-        }
         return coins;
     }
 
     public void setCoins(int coins) {
-        this.coins = Math.max(0, coins);
-        save();
-    }
-
-    public boolean isInfiniteCoins() {
-        return infiniteCoins;
-    }
-
-    public void setInfiniteCoins(boolean infiniteCoins) {
-        this.infiniteCoins = infiniteCoins;
-        save();
-    }
-
-    public void toggleInfiniteCoins() {
-        this.infiniteCoins = !this.infiniteCoins;
-        if (this.infiniteCoins) {
-            this.coins = Math.max(this.coins, 999999);
-        }
+        this.coins = Math.max(0, Math.min(com.joad.client.economy.CoinManager.MAX_COINS, coins));
         save();
     }
 
@@ -101,17 +79,8 @@ public class CosmeticsConfig {
         return n;
     }
 
-    public long getLastDailyRewardTimestamp() {
-        return lastDailyRewardTimestamp;
-    }
-
-    public void setLastDailyRewardTimestamp(long timestamp) {
-        this.lastDailyRewardTimestamp = timestamp;
-    }
-
     public boolean isUnlocked(String id) {
         if (id == null || id.isEmpty() || "none".equalsIgnoreCase(id)) return true;
-        if (infiniteCoins) return true; // Con monedas infinitas todo está desbloqueado
         CosmeticItem item = CosmeticsRegistry.getItem(id);
         if (item != null && item.isFree()) return true;
         return unlockedIds.contains(id);
@@ -174,19 +143,14 @@ public class CosmeticsConfig {
         try (FileReader reader = new FileReader(file)) {
             JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
             if (json.has("coins")) {
-                this.coins = json.get("coins").getAsInt();
-            }
-            if (json.has("infiniteCoins")) {
-                this.infiniteCoins = json.get("infiniteCoins").getAsBoolean();
+                // v2.1: ya no hay monedas infinitas y el máximo es 100,000
+                this.coins = Math.max(0, Math.min(com.joad.client.economy.CoinManager.MAX_COINS, json.get("coins").getAsInt()));
             }
             if (json.has("effects")) {
                 this.effectsEnabled = json.get("effects").getAsBoolean();
             }
             if (json.has("cratesOpened")) {
                 this.cratesOpened = json.get("cratesOpened").getAsInt();
-            }
-            if (json.has("lastDailyReward")) {
-                this.lastDailyRewardTimestamp = json.get("lastDailyReward").getAsLong();
             }
             if (json.has("unlocked") && json.get("unlocked").isJsonArray()) {
                 JsonArray arr = json.getAsJsonArray("unlocked");
@@ -205,7 +169,7 @@ public class CosmeticsConfig {
                     }
                 }
             }
-            LOGGER.info("Configuracion de cosmeticos Joad cargada. Modo Infinito: {}", infiniteCoins);
+            LOGGER.info("Configuracion de cosmeticos Joad cargada. Monedas: {}", coins);
         } catch (Exception e) {
             LOGGER.error("Error al cargar joad_cosmetics.json", e);
         }
@@ -222,8 +186,6 @@ public class CosmeticsConfig {
             JsonObject json = new JsonObject();
             json.addProperty("version", 2);
             json.addProperty("coins", coins);
-            json.addProperty("infiniteCoins", infiniteCoins);
-            json.addProperty("lastDailyReward", lastDailyRewardTimestamp);
             json.addProperty("effects", effectsEnabled);
             json.addProperty("cratesOpened", cratesOpened);
 

@@ -82,7 +82,14 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
             boolean chestArmor = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.CHESTPLATES)) != null;
             final float wingZ = BackRenderPolicy.wingDepth(cape != null, chestArmor);
             if (wings != null && BackRenderPolicy.drawCosmeticWings(cape != null, glider)) {
-                if (Models.isProceduralWing(wings.getId())) {
+                if (SovereignSet.BACK_ID.equals(wings.getId())) {
+                    ps.pushPose();
+                    getParentModel().body.translateAndRotate(ps);
+                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                    ps.translate(0.0F, 0.0F, wingZ);
+                    submitBoth(ps, c, light, ctx, SovereignSet::back);
+                    ps.popPose();
+                } else if (Models.isProceduralWing(wings.getId())) {
                     ps.pushPose();
                     getParentModel().body.translateAndRotate(ps);
                     ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);

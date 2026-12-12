@@ -696,6 +696,117 @@ public final class ArmorData {
         new E(1F, -2F, 0F, 3.6F, 0.4F, 0.3F, 0x99D46CFF, true, 4, 0.00F),
         new E(-3.6F, -2F, 0F, -1F, 0.4F, 0.3F, 0x99D46CFF, true, 4, 0.00F)
     };
+    private static final E[] SOVEREIGN_HEAD = {
+        new E(-4.7F, -8.7F, -4.7F, 4.7F, -7.9F, 4.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-4.7F, -1.3F, -4.7F, 4.7F, -0.5F, 4.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-4.7F, -7.9F, -4.7F, -3.9F, -1.3F, 4.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(3.9F, -7.9F, -4.7F, 4.7F, -1.3F, 4.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-3.9F, -7.9F, 3.9F, 3.9F, -1.3F, 4.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-3.9F, -7.9F, -4.7F, 3.9F, -1.3F, -3.9F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-4.8F, -8.85F, -4.8F, 4.8F, -8.4F, 4.8F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-4.85F, -1F, -4.85F, 4.85F, -0.4F, 4.85F, 0xFFE8B84A, false, 0, 0.00F),
+        new E(-4.85F, -6.2F, -4.85F, 4.85F, -5.8F, -4.75F, 0xFFE8B84A, false, 0, 0.00F),
+        new E(-3.6F, -4.9F, -4.95F, -1F, -3.9F, -4.7F, 0xF23CFFE0, true, 2, 0.00F),
+        new E(1F, -4.9F, -4.95F, 3.6F, -3.9F, -4.7F, 0xF23CFFE0, true, 2, 0.00F),
+        new E(-0.4F, -5.8F, -4.95F, 0.4F, -1F, -4.75F, 0xFF16222A, false, 0, 0.00F),
+        new E(-2.6F, -2.6F, -4.92F, 2.6F, -2.2F, -4.75F, 0xC81FB8C8, true, 2, 1.50F),
+        new E(-2.6F, -1.8F, -4.92F, 2.6F, -1.4F, -4.75F, 0xC81FB8C8, true, 2, 2.00F),
+        new E(-4.3F, -10.05F, -2.1F, -2.1F, -8.8F, 0.1F, 0xFF16222A, false, 0, 0.00F),
+        new E(-4.68F, -11.3F, -2.28F, -2.82F, -10.05F, -0.42F, 0xFF16222A, false, 0, 0.00F),
+        new E(-4.261F, -11.35F, -2.327F, -3.239F, -10F, -2.234F, 0xF23CFFE0, true, 2, 0.60F),
+        new E(-5.06F, -12.55F, -2.46F, -3.54F, -11.3F, -0.94F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-4.718F, -12.6F, -2.498F, -3.882F, -11.25F, -2.422F, 0xF23CFFE0, true, 2, 1.20F),
+        new E(-5.44F, -13.8F, -2.64F, -4.26F, -12.55F, -1.46F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-5.175F, -13.85F, -2.67F, -4.526F, -12.5F, -2.611F, 0xF23CFFE0, true, 2, 1.80F),
+        new E(-5.82F, -15.05F, -2.82F, -4.98F, -13.8F, -1.98F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-5.631F, -15.1F, -2.841F, -5.169F, -13.75F, -2.799F, 0xF23CFFE0, true, 2, 2.40F),
+        new E(-6.3F, -15.6F, -2.9F, -5.6F, -14.9F, -2.2F, 0xF23CFFE0, true, 2, 3.00F),
+        new E(2.1F, -10.05F, -2.1F, 4.3F, -8.8F, 0.1F, 0xFF16222A, false, 0, 0.00F),
+        new E(2.82F, -11.3F, -2.28F, 4.68F, -10.05F, -0.42F, 0xFF16222A, false, 0, 0.00F),
+        new E(3.239F, -11.35F, -2.327F, 4.261F, -10F, -2.234F, 0xF23CFFE0, true, 2, 0.60F),
+        new E(3.54F, -12.55F, -2.46F, 5.06F, -11.3F, -0.94F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(3.882F, -12.6F, -2.498F, 4.718F, -11.25F, -2.422F, 0xF23CFFE0, true, 2, 1.20F),
+        new E(4.26F, -13.8F, -2.64F, 5.44F, -12.55F, -1.46F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(4.526F, -13.85F, -2.67F, 5.175F, -12.5F, -2.611F, 0xF23CFFE0, true, 2, 1.80F),
+        new E(4.98F, -15.05F, -2.82F, 5.82F, -13.8F, -1.98F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(5.169F, -15.1F, -2.841F, 5.631F, -13.75F, -2.799F, 0xF23CFFE0, true, 2, 2.40F),
+        new E(5.6F, -15.6F, -2.9F, 6.3F, -14.9F, -2.2F, 0xF23CFFE0, true, 2, 3.00F),
+        new E(-0.5F, -10.2F, -2.2F, 0.5F, -8.8F, 2.2F, 0xFFE8B84A, false, 0, 0.00F),
+        new E(-0.25F, -10.6F, -1.4F, 0.25F, -10.2F, 1.4F, 0xFFB07A22, false, 0, 0.00F),
+        new E(-2.65F, -12.6F, -0.45F, -1.75F, -11.7F, 0.45F, 0xF23CFFE0, true, 4, 0.00F),
+        new E(-0.45F, -12.6F, -0.85F, 0.45F, -11.7F, 0.05F, 0xF23CFFE0, true, 4, 2.10F),
+        new E(1.75F, -12.6F, -0.45F, 2.65F, -11.7F, 0.45F, 0xF23CFFE0, true, 4, 4.20F)
+    };
+    private static final E[] SOVEREIGN_CHEST = {
+        new E(-4.7F, -0.4F, -2.7F, 4.7F, 0.3F, 2.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-4.7F, 11.6F, -2.7F, 4.7F, 12.3F, 2.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-4.7F, 0.3F, -2.7F, -4F, 11.6F, 2.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(4F, 0.3F, -2.7F, 4.7F, 11.6F, 2.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-4F, 0.3F, 2F, 4F, 11.6F, 2.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-4F, 0.3F, -2.7F, 4F, 11.6F, -2F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-4.9F, -0.7F, -2.9F, 4.9F, 0.6F, 2.9F, 0xFFE8B84A, false, 0, 0.00F),
+        new E(-4.85F, 10.6F, -2.9F, 4.85F, 11.6F, 2.9F, 0xFFB07A22, false, 0, 0.00F),
+        new E(-1.1F, 10.4F, -3.05F, 1.1F, 11.8F, -2.85F, 0xFFE8B84A, false, 0, 0.00F),
+        new E(-3.8F, 1F, -2.85F, 3.8F, 9.6F, -2.72F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-1.3F, 3.2F, -3.05F, 1.3F, 5.8F, -2.85F, 0xF23CFFE0, true, 2, 0.00F),
+        new E(-0.7F, 3.8F, -3.12F, 0.7F, 5.2F, -3F, 0xFFE8FFFF, true, 2, 0.00F),
+        new E(-0.3F, 5.8F, -2.98F, 0.3F, 10.4F, -2.86F, 0xC81FB8C8, true, 2, 0.80F),
+        new E(-1.75F, 2.7F, -2.96F, -1.25F, 3.3F, -2.84F, 0xC81FB8C8, true, 2, 0.30F),
+        new E(-2.2F, 2.32F, -2.96F, -1.7F, 2.92F, -2.84F, 0xC81FB8C8, true, 2, 0.55F),
+        new E(-2.65F, 1.94F, -2.96F, -2.15F, 2.54F, -2.84F, 0xC81FB8C8, true, 2, 0.80F),
+        new E(-3.1F, 1.56F, -2.96F, -2.6F, 2.16F, -2.84F, 0xC81FB8C8, true, 2, 1.05F),
+        new E(-3.55F, 1.18F, -2.96F, -3.05F, 1.78F, -2.84F, 0xC81FB8C8, true, 2, 1.30F),
+        new E(-4F, 0.8F, -2.96F, -3.5F, 1.4F, -2.84F, 0xC81FB8C8, true, 2, 1.55F),
+        new E(-1.85F, 5.65F, -2.96F, -1.35F, 6.35F, -2.84F, 0xC81FB8C8, true, 2, 1.20F),
+        new E(-2.25F, 6.4F, -2.96F, -1.75F, 7.1F, -2.84F, 0xC81FB8C8, true, 2, 1.45F),
+        new E(-2.65F, 7.15F, -2.96F, -2.15F, 7.85F, -2.84F, 0xC81FB8C8, true, 2, 1.70F),
+        new E(-3.05F, 7.9F, -2.96F, -2.55F, 8.6F, -2.84F, 0xC81FB8C8, true, 2, 1.95F),
+        new E(-3.45F, 8.65F, -2.96F, -2.95F, 9.35F, -2.84F, 0xC81FB8C8, true, 2, 2.20F),
+        new E(1.25F, 2.7F, -2.96F, 1.75F, 3.3F, -2.84F, 0xC81FB8C8, true, 2, 0.30F),
+        new E(1.7F, 2.32F, -2.96F, 2.2F, 2.92F, -2.84F, 0xC81FB8C8, true, 2, 0.55F),
+        new E(2.15F, 1.94F, -2.96F, 2.65F, 2.54F, -2.84F, 0xC81FB8C8, true, 2, 0.80F),
+        new E(2.6F, 1.56F, -2.96F, 3.1F, 2.16F, -2.84F, 0xC81FB8C8, true, 2, 1.05F),
+        new E(3.05F, 1.18F, -2.96F, 3.55F, 1.78F, -2.84F, 0xC81FB8C8, true, 2, 1.30F),
+        new E(3.5F, 0.8F, -2.96F, 4F, 1.4F, -2.84F, 0xC81FB8C8, true, 2, 1.55F),
+        new E(1.35F, 5.65F, -2.96F, 1.85F, 6.35F, -2.84F, 0xC81FB8C8, true, 2, 1.20F),
+        new E(1.75F, 6.4F, -2.96F, 2.25F, 7.1F, -2.84F, 0xC81FB8C8, true, 2, 1.45F),
+        new E(2.15F, 7.15F, -2.96F, 2.65F, 7.85F, -2.84F, 0xC81FB8C8, true, 2, 1.70F),
+        new E(2.55F, 7.9F, -2.96F, 3.05F, 8.6F, -2.84F, 0xC81FB8C8, true, 2, 1.95F),
+        new E(2.95F, 8.65F, -2.96F, 3.45F, 9.35F, -2.84F, 0xC81FB8C8, true, 2, 2.20F),
+        new E(-0.6F, 1F, 2.7F, 0.6F, 10.2F, 2.95F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-0.4F, 1.6F, 2.92F, 0.4F, 2.4F, 3.05F, 0xF23CFFE0, true, 2, 0.00F),
+        new E(-0.4F, 3.9F, 2.92F, 0.4F, 4.7F, 3.05F, 0xF23CFFE0, true, 2, 0.70F),
+        new E(-0.4F, 6.2F, 2.92F, 0.4F, 7F, 3.05F, 0xF23CFFE0, true, 2, 1.40F),
+        new E(-0.4F, 8.5F, 2.92F, 0.4F, 9.3F, 3.05F, 0xF23CFFE0, true, 2, 2.10F)
+    };
+    private static final E[] SOVEREIGN_ARM = {
+        new E(-3.7F, 1.2F, -2.7F, 1.7F, 6F, 2.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-3.85F, 6F, -2.85F, 1.85F, 10.5F, 2.85F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-3.9F, 6.6F, -2.9F, 1.9F, 7.1F, 2.9F, 0xC81FB8C8, true, 2, 0.50F),
+        new E(-3.9F, 8.4F, -2.9F, 1.9F, 8.9F, 2.9F, 0xC81FB8C8, true, 2, 1.30F),
+        new E(-3.95F, 10F, -2.95F, 1.95F, 10.55F, 2.95F, 0xFFE8B84A, false, 0, 0.00F),
+        new E(-4.8F, -3F, -3.3F, 1.6F, 0.6F, 3.3F, 0xFF16222A, false, 0, 0.00F),
+        new E(-5.2F, -0.4F, -3.4F, 0.8F, 1.4F, 3.4F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-5.3F, -3.2F, -3.45F, 1F, -2.7F, 3.45F, 0xFFE8B84A, false, 0, 0.00F),
+        new E(-5.32F, 0.9F, -3.42F, 0.82F, 1.4F, 3.42F, 0xC81FB8C8, true, 2, 2.00F),
+        new E(-4.1F, -4.6F, -0.5F, -3.1F, -3F, 0.5F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-3.9F, -4.75F, -0.3F, -3.3F, -4F, 0.3F, 0xF23CFFE0, true, 2, 0.00F),
+        new E(-2.5F, -5.6F, -0.5F, -1.5F, -3F, 0.5F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-2.3F, -5.75F, -0.3F, -1.7F, -5F, 0.3F, 0xF23CFFE0, true, 2, 0.90F),
+        new E(-0.9F, -4.6F, -0.5F, 0.1F, -3F, 0.5F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-0.7F, -4.75F, -0.3F, -0.1F, -4F, 0.3F, 0xF23CFFE0, true, 2, 1.80F),
+        new E(-5.6F, 6.6F, -0.5F, -4.6F, 8.4F, 0.5F, 0xF23CFFE0, true, 4, 1.00F)
+    };
+    private static final E[] SOVEREIGN_LEG = {
+        new E(-2.7F, -0.2F, -2.7F, 2.7F, 6F, 2.7F, 0xFF0C1216, false, 0, 0.00F),
+        new E(-2.8F, 6F, -2.8F, 2.8F, 10.6F, 2.8F, 0xFF1E2E36, false, 0, 0.00F),
+        new E(-2.95F, 10.6F, -3.6F, 2.95F, 12.45F, 2.95F, 0xFF16222A, false, 0, 0.00F),
+        new E(-3F, 12F, -3.65F, 3F, 12.5F, 3F, 0xC81FB8C8, true, 2, 0.40F),
+        new E(-1.8F, 4.8F, -3.15F, 1.8F, 7F, -2.7F, 0xFFE8B84A, false, 0, 0.00F),
+        new E(-0.6F, 5.4F, -3.25F, 0.6F, 6.4F, -3.1F, 0xF23CFFE0, true, 2, 1.00F),
+        new E(-0.25F, 7.2F, -2.95F, 0.25F, 10.4F, -2.82F, 0xC81FB8C8, true, 2, 1.70F),
+        new E(-0.25F, 0.6F, -2.85F, 0.25F, 4.6F, -2.72F, 0xC81FB8C8, true, 2, 2.40F)
+    };
     static {
         MODELS.put("armor_dragon_head", DRAGON_HEAD);
         MODELS.put("armor_dragon_chest", DRAGON_CHEST);
@@ -743,5 +854,9 @@ public final class ArmorData {
         MODELS.put("pet_slime", PET_SLIME);
         MODELS.put("pet_fire", PET_FIRE);
         MODELS.put("pet_fairy", PET_FAIRY);
+        MODELS.put("armor_sovereign_head", SOVEREIGN_HEAD);
+        MODELS.put("armor_sovereign_chest", SOVEREIGN_CHEST);
+        MODELS.put("armor_sovereign_arm", SOVEREIGN_ARM);
+        MODELS.put("armor_sovereign_leg", SOVEREIGN_LEG);
     }
 }
