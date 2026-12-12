@@ -103,6 +103,10 @@ public class CosmeticsRegistry {
         reg("pet_fire", "Fire Spirit", "Espíritu de fuego con llamas vivas", M, P, 700, "icons/pet_fire");
         reg("pet_fairy", "Crystal Fairy", "Hada de cristal con alas que brillan", M, R, 350, "icons/pet_fairy");
 
+        reg("outfit_tshirt", "T-Shirt", "Camiseta azul, pantalones y zapatillas en relieve", O, C, 150, "icons/outfit_tshirt");
+        reg("outfit_hoodie", "Hoodie", "Sudadera con capucha, cordones y bolsillos en relieve", O, R, 350, "icons/outfit_hoodie");
+        reg("outfit_puffer", "Puffer Jacket", "Chaqueta acolchada naranja con cremallera y costuras", O, P, 700, "icons/outfit_puffer");
+
         // ===== ROPA 3D =====
         reg("outfit_knight", "Knight Armor", "Armadura de caballero con gema que brilla", O, P, 0, "icons/outfit_knight");
         reg("outfit_cyber", "Cyber Suit", "Traje con líneas de neón y visor", O, L, 1200, "icons/outfit_cyber");

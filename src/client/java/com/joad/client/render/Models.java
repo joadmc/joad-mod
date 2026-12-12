@@ -501,13 +501,13 @@ public final class Models {
         }
         int rows = 8;
         float rh = 2.0F;
-        float base = 6.0F + c.move() * 40.0F + (c.air() ? 55.0F : 0.0F);
+        float base = c.air() ? 0 : BackRenderPolicy.capeAngle(c.move());
         m.pushPose();
         m.mulPose(Axis.XP.rotationDegrees(base * 0.45F));
         if (!glow && id.equals("cape_royal")) bx(m, vc, -5.6F, -0.9F, -0.4F, 5.6F, 0.9F, 1.3F, 0xFFF4F0E6, l);
         if (!glow && id.equals("cape_frost")) bx(m, vc, -5.6F, -0.9F, -0.4F, 5.6F, 0.9F, 1.3F, 0xFFFFFFFF, l);
         for (int i = 0; i < rows; i++) {
-            float d = base * 0.55F / rows + Mth.sin(t * 0.12F + i * 0.7F) * (1.2F + c.move() * 3.5F);
+            float d = c.air() ? 0 : base * 0.55F / rows + Mth.sin(t * 0.12F + i * 0.7F) * (1.2F + c.move() * 3.5F);
             if (i > 0) m.mulPose(Axis.XP.rotationDegrees(d));
             boolean last = i == rows - 1;
             boolean tattered = id.equals("cape_shadow") && i >= rows - 2;
@@ -531,6 +531,22 @@ public final class Models {
             m.translate(0.0F, rh, 0.0F);
         }
         m.popPose();
+    }
+
+    /** The cape palette becomes two rigid panels animated by vanilla elytra rotations. */
+    public record GliderPose(float x, float y, float z) {}
+    public static void capeElytra(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c, GliderPose flight) {
+        for (int side = -1; side <= 1; side += 2) {
+            m.pushPose();
+            m.translate(side * 5.0F, 0.0F, 0.0F);
+            m.mulPose(Axis.XP.rotation(flight.x()));
+            m.mulPose(Axis.YP.rotation(side * flight.y()));
+            m.mulPose(Axis.ZP.rotation(side * flight.z()));
+            m.scale(0.70F, 1.25F, 1.0F);
+            m.translate(side * 5.0F, 0.0F, 0.0F);
+            cape(id, m, vc, glow, l, new Ctx(c.t(), 0, true));
+            m.popPose();
+        }
     }
 
     private static void capeGlow(String id, PoseStack m, VertexConsumer vc, int l, float t, int i, int rows, float rh, boolean last, int trim) {
@@ -627,11 +643,15 @@ public final class Models {
 
     public static void outfit(String id, Slot slot, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
         if (slot == Slot.LARM || slot == Slot.LLEG) m.scale(-1.0F, 1.0F, 1.0F);
+        if (EverydayClothes.supports(id)) {
+            EverydayClothes.draw(id, slot, m, vc, glow, l);
+            return;
+        }
         switch (slot) {
             case HEAD -> outfitHead(id, m, vc, glow, l, c);
-            case BODY -> outfitBody(id, m, vc, glow, l, c);
-            case RARM, LARM -> outfitArm(id, m, vc, glow, l, c);
-            case RLEG, LLEG -> outfitLeg(id, m, vc, glow, l, c);
+            case BODY -> { outfitBody(id, m, vc, glow, l, c); OutfitDetails.body(id, m, vc, glow, l); }
+            case RARM, LARM -> { outfitArm(id, m, vc, glow, l, c); OutfitDetails.arm(id, m, vc, glow, l); }
+            case RLEG, LLEG -> { outfitLeg(id, m, vc, glow, l, c); OutfitDetails.leg(id, m, vc, glow, l); }
         }
     }
 

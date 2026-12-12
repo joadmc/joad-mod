@@ -80,3 +80,22 @@ publishing {
 		// retrieving dependencies.
 	}
 }
+
+sourceSets {
+    clientTest {
+        compileClasspath += sourceSets.client.output + sourceSets.client.compileClasspath
+        runtimeClasspath += sourceSets.client.output + sourceSets.client.runtimeClasspath
+    }
+}
+dependencies {
+    clientTestImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    clientTestRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+tasks.register('clientTest', Test) {
+    testClassesDirs = sourceSets.clientTest.output.classesDirs
+    classpath = sourceSets.clientTest.runtimeClasspath
+    useJUnitPlatform()
+    maxParallelForks = 1
+    maxHeapSize = '256m'
+}
+tasks.named('check') { dependsOn tasks.named('clientTest') }

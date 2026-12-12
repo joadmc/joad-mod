@@ -13,7 +13,7 @@ public enum CrateType {
     BASIC("Caja Básica", "Para empezar tu colección", 250, 0x8C8C8C, 0xC8C8C8, new int[]{60, 30, 9, 1, 0, 0}),
     EPIC("Caja Épica", "Mejores probabilidades", 750, 0x8A3CFF, 0xD49CFF, new int[]{0, 50, 37, 11, 2, 0}),
     LEGENDARY("Caja Legendaria", "Legendarios y míticos", 2000, 0xFF9A00, 0xFFE07A, new int[]{0, 0, 52, 38, 9, 1}),
-    DIVINE("Caja Divina", "La única con muchos Divinos", 5000, 0x5AE6FF, 0xFFFFFF, new int[]{0, 0, 0, 60, 32, 8});
+    DIVINE("Caja Divina", "La única con muchos Divinos", 15000, 0x5AE6FF, 0xFFFFFF, new int[]{0, 0, 0, 60, 32, 8});
 
     private final String name;
     private final String subtitle;

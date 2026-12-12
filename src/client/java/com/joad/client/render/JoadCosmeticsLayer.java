@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;
 
 /** Dibuja alas, accesorios y auras como modelos 3D reales (sin partículas). */
@@ -62,18 +63,23 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
             }
 
             CosmeticItem cape = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.CAPES));
+            boolean glider = s.chestEquipment.has(DataComponents.GLIDER);
             if (cape != null) {
                 ps.pushPose();
                 getParentModel().body.translateAndRotate(ps);
                 ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                ps.translate(0.0F, 0.0F, 2.05F);
+                ps.translate(0.0F, 0.0F, 3.8F);
                 final String capeId = cape.getId();
-                submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.cape(capeId, m, vc, glow, l, x));
+                final Models.GliderPose flight = new Models.GliderPose(s.elytraRotX, s.elytraRotY, s.elytraRotZ);
+                submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> {
+                    if (glider) Models.capeElytra(capeId, m, vc, glow, l, x, flight);
+                    else Models.cape(capeId, m, vc, glow, l, x);
+                });
                 ps.popPose();
             }
 
             CosmeticItem wings = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.WINGS));
-            if (wings != null) {
+            if (wings != null && BackRenderPolicy.drawCosmeticWings(cape != null, glider)) {
                 if (Models.isProceduralWing(wings.getId())) {
                     ps.pushPose();
                     getParentModel().body.translateAndRotate(ps);
@@ -145,6 +151,13 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
         Models.Slot[] slots = Models.Slot.values();
         for (int i = 0; i < parts.length; i++) {
             final Models.Slot slot = slots[i];
+            CosmeticCategory piece = switch (slot) {
+                case HEAD -> CosmeticCategory.HELMETS;
+                case BODY -> CosmeticCategory.CHESTPLATES;
+                case RARM, LARM -> CosmeticCategory.ARM_ARMOR;
+                case RLEG, LLEG -> CosmeticCategory.LEG_ARMOR;
+            };
+            if (CosmeticsRegistry.getItem(CosmeticsConfig.getInstance().getEquipped(piece)) != null) continue;
             ps.pushPose();
             parts[i].translateAndRotate(ps);
             ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
