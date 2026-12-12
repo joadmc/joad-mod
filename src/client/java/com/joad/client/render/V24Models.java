@@ -144,7 +144,7 @@ public final class V24Models {
             case "cape_starlight_divine" -> new int[]{0xFF101438, 0xFF080A1C, 0xFFFFFFFF};
             case "cape_rainbow_dragon_divine" -> new int[]{0xFFF4F0FF, 0xFFDCD4F0, 0xFFFFFFFF};
             case "cape_arcane" -> new int[]{0xFF2A1458, 0xFF140A2C, 0xFFB46CFF};
-            default -> null;
+            default -> V25Models.capePalette(id);
         };
     }
 
@@ -157,7 +157,7 @@ public final class V24Models {
             case "cape_emerald_king" -> bx(m, vc, -5.6F, -0.9F, -0.4F, 5.6F, 0.9F, 1.3F, 0xFFFFD34D, l);
             case "cape_pirate" -> bx(m, vc, -5.6F, -0.9F, -0.4F, 5.6F, 0.9F, 1.3F, 0xFF3A2A1A, l);
             case "cape_arcane" -> bx(m, vc, -5.6F, -0.9F, -0.4F, 5.6F, 0.9F, 1.3F, 0xFF140A2C, l);
-            default -> { }
+            default -> V25Models.capeCollar(id, m, vc, l);
         }
     }
 
@@ -256,7 +256,7 @@ public final class V24Models {
                     cube(m, vc, -3.5F + k * 2.3F, rh + u * 4.0F, 0.4F, 0.35F * (1 - u) + 0.05F, a(0xB46CFF, 1 - u), l);
                 }
             }
-            default -> { }
+            default -> V25Models.capeGlow(id, m, vc, l, t, i, rows, rh, last, trim);
         }
     }
 

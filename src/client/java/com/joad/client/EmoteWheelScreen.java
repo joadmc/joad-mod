@@ -30,14 +30,45 @@ public class EmoteWheelScreen extends Screen {
         g.fill(0, 0, this.width, this.height, 0x88000000);
     }
 
+    /** Posiciones {x, y, tamaño} de cada emote: una rueda, o dos anillos si hay muchos. */
+    private int[][] slots() {
+        int n = emotes.size(), cx = this.width / 2, cy = this.height / 2;
+        int[][] out = new int[n][3];
+        if (n <= 16) {
+            int radius = Math.min(n > 12 ? 104 : 78, this.height / 2 - 30);
+            int base = Math.max(22, Math.min(34, (int) (radius * 2 * Math.PI / Math.max(1, n)) - 6));
+            for (int i = 0; i < n; i++) {
+                double a = -Math.PI / 2 + i * Math.PI * 2 / n;
+                out[i] = new int[]{cx + (int) (Math.cos(a) * radius), cy + (int) (Math.sin(a) * radius), base};
+            }
+            return out;
+        }
+        int outerR = Math.max(70, Math.min(140, this.height / 2 - 26));
+        int innerR = Math.max(42, outerR - Math.max(26, outerR / 2 - 4));
+        int n1 = Math.max(6, (int) Math.round(n * innerR / (double) (innerR + outerR))), n2 = n - n1;
+        int base = Math.max(14, Math.min(30, Math.min((int) (innerR * 2 * Math.PI / n1), (int) (outerR * 2 * Math.PI / n2)) - 3));
+        base = Math.min(base, outerR - innerR - 2);
+        for (int i = 0; i < n; i++) {
+            boolean inner = i < n1;
+            int k = inner ? i : i - n1, cnt = inner ? n1 : n2, r = inner ? innerR : outerR;
+            double a = -Math.PI / 2 + k * Math.PI * 2 / cnt;
+            out[i] = new int[]{cx + (int) (Math.cos(a) * r), cy + (int) (Math.sin(a) * r), base};
+        }
+        return out;
+    }
+
     private int hovered(double mx, double my) {
         if (emotes.isEmpty()) return -1;
         double dx = mx - this.width / 2.0, dy = my - this.height / 2.0;
         if (dx * dx + dy * dy < 22 * 22) return -1;
-        double ang = Math.atan2(dy, dx) + Math.PI / 2;
-        if (ang < 0) ang += Math.PI * 2;
-        int n = emotes.size();
-        return (int) Math.floor((ang + Math.PI / n) / (Math.PI * 2 / n)) % n;
+        int[][] sl = slots();
+        int best = -1;
+        double bd = Double.MAX_VALUE;
+        for (int i = 0; i < sl.length; i++) {
+            double ex = mx - sl[i][0], ey = my - sl[i][1], d = ex * ex + ey * ey;
+            if (d < bd) { bd = d; best = i; }
+        }
+        return best;
     }
 
     @Override
@@ -45,22 +76,19 @@ public class EmoteWheelScreen extends Screen {
         renderBackground(g, mx, my, pt);
         int cx = this.width / 2, cy = this.height / 2;
         int n = emotes.size();
-        // más emotes = rueda más grande y casillas un poco más pequeñas para que no se encimen
-        int radius = Math.min(n > 12 ? 104 : 78, this.height / 2 - 30);
-        int base = Math.max(22, Math.min(34, (int) (radius * 2 * Math.PI / Math.max(1, n)) - 6));
+        int[][] sl = slots();
         int hov = hovered(mx, my);
         for (int i = 0; i < n; i++) {
-            double a = -Math.PI / 2 + i * Math.PI * 2 / n;
-            int x = cx + (int) (Math.cos(a) * radius), y = cy + (int) (Math.sin(a) * radius);
+            int x = sl[i][0], y = sl[i][1], base = sl[i][2];
             boolean h = i == hov;
             int s = h ? base + 6 : base;
             g.fill(x - s / 2 - 1, y - s / 2 - 1, x + s / 2 + 1, y + s / 2 + 1, h ? 0xFFE8E8E8 : 0xFF3A3A3A);
             g.fill(x - s / 2, y - s / 2, x + s / 2, y + s / 2, h ? 0xFF2E2E2E : 0xEE1E1E1E);
-            int t = s - 8;
+            int t = Math.max(8, s - 6);
             g.blit(emotes.get(i).getIcon(), x - t / 2, y - t / 2, x + t / 2, y + t / 2, 0.0F, 1.0F, 0.0F, 1.0F);
             if (!CosmeticsConfig.getInstance().isUnlocked(emotes.get(i).getId())) {
                 g.fill(x - s / 2, y - s / 2, x + s / 2, y + s / 2, 0xAA000000);
-                g.drawCenteredString(this.font, emotes.get(i).getCoinPrice() + "", x, y - 4, 0xFFFFD54F);
+                if (h || base >= 24) g.drawCenteredString(this.font, emotes.get(i).getCoinPrice() + "", x, y - 4, 0xFFFFD54F);
             }
         }
         g.fill(cx - 20, cy - 20, cx + 20, cy + 20, 0xEE141414);

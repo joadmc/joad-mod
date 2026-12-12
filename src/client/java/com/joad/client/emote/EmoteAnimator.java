@@ -17,6 +17,12 @@ public class EmoteAnimator {
             case "emote_bow", "emote_salute" -> 2.5F;
             case "emote_meditate" -> 6.0F;
             case "emote_jump" -> 2.4F;
+            case "emote_backflip" -> 1.6F;
+            case "emote_point", "emote_victory" -> 2.5F;
+            case "emote_sit", "emote_sleep", "emote_think" -> 6.0F;
+            case "emote_robot", "emote_guitar", "emote_hula", "emote_drum", "emote_boxing", "emote_swim", "emote_helicopter", "emote_worm", "emote_push_ups", "emote_karate" -> 6.0F;
+            case "emote_cry", "emote_laugh" -> 4.0F;
+            case "emote_dragon_fly", "emote_divine_spin" -> 5.0F;
             default -> 3.0F;
         };
     }
@@ -40,6 +46,167 @@ public class EmoteAnimator {
         // Entrada y salida suaves
         float e = Mth.clamp(Math.min(t / 0.2F, (dur - t) / 0.25F), 0.0F, 1.0F);
         switch (id) {
+            case "emote_backflip" -> {
+                float k = Mth.clamp((t - 0.2F) / 1.1F, 0.0F, 1.0F), up = sin(k * PI);
+                rot(m.head, -0.9F * up, 0.0F, 0.0F, e);
+                rot(m.rightArm, -3.0F * up, 0.0F, 0.3F, e);
+                rot(m.leftArm, -3.0F * up, 0.0F, -0.3F, e);
+                rot(m.rightLeg, -1.3F * up, 0.0F, 0.0F, e);
+                rot(m.leftLeg, -1.3F * up, 0.0F, 0.0F, e);
+                bounce(m, up * 9.0F * e);
+            }
+            case "emote_robot" -> {
+                int step = (int) (t * 3.0F) % 4;
+                float ra = step == 0 ? -1.57F : step == 2 ? 0.0F : -0.8F, la = step == 1 ? -1.57F : step == 3 ? 0.0F : -0.8F;
+                rot(m.rightArm, ra, 0.0F, 0.0F, e);
+                rot(m.leftArm, la, 0.0F, 0.0F, e);
+                rot(m.head, 0.0F, step % 2 == 0 ? 0.5F : -0.5F, 0.0F, e);
+                rot(m.rightLeg, step == 1 ? -0.4F : 0.0F, 0.0F, 0.0F, e);
+                rot(m.leftLeg, step == 3 ? -0.4F : 0.0F, 0.0F, 0.0F, e);
+            }
+            case "emote_sit" -> {
+                rot(m.rightLeg, -1.4F, 0.15F, 0.0F, e);
+                rot(m.leftLeg, -1.4F, -0.15F, 0.0F, e);
+                rot(m.rightArm, -0.5F, 0.0F, 0.1F, e);
+                rot(m.leftArm, -0.5F, 0.0F, -0.1F, e);
+                bounce(m, -10.0F * e);
+            }
+            case "emote_point" -> {
+                rot(m.rightArm, -1.57F, -0.15F, 0.0F, e);
+                rot(m.head, 0.0F, -0.1F, 0.0F, e);
+                rot(m.leftArm, 0.0F, 0.0F, -0.4F, e);
+            }
+            case "emote_think" -> {
+                rot(m.rightArm, -2.0F, 0.6F, 0.0F, e);
+                rot(m.leftArm, -0.9F, 0.9F, 0.0F, e);
+                rot(m.head, 0.25F, 0.2F * sin(t * 0.8F), 0.15F, e);
+            }
+            case "emote_cry" -> {
+                float sob = sin(t * 14.0F) * 0.05F;
+                rot(m.rightArm, -2.3F, 0.5F, 0.0F, e);
+                rot(m.leftArm, -2.3F, -0.5F, 0.0F, e);
+                rot(m.head, 0.5F + sob, 0.0F, 0.0F, e);
+                rot(m.body, 0.15F + sob, 0.0F, 0.0F, e);
+            }
+            case "emote_laugh" -> {
+                float h = sin(t * 18.0F);
+                rot(m.head, -0.5F + h * 0.1F, 0.0F, 0.0F, e);
+                rot(m.body, -0.1F + h * 0.05F, 0.0F, 0.0F, e);
+                rot(m.rightArm, -0.6F, 0.0F, 0.4F, e);
+                rot(m.leftArm, -0.6F, 0.0F, -0.4F, e);
+                bounce(m, Math.abs(h) * 0.6F * e);
+            }
+            case "emote_sleep" -> {
+                float nod = Math.max(0.0F, sin(t * 1.2F));
+                rot(m.head, 0.3F + 0.6F * nod, 0.0F, 0.15F, e);
+                rot(m.rightArm, 0.1F, 0.0F, 0.05F, e);
+                rot(m.leftArm, 0.1F, 0.0F, -0.05F, e);
+                rot(m.body, 0.1F * nod, 0.0F, 0.0F, e);
+            }
+            case "emote_push_ups" -> {
+                float d = 0.5F + 0.5F * sin(t * 4.0F);
+                rot(m.rightArm, -1.57F, 0.0F, 0.0F, e);
+                rot(m.leftArm, -1.57F, 0.0F, 0.0F, e);
+                rot(m.rightLeg, -0.9F * d, 0.3F, 0.0F, e);
+                rot(m.leftLeg, -0.9F * d, -0.3F, 0.0F, e);
+                rot(m.head, -0.2F * d, 0.0F, 0.0F, e);
+                bounce(m, -4.0F * d * e);
+            }
+            case "emote_karate" -> {
+                int step = (int) (t * 2.5F) % 2;
+                rot(m.rightArm, step == 0 ? -1.57F : -0.4F, 0.0F, step == 0 ? 0.0F : 0.6F, e);
+                rot(m.leftArm, step == 1 ? -1.57F : -0.4F, 0.0F, step == 1 ? 0.0F : -0.6F, e);
+                rot(m.rightLeg, step == 1 ? -1.3F : 0.0F, 0.0F, 0.0F, e);
+                rot(m.leftLeg, 0.0F, 0.0F, -0.15F, e);
+                rot(m.body, 0.0F, step == 0 ? -0.3F : 0.3F, 0.0F, e);
+            }
+            case "emote_guitar" -> {
+                float strum = sin(t * 14.0F);
+                rot(m.leftArm, -1.0F, 0.9F, 0.0F, e);
+                rot(m.rightArm, -0.6F + strum * 0.3F, -0.4F, 0.0F, e);
+                rot(m.head, 0.25F * Math.abs(sin(t * 4.0F)), 0.0F, 0.0F, e);
+                rot(m.rightLeg, 0.0F, 0.0F, 0.2F, e);
+                bounce(m, Math.abs(sin(t * 4.0F)) * 0.8F * e);
+            }
+            case "emote_hula" -> {
+                float w = sin(t * 5.0F);
+                rot(m.body, 0.0F, 0.0F, w * 0.15F, e);
+                rot(m.rightArm, 0.0F, 0.0F, 1.2F + w * 0.4F, e);
+                rot(m.leftArm, 0.0F, 0.0F, -1.2F + w * 0.4F, e);
+                rot(m.rightLeg, 0.0F, 0.0F, -w * 0.12F, e);
+                rot(m.leftLeg, 0.0F, 0.0F, -w * 0.12F, e);
+                rot(m.head, 0.0F, 0.0F, -w * 0.1F, e);
+            }
+            case "emote_swim" -> {
+                float p = t * 5.0F;
+                rot(m.rightArm, -PI + sin(p) * 1.4F, 0.0F, 0.0F, e);
+                rot(m.leftArm, -PI - sin(p) * 1.4F, 0.0F, 0.0F, e);
+                rot(m.rightLeg, sin(p * 2.0F) * 0.4F, 0.0F, 0.0F, e);
+                rot(m.leftLeg, -sin(p * 2.0F) * 0.4F, 0.0F, 0.0F, e);
+                rot(m.head, -0.3F, 0.0F, 0.0F, e);
+                bounce(m, (2.0F + sin(p) * 0.8F) * e);
+            }
+            case "emote_boxing" -> {
+                float r = Math.max(0.0F, sin(t * 9.0F)), lft = Math.max(0.0F, -sin(t * 9.0F));
+                rot(m.rightArm, -1.3F - 0.3F * r, -0.3F + 0.3F * r, 0.0F, e);
+                rot(m.leftArm, -1.3F - 0.3F * lft, 0.3F - 0.3F * lft, 0.0F, e);
+                rot(m.body, 0.0F, (r - lft) * 0.25F, 0.0F, e);
+                rot(m.head, 0.15F, 0.0F, 0.0F, e);
+                bounce(m, Math.abs(sin(t * 6.0F)) * 0.6F * e);
+            }
+            case "emote_drum" -> {
+                float a = sin(t * 16.0F);
+                rot(m.rightArm, -1.0F + a * 0.5F, 0.0F, 0.0F, e);
+                rot(m.leftArm, -1.0F - a * 0.5F, 0.0F, 0.0F, e);
+                rot(m.head, 0.2F * Math.abs(sin(t * 4.0F)), 0.0F, 0.0F, e);
+            }
+            case "emote_victory" -> {
+                float k = Mth.clamp(t / 0.4F, 0.0F, 1.0F);
+                float pump = Math.abs(sin(t * 6.0F));
+                rot(m.rightArm, -2.9F * k - 0.2F * pump, 0.0F, 0.2F, e);
+                rot(m.leftArm, 0.0F, 0.0F, -0.3F, e);
+                rot(m.head, -0.3F, 0.0F, 0.0F, e);
+                bounce(m, pump * 1.5F * e);
+            }
+            case "emote_helicopter" -> {
+                float spin = t * 10.0F % (PI * 2);
+                rot(m.rightArm, 0.0F, 0.0F, PI / 2.0F, e);
+                rot(m.leftArm, 0.0F, 0.0F, -PI / 2.0F, e);
+                rot(m.body, 0.0F, spin, 0.0F, e);
+                rot(m.head, 0.0F, spin, 0.0F, e);
+                bounce(m, Mth.clamp(t / 2.0F, 0.0F, 1.0F) * 3.0F * e);
+            }
+            case "emote_worm" -> {
+                float w = sin(t * 6.0F);
+                rot(m.body, 0.0F, 0.0F, w * 0.25F, e);
+                rot(m.head, 0.0F, 0.0F, -w * 0.35F, e);
+                rot(m.rightArm, 0.0F, 0.0F, 1.4F + w * 0.6F, e);
+                rot(m.leftArm, 0.0F, 0.0F, -1.4F + w * 0.6F, e);
+                rot(m.rightLeg, 0.0F, 0.0F, -w * 0.2F, e);
+                rot(m.leftLeg, 0.0F, 0.0F, -w * 0.2F, e);
+                bounce(m, Math.abs(w) * 1.2F * e);
+            }
+            case "emote_dragon_fly" -> {
+                float f = sin(t * 8.0F);
+                rot(m.rightArm, 0.2F, 0.0F, 1.6F + f * 0.7F, e);
+                rot(m.leftArm, 0.2F, 0.0F, -1.6F - f * 0.7F, e);
+                rot(m.rightLeg, 0.3F, 0.0F, 0.0F, e);
+                rot(m.leftLeg, 0.3F, 0.0F, 0.0F, e);
+                rot(m.body, 0.25F, 0.0F, 0.0F, e);
+                rot(m.head, -0.4F, 0.0F, 0.0F, e);
+                bounce(m, (4.0F + f * 1.5F) * Mth.clamp(t / 1.0F, 0.0F, 1.0F) * e);
+            }
+            case "emote_divine_spin" -> {
+                float up = Mth.clamp(t / 1.2F, 0.0F, 1.0F);
+                float spin = t * 6.0F % (PI * 2);
+                rot(m.body, 0.0F, spin, 0.0F, e);
+                rot(m.head, -0.3F, spin, 0.0F, e);
+                rot(m.rightArm, -0.3F, 0.0F, 2.3F, e);
+                rot(m.leftArm, -0.3F, 0.0F, -2.3F, e);
+                rot(m.rightLeg, 0.2F, 0.0F, 0.05F, e);
+                rot(m.leftLeg, -0.1F, 0.0F, -0.05F, e);
+                bounce(m, (up * 5.0F + sin(t * 3.0F) * 0.6F) * e);
+            }
             case "emote_spin" -> {
                 rot(m.rightArm, 0.0F, 0.0F, 1.5F, e);
                 rot(m.leftArm, 0.0F, 0.0F, -1.5F, e);

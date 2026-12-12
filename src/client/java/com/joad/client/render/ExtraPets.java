@@ -14,7 +14,7 @@ public final class ExtraPets {
     private static int o(int rgb) { return 0xFF000000 | (rgb & 0xFFFFFF); }
 
     public static boolean has(String id) {
-        if (V24Models.isPet(id)) return true;
+        if (V24Models.isPet(id) || V25Models.isPet(id)) return true;
         return switch (id) {
             case "pet_ender_dragon", "pet_frost_dragon", "pet_cat", "pet_bee", "pet_penguin", "pet_owl",
                  "pet_bunny", "pet_axolotl", "pet_jellyfish", "pet_phoenix", "pet_divine_dragon", "pet_seraph" -> true;
@@ -24,6 +24,7 @@ public final class ExtraPets {
 
     public static void draw(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
         if (V24Models.isPet(id)) { V24Models.pet(id, m, vc, glow, l, c); return; }
+        if (V25Models.isPet(id)) { V25Models.pet(id, m, vc, glow, l, c); return; }
         float t = c.t();
         switch (id) {
             case "pet_ender_dragon" -> babyDragon(m, vc, glow, l, t, 0x1E1626, 0x2A1E36, 0xE05CFF, 0x6A1E8A, false);

@@ -23,7 +23,7 @@ Mod de cosméticos inspirado en Essential para Minecraft Java **1.21.11** con Fa
 
 ## Instalación
 1. Instala Fabric Loader para 1.21.11 y Fabric API.
-2. Descarga el `.jar` de la última versión en [Releases](https://github.com/joadmc/joad-mod/releases/latest) (por ejemplo `joad-2.4.0.jar`, **no** el `-sources.jar`).
+2. Descarga el `.jar` de la última versión en [Releases](https://github.com/joadmc/joad-mod/releases/latest) (por ejemplo `joad-2.5.0.jar`, **no** el `-sources.jar`).
 3. Cópialo en tu carpeta `mods` (`.minecraft/mods` en PC, o la carpeta mods de tu launcher en Android/iOS).
 
 ## Multijugador

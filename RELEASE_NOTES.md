@@ -1,3 +1,18 @@
+### Joad Cosmetics v2.5.0 (Minecraft 1.21.11 · Fabric)
+
+- ✨ **240 cosméticos nuevos: 20 en cada módulo**, todos 3D animados y con partículas propias.
+  - 🪽 **Alas**: Alas de Búho Nival, Alas de Loro, Alas de Libélula, Alas de Hojas, Alas de Flamenco… hasta Serafín Arcoíris y Dragón Emperador (Divinas).
+  - 🧥 **Capas**: Capa del Mar Profundo, Capa de Otoño, Capa Escamas Verdes, Capa de Caramelo, Capa de Caballero… con llamas, rayos, escamas, runas y monedas.
+  - 🎩 **Sombreros**: Casco Vikingo, Gorro de Invierno, Gorra, Gorro de Chef, Sombrero Vaquero… hasta Corona de Halo Divino y Chistera Cósmica.
+  - 🕶️ **Accesorios**: Lentes de Sol, Orejas de Gato Negro, Orejas de Conejo Nevado, Diadema de Flores, Audífonos… halos, máscaras, cuernos, visores y órbitas.
+  - 🔮 **Hechizos**: Burbujas, Espiral de Hojas, Destellos, Lluvia de Corazones, Anillo de Fuego… espadas en órbita, rayos, dragones y hélices.
+  - 🌟 **Auras**: Burbujas Marinas, Lluvia de Pétalos, Hojas que Caen, Bichitos de Luz, Pilares de Fuego… pilares, anillos, hélices y cristales.
+  - 🐾 **Mascotas**: Slime Verde, Conejito Saltarín, Pollito, Gatito Naranja, Medusa Rosa… dragoncitos, medusas, robots y espíritus.
+  - 🛡️ **Armaduras**: 20 sets completos nuevos (casco, pechera, hombreras y grebas = 80 piezas), como Guardia de Hierro, Magma, Sculk, Luna de Sangre, Faraón Dorado y Dios Dragón Divino.
+  - 💃 **Emotes**: 20 nuevos: Mortal Atrás, Robot, Sentarse, Karate, Guitarra, Helicóptero, Vuelo de Dragón, Giro Divino y más.
+- 🎡 La rueda de emotes (B) ahora usa dos anillos para que quepan todos.
+- Los nuevos Divinos también salen en la Caja Divina.
+
 ### Joad Cosmetics v2.4.0 (Minecraft 1.21.11 · Fabric)
 
 - 🪙 **Menas de monedas renovadas**

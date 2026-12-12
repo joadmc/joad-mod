@@ -820,6 +820,15 @@ public final class ArmorData {
             MODELS.put("armor_coin_" + parts[i], V24Models.recolor(royal[i], coin));
             MODELS.put("armor_arcane_" + parts[i], V24Models.recolor(angel[i], arcane));
         }
+        // v2.5: 20 armaduras nuevas pintadas sobre los modelos existentes
+        E[][][] bases = {{DRAGON_HEAD, DRAGON_CHEST, DRAGON_ARM, DRAGON_LEG}, {ROYAL_HEAD, ROYAL_CHEST, ROYAL_ARM, ROYAL_LEG},
+            {VOID_HEAD, VOID_CHEST, VOID_ARM, VOID_LEG}, {MECHA_HEAD, MECHA_CHEST, MECHA_ARM, MECHA_LEG},
+            {SAMURAI_HEAD, SAMURAI_CHEST, SAMURAI_ARM, SAMURAI_LEG}, {ANGEL_HEAD, ANGEL_CHEST, ANGEL_ARM, ANGEL_LEG},
+            {FROST_HEAD, FROST_CHEST, FROST_ARM, FROST_LEG}, {INFERNO_HEAD, INFERNO_CHEST, INFERNO_ARM, INFERNO_LEG},
+            {DRUID_HEAD, DRUID_CHEST, DRUID_ARM, DRUID_LEG}, {SHADOW_HEAD, SHADOW_CHEST, SHADOW_ARM, SHADOW_LEG},
+            {SOVEREIGN_HEAD, SOVEREIGN_CHEST, SOVEREIGN_ARM, SOVEREIGN_LEG}};
+        for (V25Models.A a : V25Models.ARMOR)
+            for (int i = 0; i < 4; i++) MODELS.put("armor_" + a.name() + "_" + parts[i], V25Models.tint(bases[a.base()][i], a.c1(), a.c2(), a.c3()));
         MODELS.put("armor_dragon_head", DRAGON_HEAD);
         MODELS.put("armor_dragon_chest", DRAGON_CHEST);
         MODELS.put("armor_dragon_arm", DRAGON_ARM);

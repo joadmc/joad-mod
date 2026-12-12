@@ -145,7 +145,7 @@ public final class CosmeticEffects {
             case "wings_holy_light" -> ParticleTypes.TOTEM_OF_UNDYING;
             case "wings_void_dragon_divine" -> ParticleTypes.REVERSE_PORTAL;
             case "wings_arcane_king" -> ParticleTypes.WITCH;
-            default -> null;
+            default -> com.joad.client.render.V25Models.particle(id);
         };
     }
 
@@ -164,7 +164,7 @@ public final class CosmeticEffects {
             case "cape_sunset" -> ParticleTypes.FLAME;
             case "cape_starlight_divine", "cape_rainbow_dragon_divine" -> ParticleTypes.END_ROD;
             case "cape_arcane" -> ParticleTypes.WITCH;
-            default -> null;
+            default -> com.joad.client.render.V25Models.particle(id);
         };
     }
 
@@ -185,7 +185,7 @@ public final class CosmeticEffects {
             case "aura_toxic" -> ParticleTypes.HAPPY_VILLAGER;
             case "aura_cosmic_divine" -> ParticleTypes.END_ROD;
             case "aura_arcane_rift" -> ParticleTypes.REVERSE_PORTAL;
-            default -> null;
+            default -> com.joad.client.render.V25Models.particle(id);
         };
     }
 
@@ -215,7 +215,7 @@ public final class CosmeticEffects {
             case "spell_dragon_ice" -> ParticleTypes.SNOWFLAKE;
             case "spell_galaxy_divine", "spell_angel_divine" -> ParticleTypes.END_ROD;
             case "spell_arcane_storm" -> ParticleTypes.WITCH;
-            default -> null;
+            default -> com.joad.client.render.V25Models.particle(id);
         };
     }
 
@@ -230,7 +230,7 @@ public final class CosmeticEffects {
             case "acc_fire_halo", "acc_dragon_eyes" -> ParticleTypes.FLAME;
             case "acc_divine_feathers" -> ParticleTypes.END_ROD;
             case "acc_flower_crown" -> ParticleTypes.HAPPY_VILLAGER;
-            default -> null;
+            default -> com.joad.client.render.V25Models.particle(id);
         };
     }
 }

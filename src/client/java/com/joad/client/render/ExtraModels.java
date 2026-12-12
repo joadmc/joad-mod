@@ -20,7 +20,7 @@ public final class ExtraModels {
 
     // ======================================================================= ALAS
     public static boolean isWing(String id) {
-        if (V24Models.isWing(id)) return true;
+        if (V24Models.isWing(id) || V25Models.isWing(id)) return true;
         return switch (id) {
             case "wings_dragon_ender", "wings_dragon_frost", "wings_dragon_divine", "wings_bat",
                  "wings_raven", "wings_peacock", "wings_owl", "wings_seraph", "wings_archangel",
@@ -31,6 +31,7 @@ public final class ExtraModels {
 
     public static void wingCenter(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
         if (V24Models.isWing(id)) { V24Models.wingCenter(id, m, vc, glow, l, c); return; }
+        if (V25Models.isWing(id)) { V25Models.wingCenter(id, m, vc, glow, l, c); return; }
         float t = c.t();
         switch (id) {
             case "wings_dragon_ender", "wings_dragon_frost", "wings_dragon_divine", "wings_bat" -> {
@@ -80,6 +81,7 @@ public final class ExtraModels {
     /** Dibuja UNA ala (el llamador ya aplicó el espejo para la otra). */
     public static void wing(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
         if (V24Models.isWing(id)) { V24Models.wing(id, m, vc, glow, l, c); return; }
+        if (V25Models.isWing(id)) { V25Models.wing(id, m, vc, glow, l, c); return; }
         float t = c.t();
         switch (id) {
             case "wings_dragon_ender" -> dragonWing(m, vc, glow, l, c, 0x1E1626, 0x2A0F3A, 0x6A1E8A, 0xE05CFF, false);
@@ -430,7 +432,7 @@ public final class ExtraModels {
 
     // ====================================================== SOMBREROS Y ACCESORIOS
     public static boolean isHead(String id) {
-        if (V24Models.isHead(id)) return true;
+        if (V24Models.isHead(id) || V25Models.isHead(id)) return true;
         return id.startsWith("hat_") || switch (id) {
             case "acc_mustache", "acc_cat_ears", "acc_heart_glasses", "acc_angel_wings_head",
                  "acc_divine_eye", "acc_divine_halo" -> true;
@@ -441,6 +443,7 @@ public final class ExtraModels {
     /** Origen en la cabeza: y = 0 cuello, y = -8 parte de arriba; -z = cara. */
     public static void head(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
         if (V24Models.isHead(id)) { V24Models.head(id, m, vc, glow, l, c); return; }
+        if (V25Models.isHead(id)) { V25Models.head(id, m, vc, glow, l, c); return; }
         float t = c.t();
         switch (id) {
             case "hat_dragon", "hat_divine_dragon" -> {
@@ -705,11 +708,12 @@ public final class ExtraModels {
 
     // ================================================================== HECHIZOS
     public static boolean isHandSpell(String id) {
-        return id.equals("spell_poison") || id.equals("spell_snow") || id.equals("spell_judgment") || V24Models.isHandSpell(id);
+        return id.equals("spell_poison") || id.equals("spell_snow") || id.equals("spell_judgment") || V24Models.isHandSpell(id) || V25Models.isHandSpell(id);
     }
 
     public static void handSpell(String id, PoseStack m, VertexConsumer vc, int l, Ctx c, int side) {
         if (V24Models.isHandSpell(id)) { V24Models.handSpell(id, m, vc, l, c, side); return; }
+        if (V25Models.isHandSpell(id)) { V25Models.handSpell(id, m, vc, l, c, side); return; }
         float t = c.t();
         switch (id) {
             case "spell_poison" -> {
@@ -781,6 +785,7 @@ public final class ExtraModels {
 
     public static void spell(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
         if (V24Models.isSpell(id)) { V24Models.spell(id, m, vc, glow, l, c); return; }
+        if (V25Models.isSpell(id)) { V25Models.spell(id, m, vc, glow, l, c); return; }
         float t = c.t();
         switch (id) {
             case "spell_dragon_fire" -> {
@@ -955,7 +960,7 @@ public final class ExtraModels {
 
     // ====================================================================== AURAS
     public static boolean isAura(String id) {
-        if (V24Models.isAura(id)) return true;
+        if (V24Models.isAura(id) || V25Models.isAura(id)) return true;
         return switch (id) {
             case "aura_dragon", "aura_sakura", "aura_bubbles", "aura_thunder", "aura_galaxy",
                  "aura_seraph", "aura_divine_sun", "aura_divine_dragon" -> true;
@@ -965,6 +970,7 @@ public final class ExtraModels {
 
     public static void aura(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
         if (V24Models.isAura(id)) { V24Models.aura(id, m, vc, glow, l, c); return; }
+        if (V25Models.isAura(id)) { V25Models.aura(id, m, vc, glow, l, c); return; }
         float t = c.t();
         switch (id) {
             case "aura_dragon" -> {
