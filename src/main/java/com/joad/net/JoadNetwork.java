@@ -26,6 +26,7 @@ public final class JoadNetwork {
     public static void init() {
         PayloadTypeRegistry.playC2S().register(EquipPayload.TYPE, EquipPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(SyncPayload.TYPE, SyncPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(CoinRewardPayload.TYPE, CoinRewardPayload.CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(EquipPayload.TYPE, (payload, context) -> {
             ServerPlayer sender = context.player();

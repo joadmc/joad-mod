@@ -5,7 +5,8 @@ Mod de cosméticos inspirado en Essential para Minecraft Java **1.21.11** con Fa
 ## Contenido
 - Alas 3D animadas, capas, armaduras 3D por piezas, sombreros, accesorios, mascotas, hechizos, auras y emotes.
 - Rarezas: Común, Raro, Épico, Legendario, Mítico y Divino.
-- Cajas sorpresa (Básica, Épica, Legendaria y Divina) y monedas del mod.
+- Cajas sorpresa (Básica, Épica, Legendaria, Mítica, Divina, Tormenta, Cosmos y Joad) y monedas del mod.
+- Menas de monedas ● bajo tierra: al minarlas dan de 1 a 10,000 monedas por probabilidades.
 - Multijugador: los demás jugadores ven tus cosméticos en LAN y en servidores que tengan el mod.
 - Español e inglés según el idioma del juego.
 
@@ -22,7 +23,7 @@ Mod de cosméticos inspirado en Essential para Minecraft Java **1.21.11** con Fa
 
 ## Instalación
 1. Instala Fabric Loader para 1.21.11 y Fabric API.
-2. Descarga el `.jar` de la última versión en [Releases](https://github.com/joadmc/joad-mod/releases/latest) (por ejemplo `joad-2.0.0.jar`, **no** el `-sources.jar`).
+2. Descarga el `.jar` de la última versión en [Releases](https://github.com/joadmc/joad-mod/releases/latest) (por ejemplo `joad-2.3.0.jar`, **no** el `-sources.jar`).
 3. Cópialo en tu carpeta `mods` (`.minecraft/mods` en PC, o la carpeta mods de tu launcher en Android/iOS).
 
 ## Multijugador

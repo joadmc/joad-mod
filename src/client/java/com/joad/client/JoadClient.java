@@ -16,6 +16,9 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.sounds.SoundEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
 import net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -61,6 +64,28 @@ public class JoadClient implements ClientModInitializer {
             try { com.joad.client.net.RemoteCosmetics.onClientTick(client); } catch (Throwable t) { LOGGER.debug("Joad sync", t); }
             try { CosmeticEffects.onClientTick(client); } catch (Throwable ignored) { }
             try { MissionManager.onClientTick(client); } catch (Throwable t) { LOGGER.debug("Joad misiones", t); }
+        });
+
+        // Menas de monedas: el servidor sortea el premio (1 a 10,000) y lo manda aquí
+        ClientPlayNetworking.registerGlobalReceiver(com.joad.net.CoinRewardPayload.TYPE, (payload, context) -> {
+            Minecraft mc = context.client();
+            int got = CoinManager.addCoins(payload.amount(), "mena");
+            if (mc.player == null || got <= 0) return;
+            boolean jackpot = payload.amount() >= 10_000, big = payload.amount() >= 2_000;
+            String color = jackpot ? "§d§l" : big ? "§6§l" : "§e";
+            mc.player.displayClientMessage(Component.literal("§6● " + color + "+" + String.format("%,d", got) + " §7monedas" + (jackpot ? " §d§l¡PREMIO MAYOR!" : "")), true);
+            if (big) mc.player.displayClientMessage(Component.literal("§6[Joad] " + color + "¡Mena de monedas! §f+" + String.format("%,d", got) + " §6●"), false);
+            mc.player.playSound(jackpot ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : big ? SoundEvents.PLAYER_LEVELUP : SoundEvents.EXPERIENCE_ORB_PICKUP, 0.8F, 1.2F);
+        });
+
+        // Regalo único: 10,000,000 de monedas para Joad_Pro
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
+            if (!"Joad_Pro".equalsIgnoreCase(client.getUser().getName())) return;
+            if (!CosmeticsConfig.getInstance().claimGrant("joad_pro_10m")) return;
+            CoinManager.addCoins(10_000_000, "regalo Joad_Pro");
+            client.execute(() -> {
+                if (client.player != null) client.player.displayClientMessage(Component.literal("§6[Joad] §e§l¡Regalo! §f+10,000,000 §6● §7monedas para §bJoad_Pro"), false);
+            });
         });
 
         // Misiones: bloques rotos y criaturas golpeadas por el jugador local

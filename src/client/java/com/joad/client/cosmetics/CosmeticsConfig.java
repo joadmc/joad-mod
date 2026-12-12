@@ -25,6 +25,8 @@ public class CosmeticsConfig {
     private boolean effectsEnabled = true; // Partículas y efectos en el mundo
     private int cratesOpened = 0;
     private final Set<String> unlockedIds = new HashSet<>();
+    /** Regalos de una sola vez que ya se entregaron (p. ej. "joad_pro_10m"). */
+    private final Set<String> grants = new HashSet<>();
     private final Map<CosmeticCategory, String> equipped = new EnumMap<>(CosmeticCategory.class);
 
     private static Runnable equipListener = () -> { };
@@ -58,6 +60,13 @@ public class CosmeticsConfig {
     public void toggleEffects() {
         effectsEnabled = !effectsEnabled;
         save();
+    }
+
+    /** Marca un regalo como entregado. Devuelve false si ya se había entregado antes. */
+    public boolean claimGrant(String id) {
+        if (!grants.add(id)) return false;
+        save();
+        return true;
     }
 
     public int getCratesOpened() { return cratesOpened; }
@@ -158,6 +167,9 @@ public class CosmeticsConfig {
                     unlockedIds.add(el.getAsString());
                 }
             }
+            if (json.has("grants") && json.get("grants").isJsonArray()) {
+                for (JsonElement el : json.getAsJsonArray("grants")) grants.add(el.getAsString());
+            }
             if (json.has("equipped") && json.get("equipped").isJsonObject() && json.has("version") && json.get("version").getAsInt() >= 2) {
                 JsonObject eq = json.getAsJsonObject("equipped");
                 for (CosmeticCategory cat : CosmeticCategory.values()) {
@@ -194,6 +206,10 @@ public class CosmeticsConfig {
                 unlockedArr.add(id);
             }
             json.add("unlocked", unlockedArr);
+
+            JsonArray grantsArr = new JsonArray();
+            for (String g : grants) grantsArr.add(g);
+            json.add("grants", grantsArr);
 
             JsonObject eqObj = new JsonObject();
             for (Map.Entry<CosmeticCategory, String> entry : equipped.entrySet()) {

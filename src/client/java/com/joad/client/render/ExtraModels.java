@@ -307,7 +307,7 @@ public final class ExtraModels {
             case "cape_seraph" -> new int[]{0xFFFFFFFF, 0xFFFFF0C8, 0xFFFFC840};
             case "cape_dragon_divine" -> new int[]{0xFFF2C04A, 0xFFFFF6DC, 0xFFFFFFFF};
             case "cape_aurora_divine" -> new int[]{0xFF0A1430, 0xFF060A1A, 0xFFFFFFFF};
-            default -> new int[]{0xFF333333, 0xFF222222, 0xFF888888};
+            default -> { int[] p = NewCapes.palette(id); yield p != null ? p : new int[]{0xFF333333, 0xFF222222, 0xFF888888}; }
         };
     }
 
@@ -324,7 +324,7 @@ public final class ExtraModels {
                 bx(m, vc, -5.6F, -0.9F, -0.4F, 5.6F, 0.9F, 1.3F, 0xFF3A0806, l);
                 for (int k = -2; k <= 2; k++) bx(m, vc, k * 2.2F - 0.4F, -2.2F, 0.2F, k * 2.2F + 0.4F, -0.9F, 0.9F, 0xFFE9DEC4, l);
             }
-            default -> { }
+            default -> NewCapes.collar(id, m, vc, l);
         }
     }
 
@@ -421,7 +421,7 @@ public final class ExtraModels {
                 bx(m, vc, -5.45F, 0, -0.1F, -4.65F, rh, 0.86F, a(rainbow(t, i * 0.1F, 0.5F), 0.6F), l);
                 bx(m, vc, 4.65F, 0, -0.1F, 5.45F, rh, 0.86F, a(rainbow(t, i * 0.1F + 0.5F, 0.5F), 0.6F), l);
             }
-            default -> { }
+            default -> NewCapes.glow(id, m, vc, l, t, i, rows, rh, last, trim);
         }
     }
 

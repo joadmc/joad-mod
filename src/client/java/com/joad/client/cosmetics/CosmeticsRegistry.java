@@ -286,6 +286,27 @@ public class CosmeticsRegistry {
         reg("wings_champion", "Champion Wings", "Alas de laurel dorado · misión: vuela 250,000 bloques", W, CosmeticRarity.UNIQUE, 8000, "icons/wings_champion");
         reg("pet_trophy", "Golden Trophy", "Un trofeo de oro que te sigue · misión: mina 500 diamantes", M, CosmeticRarity.UNIQUE, 8000, "icons/pet_trophy");
 
+        // ===== CAPAS v2.3 =====
+        reg("cape_creeper", "Creeper Cape", "Capa verde con la cara de un creeper", K, C, 150, "icons/cape_creeper");
+        reg("cape_lava", "Lava Cape", "Grietas de lava que brillan y brasas que gotean", K, R, 350, "icons/cape_lava");
+        reg("cape_toxic", "Toxic Cape", "Burbujas verdes tóxicas que suben", K, R, 350, "icons/cape_toxic");
+        reg("cape_amethyst", "Amethyst Cape", "Cristales morados que crecen de la tela", K, P, 700, "icons/cape_amethyst");
+        reg("cape_ender", "Ender Cape", "Ojos de Ender que miran desde la oscuridad", K, P, 700, "icons/cape_ender");
+        reg("cape_soul", "Soul Fire Cape", "Llamas azules de almas en el borde", K, L, 1200, "icons/cape_soul");
+        reg("cape_diamond", "Diamond Cape", "Patrón de diamantes con destellos", K, L, 1200, "icons/cape_diamond");
+        reg("cape_crimson_king", "Crimson King Cape", "Emblema de corona dorada y brasas rojas", K, Y, 3000, "icons/cape_crimson_king");
+        reg("cape_netherite", "Netherite Cape", "Netherite oscura con líneas de oro que laten", K, Y, 3000, "icons/cape_netherite");
+        reg("cape_solar_divine", "Divine Solar Cape", "Un sol vivo con rayos arcoíris", K, D, 6000, "icons/cape_solar_divine");
+        reg("cape_angel_divine", "Divine Angel Cape", "Plumas blancas, halo dorado y bordes arcoíris", K, D, 6000, "icons/cape_angel_divine");
+        reg("cape_prism_divine", "Divine Prism Cape", "Franjas de prisma que pasan por todos los colores", K, D, 6000, "icons/cape_prism_divine");
+        reg("cape_cosmos_divine", "Divine Cosmos Cape", "Nebulosas, estrellas y un anillo galáctico arcoíris", K, D, 6000, "icons/cape_cosmos_divine");
+        reg("cape_phoenix_divine", "Divine Phoenix Cape", "Llamas arcoíris que suben sin parar", K, D, 6000, "icons/cape_phoenix_divine");
+        reg("cape_joad_king", "Joad King Cape", "Capa real dorada con el emblema ● de la moneda y monedas que caen", K, CosmeticRarity.UNIQUE, 8000, "icons/cape_joad_king");
+        reg("cape_coin_rain", "Coin Rain Cape", "Una lluvia de monedas ● doradas", K, CosmeticRarity.UNIQUE, 8000, "icons/cape_coin_rain");
+        reg("cape_black_hole", "Black Hole Cape", "Un agujero negro con un anillo de fuego que gira", K, CosmeticRarity.UNIQUE, 8000, "icons/cape_black_hole");
+        reg("cape_diamond_emperor", "Diamond Emperor Cape", "Diamantes arcoíris y una corona de diamante", K, CosmeticRarity.UNIQUE, 8000, "icons/cape_diamond_emperor");
+        reg("cape_infinity", "Infinity Cape", "Arcoíris sin fin y un símbolo de infinito brillante", K, CosmeticRarity.UNIQUE, 8000, "icons/cape_infinity");
+
         // ===== EMOTES =====
         reg("emote_wave", "Saludar", "Saluda con la mano", E, C, 0, "icons/emote_wave");
         reg("emote_clap", "Aplaudir", "Aplausos", E, C, 150, "icons/emote_clap");
