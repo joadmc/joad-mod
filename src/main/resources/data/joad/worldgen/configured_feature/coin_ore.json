@@ -1,27 +1,4 @@
 {
-  "type": "minecraft:ore",
-  "config": {
-    "size": 7,
-    "discard_chance_on_air_exposure": 0.0,
-    "targets": [
-      {
-        "target": {
-          "predicate_type": "minecraft:tag_match",
-          "tag": "minecraft:stone_ore_replaceables"
-        },
-        "state": {
-          "Name": "joad:coin_ore"
-        }
-      },
-      {
-        "target": {
-          "predicate_type": "minecraft:tag_match",
-          "tag": "minecraft:deepslate_ore_replaceables"
-        },
-        "state": {
-          "Name": "joad:deepslate_coin_ore"
-        }
-      }
-    ]
-  }
+  "type": "joad:coin_ore_near_ores",
+  "config": {}
 }

@@ -49,6 +49,9 @@ public class JoadMod implements ModInitializer {
     public static final Block DEEPSLATE_COIN_ORE = ore("deepslate_coin_ore", Blocks.DEEPSLATE_GOLD_ORE);
     public static final Item COIN_ORE_ITEM = blockItem("coin_ore", COIN_ORE);
     public static final Item DEEPSLATE_COIN_ORE_ITEM = blockItem("deepslate_coin_ore", DEEPSLATE_COIN_ORE);
+    public static final net.minecraft.world.level.levelgen.feature.Feature<net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration> COIN_ORE_FEATURE =
+        Registry.register(BuiltInRegistries.FEATURE, id("coin_ore_near_ores"),
+            new CoinOreFeature(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
     public static final ResourceKey<PlacedFeature> COIN_ORE_PLACED = ResourceKey.create(Registries.PLACED_FEATURE, id("coin_ore"));
 
     private static Block ore(String name, Block copy) {
@@ -77,8 +80,8 @@ public class JoadMod implements ModInitializer {
             entries.accept(DEEPSLATE_COIN_ORE_ITEM);
         });
 
-        // Las menas aparecen bajo tierra en todo el Overworld
-        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES, COIN_ORE_PLACED);
+        // Las menas de monedas solo aparecen pegadas a diamantes y otras menas (después de generar las menas normales)
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_DECORATION, COIN_ORE_PLACED);
 
         // Al minar una mena de monedas el servidor sortea el premio y se lo manda al jugador
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {

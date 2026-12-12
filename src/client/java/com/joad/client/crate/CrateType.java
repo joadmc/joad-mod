@@ -24,7 +24,9 @@ public enum CrateType {
     COSMOS("Caja Cosmos", "Exclusivos del espacio", 50000, 0x3A1E7A, 0xFF7AF0, new int[]{0, 0, 0, 0, 0, 0, 100},
         "wings_galaxy_rift", "acc_planet_orbit", "aura_supernova", "pet_mini_planet"),
     JOAD("Caja Joad", "Capas exclusivas de reyes y monedas", 100000, 0x8A5A0A, 0xFFD34D, new int[]{0, 0, 0, 0, 0, 0, 100},
-        "cape_joad_king", "cape_coin_rain", "cape_black_hole", "cape_diamond_emperor", "cape_infinity");
+        "cape_joad_king", "cape_coin_rain", "cape_black_hole", "cape_diamond_emperor", "cape_infinity"),
+    ARCANE("Caja Arcana", "Exclusivos de magia arcana", 75000, 0x2A1458, 0xD49CFF, new int[]{0, 0, 0, 0, 0, 0, 100},
+        "wings_arcane_king", "cape_arcane", "hat_arcane_crown", "spell_arcane_storm", "aura_arcane_rift", "pet_arcane_owl");
 
     private final String name;
     private final String subtitle;

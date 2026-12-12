@@ -15,6 +15,8 @@ public class EmoteAnimator {
             case "emote_dragon_roar", "emote_ascend" -> 4.0F;
             case "emote_shrug", "emote_flap" -> 3.0F;
             case "emote_bow", "emote_salute" -> 2.5F;
+            case "emote_meditate" -> 6.0F;
+            case "emote_jump" -> 2.4F;
             default -> 3.0F;
         };
     }
@@ -38,6 +40,32 @@ public class EmoteAnimator {
         // Entrada y salida suaves
         float e = Mth.clamp(Math.min(t / 0.2F, (dur - t) / 0.25F), 0.0F, 1.0F);
         switch (id) {
+            case "emote_spin" -> {
+                rot(m.rightArm, 0.0F, 0.0F, 1.5F, e);
+                rot(m.leftArm, 0.0F, 0.0F, -1.5F, e);
+                rot(m.body, 0.0F, t * 8.0F % (PI * 2), 0.0F, e);
+                rot(m.head, 0.0F, t * 8.0F % (PI * 2), 0.0F, e);
+            }
+            case "emote_jump" -> {
+                float j = Math.abs(sin(t * 5.0F));
+                rot(m.rightArm, -2.8F * j, 0.0F, 0.3F, e);
+                rot(m.leftArm, -2.8F * j, 0.0F, -0.3F, e);
+                rot(m.rightLeg, -0.3F * j, 0.0F, 0.0F, e);
+                rot(m.leftLeg, -0.3F * j, 0.0F, 0.0F, e);
+                bounce(m, j * 4.0F * e);
+            }
+            case "emote_coin_flip" -> {
+                float k = Mth.clamp(t / 0.5F, 0.0F, 1.0F);
+                rot(m.rightArm, -1.2F - 0.6F * sin(Mth.clamp(t - 0.4F, 0.0F, 1.0F) * PI), 0.0F, 0.0F, e);
+                rot(m.head, -0.6F * sin(Mth.clamp((t - 0.5F) / 1.6F, 0.0F, 1.0F) * PI) * k, 0.0F, 0.0F, e);
+            }
+            case "emote_meditate" -> {
+                rot(m.rightLeg, -1.4F, 0.4F, 0.0F, e);
+                rot(m.leftLeg, -1.4F, -0.4F, 0.0F, e);
+                rot(m.rightArm, -0.6F, 0.0F, 0.3F, e);
+                rot(m.leftArm, -0.6F, 0.0F, -0.3F, e);
+                bounce(m, (2.0F + sin(t * 2.0F) * 1.0F) * e);
+            }
             case "emote_dragon_roar" -> {
                 // se agacha, toma aire y ruge con los brazos como garras
                 float k = Mth.clamp((t - 0.8F) / 0.3F, 0.0F, 1.0F);

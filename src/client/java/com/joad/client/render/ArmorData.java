@@ -808,6 +808,18 @@ public final class ArmorData {
         new E(-0.25F, 0.6F, -2.85F, 0.25F, 4.6F, -2.72F, 0xC81FB8C8, true, 2, 2.40F)
     };
     static {
+        // v2.4: Rey Moneda (desde la armadura real) y Mago Arcano (desde la de ángel)
+        int[][] coin = {{0xC8D0DC, 0xE8B020}, {0x6A7080, 0x8A5A0A}, {0xFFC832, 0xFFF6C0}, {0x4A9CFF, 0xFFD34D},
+            {0x2A2E36, 0x3A2A0A}, {0x2A4AA8, 0x7A1020}, {0xB8C0CC, 0xD8A018}};
+        int[][] arcane = {{0xFFFFFF, 0x2A1458}, {0xFFC832, 0xB46CFF}, {0xFFE070, 0xD49CFF}, {0xF4F4FA, 0x3A1E7A},
+            {0xC8C8D8, 0x140A2C}, {0xFFF2B0, 0x8A3CFF}};
+        String[] parts = {"head", "chest", "arm", "leg"};
+        E[][] royal = {ROYAL_HEAD, ROYAL_CHEST, ROYAL_ARM, ROYAL_LEG};
+        E[][] angel = {ANGEL_HEAD, ANGEL_CHEST, ANGEL_ARM, ANGEL_LEG};
+        for (int i = 0; i < 4; i++) {
+            MODELS.put("armor_coin_" + parts[i], V24Models.recolor(royal[i], coin));
+            MODELS.put("armor_arcane_" + parts[i], V24Models.recolor(angel[i], arcane));
+        }
         MODELS.put("armor_dragon_head", DRAGON_HEAD);
         MODELS.put("armor_dragon_chest", DRAGON_CHEST);
         MODELS.put("armor_dragon_arm", DRAGON_ARM);

@@ -138,6 +138,13 @@ public final class CosmeticEffects {
             case "wings_blood" -> ParticleTypes.LAVA;
             case "wings_celestial" -> ParticleTypes.TOTEM_OF_UNDYING;
             case "wings_moth" -> ParticleTypes.WAX_ON;
+            case "wings_lava_dragon", "wings_ember_butterfly" -> ParticleTypes.FLAME;
+            case "wings_toxic_dragon" -> ParticleTypes.HAPPY_VILLAGER;
+            case "wings_ice_butterfly", "wings_swan" -> ParticleTypes.SNOWFLAKE;
+            case "wings_coin" -> ParticleTypes.WAX_ON;
+            case "wings_holy_light" -> ParticleTypes.TOTEM_OF_UNDYING;
+            case "wings_void_dragon_divine" -> ParticleTypes.REVERSE_PORTAL;
+            case "wings_arcane_king" -> ParticleTypes.WITCH;
             default -> null;
         };
     }
@@ -150,7 +157,13 @@ public final class CosmeticEffects {
             case "cape_emerald" -> ParticleTypes.HAPPY_VILLAGER;
             case "cape_shadow" -> ParticleTypes.SMOKE;
             case "cape_galaxy", "cape_celestial" -> ParticleTypes.END_ROD;
-            case "cape_royal", "cape_gold" -> ParticleTypes.WAX_ON;
+            case "cape_royal", "cape_gold", "cape_emerald_king" -> ParticleTypes.WAX_ON;
+            case "cape_jungle" -> ParticleTypes.HAPPY_VILLAGER;
+            case "cape_ice_king" -> ParticleTypes.SNOWFLAKE;
+            case "cape_storm_god" -> ParticleTypes.ELECTRIC_SPARK;
+            case "cape_sunset" -> ParticleTypes.FLAME;
+            case "cape_starlight_divine", "cape_rainbow_dragon_divine" -> ParticleTypes.END_ROD;
+            case "cape_arcane" -> ParticleTypes.WITCH;
             default -> null;
         };
     }
@@ -164,7 +177,14 @@ public final class CosmeticEffects {
             case "aura_rings" -> ParticleTypes.WAX_ON;
             case "aura_frost" -> ParticleTypes.SNOWFLAKE;
             case "aura_inferno" -> ParticleTypes.FLAME;
-            case "aura_divine" -> ParticleTypes.TOTEM_OF_UNDYING;
+            case "aura_divine", "aura_rainbow_divine" -> ParticleTypes.TOTEM_OF_UNDYING;
+            case "aura_coins" -> ParticleTypes.WAX_ON;
+            case "aura_fireflies" -> ParticleTypes.GLOW;
+            case "aura_snow" -> ParticleTypes.SNOWFLAKE;
+            case "aura_soul" -> ParticleTypes.SOUL_FIRE_FLAME;
+            case "aura_toxic" -> ParticleTypes.HAPPY_VILLAGER;
+            case "aura_cosmic_divine" -> ParticleTypes.END_ROD;
+            case "aura_arcane_rift" -> ParticleTypes.REVERSE_PORTAL;
             default -> null;
         };
     }
@@ -186,7 +206,15 @@ public final class CosmeticEffects {
             case "spell_crystal", "spell_dragon" -> ParticleTypes.GLOW;
             case "spell_meteor" -> ParticleTypes.LAVA;
             case "spell_chrono" -> ParticleTypes.WAX_OFF;
-            case "spell_blackhole" -> ParticleTypes.REVERSE_PORTAL;
+            case "spell_blackhole", "spell_ender" -> ParticleTypes.REVERSE_PORTAL;
+            case "spell_soul_fire" -> ParticleTypes.SOUL_FIRE_FLAME;
+            case "spell_lava" -> ParticleTypes.LAVA;
+            case "spell_heal", "spell_vines" -> ParticleTypes.HAPPY_VILLAGER;
+            case "spell_sand" -> ParticleTypes.WHITE_ASH;
+            case "spell_coin_storm" -> ParticleTypes.WAX_ON;
+            case "spell_dragon_ice" -> ParticleTypes.SNOWFLAKE;
+            case "spell_galaxy_divine", "spell_angel_divine" -> ParticleTypes.END_ROD;
+            case "spell_arcane_storm" -> ParticleTypes.WITCH;
             default -> null;
         };
     }
@@ -199,6 +227,9 @@ public final class CosmeticEffects {
             case "acc_witch_hat", "acc_wizard_hat" -> ParticleTypes.WITCH;
             case "acc_rgb_headphones" -> ParticleTypes.NOTE;
             case "acc_crown" -> ParticleTypes.WAX_ON;
+            case "acc_fire_halo", "acc_dragon_eyes" -> ParticleTypes.FLAME;
+            case "acc_divine_feathers" -> ParticleTypes.END_ROD;
+            case "acc_flower_crown" -> ParticleTypes.HAPPY_VILLAGER;
             default -> null;
         };
     }

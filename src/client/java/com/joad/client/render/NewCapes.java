@@ -34,7 +34,7 @@ public final class NewCapes {
             case "cape_black_hole" -> new int[]{0xFF050508, 0xFF020204, 0xFFFF8A2A};
             case "cape_diamond_emperor" -> new int[]{0xFF14D8E8, 0xFFFFFFFF, 0xFFFFFFFF};
             case "cape_infinity" -> new int[]{0xFF141414, 0xFF0A0A0A, 0xFFFFFFFF};
-            default -> null;
+            default -> V24Models.capePalette(id);
         };
     }
 
@@ -46,7 +46,7 @@ public final class NewCapes {
             }
             case "cape_angel_divine", "cape_solar_divine", "cape_diamond_emperor" -> bx(m, vc, -5.6F, -0.9F, -0.4F, 5.6F, 0.9F, 1.3F, 0xFFFFE07A, l);
             case "cape_netherite" -> bx(m, vc, -5.6F, -0.9F, -0.4F, 5.6F, 0.9F, 1.3F, 0xFF3A363A, l);
-            default -> { }
+            default -> V24Models.capeCollar(id, m, vc, l);
         }
     }
 
@@ -270,7 +270,7 @@ public final class NewCapes {
                 }
                 edges(m, vc, rh, a(0xFFFFFF, 0.7F), l);
             }
-            default -> { }
+            default -> V24Models.capeGlow(id, m, vc, l, t, i, rows, rh, last, trim);
         }
     }
 }
