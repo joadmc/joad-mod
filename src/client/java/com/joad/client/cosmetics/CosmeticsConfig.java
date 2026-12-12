@@ -199,7 +199,9 @@ public class CosmeticsConfig {
                 for (CosmeticCategory cat : CosmeticCategory.values()) {
                     if (eq.has(cat.name())) {
                         String v = eq.get(cat.name()).getAsString();
-                        if (CosmeticsRegistry.getItem(v) != null) equipped.put(cat, v); else equipped.remove(cat);
+                        CosmeticItem it = CosmeticsRegistry.getItem(v);
+                        // migración v2.0: un objeto que cambió de categoría (p. ej. sombreros) vuelve a su sitio
+                        if (it != null) equipped.put(it.getCategory(), v); else equipped.remove(cat);
                     }
                 }
             }

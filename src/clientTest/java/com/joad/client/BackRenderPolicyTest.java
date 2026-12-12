@@ -17,4 +17,8 @@ class BackRenderPolicyTest {
         assertTrue(BackRenderPolicy.drawCosmeticWings(true,false));
         assertFalse(BackRenderPolicy.replaceVanillaWings(true,true,false));
     }
+    @Test void wingsSitOutsideCapeAndArmor() {
+        assertTrue(BackRenderPolicy.wingDepth(true,false) > 3.8F + 1.0F, "las alas deben quedar por fuera de la capa");
+        assertTrue(BackRenderPolicy.wingDepth(false,true) > BackRenderPolicy.wingDepth(false,false), "con pechera las alas se separan");
+    }
 }

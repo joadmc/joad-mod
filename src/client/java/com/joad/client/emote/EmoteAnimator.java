@@ -12,6 +12,9 @@ public class EmoteAnimator {
             case "emote_dance", "emote_floss", "emote_zombie" -> 10.0F;
             case "emote_dab" -> 2.2F;
             case "emote_tpose" -> 4.0F;
+            case "emote_dragon_roar", "emote_ascend" -> 4.0F;
+            case "emote_shrug", "emote_flap" -> 3.0F;
+            case "emote_bow", "emote_salute" -> 2.5F;
             default -> 3.0F;
         };
     }
@@ -35,6 +38,50 @@ public class EmoteAnimator {
         // Entrada y salida suaves
         float e = Mth.clamp(Math.min(t / 0.2F, (dur - t) / 0.25F), 0.0F, 1.0F);
         switch (id) {
+            case "emote_dragon_roar" -> {
+                // se agacha, toma aire y ruge con los brazos como garras
+                float k = Mth.clamp((t - 0.8F) / 0.3F, 0.0F, 1.0F);
+                float shake = k * sin(t * 40.0F) * 0.05F;
+                rot(m.head, -0.5F * k + 0.3F * (1 - k), shake, 0.0F, e);
+                rot(m.body, 0.25F * (1 - k), 0.0F, 0.0F, e);
+                rot(m.rightArm, -1.6F * k - 0.4F, 0.4F, 0.9F * k + shake, e);
+                rot(m.leftArm, -1.6F * k - 0.4F, -0.4F, -0.9F * k - shake, e);
+                rot(m.rightLeg, 0.0F, 0.0F, 0.2F * k, e);
+                rot(m.leftLeg, 0.0F, 0.0F, -0.2F * k, e);
+            }
+            case "emote_flap" -> {
+                float f = sin(t * 12.0F);
+                rot(m.rightArm, 0.0F, 0.0F, 1.2F + f * 0.9F, e);
+                rot(m.leftArm, 0.0F, 0.0F, -1.2F - f * 0.9F, e);
+                bounce(m, (0.5F + 0.5F * f) * 1.5F * e);
+            }
+            case "emote_bow" -> {
+                float k = sin(Mth.clamp(t / 2.5F, 0.0F, 1.0F) * PI);
+                rot(m.head, 0.9F * k, 0.0F, 0.0F, e);
+                rot(m.rightArm, -0.6F * k, 0.0F, 0.0F, e);
+                rot(m.leftArm, 0.4F * k, 0.0F, -0.3F * k, e);
+            }
+            case "emote_salute" -> {
+                rot(m.rightArm, -2.4F, -0.6F, 0.0F, e);
+                rot(m.head, -0.1F, 0.0F, 0.0F, e);
+            }
+            case "emote_shrug" -> {
+                float k = 0.5F + 0.5F * sin(t * 4.0F);
+                rot(m.rightArm, -0.9F, -0.7F, 0.5F + 0.2F * k, e);
+                rot(m.leftArm, -0.9F, 0.7F, -0.5F - 0.2F * k, e);
+                rot(m.head, 0.0F, 0.0F, 0.25F * (k - 0.5F), e);
+                bounce(m, 0.0F);
+            }
+            case "emote_ascend" -> {
+                // brazos abiertos y elevación divina
+                float up = Mth.clamp(t / 1.5F, 0.0F, 1.0F);
+                rot(m.head, -0.4F * up, 0.0F, 0.0F, e);
+                rot(m.rightArm, -0.2F, 0.0F, 1.9F + sin(t * 3.0F) * 0.1F, e);
+                rot(m.leftArm, -0.2F, 0.0F, -1.9F - sin(t * 3.0F) * 0.1F, e);
+                rot(m.rightLeg, 0.15F, 0.0F, 0.05F, e);
+                rot(m.leftLeg, -0.05F, 0.0F, -0.05F, e);
+                bounce(m, (up * 3.0F + sin(t * 2.5F) * 0.6F) * e);
+            }
             case "emote_wave" -> {
                 rot(m.rightArm, 0.0F, 0.0F, 2.6F + sin(t * 10.0F) * 0.4F, e);
                 rot(m.head, m.head.xRot, m.head.yRot, sin(t * 5.0F) * 0.08F, e);

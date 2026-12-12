@@ -44,14 +44,16 @@ public class EmoteWheelScreen extends Screen {
     public void render(GuiGraphics g, int mx, int my, float pt) {
         renderBackground(g, mx, my, pt);
         int cx = this.width / 2, cy = this.height / 2;
-        int radius = Math.min(78, this.height / 2 - 30);
-        int hov = hovered(mx, my);
         int n = emotes.size();
+        // más emotes = rueda más grande y casillas un poco más pequeñas para que no se encimen
+        int radius = Math.min(n > 12 ? 104 : 78, this.height / 2 - 30);
+        int base = Math.max(22, Math.min(34, (int) (radius * 2 * Math.PI / Math.max(1, n)) - 6));
+        int hov = hovered(mx, my);
         for (int i = 0; i < n; i++) {
             double a = -Math.PI / 2 + i * Math.PI * 2 / n;
             int x = cx + (int) (Math.cos(a) * radius), y = cy + (int) (Math.sin(a) * radius);
             boolean h = i == hov;
-            int s = h ? 40 : 34;
+            int s = h ? base + 6 : base;
             g.fill(x - s / 2 - 1, y - s / 2 - 1, x + s / 2 + 1, y + s / 2 + 1, h ? 0xFFE8E8E8 : 0xFF3A3A3A);
             g.fill(x - s / 2, y - s / 2, x + s / 2, y + s / 2, h ? 0xFF2E2E2E : 0xEE1E1E1E);
             int t = s - 8;

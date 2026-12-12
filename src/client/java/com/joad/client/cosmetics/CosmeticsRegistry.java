@@ -12,7 +12,7 @@ public class CosmeticsRegistry {
         }
         CosmeticCategory W = CosmeticCategory.WINGS, A = CosmeticCategory.ACCESSORIES,
             U = CosmeticCategory.AURAS, E = CosmeticCategory.EMOTES, K = CosmeticCategory.CAPES,
-            O = CosmeticCategory.OUTFITS, S = CosmeticCategory.SPELLS,
+            Z = CosmeticCategory.HATS, S = CosmeticCategory.SPELLS,
             H = CosmeticCategory.HELMETS, T = CosmeticCategory.CHESTPLATES, B = CosmeticCategory.ARM_ARMOR,
             G = CosmeticCategory.LEG_ARMOR, M = CosmeticCategory.PETS;
         CosmeticRarity C = CosmeticRarity.COMMON, R = CosmeticRarity.RARE,
@@ -42,6 +42,20 @@ public class CosmeticsRegistry {
         reg("wings_neon", "Neon Overdrive", "Cuchillas de neón rosa y cian a toda potencia", W, P, 700, "wings/neon_wings");
         reg("wings_celestial", "Celestial Wings", "Alas arcoíris divinas con estrellas y destellos", W, D, 6000, "wings/celestial_wings");
 
+        reg("wings_dragon_ender", "Ender Dragon Wings", "Alas de dragón oscuras con venas moradas que brillan", W, L, 1200, "icons/wings_dragon_ender");
+        reg("wings_dragon_frost", "Frost Dragon Wings", "Alas de dragón heladas con escamas azules", W, P, 700, "icons/wings_dragon_frost");
+        reg("wings_bat", "Bat Wings", "Alas de murciélago de cuero con brillo rojo", W, R, 350, "icons/wings_bat");
+        reg("wings_raven", "Raven Wings", "Plumas negras en capas con reflejo azul", W, R, 350, "icons/wings_raven");
+        reg("wings_peacock", "Peacock Wings", "Plumas esmeralda y azules con puntas doradas", W, P, 700, "icons/wings_peacock");
+        reg("wings_owl", "Owl Wings", "Alas de plumas marrones suaves", W, C, 150, "icons/wings_owl");
+        reg("wings_monarch", "Monarch Wings", "Alas de mariposa naranja con borde negro", W, R, 350, "icons/wings_monarch");
+        reg("wings_sakura", "Sakura Wings", "Alas de mariposa rosa flor de cerezo", W, P, 700, "icons/wings_sakura");
+        reg("wings_aurora", "Aurora Wings", "Alas de mariposa que cambian como la aurora boreal", W, Y, 3000, "icons/wings_aurora");
+        reg("wings_dragon_divine", "Divine Dragon Wings", "Alas de dragón doradas con venas arcoíris y polvo de estrellas", W, D, 6000, "icons/wings_dragon_divine");
+        reg("wings_seraph", "Seraph Wings", "Seis alas blancas y doradas con aro de luz", W, D, 6000, "icons/wings_seraph");
+        reg("wings_archangel", "Archangel Wings", "Alas doradas dobles que brillan con luz arcoíris", W, D, 6000, "icons/wings_archangel");
+        reg("wings_cosmic", "Cosmic Wings", "Alas de mariposa arcoíris llenas de estrellas", W, D, 6000, "icons/wings_cosmic");
+
         // ===== CAPAS 3D =====
         reg("cape_royal", "Royal Cape", "Capa real con cuello de piel y emblema dorado", K, P, 0, "icons/cape_royal");
         reg("cape_void", "Void Cape", "Capa del vacío con estrellas que parpadean", K, L, 1200, "icons/cape_void");
@@ -54,6 +68,17 @@ public class CosmeticsRegistry {
         reg("cape_gold", "Golden Cape", "Tela dorada con bordes que brillan", K, P, 700, "icons/cape_gold");
         reg("cape_blood", "Blood Moon Cape", "Capa carmesí con brasas que suben", K, Y, 3000, "icons/cape_blood");
         reg("cape_celestial", "Celestial Cape", "Capa divina con colores arcoíris y estrellas", K, D, 6000, "icons/cape_celestial");
+
+        reg("cape_dragon", "Dragon Cape", "Capa de escamas rojas con brillo de fuego y ojos de dragón", K, L, 1200, "icons/cape_dragon");
+        reg("cape_sakura", "Sakura Cape", "Capa rosa que suelta pétalos de cerezo", K, R, 350, "icons/cape_sakura");
+        reg("cape_ocean", "Ocean Cape", "Capa azul profundo con olas y espuma que se mueven", K, P, 700, "icons/cape_ocean");
+        reg("cape_thunder", "Thunder Cape", "Capa de tormenta con rayos que chisporrotean", K, P, 700, "icons/cape_thunder");
+        reg("cape_vampire", "Vampire Cape", "Cuello alto, forro carmesí y gotas que brillan", K, L, 1200, "icons/cape_vampire");
+        reg("cape_midnight", "Midnight Cape", "Capa de cielo nocturno con luna y estrellas", K, R, 350, "icons/cape_midnight");
+        reg("cape_rainbow", "Rainbow Cape", "Franjas arcoíris brillantes", K, C, 150, "icons/cape_rainbow");
+        reg("cape_seraph", "Seraph Cape", "Capa blanca y dorada con emblema de alas que brilla", K, D, 6000, "icons/cape_seraph");
+        reg("cape_dragon_divine", "Divine Dragon Cape", "Escamas doradas que brillan en colores arcoíris", K, D, 6000, "icons/cape_dragon_divine");
+        reg("cape_aurora_divine", "Divine Aurora Cape", "Una aurora viva tejida en la tela", K, D, 6000, "icons/cape_aurora_divine");
 
         // ===== ARMADURAS 3D POR PIEZAS + MASCOTAS =====
         reg("armor_dragon_head", "Dragon Helmet", "Casco · Escamas rojas, cuernos de hueso y llamas en la espalda", H, L, 1200, "icons/armor_dragon_head");
@@ -103,19 +128,19 @@ public class CosmeticsRegistry {
         reg("pet_fire", "Fire Spirit", "Espíritu de fuego con llamas vivas", M, P, 700, "icons/pet_fire");
         reg("pet_fairy", "Crystal Fairy", "Hada de cristal con alas que brillan", M, R, 350, "icons/pet_fairy");
 
-        reg("outfit_tshirt", "T-Shirt", "Camiseta azul, pantalones y zapatillas en relieve", O, C, 150, "icons/outfit_tshirt");
-        reg("outfit_hoodie", "Hoodie", "Sudadera con capucha, cordones y bolsillos en relieve", O, R, 350, "icons/outfit_hoodie");
-        reg("outfit_puffer", "Puffer Jacket", "Chaqueta acolchada naranja con cremallera y costuras", O, P, 700, "icons/outfit_puffer");
 
-        // ===== ROPA 3D =====
-        reg("outfit_knight", "Knight Armor", "Armadura de caballero con gema que brilla", O, P, 0, "icons/outfit_knight");
-        reg("outfit_cyber", "Cyber Suit", "Traje con líneas de neón y visor", O, L, 1200, "icons/outfit_cyber");
-        reg("outfit_steam", "Steampunk Outfit", "Chaleco, engranaje que gira y gafas", O, R, 350, "icons/outfit_steam");
-        reg("outfit_bone", "Bone Armor", "Costillas con llama de alma morada", O, R, 350, "icons/outfit_bone");
-        reg("outfit_wizard", "Wizard Robe", "Túnica con runas doradas en órbita", O, P, 700, "icons/outfit_wizard");
-        reg("outfit_ninja", "Ninja Gi", "Gi, katana a la espalda y cinta que ondea", O, C, 150, "icons/outfit_ninja");
-        reg("outfit_frost", "Frost Armor", "Armadura de hielo con cristales", O, P, 700, "icons/outfit_frost");
-        reg("outfit_inferno", "Inferno Armor", "Obsidiana con grietas de lava y llamas", O, P, 700, "icons/outfit_inferno");
+        reg("pet_ender_dragon", "Baby Ender Dragon", "Dragoncito negro con ojos morados", M, L, 1200, "icons/pet_ender_dragon");
+        reg("pet_frost_dragon", "Baby Frost Dragon", "Dragoncito de hielo", M, P, 700, "icons/pet_frost_dragon");
+        reg("pet_cat", "Kitty", "Gato naranja que mueve la cola", M, C, 150, "icons/pet_cat");
+        reg("pet_bee", "Bee", "Abeja que zumba y aletea", M, C, 150, "icons/pet_bee");
+        reg("pet_penguin", "Penguin", "Pingüino que se balancea", M, R, 350, "icons/pet_penguin");
+        reg("pet_owl", "Owl", "Búho que parpadea y aletea", M, R, 350, "icons/pet_owl");
+        reg("pet_bunny", "Bunny", "Conejito blanco que salta", M, C, 150, "icons/pet_bunny");
+        reg("pet_axolotl", "Axolotl", "Ajolote rosa con branquias", M, R, 350, "icons/pet_axolotl");
+        reg("pet_jellyfish", "Jellyfish", "Medusa brillante que flota", M, P, 700, "icons/pet_jellyfish");
+        reg("pet_phoenix", "Phoenix", "Pájaro de fuego con cola en llamas", M, Y, 3000, "icons/pet_phoenix");
+        reg("pet_divine_dragon", "Divine Baby Dragon", "Dragoncito dorado con halo arcoíris", M, D, 6000, "icons/pet_divine_dragon");
+        reg("pet_seraph", "Seraph Orb", "Orbe de luz con seis alas y halo", M, D, 6000, "icons/pet_seraph");
 
         // ===== HECHIZOS 3D =====
         reg("spell_fire", "Fireball", "Bolas de fuego en las manos", S, R, 0, "icons/spell_fire");
@@ -138,34 +163,68 @@ public class CosmeticsRegistry {
         reg("spell_dragon", "Jade Dragon", "Un dragón de jade que vuela a tu alrededor", S, Y, 3000, "icons/spell_dragon");
         reg("spell_blackhole", "Black Hole", "Agujero negro con disco de luz sobre tu cabeza", S, D, 6000, "icons/spell_blackhole");
 
+        reg("spell_dragon_fire", "Fire Dragon", "Un dragón rojo vuela a tu alrededor escupiendo fuego", S, L, 1200, "icons/spell_dragon_fire");
+        reg("spell_poison", "Toxic Cloud", "Orbes tóxicos en las manos y niebla verde", S, R, 350, "icons/spell_poison");
+        reg("spell_snow", "Blizzard", "Copos en las manos y tormenta de nieve", S, R, 350, "icons/spell_snow");
+        reg("spell_rainbow", "Rainbow Arc", "Un arcoíris sobre ti con nubes", S, P, 700, "icons/spell_rainbow");
+        reg("spell_runes", "Rune Stones", "Piedras flotantes con runas que brillan", S, P, 700, "icons/spell_runes");
+        reg("spell_bats", "Bat Swarm", "Murciélagos de ojos rojos volando a tu alrededor", S, R, 350, "icons/spell_bats");
+        reg("spell_dragon_divine", "Divine Dragon", "Un dragón dorado con aura arcoíris te rodea", S, D, 6000, "icons/spell_dragon_divine");
+        reg("spell_judgment", "Divine Judgment", "Espadas sagradas orbitan bajo un halo dorado", S, D, 6000, "icons/spell_judgment");
+        reg("spell_supernova", "Supernova", "Una estrella que explota sobre tu cabeza", S, D, 6000, "icons/spell_supernova");
+
         // ===== ACCESORIOS =====
         reg("acc_cat_headset", "Cat Headset", "Auriculares con orejas de gato", A, C, 0, "icons/cat_headset");
         reg("acc_crown", "Royal Crown", "Corona dorada con gemas", A, P, 700, "icons/crown");
-        reg("acc_top_hat", "Top Hat", "Sombrero de copa elegante", A, C, 150, "icons/top_hat");
+        reg("acc_top_hat", "Top Hat", "Sombrero de copa elegante", Z, C, 150, "icons/top_hat");
         reg("acc_demon_horns", "Demon Horns", "Cuernos de demonio", A, R, 350, "icons/demon_horns");
         reg("acc_fox_ears", "Fox Ears", "Orejas de zorro", A, C, 150, "icons/fox_ears");
-        reg("acc_wizard_hat", "Wizard Hat", "Gorro de mago con estrellas", A, R, 350, "icons/wizard_hat");
+        reg("acc_wizard_hat", "Wizard Hat", "Gorro de mago con estrellas", Z, R, 350, "icons/wizard_hat");
         reg("acc_flame_crown", "Flame Crown", "Corona de obsidiana con llamas", A, L, 1200, "icons/acc_flame_crown");
         reg("acc_cyber_visor", "Cyber Visor", "Visor de neón con escáner", A, P, 700, "icons/acc_cyber_visor");
         reg("acc_steam_goggles", "Steam Goggles", "Gafas de latón con lentes ámbar", A, R, 350, "icons/acc_steam_goggles");
         reg("acc_skull_mask", "Skull Mask", "Máscara de calavera con ojos rojos", A, R, 350, "icons/acc_skull_mask");
 
         reg("acc_bunny_ears", "Bunny Ears", "Orejas de conejo esponjosas", A, C, 150, "icons/acc_bunny_ears");
-        reg("acc_santa_hat", "Santa Hat", "Gorro navideño con pompón", A, C, 150, "icons/acc_santa_hat");
-        reg("acc_chef_hat", "Chef Hat", "Gorro de chef bien alto", A, C, 150, "icons/acc_chef_hat");
+        reg("acc_santa_hat", "Santa Hat", "Gorro navideño con pompón", Z, C, 150, "icons/acc_santa_hat");
+        reg("acc_chef_hat", "Chef Hat", "Gorro de chef bien alto", Z, C, 150, "icons/acc_chef_hat");
         reg("acc_ninja_band", "Ninja Headband", "Cinta ninja con colas que ondean", A, C, 150, "icons/acc_ninja_band");
         reg("acc_cool_shades", "Cool Shades", "Lentes de sol con reflejo brillante", A, C, 150, "icons/acc_cool_shades");
-        reg("acc_pirate_hat", "Pirate Hat", "Tricornio pirata con calavera", A, R, 350, "icons/acc_pirate_hat");
-        reg("acc_cowboy_hat", "Cowboy Hat", "Sombrero vaquero de cuero", A, C, 150, "icons/acc_cowboy_hat");
+        reg("acc_pirate_hat", "Pirate Hat", "Tricornio pirata con calavera", Z, R, 350, "icons/acc_pirate_hat");
+        reg("acc_cowboy_hat", "Cowboy Hat", "Sombrero vaquero de cuero", Z, C, 150, "icons/acc_cowboy_hat");
         reg("acc_monocle", "Gold Monocle", "Monóculo dorado elegante", A, C, 150, "icons/acc_monocle");
-        reg("acc_viking_helmet", "Viking Helmet", "Casco vikingo con cuernos", A, R, 350, "icons/acc_viking_helmet");
-        reg("acc_witch_hat", "Witch Hat", "Sombrero de bruja con hebilla mágica", A, P, 700, "icons/acc_witch_hat");
+        reg("acc_viking_helmet", "Viking Helmet", "Casco vikingo con cuernos", Z, R, 350, "icons/acc_viking_helmet");
+        reg("acc_witch_hat", "Witch Hat", "Sombrero de bruja con hebilla mágica", Z, P, 700, "icons/acc_witch_hat");
         reg("acc_crystal_tiara", "Crystal Tiara", "Tiara con cristales que brillan", A, R, 350, "icons/acc_crystal_tiara");
         reg("acc_oni_mask", "Oni Mask", "Máscara oni con ojos de fuego", A, L, 1200, "icons/acc_oni_mask");
         reg("acc_rgb_headphones", "RGB Headphones", "Auriculares gamer con luces arcoíris", A, P, 700, "icons/acc_rgb_headphones");
         reg("acc_dragon_horns", "Dragon Horns", "Cuernos de dragón con grietas de lava", A, Y, 3000, "icons/acc_dragon_horns");
         reg("acc_void_crown", "Void Crown", "Corona flotante del vacío con cristales en órbita", A, Y, 3000, "icons/acc_void_crown");
         reg("acc_celestial_crown", "Celestial Crown", "Corona divina con anillos de luz arcoíris", A, D, 6000, "icons/acc_celestial_crown");
+
+        reg("acc_mustache", "Mustache", "Bigote elegante con puntas", A, C, 150, "icons/acc_mustache");
+        reg("acc_cat_ears", "Cat Ears", "Orejas de gato negras", A, C, 150, "icons/acc_cat_ears");
+        reg("acc_heart_glasses", "Heart Glasses", "Lentes rosas de corazón que brillan", A, R, 350, "icons/acc_heart_glasses");
+        reg("acc_angel_wings_head", "Head Wings", "Alitas blancas que aletean en tu cabeza", A, P, 700, "icons/acc_angel_wings_head");
+        reg("acc_divine_eye", "Divine Eye", "Tercer ojo con iris arcoíris y rayos dorados", A, D, 6000, "icons/acc_divine_eye");
+        reg("acc_divine_halo", "Divine Halo", "Halo arcoíris con alitas en la cabeza", A, D, 6000, "icons/acc_divine_halo");
+
+        // ===== SOMBREROS 3D =====
+        reg("hat_dragon", "Dragon Hood", "Cabeza de dragón con cuernos curvos y humo en la nariz", Z, L, 1200, "icons/hat_dragon");
+        reg("hat_beanie", "Beanie", "Gorro azul calentito con pompón", Z, C, 150, "icons/hat_beanie");
+        reg("hat_cap", "Backwards Cap", "Gorra roja puesta hacia atrás", Z, C, 150, "icons/hat_cap");
+        reg("hat_fedora", "Fedora", "Fedora marrón clásico", Z, R, 350, "icons/hat_fedora");
+        reg("hat_sombrero", "Sombrero", "Sombrero de paja enorme con cintas de colores", Z, R, 350, "icons/hat_sombrero");
+        reg("hat_party", "Party Hat", "Cono a rayas con pompón", Z, C, 150, "icons/hat_party");
+        reg("hat_jester", "Jester Hat", "Gorro de bufón de dos colores con cascabeles que brillan", Z, P, 700, "icons/hat_jester");
+        reg("hat_kasa", "Kasa", "Sombrero de paja samurái ancho", Z, R, 350, "icons/hat_kasa");
+        reg("hat_graduation", "Graduation Cap", "Birrete cuadrado con borla que se mueve", Z, C, 150, "icons/hat_graduation");
+        reg("hat_mushroom", "Mushroom Cap", "Champiñón rojo con puntos blancos", Z, R, 350, "icons/hat_mushroom");
+        reg("hat_frog", "Frog Hat", "Gorro de rana con ojos grandes", Z, P, 700, "icons/hat_frog");
+        reg("hat_propeller", "Propeller Hat", "Gorra de colores con hélice que gira", Z, P, 700, "icons/hat_propeller");
+        reg("hat_halo_crown", "Angel Crown", "Corona dorada con alitas y halo flotante", Z, Y, 3000, "icons/hat_halo_crown");
+        reg("hat_divine_dragon", "Divine Dragon Crown", "Cabeza de dragón dorada con halo arcoíris", Z, D, 6000, "icons/hat_divine_dragon");
+        reg("hat_divine_sun", "Divine Sun Crown", "Corona dorada con un sol que gira detrás de tu cabeza", Z, D, 6000, "icons/hat_divine_sun");
 
         // ===== AURAS (modelos brillantes, sin partículas) =====
         reg("aura_halo", "Angel Halo", "Aro de luz sobre tu cabeza", U, C, 0, "icons/halo");
@@ -180,6 +239,15 @@ public class CosmeticsRegistry {
         reg("aura_inferno", "Inferno Ring", "Anillo de llamas vivas a tus pies", U, Y, 3000, "icons/aura_inferno");
         reg("aura_divine", "Divine Ascension", "Anillos arcoíris y cristales divinos en órbita", U, D, 6000, "icons/aura_divine");
 
+        reg("aura_dragon", "Twin Dragons", "Dos dragones en espiral a tu alrededor", U, L, 1200, "icons/aura_dragon");
+        reg("aura_sakura", "Sakura Storm", "Pétalos de cerezo girando a tu alrededor", U, R, 350, "icons/aura_sakura");
+        reg("aura_bubbles", "Bubbles", "Burbujas que suben", U, C, 150, "icons/aura_bubbles");
+        reg("aura_thunder", "Thunder Storm", "Rayos que caen a tu alrededor", U, P, 700, "icons/aura_thunder");
+        reg("aura_galaxy", "Galaxy", "Una galaxia girando bajo tus pies", U, L, 1200, "icons/aura_galaxy");
+        reg("aura_seraph", "Seraph Aura", "Anillo de luz dorado y plumas flotantes", U, D, 6000, "icons/aura_seraph");
+        reg("aura_divine_sun", "Divine Sun", "Un sol arcoíris gigante detrás de ti", U, D, 6000, "icons/aura_divine_sun");
+        reg("aura_divine_dragon", "Divine Dragon Aura", "Un dragón dorado gira en espiral a tu alrededor", U, D, 6000, "icons/aura_divine_dragon");
+
         // ===== EMOTES =====
         reg("emote_wave", "Saludar", "Saluda con la mano", E, C, 0, "icons/emote_wave");
         reg("emote_clap", "Aplaudir", "Aplausos", E, C, 150, "icons/emote_clap");
@@ -191,6 +259,12 @@ public class CosmeticsRegistry {
         reg("emote_zombie", "Zombie", "Camina como zombie", E, C, 150, "icons/emote_zombie");
         reg("emote_cheer", "Celebrar", "Brazos arriba de alegría", E, C, 150, "icons/emote_cheer");
         reg("emote_heart", "Corazón", "Haz un corazón con las manos", E, P, 700, "icons/emote_heart");
+        reg("emote_dragon_roar", "Dragon Roar", "Ruge como un dragón", E, P, 700, "icons/emote_dragon_roar");
+        reg("emote_flap", "Flap", "Aletea como si fueran alas", E, R, 350, "icons/emote_flap");
+        reg("emote_bow", "Bow", "Una reverencia educada", E, C, 150, "icons/emote_bow");
+        reg("emote_salute", "Salute", "Saludo militar", E, C, 150, "icons/emote_salute");
+        reg("emote_shrug", "Shrug", "¿Quién sabe?", E, C, 150, "icons/emote_shrug");
+        reg("emote_ascend", "Divine Ascension", "Flota hacia arriba con los brazos abiertos", E, D, 6000, "icons/emote_ascend");
     }
 
     private static void reg(String id, String name, String desc, CosmeticCategory cat, CosmeticRarity rarity, int price, String icon) {

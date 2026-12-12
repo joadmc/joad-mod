@@ -209,7 +209,7 @@ public class CrateScreen extends Screen {
         }
         crate = t;
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
-        won = t.roll(rnd);
+        won = t.rollPrize(rnd, cfg::isOwnedForReal);
         duplicate = cfg.isOwnedForReal(won.getId());
         refund = duplicate ? won.getRarity().getDuplicateRefund() : 0;
         reel.clear();

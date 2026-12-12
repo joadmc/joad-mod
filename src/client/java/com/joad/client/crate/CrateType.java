@@ -13,7 +13,7 @@ public enum CrateType {
     BASIC("Caja Básica", "Para empezar tu colección", 250, 0x8C8C8C, 0xC8C8C8, new int[]{60, 30, 9, 1, 0, 0}),
     EPIC("Caja Épica", "Mejores probabilidades", 750, 0x8A3CFF, 0xD49CFF, new int[]{0, 50, 37, 11, 2, 0}),
     LEGENDARY("Caja Legendaria", "Legendarios y míticos", 2000, 0xFF9A00, 0xFFE07A, new int[]{0, 0, 52, 38, 9, 1}),
-    DIVINE("Caja Divina", "La única con muchos Divinos", 15000, 0x5AE6FF, 0xFFFFFF, new int[]{0, 0, 0, 60, 32, 8});
+    DIVINE("Caja Divina", "Solo objetos Divinos", 15000, 0x5AE6FF, 0xFFFFFF, new int[]{0, 0, 0, 0, 0, 100});
 
     private final String name;
     private final String subtitle;
@@ -59,8 +59,27 @@ public enum CrateType {
         return CosmeticRarity.COMMON;
     }
 
+    /** La Caja Divina solo puede dar objetos Divinos (nunca baja de rareza). */
+    public boolean isExclusive() { return this == DIVINE; }
+
+    /** Premio real: en la Caja Divina prefiere Divinos que aún no tienes. */
+    public CosmeticItem rollPrize(Random rnd, java.util.function.Predicate<String> owned) {
+        if (isExclusive()) {
+            List<CosmeticItem> all = pool(CosmeticRarity.DIVINE);
+            List<CosmeticItem> fresh = new ArrayList<>();
+            for (CosmeticItem it : all) if (!owned.test(it.getId())) fresh.add(it);
+            List<CosmeticItem> from = fresh.isEmpty() ? all : fresh;
+            if (!from.isEmpty()) return from.get(rnd.nextInt(from.size()));
+        }
+        return roll(rnd);
+    }
+
     public CosmeticItem roll(Random rnd) {
         CosmeticRarity r = rollRarity(rnd);
+        if (isExclusive()) {
+            List<CosmeticItem> list = pool(CosmeticRarity.DIVINE);
+            if (!list.isEmpty()) return list.get(rnd.nextInt(list.size()));
+        }
         // si no hay objetos de esa rareza, baja una rareza
         for (int tier = r.ordinal(); tier >= 0; tier--) {
             List<CosmeticItem> list = pool(CosmeticRarity.values()[tier]);

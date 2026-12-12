@@ -170,7 +170,7 @@ public final class Models {
         return switch (id) {
             case "wings_bone", "wings_cyber", "wings_steam", "wings_crystal", "wings_phoenix", "wings_mecha_angel",
                  "wings_emerald", "wings_frost", "wings_gold", "wings_blood", "wings_shadow", "wings_neon", "wings_celestial" -> true;
-            default -> false;
+            default -> ExtraModels.isWing(id);
         };
     }
 
@@ -211,7 +211,7 @@ public final class Models {
                 case "wings_blood" -> crystalWing(m, vc, glow, l, c, lerpRgb(0xFF5A5A, 0xFFB0A0, beat), 0xD0102A, 0x5A0012, 0xFF1A0508);
                 case "wings_shadow" -> crystalWing(m, vc, glow, l, c, 0xC89CFF, 0x6A2ACF, 0x1A0830, 0xFF0A0610);
                 case "wings_celestial" -> crystalWing(m, vc, glow, l, c, rainbowA, rainbowB, rainbowC, 0xFFF4F0E6);
-                default -> { }
+                default -> ExtraModels.wing(id, m, vc, glow, l, c);
             }
             m.popPose();
         }
@@ -299,7 +299,7 @@ public final class Models {
                     m.popPose();
                 }
             }
-            default -> { }
+            default -> ExtraModels.wingCenter(id, m, vc, glow, l, c);
         }
     }
 
@@ -497,7 +497,7 @@ public final class Models {
             case "cape_gold" -> { outer = 0xFFE0A420; inner = 0xFF8A5A0A; trim = 0xFFFFF0A0; }
             case "cape_blood" -> { outer = 0xFF5A0610; inner = 0xFF2A0206; trim = 0xFFFF2A3A; }
             case "cape_celestial" -> { outer = 0xFFF4F0FF; inner = 0xFFB8C8FF; trim = 0xFFFFE680; }
-            default -> { outer = 0xFF333333; inner = 0xFF222222; trim = 0xFF888888; }
+            default -> { int[] pal = ExtraModels.capePalette(id); outer = pal[0]; inner = pal[1]; trim = pal[2]; }
         }
         int rows = 8;
         float rh = 2.0F;
@@ -506,6 +506,7 @@ public final class Models {
         m.mulPose(Axis.XP.rotationDegrees(base * 0.45F));
         if (!glow && id.equals("cape_royal")) bx(m, vc, -5.6F, -0.9F, -0.4F, 5.6F, 0.9F, 1.3F, 0xFFF4F0E6, l);
         if (!glow && id.equals("cape_frost")) bx(m, vc, -5.6F, -0.9F, -0.4F, 5.6F, 0.9F, 1.3F, 0xFFFFFFFF, l);
+        if (!glow) ExtraModels.capeCollar(id, m, vc, l);
         for (int i = 0; i < rows; i++) {
             float d = c.air() ? 0 : base * 0.55F / rows + Mth.sin(t * 0.12F + i * 0.7F) * (1.2F + c.move() * 3.5F);
             if (i > 0) m.mulPose(Axis.XP.rotationDegrees(d));
@@ -634,24 +635,7 @@ public final class Models {
                 float s = 0.15F + 0.2F * pulse(t, 0.2F, i * 1.7F);
                 bx(m, vc, x - s, 0.9F - s, z1, x + s, 0.9F + s, z1 + 0.06F, a(0xFFFFFF, 0.95F), l);
             }
-            default -> { }
-        }
-    }
-
-    // ================================================================== ROPA
-    public enum Slot { HEAD, BODY, RARM, LARM, RLEG, LLEG }
-
-    public static void outfit(String id, Slot slot, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
-        if (slot == Slot.LARM || slot == Slot.LLEG) m.scale(-1.0F, 1.0F, 1.0F);
-        if (EverydayClothes.supports(id)) {
-            EverydayClothes.draw(id, slot, m, vc, glow, l);
-            return;
-        }
-        switch (slot) {
-            case HEAD -> outfitHead(id, m, vc, glow, l, c);
-            case BODY -> { outfitBody(id, m, vc, glow, l, c); OutfitDetails.body(id, m, vc, glow, l); }
-            case RARM, LARM -> { outfitArm(id, m, vc, glow, l, c); OutfitDetails.arm(id, m, vc, glow, l); }
-            case RLEG, LLEG -> { outfitLeg(id, m, vc, glow, l, c); OutfitDetails.leg(id, m, vc, glow, l); }
+            default -> ExtraModels.capeGlow(id, m, vc, l, t, i, rows, rh, last, trim);
         }
     }
 
@@ -662,32 +646,6 @@ public final class Models {
         bx(m, vc, -e, y1, e - 0.3F, e, y2, e, col, l);
         bx(m, vc, -e, y1, -e, -e + 0.3F, y2, e, col, l);
         bx(m, vc, e - 0.3F, y1, -e, e, y2, e, col, l);
-    }
-
-    private static void outfitHead(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
-        float t = c.t();
-        switch (id) {
-            case "outfit_cyber" -> cyberVisor(m, vc, glow, l, t);
-            case "outfit_steam" -> steamGoggles(m, vc, glow, l, t);
-            case "outfit_ninja" -> {
-                if (!glow) {
-                    bx(m, vc, -4.4F, -3.9F, -4.45F, 4.4F, 0.15F, 4.4F, 0xFF1A1A1E, l);
-                    headBand(m, vc, -6.6F, -5.6F, 0.45F, 0xFFC4162A, l);
-                    m.pushPose();
-                    m.translate(0.0F, -6.1F, 4.5F);
-                    for (int k = 0; k < 5; k++) {
-                        m.mulPose(Axis.XP.rotationDegrees(-18.0F + Mth.sin(c.t() * 0.2F + k) * 10.0F - c.move() * 8.0F));
-                        bx(m, vc, -0.9F + (k % 2) * 0.2F, -0.4F, 0, 0.9F, 0.4F, 1.8F, 0xFFC4162A, l);
-                        m.translate(0.0F, 0.0F, 1.8F);
-                    }
-                    m.popPose();
-                } else {
-                    bx(m, vc, -2.6F, -4.9F, -4.5F, -1.2F, -4.4F, -4.46F, a(0xFF2A3A, 0.5F * pulse(t, 0.3F, 0)), l);
-                    bx(m, vc, 1.2F, -4.9F, -4.5F, 2.6F, -4.4F, -4.46F, a(0xFF2A3A, 0.5F * pulse(t, 0.3F, 0)), l);
-                }
-            }
-            default -> { }
-        }
     }
 
     static void cyberVisor(PoseStack m, VertexConsumer vc, boolean glow, int l, float t) {
@@ -724,341 +682,6 @@ public final class Models {
         }
     }
 
-    private static void outfitBody(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
-        float t = c.t();
-        switch (id) {
-            case "outfit_knight" -> {
-                if (!glow) {
-                    bx(m, vc, -4.55F, -0.3F, -2.55F, 4.55F, 8.2F, 2.55F, 0xFFB8C0CC, l);
-                    bx(m, vc, -4.6F, 3.8F, -2.6F, 4.6F, 4.4F, 2.6F, 0xFF8A93A3, l);
-                    bx(m, vc, -4.65F, 8.2F, -2.65F, 4.65F, 9.6F, 2.65F, 0xFF5A3A22, l);
-                    bx(m, vc, -1.0F, 8.4F, -2.75F, 1.0F, 9.4F, -2.6F, 0xFFFFC832, l);
-                    bx(m, vc, -2.0F, 9.6F, -2.65F, 2.0F, 12.3F, -2.5F, 0xFFB01E2A, l);
-                    bx(m, vc, -2.0F, 9.6F, 2.5F, 2.0F, 12.3F, 2.65F, 0xFFB01E2A, l);
-                } else {
-                    bx(m, vc, -0.8F, 1.6F, -2.75F, 0.8F, 3.2F, -2.58F, a(0x4A9CFF, 0.6F + 0.4F * pulse(t, 0.12F, 0)), l);
-                    bx(m, vc, -1.4F, 1.0F, -2.7F, 1.4F, 3.8F, -2.6F, a(0x4A9CFF, 0.2F * pulse(t, 0.12F, 0)), l);
-                }
-            }
-            case "outfit_cyber" -> {
-                if (!glow) {
-                    bx(m, vc, -4.3F, -0.2F, -2.3F, 4.3F, 12.2F, 2.3F, 0xFF161A2E, l);
-                    bx(m, vc, -3.2F, 0.8F, -2.5F, 3.2F, 6.2F, -2.3F, 0xFF22283F, l);
-                    bx(m, vc, -3.2F, 0.8F, 2.3F, 3.2F, 8.0F, 2.5F, 0xFF22283F, l);
-                } else {
-                    int cy = a(0x5CE8FF, 0.6F + 0.4F * pulse(t, 0.2F, 0));
-                    for (int s = -1; s <= 1; s += 2) {
-                        bx(m, vc, s * 2.6F - 0.15F, 1, -2.56F, s * 2.6F + 0.15F, 11.5F, -2.5F, cy, l);
-                        bx(m, vc, s * 2.0F - 0.15F, 1, 2.5F, s * 2.0F + 0.15F, 11.5F, 2.56F, cy, l);
-                    }
-                    bx(m, vc, -3.0F, 6.6F, -2.56F, 3.0F, 6.9F, -2.5F, cy, l);
-                    float u = frac(t * 0.03F);
-                    bx(m, vc, -2.75F, 1 + u * 10, -2.6F, -2.45F, 1.8F + u * 10, -2.52F, a(0xFFFFFF, 0.9F), l);
-                    bx(m, vc, 2.45F, 1 + u * 10, -2.6F, 2.75F, 1.8F + u * 10, -2.52F, a(0xFFFFFF, 0.9F), l);
-                    bx(m, vc, -1.0F, 2.2F, -2.6F, 1.0F, 4.2F, -2.5F, a(0xD46CFF, 0.6F + 0.4F * pulse(t, 0.25F, 1)), l);
-                }
-            }
-            case "outfit_steam" -> {
-                int leather = 0xFF6B3E22, shirt = 0xFFE8E0CC, gold = 0xFFD9A437;
-                if (!glow) {
-                    bx(m, vc, -4.25F, -0.2F, -2.25F, 4.25F, 12.1F, 2.25F, shirt, l);
-                    bx(m, vc, -4.45F, -0.1F, -2.45F, -0.4F, 10.0F, -2.3F, leather, l);
-                    bx(m, vc, 0.4F, -0.1F, -2.45F, 4.45F, 10.0F, -2.3F, leather, l);
-                    bx(m, vc, -4.45F, -0.1F, 2.3F, 4.45F, 10.0F, 2.45F, leather, l);
-                    bx(m, vc, -4.45F, -0.1F, -2.45F, -4.3F, 10.0F, 2.45F, leather, l);
-                    bx(m, vc, 4.3F, -0.1F, -2.45F, 4.45F, 10.0F, 2.45F, leather, l);
-                    for (int k = 0; k < 3; k++) bx(m, vc, 0.6F, 2 + k * 2.4F, -2.6F, 1.3F, 2.7F + k * 2.4F, -2.42F, gold, l);
-                    bx(m, vc, -4.6F, 9.0F, -2.6F, 4.6F, 10.4F, 2.6F, 0xFF3A2414, l);
-                    bx(m, vc, -0.9F, 9.1F, -2.75F, 0.9F, 10.3F, -2.58F, gold, l);
-                    m.pushPose();
-                    m.translate(-2.4F, 3.6F, -2.75F);
-                    m.scale(0.6F, 0.6F, 0.6F);
-                    gear(m, vc, 2.0F, 8, t * 5.0F, gold, 0xFF5A3A1A, l);
-                    m.popPose();
-                } else {
-                    bx(m, vc, -3.4F, 6.2F, -2.62F, -2.2F, 7.4F, -2.5F, a(0xFF9A2E, 0.5F + 0.5F * pulse(t, 0.3F, 0)), l);
-                }
-            }
-            case "outfit_bone" -> {
-                int bone = 0xFFE9DEC4;
-                if (!glow) {
-                    bx(m, vc, -0.5F, 0.4F, -2.85F, 0.5F, 8.2F, -2.4F, bone, l);
-                    for (int k = 0; k < 4; k++) {
-                        float y = 1.2F + k * 1.7F;
-                        bx(m, vc, -3.9F, y, -2.8F, -0.6F, y + 0.8F, -2.45F, bone, l);
-                        bx(m, vc, 0.6F, y, -2.8F, 3.9F, y + 0.8F, -2.45F, bone, l);
-                        bx(m, vc, -4.45F, y, -2.6F, -4.1F, y + 0.8F, 1.8F, bone, l);
-                        bx(m, vc, 4.1F, y, -2.6F, 4.45F, y + 0.8F, 1.8F, bone, l);
-                    }
-                    for (float y = 0.0F; y < 11.5F; y += 1.5F) bx(m, vc, -0.65F, y, 2.3F, 0.65F, y + 1.1F, 2.85F, bone, l);
-                    bx(m, vc, -3.2F, 9.6F, -2.6F, 3.2F, 11.0F, 2.6F, 0xFFD8CBAE, l);
-                } else {
-                    float f = 0.6F + 0.4F * Mth.sin(t * 0.5F) * Mth.sin(t * 0.23F);
-                    cube(m, vc, 0.0F, 4.6F, -2.2F, 1.4F * f + 0.3F, a(0x8A3CFF, 0.5F), l);
-                    cube(m, vc, 0.0F, 4.4F, -2.3F, 0.8F * f + 0.2F, a(0x5CE8FF, 0.8F), l);
-                    float u = frac(t * 0.05F);
-                    cube(m, vc, Mth.sin(t * 0.3F) * 0.6F, 3.8F - u * 3, -2.4F, 0.35F * (1 - u), a(0xB070FF, 1 - u), l);
-                }
-            }
-            case "outfit_wizard" -> {
-                int robe = 0xFF3B2470, dark = 0xFF2A1856, gold = 0xFFFFC832;
-                if (!glow) {
-                    bx(m, vc, -4.5F, -0.3F, -2.5F, 4.5F, 12.3F, 2.5F, robe, l);
-                    bx(m, vc, -4.7F, -1.2F, -2.75F, 4.7F, 0.7F, 2.75F, dark, l);
-                    bx(m, vc, -4.65F, 7.4F, -2.65F, 4.65F, 8.4F, 2.65F, gold, l);
-                    bx(m, vc, -0.6F, 0.0F, -2.62F, 0.6F, 12.3F, -2.5F, gold, l);
-                } else {
-                    for (int k = 0; k < 6; k++) {
-                        float ang = t * 0.05F + k * (float) (Math.PI / 3);
-                        float x = Mth.cos(ang) * 7.0F, z = Mth.sin(ang) * 7.0F;
-                        float y = 8.0F + Mth.sin(t * 0.1F + k) * 1.0F;
-                        m.pushPose();
-                        m.translate(x, y, z);
-                        m.mulPose(Axis.YP.rotationDegrees(t * 6 + k * 40));
-                        bx(m, vc, -0.6F, -0.6F, -0.12F, 0.6F, 0.6F, 0.12F, a(0xFFD54A, 0.9F), l);
-                        bx(m, vc, -0.15F, -1.0F, -0.14F, 0.15F, 1.0F, 0.14F, a(0xFFF4B0, 0.9F), l);
-                        m.popPose();
-                    }
-                    bx(m, vc, -0.65F, 0.0F, -2.66F, 0.65F, 12.3F, -2.6F, a(0xFFE070, 0.25F + 0.35F * pulse(t, 0.12F, 0)), l);
-                }
-            }
-            case "outfit_ninja" -> {
-                int gi = 0xFF1A1A1E, red = 0xFFC4162A;
-                if (!glow) {
-                    bx(m, vc, -4.35F, -0.2F, -2.35F, 4.35F, 12.2F, 2.35F, gi, l);
-                    bx(m, vc, -3.0F, 0.0F, -2.5F, -1.6F, 6.0F, -2.35F, 0xFF33333A, l);
-                    bx(m, vc, 1.6F, 0.0F, -2.5F, 3.0F, 6.0F, -2.35F, 0xFF33333A, l);
-                    bx(m, vc, -4.55F, 7.0F, -2.55F, 4.55F, 8.6F, 2.55F, red, l);
-                    m.pushPose();
-                    m.translate(3.6F, 8.3F, -2.6F);
-                    m.mulPose(Axis.ZP.rotationDegrees(Mth.sin(t * 0.15F) * 6.0F + c.move() * 10.0F));
-                    bx(m, vc, -0.4F, 0, -0.15F, 0.4F, 3.6F, 0.1F, red, l);
-                    bx(m, vc, 0.5F, 0, -0.15F, 1.2F, 3.0F, 0.1F, red, l);
-                    m.popPose();
-                    m.pushPose();
-                    m.translate(0.0F, 6.0F, 3.0F);
-                    m.mulPose(Axis.ZP.rotationDegrees(38.0F));
-                    bx(m, vc, -0.4F, -9.0F, -0.4F, 0.4F, -5.2F, 0.4F, 0xFF2A1A12, l);
-                    for (int k = 0; k < 3; k++) bx(m, vc, -0.45F, -8.6F + k * 1.2F, -0.45F, 0.45F, -8.2F + k * 1.2F, 0.45F, red, l);
-                    bx(m, vc, -1.1F, -5.2F, -0.6F, 1.1F, -4.7F, 0.6F, 0xFFD9A437, l);
-                    bx(m, vc, -0.5F, -4.7F, -0.5F, 0.5F, 8.0F, 0.5F, 0xFF0E0E10, l);
-                    m.popPose();
-                } else {
-                    m.pushPose();
-                    m.translate(0.0F, 6.0F, 3.0F);
-                    m.mulPose(Axis.ZP.rotationDegrees(38.0F));
-                    float u = frac(t * 0.02F);
-                    bx(m, vc, -0.55F, -4.6F, -0.15F, -0.48F, 7.9F, 0.15F, a(0xFF2A3A, 0.4F + 0.3F * pulse(t, 0.2F, 0)), l);
-                    bx(m, vc, -0.6F, -4.6F + u * 12, -0.2F, -0.46F, -3.2F + u * 12, 0.2F, a(0xFFFFFF, 0.8F), l);
-                    m.popPose();
-                }
-            }
-            case "outfit_frost" -> {
-                if (!glow) {
-                    bx(m, vc, -4.55F, -0.3F, -2.55F, 4.55F, 8.4F, 2.55F, 0xFFBFE6F5, l);
-                    bx(m, vc, -4.85F, -0.8F, -2.9F, 4.85F, 1.3F, 2.9F, 0xFFF4F8FF, l);
-                    bx(m, vc, -4.6F, 8.4F, -2.6F, 4.6F, 9.4F, 2.6F, 0xFF7FB8D6, l);
-                } else {
-                    m.pushPose();
-                    m.translate(0.0F, 4.0F, -2.8F);
-                    m.mulPose(Axis.XP.rotationDegrees(90.0F));
-                    crystal(m, vc, 1.2F, 0.6F, a(0x8FF6FF, 0.6F + 0.4F * pulse(t, 0.15F, 0)), l);
-                    m.popPose();
-                    for (int k = -1; k <= 1; k++) {
-                        m.pushPose();
-                        m.translate(k * 2.2F, 2.0F, 2.8F);
-                        m.mulPose(Axis.XP.rotationDegrees(-35.0F));
-                        m.mulPose(Axis.ZP.rotationDegrees(k * 18.0F));
-                        m.translate(0.0F, -2.0F, 0.0F);
-                        crystal(m, vc, 0.8F, 2.6F - Math.abs(k) * 0.6F, a(0x9FEFFF, 0.55F + 0.25F * pulse(t, 0.12F, k)), l);
-                        m.popPose();
-                    }
-                }
-            }
-            case "outfit_inferno" -> {
-                if (!glow) {
-                    bx(m, vc, -4.55F, -0.3F, -2.55F, 4.55F, 9.2F, 2.55F, 0xFF1E1422, l);
-                    bx(m, vc, -4.6F, 9.2F, -2.6F, 4.6F, 10.2F, 2.6F, 0xFF3A1A12, l);
-                } else {
-                    int lava = a(lerpRgb(0xFF3A0A, 0xFFB02A, pulse(t, 0.15F, 0)), 0.9F);
-                    float[][] crack = {{-3, 1, -1.5F, 3}, {-1.5F, 3, -2.5F, 5.5F}, {-2.5F, 5.5F, -0.5F, 8}, {2.5F, 0.5F, 1, 3.5F}, {1, 3.5F, 2.8F, 6}, {2.8F, 6, 1.5F, 8.5F}};
-                    for (float[] k : crack) {
-                        m.pushPose();
-                        m.translate(0.0F, 0.0F, -2.6F);
-                        beam(m, vc, k[0], k[1], k[2], k[3], 0.18F, lava, l);
-                        m.popPose();
-                        m.pushPose();
-                        m.translate(0.0F, 0.0F, 2.6F);
-                        beam(m, vc, -k[0], k[1], -k[2], k[3], 0.18F, lava, l);
-                        m.popPose();
-                    }
-                }
-            }
-            default -> { }
-        }
-    }
-
-    private static void outfitArm(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
-        float t = c.t();
-        switch (id) {
-            case "outfit_knight" -> {
-                if (!glow) {
-                    bx(m, vc, -3.9F, -2.8F, -2.8F, 1.6F, 1.0F, 2.8F, 0xFFC8D0DC, l);
-                    bx(m, vc, -4.0F, -0.4F, -2.85F, 1.7F, 0.2F, 2.85F, 0xFF8A93A3, l);
-                    bx(m, vc, -3.5F, 5.6F, -2.5F, 1.5F, 10.4F, 2.5F, 0xFF9AA3B2, l);
-                } else {
-                    bx(m, vc, -3.58F, 7.0F, -0.6F, -3.52F, 9.0F, 0.6F, a(0x4A9CFF, 0.5F + 0.5F * pulse(t, 0.12F, 0)), l);
-                }
-            }
-            case "outfit_cyber" -> {
-                if (!glow) bx(m, vc, -3.3F, -2.3F, -2.3F, 1.3F, 10.3F, 2.3F, 0xFF161A2E, l);
-                else {
-                    int cy = a(0x5CE8FF, 0.6F + 0.4F * pulse(t, 0.2F, 0));
-                    bx(m, vc, -3.38F, -1.5F, -0.15F, -3.32F, 9.5F, 0.15F, cy, l);
-                    bx(m, vc, -3.42F, 7.8F, -2.42F, 1.42F, 8.4F, 2.42F, cy, l);
-                    bx(m, vc, -3.42F, 0.5F, -2.42F, 1.42F, 0.8F, 2.42F, a(0xD46CFF, 0.8F), l);
-                }
-            }
-            case "outfit_steam" -> {
-                if (!glow) {
-                    bx(m, vc, -3.25F, -2.25F, -2.25F, 1.25F, 5.0F, 2.25F, 0xFFE8E0CC, l);
-                    bx(m, vc, -3.4F, 5.0F, -2.4F, 1.4F, 9.0F, 2.4F, 0xFF6B3E22, l);
-                    for (int k = 0; k < 2; k++) bx(m, vc, -3.5F, 5.8F + k * 2.2F, -0.5F, -3.38F, 6.4F + k * 2.2F, 0.5F, 0xFFD9A437, l);
-                    bx(m, vc, -3.3F, 9.0F, -2.3F, 1.3F, 10.3F, 2.3F, 0xFF2A1A10, l);
-                }
-            }
-            case "outfit_bone" -> {
-                int bone = 0xFFE9DEC4;
-                if (!glow) {
-                    bx(m, vc, -4.0F, -3.0F, -2.2F, 1.0F, 0.5F, 2.2F, bone, l);
-                    bx(m, vc, -4.06F, -2.2F, -1.6F, -3.98F, -1.0F, -0.4F, 0xFF141014, l);
-                    bx(m, vc, -4.06F, -2.2F, 0.4F, -3.98F, -1.0F, 1.6F, 0xFF141014, l);
-                    bx(m, vc, -3.7F, 5.0F, -1.9F, -3.2F, 10.0F, -1.0F, bone, l);
-                    bx(m, vc, -3.7F, 5.0F, 1.0F, -3.2F, 10.0F, 1.9F, bone, l);
-                    bx(m, vc, -3.5F, 6.0F, -2.5F, 1.5F, 6.7F, 2.5F, 0xFFD8CBAE, l);
-                    bx(m, vc, -3.5F, 8.6F, -2.5F, 1.5F, 9.3F, 2.5F, 0xFFD8CBAE, l);
-                } else {
-                    int eye = a(0xB04CFF, 0.6F + 0.4F * pulse(t, 0.2F, 0));
-                    bx(m, vc, -4.12F, -2.0F, -1.4F, -4.07F, -1.2F, -0.6F, eye, l);
-                    bx(m, vc, -4.12F, -2.0F, 0.6F, -4.07F, -1.2F, 1.4F, eye, l);
-                }
-            }
-            case "outfit_wizard" -> {
-                if (!glow) {
-                    bx(m, vc, -3.5F, -2.5F, -2.5F, 1.5F, 7.0F, 2.5F, 0xFF3B2470, l);
-                    bx(m, vc, -4.0F, 7.0F, -3.0F, 2.0F, 9.6F, 3.0F, 0xFF2A1856, l);
-                    bx(m, vc, -4.05F, 9.1F, -3.05F, 2.05F, 9.6F, 3.05F, 0xFFFFC832, l);
-                } else {
-                    bx(m, vc, -4.1F, 9.05F, -3.1F, 2.1F, 9.65F, 3.1F, a(0xFFE070, 0.3F + 0.4F * pulse(t, 0.12F, 0)), l);
-                }
-            }
-            case "outfit_ninja" -> {
-                if (!glow) {
-                    bx(m, vc, -3.35F, -2.3F, -2.35F, 1.35F, 4.5F, 2.35F, 0xFF1A1A1E, l);
-                    for (int k = 0; k < 5; k++) bx(m, vc, -3.3F, 5.0F + k * 1.1F, -2.3F, 1.3F, 5.7F + k * 1.1F, 2.3F, k % 2 == 0 ? 0xFF8A8A90 : 0xFF6E6E74, l);
-                }
-            }
-            case "outfit_frost" -> {
-                if (!glow) {
-                    bx(m, vc, -3.9F, -2.8F, -2.8F, 1.6F, 0.8F, 2.8F, 0xFFBFE6F5, l);
-                    bx(m, vc, -3.5F, 6.0F, -2.5F, 1.5F, 10.4F, 2.5F, 0xFF9FD3EA, l);
-                } else {
-                    for (int k = 0; k < 3; k++) {
-                        m.pushPose();
-                        m.translate(-2.6F + k * 1.4F, -2.8F, -1.0F + k * 1.0F);
-                        m.mulPose(Axis.ZP.rotationDegrees(20.0F - k * 15.0F));
-                        m.translate(0.0F, -1.6F, 0.0F);
-                        crystal(m, vc, 0.55F, 1.8F - k * 0.3F, a(0x9FEFFF, 0.6F + 0.3F * pulse(t, 0.15F, k)), l);
-                        m.popPose();
-                    }
-                }
-            }
-            case "outfit_inferno" -> {
-                if (!glow) {
-                    bx(m, vc, -3.9F, -2.8F, -2.8F, 1.6F, 1.0F, 2.8F, 0xFF2A1A2E, l);
-                    bx(m, vc, -3.5F, 5.8F, -2.5F, 1.5F, 10.4F, 2.5F, 0xFF1E1422, l);
-                } else {
-                    for (int k = 0; k < 3; k++) {
-                        float h = 1.0F + 1.6F * Mth.abs(Mth.sin(t * 0.35F + k * 2.1F));
-                        float x = -3.0F + k * 1.6F;
-                        bx(m, vc, x - 0.6F, -2.8F - h, -1.0F, x + 0.6F, -2.8F, 1.0F, a(0xFF7A1A, 0.7F), l);
-                        bx(m, vc, x - 0.3F, -2.8F - h * 0.6F, -0.5F, x + 0.3F, -2.8F, 0.5F, a(0xFFF0A0, 0.95F), l);
-                    }
-                    bx(m, vc, -3.58F, 7.0F, -0.2F, -3.52F, 9.5F, 0.2F, a(lerpRgb(0xFF3A0A, 0xFFB02A, pulse(t, 0.15F, 0)), 0.9F), l);
-                }
-            }
-            default -> { }
-        }
-    }
-
-    private static void outfitLeg(String id, PoseStack m, VertexConsumer vc, boolean glow, int l, Ctx c) {
-        float t = c.t();
-        switch (id) {
-            case "outfit_knight" -> {
-                if (!glow) {
-                    bx(m, vc, -2.4F, 0.0F, -2.4F, 2.4F, 5.0F, 2.4F, 0xFF6A7080, l);
-                    bx(m, vc, -2.55F, 5.0F, -2.55F, 2.55F, 12.3F, 2.55F, 0xFFB8C0CC, l);
-                    bx(m, vc, -1.2F, 4.4F, -2.8F, 1.2F, 6.4F, -2.5F, 0xFF8A93A3, l);
-                }
-            }
-            case "outfit_cyber" -> {
-                if (!glow) bx(m, vc, -2.3F, -0.2F, -2.3F, 2.3F, 12.2F, 2.3F, 0xFF161A2E, l);
-                else {
-                    int cy = a(0x5CE8FF, 0.6F + 0.4F * pulse(t, 0.2F, 0.5F));
-                    bx(m, vc, -0.15F, 0.5F, -2.38F, 0.15F, 11.5F, -2.32F, cy, l);
-                    bx(m, vc, -2.42F, 5.6F, -2.42F, 2.42F, 6.1F, 2.42F, cy, l);
-                }
-            }
-            case "outfit_steam" -> {
-                if (!glow) {
-                    bx(m, vc, -2.25F, -0.1F, -2.25F, 2.25F, 8.0F, 2.25F, 0xFF4A3A2E, l);
-                    bx(m, vc, -2.45F, 8.0F, -2.6F, 2.45F, 12.3F, 2.45F, 0xFF3A2414, l);
-                    bx(m, vc, -0.7F, 9.2F, -2.75F, 0.7F, 10.0F, -2.58F, 0xFFD9A437, l);
-                }
-            }
-            case "outfit_bone" -> {
-                if (!glow) {
-                    bx(m, vc, -1.4F, 4.6F, -2.8F, 1.4F, 6.6F, -2.4F, 0xFFE9DEC4, l);
-                    bx(m, vc, -0.4F, 6.6F, -2.6F, 0.4F, 11.6F, -2.35F, 0xFFE9DEC4, l);
-                    bx(m, vc, -2.5F, 10.4F, -2.5F, 2.5F, 11.2F, 2.5F, 0xFFD8CBAE, l);
-                }
-            }
-            case "outfit_wizard" -> {
-                if (!glow) {
-                    bx(m, vc, -2.6F, -0.2F, -2.6F, 2.6F, 12.0F, 2.6F, 0xFF3B2470, l);
-                    bx(m, vc, -2.65F, 11.0F, -2.65F, 2.65F, 11.8F, 2.65F, 0xFFFFC832, l);
-                }
-            }
-            case "outfit_ninja" -> {
-                if (!glow) {
-                    bx(m, vc, -2.35F, -0.2F, -2.35F, 2.35F, 7.0F, 2.35F, 0xFF1A1A1E, l);
-                    for (int k = 0; k < 4; k++) bx(m, vc, -2.3F, 7.2F + k * 1.2F, -2.3F, 2.3F, 7.9F + k * 1.2F, 2.3F, k % 2 == 0 ? 0xFF8A8A90 : 0xFF6E6E74, l);
-                }
-            }
-            case "outfit_frost" -> {
-                if (!glow) bx(m, vc, -2.55F, 5.0F, -2.55F, 2.55F, 12.3F, 2.55F, 0xFFBFE6F5, l);
-                else {
-                    m.pushPose();
-                    m.translate(0.0F, 5.4F, -2.8F);
-                    m.mulPose(Axis.XP.rotationDegrees(90.0F));
-                    crystal(m, vc, 0.8F, 0.5F, a(0x8FF6FF, 0.6F + 0.4F * pulse(t, 0.15F, 1)), l);
-                    m.popPose();
-                }
-            }
-            case "outfit_inferno" -> {
-                if (!glow) bx(m, vc, -2.55F, 4.0F, -2.55F, 2.55F, 12.3F, 2.55F, 0xFF1E1422, l);
-                else {
-                    m.pushPose();
-                    m.translate(0.0F, 0.0F, -2.6F);
-                    int lava = a(lerpRgb(0xFF3A0A, 0xFFB02A, pulse(t, 0.15F, 1)), 0.9F);
-                    beam(m, vc, -1.2F, 5, 0.6F, 7.5F, 0.18F, lava, l);
-                    beam(m, vc, 0.6F, 7.5F, -0.6F, 10.5F, 0.18F, lava, l);
-                    m.popPose();
-                }
-            }
-            default -> { }
-        }
-    }
 
     // ============================================================== ACCESORIOS 3D
     public static boolean isProceduralAccessory(String id) {
@@ -1068,7 +691,7 @@ public final class Models {
                  "acc_pirate_hat", "acc_cowboy_hat", "acc_monocle", "acc_viking_helmet", "acc_witch_hat",
                  "acc_crystal_tiara", "acc_oni_mask", "acc_rgb_headphones", "acc_dragon_horns",
                  "acc_void_crown", "acc_celestial_crown" -> true;
-            default -> false;
+            default -> ExtraModels.isHead(id);
         };
     }
 
@@ -1417,7 +1040,7 @@ public final class Models {
                 }
                 m.popPose();
             }
-            default -> { }
+            default -> ExtraModels.head(id, m, vc, glow, l, c);
         }
     }
 
@@ -1487,12 +1110,12 @@ public final class Models {
                     cube(m, vc, Mth.sin(k * 2.7F) * 0.9F, 1.0F + u * 3.5F, Mth.cos(k * 2.7F) * 0.9F, 0.35F * (1 - u) + 0.06F, a(0xC8001E, 1 - u), l);
                 }
             }
-            default -> { }
+            default -> ExtraModels.handSpell(id, m, vc, l, c, side);
         }
     }
 
     public static boolean isHandSpell(String id) {
-        return id.equals("spell_fire") || id.equals("spell_lightning") || id.equals("spell_water") || id.equals("spell_blood");
+        return id.equals("spell_fire") || id.equals("spell_lightning") || id.equals("spell_water") || id.equals("spell_blood") || ExtraModels.isHandSpell(id);
     }
 
     /** Hechizos alrededor del jugador (origen = raíz del modelo, y=24 en los pies). */
@@ -1952,7 +1575,7 @@ public final class Models {
                     m.popPose();
                 }
             }
-            default -> { }
+            default -> ExtraModels.spell(id, m, vc, glow, l, c);
         }
     }
 }
