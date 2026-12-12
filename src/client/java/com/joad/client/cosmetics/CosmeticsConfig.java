@@ -21,7 +21,7 @@ public class CosmeticsConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private static CosmeticsConfig instance;
 
-    private int coins = 1000; // Regalo gratis inicial
+    private long coins = 1000; // Regalo gratis inicial
     private boolean effectsEnabled = true; // Partículas y efectos en el mundo
     private int cratesOpened = 0;
     private final Set<String> unlockedIds = new HashSet<>();
@@ -44,12 +44,12 @@ public class CosmeticsConfig {
         return instance;
     }
 
-    public int getCoins() {
+    public long getCoins() {
         return coins;
     }
 
-    public void setCoins(int coins) {
-        this.coins = Math.max(0, Math.min(com.joad.client.economy.CoinManager.MAX_COINS, coins));
+    public void setCoins(long coins) {
+        this.coins = Math.max(0, coins);
         save();
     }
 
@@ -143,8 +143,8 @@ public class CosmeticsConfig {
         try (FileReader reader = new FileReader(file)) {
             JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
             if (json.has("coins")) {
-                // v2.1: ya no hay monedas infinitas y el máximo es 100,000
-                this.coins = Math.max(0, Math.min(com.joad.client.economy.CoinManager.MAX_COINS, json.get("coins").getAsInt()));
+                // v2.2: sin monedas infinitas y sin límite de saldo
+                this.coins = Math.max(0, json.get("coins").getAsLong());
             }
             if (json.has("effects")) {
                 this.effectsEnabled = json.get("effects").getAsBoolean();

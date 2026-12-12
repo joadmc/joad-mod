@@ -64,7 +64,7 @@ public class JoadClient implements ClientModInitializer {
         });
 
         // Misiones: bloques rotos y criaturas golpeadas por el jugador local
-        ClientPlayerBlockBreakEvents.AFTER.register((world, player, pos, state) -> MissionManager.onBlockBroken());
+        ClientPlayerBlockBreakEvents.AFTER.register((world, player, pos, state) -> MissionManager.onBlockBroken(state));
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
             if (player instanceof LocalPlayer && entity instanceof LivingEntity le) MissionManager.onAttack(le);
             return InteractionResult.PASS;

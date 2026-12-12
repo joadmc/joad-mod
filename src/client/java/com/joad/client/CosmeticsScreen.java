@@ -118,7 +118,7 @@ public class CosmeticsScreen extends Screen {
     }
 
     private String coinText() {
-        return String.format("%,d", CoinManager.getCoins()) + " / 100k";
+        return String.format("%,d", CoinManager.getCoins());
     }
 
     private String missionText() {
@@ -138,7 +138,7 @@ public class CosmeticsScreen extends Screen {
         round(g, b[0], y, 16, h, in(mx, my, b[0], y, 16, h) ? 0xFF5A2020 : 0xFF2A2A2A);
         g.drawCenteredString(this.font, "✕", b[0] + 8, y + 4, TEXT);
         // monedas (chip azul como en Essential)
-        round(g, b[1], y, b[2], h, CoinManager.isFull() ? 0xFF8A5A10 : BLUE);
+        round(g, b[1], y, b[2], h, BLUE);
         g.drawString(this.font, coinText(), b[1] + 6, y + 4, TEXT, false);
         g.drawString(this.font, "●", b[1] + b[2] - 10, y + 4, 0xFFFFD34D, false);
         // misiones (verde que late si hay recompensas por reclamar)
@@ -269,7 +269,8 @@ public class CosmeticsScreen extends Screen {
             if (equipped) {
                 g.drawString(this.font, "✔", cx + cardW - 9, cy + 3, GREEN, true);
             } else if (!owned && it.isCrateOnly()) {
-                String tag = "CAJA";
+                String tag = it.getRarity().isExclusive()
+                    ? (com.joad.client.economy.MissionManager.missionFor(it.getId()) != null ? "MISIÓN" : "EXCL.") : "CAJA";
                 int pw = this.font.width(tag) + 6;
                 round(g, cx + cardW - pw - 2, cy + 2, pw, 11, 0xFF000000 | CosmeticRarity.lerp(rc, 0x000000, 0.35F));
                 g.drawString(this.font, tag, cx + cardW - pw + 1, cy + 4, TEXT, false);
@@ -296,7 +297,7 @@ public class CosmeticsScreen extends Screen {
                     Component.literal(it.getRarity().getLabel()).getVisualOrderText(),
                     Component.literal("§7" + it.getDescription()).getVisualOrderText(),
                     Component.literal(CosmeticsConfig.getInstance().isUnlocked(it.getId()) ? "§aEn tu colección"
-                        : (it.isCrateOnly() ? "§eSolo en Cajas" : "§b" + it.getCoinPrice() + " monedas")).getVisualOrderText()), mx, my);
+                        : (it.isCrateOnly() ? sourceText(it) : "§b" + it.getCoinPrice() + " monedas")).getVisualOrderText()), mx, my);
             }
         }
     }
@@ -419,10 +420,19 @@ public class CosmeticsScreen extends Screen {
         return super.mouseClicked(e, doubleClick);
     }
 
+    /** De dónde sale un objeto que no se compra. */
+    private static String sourceText(CosmeticItem it) {
+        com.joad.client.crate.CrateType ex = com.joad.client.crate.CrateType.exclusiveCrateOf(it.getId());
+        if (ex != null) return "§dExclusivo de la " + ex.getName();
+        com.joad.client.economy.MissionManager.Mission ms = com.joad.client.economy.MissionManager.missionFor(it.getId());
+        if (ms != null) return "§dPremio de misión: " + ms.title();
+        return "§eSolo en Cajas";
+    }
+
     private void onCardClicked(CosmeticItem it) {
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         if (!cfg.isUnlocked(it.getId()) && it.isCrateOnly()) {
-            toast("§e" + it.getName() + " §7solo sale en las §6Cajas");
+            toast("§e" + it.getName() + " §7· " + sourceText(it));
             return;
         }
         if (!cfg.isUnlocked(it.getId())) {

@@ -97,7 +97,7 @@ public final class CosmeticEffects {
             CosmeticItem it = item(cfg, cat);
             if (it != null && (best == null || it.getRarity().getTier() > best.getTier())) best = it.getRarity();
         }
-        if (best == CosmeticRarity.DIVINE && every(4)) {
+        if (best != null && best.getTier() >= CosmeticRarity.DIVINE.getTier() && every(4)) {
             spawnAround(level, p, ParticleTypes.TOTEM_OF_UNDYING, 0.9);
             if (every(8)) spawnAround(level, p, ParticleTypes.END_ROD, 0.8);
         } else if (best == CosmeticRarity.MYTHIC && every(7)) {
@@ -106,7 +106,7 @@ public final class CosmeticEffects {
 
         // pasos brillantes al caminar con algo legendario o mejor
         if (best != null && best.getTier() >= CosmeticRarity.LEGENDARY.getTier() && moving > 0.002 && p.onGround() && every(3)) {
-            level.addParticle(best == CosmeticRarity.DIVINE ? ParticleTypes.END_ROD : ParticleTypes.ENCHANT,
+            level.addParticle(best.getTier() >= CosmeticRarity.DIVINE.getTier() ? ParticleTypes.END_ROD : ParticleTypes.ENCHANT,
                 p.getX() + (R.nextDouble() - 0.5) * 0.4, p.getY() + 0.05, p.getZ() + (R.nextDouble() - 0.5) * 0.4, 0, 0.02, 0);
         }
     }

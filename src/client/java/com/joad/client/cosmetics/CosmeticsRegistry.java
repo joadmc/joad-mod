@@ -253,6 +253,39 @@ public class CosmeticsRegistry {
         reg("aura_divine_sun", "Divine Sun", "Un sol arcoíris gigante detrás de ti", U, D, 6000, "icons/aura_divine_sun");
         reg("aura_divine_dragon", "Divine Dragon Aura", "Un dragón dorado gira en espiral a tu alrededor", U, D, 6000, "icons/aura_divine_dragon");
 
+        // ===== v2.2: NUEVOS COSMÉTICOS =====
+        reg("wings_koi", "Koi Fins", "Aletas de pez koi naranja y blanco que ondulan", W, R, 350, "icons/wings_koi");
+        reg("wings_clockwork", "Clockwork Wings", "Plumas de latón y engranajes que giran", W, P, 700, "icons/wings_clockwork");
+        reg("wings_lotus", "Lotus Wings", "Tres capas de pétalos de loto rosa", W, L, 1200, "icons/wings_lotus");
+        reg("wings_storm", "Storm Wings", "Alas de nubes con rayos que saltan", W, Y, 3000, "icons/wings_storm");
+        reg("wings_solar", "Solar Flare Wings", "Placas doradas que brillan y un sol que gira a tu espalda", W, D, 6000, "icons/wings_solar");
+        reg("acc_gyro_halo", "Gyro Halo", "Tres anillos de luz que giran como un giroscopio", A, P, 700, "icons/acc_gyro_halo");
+        reg("acc_crystal_horns", "Crystal Horns", "Cuernos de cristal morado que brillan", A, R, 350, "icons/acc_crystal_horns");
+        reg("acc_nebula_crown", "Nebula Crown", "Corona de gemas arcoíris con estrellas en órbita", A, D, 6000, "icons/acc_nebula_crown");
+        reg("hat_ufo", "Mini UFO", "Un ovni que gira sobre tu cabeza con luces y rayo", Z, L, 1200, "icons/hat_ufo");
+        reg("hat_pumpkin", "Pumpkin Head", "Calabaza con cara de fuego", Z, C, 150, "icons/hat_pumpkin");
+        reg("aura_swords", "Sword Orbit", "Seis espadas que giran a tu alrededor", U, L, 1200, "icons/aura_swords");
+        reg("aura_data", "Data Stream", "Cubos digitales verdes que suben", U, P, 700, "icons/aura_data");
+        reg("aura_flowers", "Flower Ring", "Un anillo de flores que crecen a tus pies", U, C, 150, "icons/aura_flowers");
+        reg("aura_void_rift", "Void Rift", "Una grieta del vacío se abre a tu espalda", U, Y, 3000, "icons/aura_void_rift");
+        reg("pet_cube", "Companion Cube", "Cubo de compañía con corazones rosas", M, R, 350, "icons/pet_cube");
+        reg("pet_eye", "Ender Eye", "Ojo de ender flotante con runas en órbita", M, P, 700, "icons/pet_eye");
+
+        // ===== EXCLUSIVOS: Caja Tormenta =====
+        reg("wings_thunder_god", "Thunder God Wings", "Alas de acero gigantes con rayos dorados", W, CosmeticRarity.UNIQUE, 8000, "icons/wings_thunder_god");
+        reg("hat_storm_cloud", "Storm Cloud", "Tu propia nube con lluvia y rayos", Z, CosmeticRarity.UNIQUE, 8000, "icons/hat_storm_cloud");
+        reg("aura_tempest", "Tempest", "Un tornado de nubes con rayos a tu alrededor", U, CosmeticRarity.UNIQUE, 8000, "icons/aura_tempest");
+        reg("pet_storm_spirit", "Storm Spirit", "Un espíritu de nube con ojos de rayo", M, CosmeticRarity.UNIQUE, 8000, "icons/pet_storm_spirit");
+        // ===== EXCLUSIVOS: Caja Cosmos =====
+        reg("wings_galaxy_rift", "Galaxy Rift Wings", "Marcos arcoíris llenos de estrellas y un anillo planetario", W, CosmeticRarity.UNIQUE, 8000, "icons/wings_galaxy_rift");
+        reg("acc_planet_orbit", "Planet Orbit", "Tres planetas giran alrededor de tu cabeza", A, CosmeticRarity.UNIQUE, 8000, "icons/acc_planet_orbit");
+        reg("aura_supernova", "Supernova", "Una estrella que explota en ondas de luz", U, CosmeticRarity.UNIQUE, 8000, "icons/aura_supernova");
+        reg("pet_mini_planet", "Mini Planet", "Un planetita con anillo y luna", M, CosmeticRarity.UNIQUE, 8000, "icons/pet_mini_planet");
+        // ===== EXCLUSIVOS: Misiones Míticas =====
+        reg("acc_legend_crown", "Legend Crown", "Corona de oro con gemas · misión: derrota 10,000 monstruos", A, CosmeticRarity.UNIQUE, 8000, "icons/acc_legend_crown");
+        reg("wings_champion", "Champion Wings", "Alas de laurel dorado · misión: vuela 250,000 bloques", W, CosmeticRarity.UNIQUE, 8000, "icons/wings_champion");
+        reg("pet_trophy", "Golden Trophy", "Un trofeo de oro que te sigue · misión: mina 500 diamantes", M, CosmeticRarity.UNIQUE, 8000, "icons/pet_trophy");
+
         // ===== EMOTES =====
         reg("emote_wave", "Saludar", "Saluda con la mano", E, C, 0, "icons/emote_wave");
         reg("emote_clap", "Aplaudir", "Aplausos", E, C, 150, "icons/emote_clap");

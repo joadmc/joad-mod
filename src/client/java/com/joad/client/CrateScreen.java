@@ -117,13 +117,17 @@ public class CrateScreen extends Screen {
     // ------------------------------------------------------------ selección
     private int[] crateRect(int i) {
         int n = CrateType.values().length;
-        int gap = 6, top = 34;
+        int gap = 6, top = 32;
+        int rows = n > 4 ? 2 : 1;
+        int cols = (n + rows - 1) / rows;
+        int row = i / cols, col = i % cols;
+        int inRow = row == rows - 1 ? n - cols * (rows - 1) : cols;
         int avail = this.width - 16;
-        int w = Math.min(120, (avail - gap * (n - 1)) / n);
-        int total = w * n + gap * (n - 1);
+        int w = Math.min(120, (avail - gap * (cols - 1)) / cols);
+        int total = w * inRow + gap * (inRow - 1);
         int x0 = (this.width - total) / 2;
-        int h = Math.min(150, this.height - top - 30);
-        return new int[]{x0 + i * (w + gap), top, w, h};
+        int h = Math.min(150, (this.height - top - 22 - gap * (rows - 1)) / rows);
+        return new int[]{x0 + col * (w + gap), top + row * (h + gap), w, h};
     }
 
     private void renderSelect(GuiGraphics g, int mx, int my, long now) {
@@ -138,15 +142,27 @@ public class CrateScreen extends Screen {
             float pulse = 0.5F + 0.5F * (float) Math.sin(now / 400.0 + i);
             g.renderOutline(x, y, w, h, UiUtil.argb(t.getAccent(), (int) (0x50 + 0x70 * (hov ? 1.0F : pulse * 0.6F))));
 
-            int boxS = Math.min(w - 24, Math.max(24, h / 3));
+            int boxS = Math.min(w - 24, Math.max(16, h / 3));
             int bob = (int) (Math.sin(now / 350.0 + i * 1.3) * (hov ? 3 : 1.5));
             drawCrate(g, x + (w - boxS) / 2, y + 6 + bob, boxS, (int) (boxS * 0.8F), t, now, hov);
 
             int ty = y + 10 + (int) (boxS * 0.8F) + 4;
             g.drawCenteredString(this.font, "§l" + t.getName(), x + w / 2, ty, UiUtil.argb(t.getAccent(), 0xFF));
             ty += 11;
+            // exclusivos: lista de objetos en vez de probabilidades
+            if (t.hasExclusives()) {
+                for (CosmeticItem ex : t.exclusiveItems()) {
+                    if (ty + 9 > y + h - 18) break;
+                    boolean has = CosmeticsConfig.getInstance().isOwnedForReal(ex.getId());
+                    String nm = (has ? "§a✔ §7" : "§d❖ §f") + ex.getName();
+                    while (this.font.width(nm) > w - 10 && nm.length() > 6) nm = nm.substring(0, nm.length() - 2) + "…";
+                    g.drawString(this.font, nm, x + 5, ty, TEXT, false);
+                    ty += 9;
+                }
+            }
             // probabilidades
             for (CosmeticRarity rr : CosmeticRarity.values()) {
+                if (t.hasExclusives()) break;
                 int ch = t.getChance(rr);
                 if (ch <= 0) continue;
                 if (ty + 9 > y + h - 18) break;
@@ -165,7 +181,7 @@ public class CrateScreen extends Screen {
             g.drawString(this.font, price, px + 5, py + 3, TEXT, false);
             g.drawString(this.font, "●", px + pw - 10, py + 3, 0xFFFFD34D, false);
         }
-        g.drawCenteredString(this.font, "§7Toca una caja para abrirla · Los §cMíticos§7 y §fDivinos§7 solo salen en cajas", this.width / 2, this.height - 12, MUTED);
+        g.drawCenteredString(this.font, "§7Toca una caja · §cMíticos§7 y §fDivinos§7 solo en cajas · los §d❖ Exclusivos§7 solo en su caja", this.width / 2, this.height - 12, MUTED);
     }
 
     /** Dibuja una caja "3D" con tapa, correas, cerradura y brillo. */
@@ -193,7 +209,7 @@ public class CrateScreen extends Screen {
         int lw = Math.max(6, w / 5), lh = Math.max(6, h / 4);
         int lx = x + (w - lw) / 2, ly = y + h / 3 - lh / 2;
         g.fill(lx, ly, lx + lw, ly + lh, 0xFF000000 | acc);
-        int gem = t == CrateType.DIVINE ? CosmeticRarity.hsv((now % 3000L) / 3000.0F, 0.6F, 1.0F) : CosmeticRarity.lerp(base, 0xFFFFFF, 0.3F + 0.5F * p);
+        int gem = t.isExclusive() ? CosmeticRarity.hsv((now % 3000L) / 3000.0F, 0.6F, 1.0F) : CosmeticRarity.lerp(base, 0xFFFFFF, 0.3F + 0.5F * p);
         g.fill(lx + 2, ly + 2, lx + lw - 2, ly + lh - 2, 0xFF000000 | gem);
         // destello
         UiUtil.shine(g, x, y - lidLift, w, h + lidLift, now + t.ordinal() * 700L, 2600L);
@@ -208,6 +224,7 @@ public class CrateScreen extends Screen {
             return;
         }
         crate = t;
+        com.joad.client.economy.MissionManager.onCrateOpened();
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         won = t.rollPrize(rnd, cfg::isOwnedForReal);
         duplicate = cfg.isOwnedForReal(won.getId());

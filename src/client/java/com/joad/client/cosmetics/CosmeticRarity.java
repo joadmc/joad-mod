@@ -6,7 +6,8 @@ public enum CosmeticRarity {
     EPIC("Épico", 0xB25CFF, 3),
     LEGENDARY("Legendario", 0xFFAA00, 4),
     MYTHIC("Mítico", 0xFF3B4E, 5),
-    DIVINE("Divino", 0xFFFFFF, 6);
+    DIVINE("Divino", 0xFFFFFF, 6),
+    UNIQUE("Exclusivo", 0xFF4FD8, 7);
 
     private final String name;
     private final int color;
@@ -30,6 +31,7 @@ public enum CosmeticRarity {
             case LEGENDARY -> "§6" + getName();
             case MYTHIC -> "§c§l" + getName();
             case DIVINE -> "§f§l✦ " + getName() + " ✦";
+            case UNIQUE -> "§d§l❖ " + getName() + " ❖";
         };
     }
 
@@ -38,11 +40,18 @@ public enum CosmeticRarity {
     public int getTier() { return tier; }
 
     /** Solo se consigue abriendo cajas. */
-    public boolean isCrateOnly() { return this == MYTHIC || this == DIVINE; }
+    public boolean isCrateOnly() { return this == MYTHIC || this == DIVINE || this == UNIQUE; }
+
+    /** Exclusivo: solo sale en su caja exclusiva o como premio de una misión. */
+    public boolean isExclusive() { return this == UNIQUE; }
 
     /** Color animado (RGB) para brillos de la interfaz. */
     public int getAnimatedColor(long millis) {
         if (this == DIVINE) return hsv((millis % 4000L) / 4000.0F, 0.55F, 1.0F);
+        if (this == UNIQUE) {
+            float p = 0.5F + 0.5F * (float) Math.sin(millis / 300.0);
+            return lerp(0xFF4FD8, 0x4FE8FF, p);
+        }
         if (this == MYTHIC) {
             float p = 0.5F + 0.5F * (float) Math.sin(millis / 220.0);
             return lerp(0xFF2244, 0xFF8A3B, p);
@@ -59,6 +68,7 @@ public enum CosmeticRarity {
             case LEGENDARY -> 700;
             case MYTHIC -> 1500;
             case DIVINE -> 3000;
+            case UNIQUE -> 8000;
         };
     }
 
