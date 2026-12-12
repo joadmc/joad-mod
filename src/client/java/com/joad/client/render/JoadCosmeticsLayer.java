@@ -40,17 +40,18 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
     @Override
     public void submit(PoseStack ps, SubmitNodeCollector c, int light, AvatarRenderState s, float yRot, float xRot) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || s.id != mc.player.getId() || s.isInvisible || s.isSpectator) return;
-        CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+        if (mc.player == null || s.isInvisible || s.isSpectator) return;
+        final java.util.function.Function<CosmeticCategory, String> look = com.joad.client.net.RemoteCosmetics.lookup(s.id);
+        if (look == null) return;
         try {
             Models.Ctx ctx = new Models.Ctx(s.ageInTicks, Mth.clamp(s.walkAnimationSpeed, 0.0F, 1.0F), s.isFallFlying);
 
-            CosmeticItem outfit = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.OUTFITS));
-            if (outfit != null) renderOutfit(ps, c, light, ctx, outfit.getId());
+            CosmeticItem outfit = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.OUTFITS));
+            if (outfit != null) renderOutfit(ps, c, light, ctx, outfit.getId(), look);
 
-            renderArmor(ps, c, light, ctx, cfg);
+            renderArmor(ps, c, light, ctx, look);
 
-            CosmeticItem pet = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.PETS));
+            CosmeticItem pet = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.PETS));
             if (pet != null) {
                 final ArmorData.E[] petModel = ArmorData.get(pet.getId());
                 float t = ctx.t();
@@ -62,7 +63,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 ps.popPose();
             }
 
-            CosmeticItem cape = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.CAPES));
+            CosmeticItem cape = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.CAPES));
             boolean glider = s.chestEquipment.has(DataComponents.GLIDER);
             if (cape != null) {
                 ps.pushPose();
@@ -78,7 +79,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 ps.popPose();
             }
 
-            CosmeticItem wings = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.WINGS));
+            CosmeticItem wings = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.WINGS));
             if (wings != null && BackRenderPolicy.drawCosmeticWings(cape != null, glider)) {
                 if (Models.isProceduralWing(wings.getId())) {
                     ps.pushPose();
@@ -93,7 +94,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 }
             }
 
-            CosmeticItem acc = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.ACCESSORIES));
+            CosmeticItem acc = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.ACCESSORIES));
             if (acc != null) {
                 if (Models.isProceduralAccessory(acc.getId())) {
                     ps.pushPose();
@@ -107,10 +108,10 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 }
             }
 
-            CosmeticItem spell = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.SPELLS));
+            CosmeticItem spell = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.SPELLS));
             if (spell != null) renderSpell(ps, c, light, ctx, spell.getId());
 
-            CosmeticItem aura = CosmeticsRegistry.getItem(cfg.getEquipped(CosmeticCategory.AURAS));
+            CosmeticItem aura = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.AURAS));
             if (aura != null) renderAura(ps, c, s, aura.getId());
         } catch (Throwable ignored) {
         }
@@ -124,12 +125,12 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
             (p, vc) -> part.draw(Models.local(p), vc, true, Geo.FULL_BRIGHT, ctx));
     }
 
-    private void renderArmor(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, CosmeticsConfig cfg) {
+    private void renderArmor(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, java.util.function.Function<CosmeticCategory, String> look) {
         PlayerModel model = getParentModel();
         CosmeticCategory[] cats = {CosmeticCategory.HELMETS, CosmeticCategory.CHESTPLATES, CosmeticCategory.ARM_ARMOR, CosmeticCategory.LEG_ARMOR};
         ModelPart[][] parts = {{model.head}, {model.body}, {model.rightArm, model.leftArm}, {model.rightLeg, model.leftLeg}};
         for (int i = 0; i < cats.length; i++) {
-            CosmeticItem it = CosmeticsRegistry.getItem(cfg.getEquipped(cats[i]));
+            CosmeticItem it = CosmeticsRegistry.getItem(look.apply(cats[i]));
             if (it == null) continue;
             final ArmorData.E[] es = ArmorData.get(it.getId());
             if (es == null) continue;
@@ -145,7 +146,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
         }
     }
 
-    private void renderOutfit(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, String id) {
+    private void renderOutfit(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, String id, java.util.function.Function<CosmeticCategory, String> look) {
         PlayerModel model = getParentModel();
         ModelPart[] parts = {model.head, model.body, model.rightArm, model.leftArm, model.rightLeg, model.leftLeg};
         Models.Slot[] slots = Models.Slot.values();
@@ -157,7 +158,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 case RARM, LARM -> CosmeticCategory.ARM_ARMOR;
                 case RLEG, LLEG -> CosmeticCategory.LEG_ARMOR;
             };
-            if (CosmeticsRegistry.getItem(CosmeticsConfig.getInstance().getEquipped(piece)) != null) continue;
+            if (CosmeticsRegistry.getItem(look.apply(piece)) != null) continue;
             ps.pushPose();
             parts[i].translateAndRotate(ps);
             ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);

@@ -33,6 +33,7 @@ public class JoadMod implements ModInitializer {
     @Override
     public void onInitialize() {
         LOGGER.info("Joad Cosmetics Mod inicializado!");
+        com.joad.net.JoadNetwork.init();
 
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
             entries.accept(ALAS);

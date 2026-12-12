@@ -22,7 +22,7 @@ public enum CosmeticCategory {
         this.description = description;
     }
 
-    public String getDisplayName() { return displayName; }
-    public String getDescription() { return description; }
+    public String getDisplayName() { return Tr.of("category.joad." + name().toLowerCase(java.util.Locale.ROOT), displayName); }
+    public String getDescription() { return Tr.of("category.joad." + name().toLowerCase(java.util.Locale.ROOT) + ".desc", description); }
     public boolean isEquippable() { return this != EMOTES; }
 }

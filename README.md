@@ -1,15 +1,36 @@
-# Joad Mod (Minecraft 1.21.1 - Fabric)
+# Joad Cosmetics (Minecraft 1.21.11 · Fabric)
 
-Mod de cosméticos inspirado en Essential Mod para Minecraft Java 1.21.1.
+Mod de cosméticos inspirado en Essential para Minecraft Java **1.21.11** con Fabric.
 
 ## Contenido
-- **Alas** (`joad:alas`)
-- **Auriculares Gamer** (`joad:auriculares`)
+- Alas 3D animadas, capas, ropa, armaduras 3D por piezas, accesorios, mascotas, hechizos, auras y emotes.
+- Rarezas: Común, Raro, Épico, Legendario, Mítico y Divino.
+- Cajas sorpresa (Básica, Épica, Legendaria y Divina) y monedas del mod.
+- Multijugador: los demás jugadores ven tus cosméticos en LAN y en servidores que tengan el mod.
+- Español e inglés según el idioma del juego.
 
-## Descargar
-Puedes descargar la última versión compilada en la pestaña de [Releases](https://github.com/joadmc/joad-mod/releases) o en [Actions Artifacts](https://github.com/joadmc/joad-mod/actions).
+## Controles
+- **J** o `/joad`: abrir el guardarropa.
+- **B** o `/emote`: rueda de emotes.
+- `/joad cajas`: abrir cajas · `/joad efectos`: activar/desactivar partículas · `/joad clear`: quitar todo.
+
+## Requisitos
+- Minecraft Java **1.21.11**
+- Fabric Loader **0.16.0 o superior** (probado con 0.20.1)
+- Fabric API para 1.21.11
+- Java 21 o superior
 
 ## Instalación
-1. Instala Fabric Loader para 1.21.1 y Fabric API.
-2. Descarga `joad-1.0.0.jar`.
-3. Cópialo en tu carpeta de mods (`.minecraft/mods` en PC o en la carpeta mods de PojavLauncher en Android/iOS).
+1. Instala Fabric Loader para 1.21.11 y Fabric API.
+2. Descarga el `.jar` de la última versión en [Releases](https://github.com/joadmc/joad-mod/releases/latest) (por ejemplo `joad-1.9.0.jar`, **no** el `-sources.jar`).
+3. Cópialo en tu carpeta `mods` (`.minecraft/mods` en PC, o la carpeta mods de tu launcher en Android/iOS).
+
+## Multijugador
+- **Mundo LAN / un jugador**: funciona directamente.
+- **Servidor**: instala `joad-<versión>.jar` y Fabric API también en la carpeta `mods` del servidor Fabric. Cada jugador que quiera ver o mostrar cosméticos debe tener el mod.
+- En servidores sin el mod, los cosméticos solo se ven en tu pantalla.
+
+## Publicar una versión nueva
+1. Cambia `version` en `gradle.properties`.
+2. Actualiza `RELEASE_NOTES.md`.
+3. Haz push a `main`: GitHub Actions compila y crea la release `v<versión>` con el `.jar` listo para descargar.

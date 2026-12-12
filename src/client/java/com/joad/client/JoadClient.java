@@ -33,6 +33,7 @@ public class JoadClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         CosmeticsConfig.getInstance();
+        com.joad.client.net.RemoteCosmetics.init();
 
         KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("joad", "cosmetics"));
         OPEN_MENU_KEY = KeyBindingHelper.registerKeyBinding(new KeyMapping(
@@ -51,6 +52,7 @@ public class JoadClient implements ClientModInitializer {
             while (OPEN_MENU_KEY.consumeClick()) client.setScreen(new CosmeticsScreen());
             while (EMOTE_WHEEL_KEY.consumeClick()) client.setScreen(new EmoteWheelScreen());
             EmoteManager.onClientTick(client);
+            try { com.joad.client.net.RemoteCosmetics.onClientTick(client); } catch (Throwable t) { LOGGER.debug("Joad sync", t); }
             try { CosmeticEffects.onClientTick(client); } catch (Throwable ignored) { }
             if (client.player != null && !client.isPaused()) CoinManager.onClientTick(client);
         });

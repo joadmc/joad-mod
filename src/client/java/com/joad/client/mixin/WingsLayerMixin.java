@@ -18,8 +18,10 @@ public abstract class WingsLayerMixin {
     private void joad$oneBackSurface(PoseStack ps, SubmitNodeCollector collector, int light, HumanoidRenderState state, float yRot, float xRot, CallbackInfo ci) {
         if (!(state instanceof AvatarRenderState avatar)) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || avatar.id != mc.player.getId() || avatar.isInvisible || avatar.isSpectator) return;
-        boolean cape = CosmeticsRegistry.getItem(CosmeticsConfig.getInstance().getEquipped(CosmeticCategory.CAPES)) != null;
-        if (BackRenderPolicy.replaceVanillaWings(true, cape, state.chestEquipment.has(DataComponents.GLIDER))) ci.cancel();
+        if (mc.player == null || avatar.isInvisible || avatar.isSpectator) return;
+        java.util.function.Function<CosmeticCategory, String> look = com.joad.client.net.RemoteCosmetics.lookup(avatar.id);
+        boolean managed = look != null;
+        boolean cape = managed && CosmeticsRegistry.getItem(look.apply(CosmeticCategory.CAPES)) != null;
+        if (BackRenderPolicy.replaceVanillaWings(managed, cape, state.chestEquipment.has(DataComponents.GLIDER))) ci.cancel();
     }
 }

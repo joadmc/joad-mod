@@ -31,8 +31,8 @@ public enum CrateType {
         this.weights = weights;
     }
 
-    public String getName() { return name; }
-    public String getSubtitle() { return subtitle; }
+    public String getName() { return com.joad.client.cosmetics.Tr.of("crate.joad." + name().toLowerCase(java.util.Locale.ROOT), name); }
+    public String getSubtitle() { return com.joad.client.cosmetics.Tr.of("crate.joad." + name().toLowerCase(java.util.Locale.ROOT) + ".desc", subtitle); }
     public int getPrice() { return price; }
     public int getColor() { return color; }
     public int getAccent() { return accent; }

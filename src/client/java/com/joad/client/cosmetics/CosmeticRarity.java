@@ -19,17 +19,17 @@ public enum CosmeticRarity {
     }
 
     /** Nombre sin códigos de color. */
-    public String getName() { return name; }
+    public String getName() { return Tr.of("rarity.joad." + name().toLowerCase(java.util.Locale.ROOT), name); }
 
     /** Nombre con código de color de chat. */
     public String getLabel() {
         return switch (this) {
-            case COMMON -> "§7" + name;
-            case RARE -> "§9" + name;
-            case EPIC -> "§d" + name;
-            case LEGENDARY -> "§6" + name;
-            case MYTHIC -> "§c§l" + name;
-            case DIVINE -> "§f§l✦ " + name + " ✦";
+            case COMMON -> "§7" + getName();
+            case RARE -> "§9" + getName();
+            case EPIC -> "§d" + getName();
+            case LEGENDARY -> "§6" + getName();
+            case MYTHIC -> "§c§l" + getName();
+            case DIVINE -> "§f§l✦ " + getName() + " ✦";
         };
     }
 

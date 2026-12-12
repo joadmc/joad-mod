@@ -18,8 +18,10 @@ public abstract class CapeLayerMixin {
     private void joad$oneBackSurface(PoseStack ps, SubmitNodeCollector collector, int light, AvatarRenderState state, float yRot, float xRot, CallbackInfo ci) {
         AvatarRenderState avatar = state;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || avatar.id != mc.player.getId() || avatar.isInvisible || avatar.isSpectator) return;
-        boolean cape = CosmeticsRegistry.getItem(CosmeticsConfig.getInstance().getEquipped(CosmeticCategory.CAPES)) != null;
-        if (BackRenderPolicy.replaceVanillaCape(true, cape)) ci.cancel();
+        if (mc.player == null || avatar.isInvisible || avatar.isSpectator) return;
+        java.util.function.Function<CosmeticCategory, String> look = com.joad.client.net.RemoteCosmetics.lookup(avatar.id);
+        boolean managed = look != null;
+        boolean cape = managed && CosmeticsRegistry.getItem(look.apply(CosmeticCategory.CAPES)) != null;
+        if (BackRenderPolicy.replaceVanillaCape(managed, cape)) ci.cancel();
     }
 }

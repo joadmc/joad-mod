@@ -23,8 +23,8 @@ public class CosmeticItem {
     }
 
     public String getId() { return id; }
-    public String getName() { return name; }
-    public String getDescription() { return description; }
+    public String getName() { return Tr.of("cosmetic.joad." + id, name); }
+    public String getDescription() { return Tr.of("cosmetic.joad." + id + ".desc", description); }
     public CosmeticCategory getCategory() { return category; }
     public CosmeticRarity getRarity() { return rarity; }
     public int getCoinPrice() { return coinPrice; }

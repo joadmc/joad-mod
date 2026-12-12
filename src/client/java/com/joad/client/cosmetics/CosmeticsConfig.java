@@ -29,6 +29,10 @@ public class CosmeticsConfig {
     private final Set<String> unlockedIds = new HashSet<>();
     private final Map<CosmeticCategory, String> equipped = new EnumMap<>(CosmeticCategory.class);
 
+    private static Runnable equipListener = () -> { };
+
+    public static void setEquipListener(Runnable r) { equipListener = r == null ? () -> { } : r; }
+
     private CosmeticsConfig() {
         equipped.put(CosmeticCategory.WINGS, "wings_heart");
         equipped.put(CosmeticCategory.AURAS, "aura_halo");
@@ -131,6 +135,7 @@ public class CosmeticsConfig {
             equipped.put(category, id);
         }
         save();
+        equipListener.run();
     }
 
     public boolean isEquipped(String id) {
@@ -141,11 +146,13 @@ public class CosmeticsConfig {
     public void unequip(CosmeticCategory category) {
         equipped.remove(category);
         save();
+        equipListener.run();
     }
 
     public void unequipAll() {
         equipped.clear();
         save();
+        equipListener.run();
     }
 
     private File getConfigFile() {
