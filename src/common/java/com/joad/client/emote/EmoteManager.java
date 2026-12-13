@@ -3,7 +3,9 @@ package com.joad.client.emote;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+//? >=1.21.2
 import net.minecraft.world.entity.player.Input;
+//? end
 
 public class EmoteManager {
     private static String current = null;
@@ -46,8 +48,14 @@ public class EmoteManager {
         float t = getSeconds();
         if (t > EmoteAnimator.getDuration(current)) { stop(); return; }
         if (t > 0.3F && client.screen == null) {
+            //? >=1.21.2
             Input in = player.input.keyPresses;
-            if (in.forward() || in.backward() || in.left() || in.right() || in.jump() || in.shift()) {
+            boolean moving = in.forward() || in.backward() || in.left() || in.right() || in.jump() || in.shift();
+            //? else
+            var in = player.input;
+            boolean moving = in.up || in.down || in.left || in.right || in.jumping || in.shiftKeyDown;
+            //? end
+            if (moving) {
                 stop();
             }
         }

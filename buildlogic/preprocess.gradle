@@ -64,6 +64,11 @@ ext.RENAMES = [
     ['1.21.9', 'super.mouseReleased(e)', 'super.mouseReleased(e.x(), e.y(), e.button())'],
     ['1.21.9', 'super.mouseDragged(e, dx, dy)', 'super.mouseDragged(e.x(), e.y(), e.button(), dx, dy)'],
     ['1.21.4', '.chestEquipment', '.chestItem'],
+    // 1.21 y 1.21.1: sin render states ni WingsLayer
+    ['1.21.2', 'net.minecraft.client.renderer.entity.state.PlayerRenderState', 'com.joad.client.compat.LegacyPlayerState'],
+    ['1.21.2', 'PlayerRenderState', 'LegacyPlayerState'],
+    ['1.21.2', 'net.minecraft.client.renderer.entity.layers.WingsLayer', 'net.minecraft.client.renderer.entity.layers.ElytraLayer'],
+    ['1.21.2', 'WingsLayer', 'ElytraLayer'],
 ]
 
 ext.preprocessText = { String text, String mc, String loader ->

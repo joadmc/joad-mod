@@ -25,7 +25,11 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.util.Mth;
 
 /** Dibuja alas, accesorios y auras como modelos 3D reales (sin partículas). */
+//? >=1.21.2
 public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerModel> {
+//? else
+public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.AbstractClientPlayer, PlayerModel<net.minecraft.client.player.AbstractClientPlayer>> {
+//? end
     private static final Identifier WHITE = tex("aura/white");
     private static final Identifier HALO = tex("aura/halo");
     private static final Identifier AURORA = tex("aura/aurora");
@@ -34,7 +38,11 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private static final Identifier HEART = tex("aura/heart");
     private static final float WING_SIZE = 18.0F; // tamaño de cada ala en píxeles del modelo
 
+    //? >=1.21.2
     public JoadCosmeticsLayer(RenderLayerParent<AvatarRenderState, PlayerModel> parent) {
+    //? else
+    public JoadCosmeticsLayer(RenderLayerParent<net.minecraft.client.player.AbstractClientPlayer, PlayerModel<net.minecraft.client.player.AbstractClientPlayer>> parent) {
+    //? end
         super(parent);
     }
 
@@ -45,9 +53,14 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
     //? >=1.21.9
     @Override
     public void submit(PoseStack ps, SubmitNodeCollector out, int light, AvatarRenderState s, float yRot, float xRot) {
-    //? else
+    //? elif >=1.21.2
     @Override
     public void render(PoseStack ps, MultiBufferSource out, int light, AvatarRenderState s, float yRot, float xRot) {
+    //? else
+    @Override
+    public void render(PoseStack ps, MultiBufferSource out, int light, net.minecraft.client.player.AbstractClientPlayer joadPlayer,
+                       float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
+        AvatarRenderState s = AvatarRenderState.of(joadPlayer, ageInTicks, limbSwingAmount);
     //? end
         Sink c = new Sink(out);
         Minecraft mc = Minecraft.getInstance();
@@ -75,7 +88,11 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
             }
 
             CosmeticItem cape = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.CAPES));
+            //? >=1.21.2
             boolean glider = s.chestEquipment.has(DataComponents.GLIDER);
+            //? else
+            boolean glider = s.chestEquipment.is(net.minecraft.world.item.Items.ELYTRA);
+            //? end
             if (cape != null) {
                 ps.pushPose();
                 getParentModel().body.translateAndRotate(ps);

@@ -27,7 +27,11 @@ public final class WingMask {
             int h = Math.min(SIZE, img.getHeight());
             for (int y = 0; y < h; y++) {
                 for (int x = 0; x < w; x++) {
+                    //? >=1.21.2
                     mask[y][x] = ((img.getPixel(x, y) >>> 24) & 0xFF) > 16;
+                    //? else
+                    mask[y][x] = ((img.getPixelRGBA(x, y) >>> 24) & 0xFF) > 16;
+                    //? end
                 }
             }
         } catch (Exception e) {
