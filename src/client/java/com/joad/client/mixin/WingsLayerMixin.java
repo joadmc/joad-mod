@@ -23,6 +23,7 @@ public abstract class WingsLayerMixin {
         java.util.function.Function<CosmeticCategory, String> look = com.joad.client.net.RemoteCosmetics.lookup(avatar.id);
         boolean managed = look != null;
         boolean cape = managed && CosmeticsRegistry.getItem(look.apply(CosmeticCategory.CAPES)) != null;
-        if (BackRenderPolicy.replaceVanillaWings(managed, cape, state.chestEquipment.has(DataComponents.GLIDER))) ci.cancel();
+        boolean wings = managed && CosmeticsRegistry.getItem(look.apply(CosmeticCategory.WINGS)) != null;
+        if (BackRenderPolicy.replaceVanillaWings(managed, cape, wings, state.chestEquipment.has(DataComponents.GLIDER))) ci.cancel();
     }
 }

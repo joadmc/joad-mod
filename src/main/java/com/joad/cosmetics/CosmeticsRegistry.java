@@ -447,6 +447,7 @@ public class CosmeticsRegistry {
         reg("hat_ice_crown", "Corona de Hielo", "Picos de hielo que brillan", Z, P, 700, "icons/hat_ice_crown");
         reg("hat_fire_crown", "Corona de Fuego", "Corona con llamas encima", Z, L, 1200, "icons/hat_fire_crown");
         reg("hat_astronaut", "Casco de Astronauta", "Visor que brilla", Z, L, 1200, "icons/hat_astronaut");
+        reg("hat_nightmare_raider", "Casco del Asaltante de Pesadilla", "Cabeza de bestia oscura con ojos rojos", Z, L, 1200, "icons/hat_nightmare_raider");
         reg("hat_dragon_hood", "Capucha de Dragón", "Capucha verde con cuernos de dragón", Z, L, 1200, "icons/hat_dragon_hood");
         reg("hat_emperor_crown", "Corona del Emperador", "Corona de oro con gemas que giran", Z, Y, 3000, "icons/hat_emperor_crown");
         reg("hat_void_wizard", "Sombrero del Mago del Vacío", "Sombrero negro con estrellas moradas", Z, Y, 3000, "icons/hat_void_wizard");

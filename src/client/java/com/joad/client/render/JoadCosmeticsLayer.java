@@ -72,17 +72,13 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 getParentModel().body.translateAndRotate(ps);
                 ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
                 ps.translate(0.0F, 0.0F, 3.8F);
-                if (!glider && !s.isFallFlying) {
+                if (!s.isFallFlying) {
                     // inercia: al caer la capa se levanta, al saltar cae pegada; al girar se balancea hacia el lado contrario
                     ps.mulPose(Axis.XP.rotationDegrees(Mth.clamp(-in.vy * 3.5F, -6.0F, 35.0F)));
                     ps.mulPose(Axis.ZP.rotationDegrees(Mth.clamp(in.turnLag * 0.35F, -9.0F, 9.0F)));
                 }
                 final String capeId = cape.getId();
-                final Models.GliderPose flight = new Models.GliderPose(s.elytraRotX, s.elytraRotY, s.elytraRotZ);
-                submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> {
-                    if (glider) Models.capeElytra(capeId, m, vc, glow, l, x, flight);
-                    else Models.cape(capeId, m, vc, glow, l, x);
-                });
+                submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.cape(capeId, m, vc, glow, l, x));
                 ps.popPose();
             }
 
@@ -130,7 +126,12 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
     private void renderHeadPiece(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, String id) {
         {
             CosmeticItem acc = CosmeticsRegistry.getItem(id);
-            if (acc != null) {
+            if (acc != null && TexturedHats.has(acc.getId())) {
+                ps.pushPose();
+                getParentModel().head.translateAndRotate(ps);
+                TexturedHats.submit(acc.getId(), ps, c, light);
+                ps.popPose();
+            } else if (acc != null) {
                 Models.Part headPart = CosmeticModels.head(acc.getId());
                 if (headPart != null) {
                     ps.pushPose();

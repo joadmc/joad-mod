@@ -65,6 +65,8 @@ public final class CosmeticModels {
     }
 
     public static boolean isLegacyHead(String id) { return LEGACY_HEAD.contains(id); }
+    /** Sombreros de Blockbench con textura propia (TexturedHats). */
+    public static boolean isTexturedHead(String id) { return TexturedHats.has(id); }
 
     public static boolean isLegacyAura(String id) { return LEGACY_AURA.contains(id); }
 }

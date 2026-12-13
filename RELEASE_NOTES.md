@@ -1,3 +1,10 @@
+### Joad Cosmetics v2.6.1 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
+
+**Instalación:** copia `joad-2.6.1.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.
+
+- 🪽 **Élitros arreglados:** al ponerte élitros tus alas del mod ya no desaparecen. Si llevas alas o capa del mod, se ven ellas en lugar de los élitros de Minecraft, y la capa ya no se parte en dos paneles. Puedes seguir planeando igual.
+- 🎩 **Nuevo sombrero: Casco del Asaltante de Pesadilla** (Legendario, 1,200 monedas). Cabeza de bestia oscura con ojos rojos, dibujada con su propio modelo y textura de Blockbench.
+
 ### Joad Cosmetics v2.6.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
 
 **Instalación:** copia `joad-2.6.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.

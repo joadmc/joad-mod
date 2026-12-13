@@ -19,7 +19,7 @@ class ModelCoverageTest {
             String id = it.getId();
             boolean ok = switch (it.getCategory()) {
                 case PETS -> CosmeticModels.pet(id) != null;
-                case HATS, ACCESSORIES -> CosmeticModels.head(id) != null || CosmeticModels.isLegacyHead(id);
+                case HATS, ACCESSORIES -> CosmeticModels.head(id) != null || CosmeticModels.isLegacyHead(id) || CosmeticModels.isTexturedHead(id);
                 case AURAS -> CosmeticModels.aura(id) != null || CosmeticModels.isLegacyAura(id);
                 case WINGS -> CosmeticModels.wings(id) != null || it.getIcon() != null;
                 case HELMETS, CHESTPLATES, ARM_ARMOR, LEG_ARMOR -> ArmorData.get(id) != null;
