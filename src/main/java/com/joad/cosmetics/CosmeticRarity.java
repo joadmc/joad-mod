@@ -1,4 +1,4 @@
-package com.joad.client.cosmetics;
+package com.joad.cosmetics;
 
 public enum CosmeticRarity {
     COMMON("Común", 0xAAAAAA, 1),

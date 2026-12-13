@@ -14,6 +14,7 @@ public class EmoteManager {
     public static void play(String id, boolean switchCamera) {
         current = id;
         startMs = System.currentTimeMillis();
+        try { com.joad.client.fx.JoadSounds.emote(); } catch (Throwable ignored) { }
         Minecraft mc = Minecraft.getInstance();
         if (switchCamera && mc.options.getCameraType() == CameraType.FIRST_PERSON) {
             previousCamera = CameraType.FIRST_PERSON;

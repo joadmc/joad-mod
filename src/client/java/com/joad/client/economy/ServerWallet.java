@@ -1,0 +1,83 @@
+package com.joad.client.economy;
+
+import com.joad.cosmetics.CosmeticItem;
+import com.joad.cosmetics.CosmeticsRegistry;
+import com.joad.net.ShopActionPayload;
+import com.joad.net.WalletPayload;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
+
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Saldo, cosméticos y misiones que manda el servidor cuando juegas en un servidor con Joad.
+ * Mientras está activo, el cliente no cambia nada por su cuenta: pide y espera la respuesta.
+ * En tu propia partida sigue mandando el archivo local de siempre.
+ */
+public final class ServerWallet {
+    private ServerWallet() {}
+
+    private static volatile boolean active;
+    private static long coins;
+    private static Set<String> owned = new HashSet<>();
+    private static Map<String, Long> progress = new HashMap<>();
+    private static Map<String, Integer> completions = new HashMap<>();
+
+    public static void init() {
+        ClientPlayNetworking.registerGlobalReceiver(WalletPayload.TYPE, (p, ctx) -> {
+            coins = p.coins();
+            owned = new HashSet<>(p.owned());
+            progress = new HashMap<>(p.progress());
+            completions = new HashMap<>(p.completions());
+            active = true;
+            if (!p.message().isEmpty() && ctx.client().player != null) {
+                ctx.client().player.displayClientMessage(Component.literal(p.message()), true);
+                if (p.message().startsWith("§a")) com.joad.client.fx.JoadSounds.unlock();
+            }
+        });
+        ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> reset());
+        ClientPlayConnectionEvents.JOIN.register((h, s, c) -> reset());
+    }
+
+    private static void reset() {
+        active = false;
+        coins = 0;
+        owned = new HashSet<>();
+        progress = new HashMap<>();
+        completions = new HashMap<>();
+    }
+
+    /** ¿Manda el servidor? (solo después de recibir el primer saldo de un servidor que no es tu propia partida). */
+    public static boolean isActive() {
+        if (!active) return false;
+        Minecraft mc = Minecraft.getInstance();
+        return mc.getConnection() != null && !mc.isLocalServer();
+    }
+
+    public static long getCoins() { return coins; }
+
+    public static boolean owns(String id) {
+        CosmeticItem it = CosmeticsRegistry.getItem(id);
+        if (it != null && it.isFree()) return true;
+        return owned.contains(id);
+    }
+
+    public static long getProgress(String missionId) { return progress.getOrDefault(missionId, 0L); }
+
+    public static int getCompletions(String missionId) { return completions.getOrDefault(missionId, 0); }
+
+    public static void buy(String itemId) { send(ShopActionPayload.BUY, itemId); }
+
+    public static void openCrate(String crate) { send(ShopActionPayload.OPEN_CRATE, crate); }
+
+    public static void claimMission(String missionId) { send(ShopActionPayload.CLAIM_MISSION, missionId); }
+
+    private static void send(int action, String target) {
+        if (ClientPlayNetworking.canSend(ShopActionPayload.TYPE)) ClientPlayNetworking.send(new ShopActionPayload(action, target));
+    }
+}

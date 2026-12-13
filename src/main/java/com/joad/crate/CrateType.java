@@ -1,8 +1,8 @@
-package com.joad.client.crate;
+package com.joad.crate;
 
-import com.joad.client.cosmetics.CosmeticItem;
-import com.joad.client.cosmetics.CosmeticRarity;
-import com.joad.client.cosmetics.CosmeticsRegistry;
+import com.joad.cosmetics.CosmeticItem;
+import com.joad.cosmetics.CosmeticRarity;
+import com.joad.cosmetics.CosmeticsRegistry;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,8 +46,8 @@ public enum CrateType {
         this.exclusives = exclusives;
     }
 
-    public String getName() { return com.joad.client.cosmetics.Tr.of("crate.joad." + name().toLowerCase(java.util.Locale.ROOT), name); }
-    public String getSubtitle() { return com.joad.client.cosmetics.Tr.of("crate.joad." + name().toLowerCase(java.util.Locale.ROOT) + ".desc", subtitle); }
+    public String getName() { return com.joad.cosmetics.Tr.of("crate.joad." + name().toLowerCase(java.util.Locale.ROOT), name); }
+    public String getSubtitle() { return com.joad.cosmetics.Tr.of("crate.joad." + name().toLowerCase(java.util.Locale.ROOT) + ".desc", subtitle); }
     public int getPrice() { return price; }
     public int getColor() { return color; }
     public int getAccent() { return accent; }

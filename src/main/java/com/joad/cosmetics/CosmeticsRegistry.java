@@ -1,4 +1,4 @@
-package com.joad.client.cosmetics;
+package com.joad.cosmetics;
 
 import java.util.*;
 
@@ -179,12 +179,12 @@ public class CosmeticsRegistry {
         reg("spell_supernova", "Supernova", "Una estrella que explota sobre tu cabeza", S, D, 6000, "icons/spell_supernova");
 
         // ===== ACCESORIOS =====
-        reg("acc_cat_headset", "Cat Headset", "Auriculares con orejas de gato", A, C, 0, "icons/cat_headset");
-        reg("acc_crown", "Royal Crown", "Corona dorada con gemas", A, P, 700, "icons/crown");
-        reg("acc_top_hat", "Top Hat", "Sombrero de copa elegante", Z, C, 150, "icons/top_hat");
-        reg("acc_demon_horns", "Demon Horns", "Cuernos de demonio", A, R, 350, "icons/demon_horns");
-        reg("acc_fox_ears", "Fox Ears", "Orejas de zorro", A, C, 150, "icons/fox_ears");
-        reg("acc_wizard_hat", "Wizard Hat", "Gorro de mago con estrellas", Z, R, 350, "icons/wizard_hat");
+        reg("acc_cat_headset", "Cat Headset", "Auriculares con orejas de gato", A, C, 0, "icons/acc_cat_headset");
+        reg("acc_crown", "Royal Crown", "Corona dorada con gemas", A, P, 700, "icons/acc_crown");
+        reg("acc_top_hat", "Top Hat", "Sombrero de copa elegante", Z, C, 150, "icons/acc_top_hat");
+        reg("acc_demon_horns", "Demon Horns", "Cuernos de demonio", A, R, 350, "icons/acc_demon_horns");
+        reg("acc_fox_ears", "Fox Ears", "Orejas de zorro", A, C, 150, "icons/acc_fox_ears");
+        reg("acc_wizard_hat", "Wizard Hat", "Gorro de mago con estrellas", Z, R, 350, "icons/acc_wizard_hat");
         reg("acc_flame_crown", "Flame Crown", "Corona de obsidiana con llamas", A, L, 1200, "icons/acc_flame_crown");
         reg("acc_cyber_visor", "Cyber Visor", "Visor de neón con escáner", A, P, 700, "icons/acc_cyber_visor");
         reg("acc_steam_goggles", "Steam Goggles", "Gafas de latón con lentes ámbar", A, R, 350, "icons/acc_steam_goggles");
@@ -232,13 +232,13 @@ public class CosmeticsRegistry {
         reg("hat_divine_sun", "Divine Sun Crown", "Corona dorada con un sol que gira detrás de tu cabeza", Z, D, 6000, "icons/hat_divine_sun");
 
         // ===== AURAS (modelos brillantes, sin partículas) =====
-        reg("aura_halo", "Angel Halo", "Aro de luz sobre tu cabeza", U, C, 0, "icons/halo");
-        reg("aura_aurora", "Aurora", "Cortina de aurora boreal a tu alrededor", U, L, 1200, "icons/aurora");
-        reg("aura_rune_circle", "Rune Circle", "Círculo mágico giratorio a tus pies", U, R, 350, "icons/rune_circle");
-        reg("aura_crystals", "Orbit Crystals", "Cristales que orbitan a tu alrededor", U, P, 700, "icons/crystals");
-        reg("aura_stars", "Star Crown", "Estrellas girando sobre tu cabeza", U, C, 150, "icons/stars");
-        reg("aura_hearts", "Love Orbit", "Corazones que te rodean", U, C, 150, "icons/hearts");
-        reg("aura_rings", "Saturn Rings", "Anillos planetarios brillantes", U, P, 700, "icons/rings");
+        reg("aura_halo", "Angel Halo", "Aro de luz sobre tu cabeza", U, C, 0, "icons/aura_halo");
+        reg("aura_aurora", "Aurora", "Cortina de aurora boreal a tu alrededor", U, L, 1200, "icons/aura_aurora");
+        reg("aura_rune_circle", "Rune Circle", "Círculo mágico giratorio a tus pies", U, R, 350, "icons/aura_rune_circle");
+        reg("aura_crystals", "Orbit Crystals", "Cristales que orbitan a tu alrededor", U, P, 700, "icons/aura_crystals");
+        reg("aura_stars", "Star Crown", "Estrellas girando sobre tu cabeza", U, C, 150, "icons/aura_stars");
+        reg("aura_hearts", "Love Orbit", "Corazones que te rodean", U, C, 150, "icons/aura_hearts");
+        reg("aura_rings", "Saturn Rings", "Anillos planetarios brillantes", U, P, 700, "icons/aura_rings");
 
         reg("aura_frost", "Frost Storm", "Cristales de hielo girando a tu alrededor", U, L, 1200, "icons/aura_frost");
         reg("aura_inferno", "Inferno Ring", "Anillo de llamas vivas a tus pies", U, Y, 3000, "icons/aura_inferno");

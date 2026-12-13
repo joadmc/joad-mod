@@ -1,6 +1,6 @@
 package com.joad.client.net;
 
-import com.joad.client.cosmetics.CosmeticCategory;
+import com.joad.cosmetics.CosmeticCategory;
 import com.joad.client.cosmetics.CosmeticsConfig;
 import com.joad.net.EquipPayload;
 import com.joad.net.SyncPayload;

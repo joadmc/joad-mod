@@ -1,9 +1,9 @@
 package com.joad.client;
 
-import com.joad.client.cosmetics.CosmeticCategory;
-import com.joad.client.cosmetics.CosmeticItem;
+import com.joad.cosmetics.CosmeticCategory;
+import com.joad.cosmetics.CosmeticItem;
 import com.joad.client.cosmetics.CosmeticsConfig;
-import com.joad.client.cosmetics.CosmeticsRegistry;
+import com.joad.cosmetics.CosmeticsRegistry;
 import com.joad.client.economy.CoinManager;
 import com.joad.client.economy.MissionManager;
 import com.joad.client.emote.EmoteManager;
@@ -41,8 +41,11 @@ public class JoadClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        com.joad.cosmetics.Tr.setLookup(k -> net.minecraft.client.resources.language.I18n.exists(k) ? net.minecraft.client.resources.language.I18n.get(k) : null);
         CosmeticsConfig.getInstance();
         com.joad.client.net.RemoteCosmetics.init();
+        com.joad.client.economy.ServerWallet.init();
+        ClientPlayNetworking.registerGlobalReceiver(com.joad.net.CrateResultPayload.TYPE, (payload, context) -> CrateScreen.onServerResult(payload));
 
         KeyMapping.Category cat = KeyMapping.Category.register(Identifier.fromNamespaceAndPath("joad", "cosmetics"));
         OPEN_MENU_KEY = KeyBindingHelper.registerKeyBinding(new KeyMapping(
@@ -74,12 +77,14 @@ public class JoadClient implements ClientModInitializer {
             boolean jackpot = payload.amount() >= 10, big = payload.amount() >= 7;
             String color = jackpot ? "§d§l" : big ? "§6§l" : "§e";
             mc.player.displayClientMessage(Component.literal("§6● " + color + "+" + String.format("%,d", got) + " §7monedas" + (jackpot ? " §d§l¡PREMIO MAYOR!" : "")), true);
-            mc.player.playSound(jackpot ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : big ? SoundEvents.PLAYER_LEVELUP : SoundEvents.EXPERIENCE_ORB_PICKUP, 0.8F, 1.2F);
+            com.joad.client.fx.JoadSounds.coin();
+            if (jackpot || big) mc.player.playSound(jackpot ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, 0.6F, 1.1F + mc.player.getRandom().nextFloat() * 0.2F);
         });
 
         // Regalo único: 10,000,000 de monedas para Joad_Pro
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
             if (!"Joad_Pro".equalsIgnoreCase(client.getUser().getName())) return;
+            if (!client.isLocalServer()) return; // el regalo es solo para tus partidas locales
             if (!CosmeticsConfig.getInstance().claimGrant("joad_pro_10m")) return;
             CoinManager.addCoins(10_000_000, "regalo Joad_Pro");
             client.execute(() -> {

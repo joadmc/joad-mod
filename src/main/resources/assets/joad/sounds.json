@@ -1,0 +1,65 @@
+{
+  "equip": {
+    "sounds": [
+      {
+        "name": "joad:equip"
+      }
+    ]
+  },
+  "unequip": {
+    "sounds": [
+      {
+        "name": "joad:unequip"
+      }
+    ]
+  },
+  "unlock": {
+    "sounds": [
+      {
+        "name": "joad:unlock"
+      }
+    ]
+  },
+  "emote": {
+    "sounds": [
+      {
+        "name": "joad:emote"
+      }
+    ]
+  },
+  "crate_tick": {
+    "sounds": [
+      {
+        "name": "joad:crate_tick"
+      }
+    ]
+  },
+  "crate_open": {
+    "sounds": [
+      {
+        "name": "joad:crate_open"
+      }
+    ]
+  },
+  "crate_win": {
+    "sounds": [
+      {
+        "name": "joad:crate_win"
+      }
+    ]
+  },
+  "crate_jackpot": {
+    "sounds": [
+      {
+        "name": "joad:crate_jackpot"
+      }
+    ]
+  },
+  "coin": {
+    "sounds": [
+      {
+        "name": "joad:coin"
+      }
+    ]
+  }
+}
