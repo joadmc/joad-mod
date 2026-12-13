@@ -15,6 +15,7 @@ public final class LegacyPlayerState {
     public float elytraRotX, elytraRotY, elytraRotZ;
     public ItemStack chestItem = ItemStack.EMPTY;
 
+    //? <1.21.2
     public static LegacyPlayerState of(AbstractClientPlayer p, float ageInTicks, float limbSwingAmount) {
         LegacyPlayerState s = new LegacyPlayerState();
         s.id = p.getId();
@@ -29,4 +30,5 @@ public final class LegacyPlayerState {
         s.chestItem = p.getItemBySlot(EquipmentSlot.CHEST);
         return s;
     }
+    //? end
 }

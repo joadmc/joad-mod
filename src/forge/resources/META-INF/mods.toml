@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[${forge_major},)"
+license="MIT"
+issueTrackerURL="https://github.com/joadmc/joad-mod/issues"
+
+[[mods]]
+modId="joad"
+version="${version}"
+displayName="Joad Cosmetics"
+authors="Joad"
+logoFile="assets/joad/icon.png"
+description='''Cosméticos estilo Essential: alas 3D, capas, sombreros, armaduras, hechizos, auras, mascotas, cajas, misiones y emotes. Los demás jugadores con el mod ven tus cosméticos.'''
+
+[[mixins]]
+config="joad.client.mixins.json"
+
+[[dependencies.joad]]
+    modId="forge"
+    mandatory=true
+    versionRange="[${forge_major},)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.joad]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${mc_range}"
+    ordering="NONE"
+    side="BOTH"
