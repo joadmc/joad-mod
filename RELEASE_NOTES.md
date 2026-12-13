@@ -1,3 +1,15 @@
+### Joad Cosmetics v2.7.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
+
+**Instalación:** copia `joad-2.7.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.
+
+- 🪽 **Las 14 alas Divinas y Exclusivas, rediseñadas en HD**
+  - Cada ala tiene ahora una textura pintada a mano de 64×64 con plumas, huesos y membranas sombreadas, y grosor 3D por píxel, como un modelo de Blockbench.
+  - Se doblan por la muñeca y aletean como una ola, más fuerte al correr y al volar con élitros.
+  - Capa de brillo propia que se ve en la oscuridad: dorada, morada, eléctrica o arcoíris que va cambiando.
+  - Piezas extra: halo para Serafín y Arcángel, corona de laurel para Campeón, sol giratorio para Llamarada Solar, anillo planetario para Grieta Galáctica, runas en órbita para Rey Arcano y Serafín Arcoíris, monedas ● para Dragón Emperador, chispas para Dios del Trueno y cristales flotantes para Celestial y Cósmicas.
+  - Íconos nuevos en la tienda.
+  - Alas incluidas: Serafín, Arcángel, Luz Sagrada, Serafín Arcoíris, Dragón Divino, Dragón del Vacío Divino, Dragón Emperador, Cósmicas, Celestiales, Llamarada Solar, Dios del Trueno, Grieta Galáctica, Campeón y Rey Arcano.
+
 ### Joad Cosmetics v2.6.1 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
 
 **Instalación:** copia `joad-2.6.1.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.
