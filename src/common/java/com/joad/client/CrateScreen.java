@@ -340,14 +340,14 @@ public class CrateScreen extends Screen {
         // rayos giratorios
         int rays = 12;
         int len = Math.min(this.width, this.height);
-        g.pose().pushMatrix();
-        g.pose().translate(cx, cy);
-        g.pose().rotate(age * 0.6F);
+        com.joad.client.compat.Gui.push(g);
+        com.joad.client.compat.Gui.translate(g, cx, cy);
+        com.joad.client.compat.Gui.rotate(g, age * 0.6F);
         for (int i = 0; i < rays; i++) {
-            g.pose().rotate((float) (Math.PI * 2 / rays));
+            com.joad.client.compat.Gui.rotate(g, (float) (Math.PI * 2 / rays));
             g.fillGradient(-3, 0, 3, len / 2, UiUtil.argb(col, 0x60), 0x00000000);
         }
-        g.pose().popMatrix();
+        com.joad.client.compat.Gui.pop(g);
         // halo
         for (int i = 6; i >= 1; i--) {
             int s = (int) ((22 + i * 6) * pop);
@@ -377,11 +377,11 @@ public class CrateScreen extends Screen {
         }
         int ty = cy + Math.min(64, this.height / 3) / 2 + 12;
         // nombre grande
-        g.pose().pushMatrix();
-        g.pose().translate(cx, ty);
-        g.pose().scale(1.5F, 1.5F);
+        com.joad.client.compat.Gui.push(g);
+        com.joad.client.compat.Gui.translate(g, cx, ty);
+        com.joad.client.compat.Gui.scale(g, 1.5F, 1.5F);
         g.drawCenteredString(this.font, "§l" + won.getName(), 0, 0, 0xFF000000 | col);
-        g.pose().popMatrix();
+        com.joad.client.compat.Gui.pop(g);
         ty += 15;
         g.drawCenteredString(this.font, r.getLabel() + " §8· §7" + won.getCategory().getDisplayName(), cx, ty, TEXT);
         ty += 11;

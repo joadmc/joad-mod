@@ -296,7 +296,7 @@ public class CosmeticsScreen extends Screen {
             int cy = gridY + (i / cols) * (cardH + gap) - (int) scroll;
             if (in(mx, my, cx, cy, cardW, cardH) && my >= gridY && my < gridY + gridH) {
                 CosmeticItem it = list.get(i);
-                g.setTooltipForNextFrame(this.font, List.of(
+                com.joad.client.compat.Gui.tooltip(g, this.font, List.of(
                     Component.literal(it.getName()).getVisualOrderText(),
                     Component.literal(it.getRarity().getLabel()).getVisualOrderText(),
                     Component.literal("§7" + it.getDescription()).getVisualOrderText(),

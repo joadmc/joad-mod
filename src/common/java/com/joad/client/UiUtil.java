@@ -29,10 +29,10 @@ public final class UiUtil {
     public static void icon(GuiGraphics g, CosmeticItem it, int x, int y, int size) {
         if (it.isHalfIcon()) {
             int half = size / 2;
-            g.blit(it.getIcon(), x, y, x + half, y + size, 1.0F, 0.0F, 0.0F, 1.0F);
-            g.blit(it.getIcon(), x + half, y, x + half * 2, y + size, 0.0F, 1.0F, 0.0F, 1.0F);
+            com.joad.client.compat.Gui.texture(g, it.getIcon(), x, y, x + half, y + size, true);
+            com.joad.client.compat.Gui.texture(g, it.getIcon(), x + half, y, x + half * 2, y + size, false);
         } else {
-            g.blit(it.getIcon(), x, y, x + size, y + size, 0.0F, 1.0F, 0.0F, 1.0F);
+            com.joad.client.compat.Gui.texture(g, it.getIcon(), x, y, x + size, y + size, false);
         }
     }
 

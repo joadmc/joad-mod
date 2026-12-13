@@ -85,7 +85,7 @@ public class EmoteWheelScreen extends Screen {
             g.fill(x - s / 2 - 1, y - s / 2 - 1, x + s / 2 + 1, y + s / 2 + 1, h ? 0xFFE8E8E8 : 0xFF3A3A3A);
             g.fill(x - s / 2, y - s / 2, x + s / 2, y + s / 2, h ? 0xFF2E2E2E : 0xEE1E1E1E);
             int t = Math.max(8, s - 6);
-            g.blit(emotes.get(i).getIcon(), x - t / 2, y - t / 2, x + t / 2, y + t / 2, 0.0F, 1.0F, 0.0F, 1.0F);
+            com.joad.client.compat.Gui.texture(g, emotes.get(i).getIcon(), x - t / 2, y - t / 2, x + t / 2, y + t / 2, false);
             if (!CosmeticsConfig.getInstance().isUnlocked(emotes.get(i).getId())) {
                 g.fill(x - s / 2, y - s / 2, x + s / 2, y + s / 2, 0xAA000000);
                 if (h || base >= 24) g.drawCenteredString(this.font, emotes.get(i).getCoinPrice() + "", x, y - 4, 0xFFFFD54F);
