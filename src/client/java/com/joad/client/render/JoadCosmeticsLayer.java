@@ -60,8 +60,14 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 ps.translate(-15.0F, -3.0F + Mth.sin(t * 0.08F) * 1.2F + lift, 1.0F);
                 ps.mulPose(Axis.XP.rotationDegrees(Mth.clamp(in.vy * 2.5F, -15.0F, 15.0F)));
                 ps.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.03F) * 20.0F));
-                Models.Part petPart = CosmeticModels.pet(pet.getId());
-                if (petPart != null) submitBoth(ps, c, light, ctx, petPart);
+                if (DivineModels.has(pet.getId())) {
+                    // mascotas divinas y exclusivas de Blockbench (DivineModels ya escala a 1/16)
+                    ps.scale(16.0F, 16.0F, 16.0F);
+                    DivineModels.submit(pet.getId(), ps, c, light, ctx, null);
+                } else {
+                    Models.Part petPart = CosmeticModels.pet(pet.getId());
+                    if (petPart != null) submitBoth(ps, c, light, ctx, petPart);
+                }
                 ps.popPose();
             }
 
@@ -119,7 +125,9 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
             if (spell != null) renderSpell(ps, c, light, ctx, spell.getId());
 
             CosmeticItem aura = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.AURAS));
-            if (aura != null) {
+            if (aura != null && DivineModels.has(aura.getId())) {
+                DivineModels.submit(aura.getId(), ps, c, light, ctx, null);
+            } else if (aura != null) {
                 Models.Part auraPart = CosmeticModels.aura(aura.getId());
                 if (auraPart != null) {
                     ps.pushPose();
@@ -133,6 +141,10 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
     }
 
     private void renderHeadPiece(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, String id) {
+        if (DivineModels.has(id)) {
+            DivineModels.submit(id, ps, c, light, ctx, this::part);
+            return;
+        }
         {
             CosmeticItem acc = CosmeticsRegistry.getItem(id);
             if (acc != null && TexturedHats.has(acc.getId())) {
@@ -171,6 +183,10 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
         for (int i = 0; i < cats.length; i++) {
             CosmeticItem it = CosmeticsRegistry.getItem(look.apply(cats[i]));
             if (it == null) continue;
+            if (DivineModels.has(it.getId())) {
+                DivineModels.submit(it.getId(), ps, c, light, ctx, this::part);
+                continue;
+            }
             final ArmorData.E[] es = ArmorData.get(it.getId());
             if (es == null) continue;
             for (int k = 0; k < parts[i].length; k++) {
@@ -198,10 +214,28 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 ps.popPose();
             }
         }
+        if (DivineModels.has(id)) {
+            DivineModels.submit(id, ps, c, light, ctx, null);
+            return;
+        }
         ps.pushPose();
         ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
         submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.spell(id, m, vc, glow, l, x));
         ps.popPose();
+    }
+
+    /** Parte del jugador para cada grupo raíz pegado al cuerpo de un modelo divino. */
+    private ModelPart part(String anchor) {
+        PlayerModel m = getParentModel();
+        return switch (anchor) {
+            case "head" -> m.head;
+            case "body" -> m.body;
+            case "right_arm" -> m.rightArm;
+            case "left_arm" -> m.leftArm;
+            case "right_leg" -> m.rightLeg;
+            case "left_leg" -> m.leftLeg;
+            default -> null;
+        };
     }
 
     // ===================================================================== ALAS

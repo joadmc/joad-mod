@@ -1,3 +1,18 @@
+### Joad Cosmetics v3.0.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
+
+**Instalación:** copia `joad-3.0.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.
+
+- 💎 **Los 53 Divinos y Exclusivos de armaduras, sombreros, accesorios, mascotas, auras y hechizos, rehechos como modelos de Blockbench**
+  - Cada uno es un proyecto de Blockbench (`.bbmodel`, Modded Entity) con grupos animados y entre 18 y 315 cubos. Están en `blockbench/divine/`, listos para abrir y editar.
+  - Texturas pintadas en HD en un atlas compartido: oro grabado, mármol, gemas facetadas, plumas, escamas, nubes, fuego, runas, estrellas, terciopelo, armiño y planetas. Cada modelo trae una segunda textura de brillo que se ve en la oscuridad (dorada, que late, que parpadea o arcoíris).
+  - **Armaduras** (Celestial Divina y Dios Dragón Divino): casco, pechera, hombreras y grebas por piezas, cada una pegada a su parte del cuerpo; plumas que aletean, halo, núcleo que late en el pecho, cuernos y púas.
+  - **Sombreros y accesorios**: coronas con gemas, halos con alas, órbitas de planetas, el Ojo Divino con rayos, el sol, la nube de tormenta con lluvia y rayos, la chistera cósmica y la corona arcana con runas.
+  - **Hechizos y auras**: dragones dorado y arcoíris enroscados alrededor del jugador, agujero negro con disco de fuego, espadas del Juicio, supernova, galaxias, tornado de nubes con rayos, la grieta arcana, columnas de luz y la hélice arcoíris.
+  - **Mascotas**: dragoncitos con alas, serafín, espíritu de tormenta, mini planeta con luna, trofeo, ángel, búho arcano y espíritu estrella.
+  - Íconos nuevos en la tienda, sacados de los mismos modelos.
+  - Las capas, las alas y los cosméticos de otras rarezas no cambian.
+  - El generador de los modelos está en `tools/blockbench_divine/`.
+
 ### Joad Cosmetics v2.9.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
 
 **Instalación:** copia `joad-2.9.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.
