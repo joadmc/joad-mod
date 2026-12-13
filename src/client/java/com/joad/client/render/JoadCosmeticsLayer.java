@@ -45,6 +45,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
         if (look == null) return;
         try {
             Models.Ctx ctx = new Models.Ctx(s.ageInTicks, Mth.clamp(s.walkAnimationSpeed, 0.0F, 1.0F), s.isFallFlying);
+            final Inertia.State in = Inertia.update(s.id, s.bodyRot, s.y);
 
             renderArmor(ps, c, light, ctx, look);
 
@@ -54,7 +55,11 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 float t = ctx.t();
                 ps.pushPose();
                 ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                ps.translate(-15.0F, -3.0F + Mth.sin(t * 0.08F) * 1.2F, 1.0F);
+                // inercia: se queda atrás al girar y flota hacia arriba al caer (y hacia abajo al saltar)
+                ps.mulPose(Axis.YP.rotationDegrees(in.turnLag * 0.9F));
+                float lift = Mth.clamp(in.vy * 0.45F, -4.0F, 4.0F);
+                ps.translate(-15.0F, -3.0F + Mth.sin(t * 0.08F) * 1.2F + lift, 1.0F);
+                ps.mulPose(Axis.XP.rotationDegrees(Mth.clamp(in.vy * 2.5F, -15.0F, 15.0F)));
                 ps.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.03F) * 20.0F));
                 final String petId = pet.getId();
                 if (UniqueModels.isPet(petId)) submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> UniqueModels.pet(petId, m, vc, glow, l, x));
@@ -70,6 +75,11 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 getParentModel().body.translateAndRotate(ps);
                 ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
                 ps.translate(0.0F, 0.0F, 3.8F);
+                if (!glider && !s.isFallFlying) {
+                    // inercia: al caer la capa se levanta, al saltar cae pegada; al girar se balancea hacia el lado contrario
+                    ps.mulPose(Axis.XP.rotationDegrees(Mth.clamp(-in.vy * 3.5F, -6.0F, 35.0F)));
+                    ps.mulPose(Axis.ZP.rotationDegrees(Mth.clamp(in.turnLag * 0.35F, -9.0F, 9.0F)));
+                }
                 final String capeId = cape.getId();
                 final Models.GliderPose flight = new Models.GliderPose(s.elytraRotX, s.elytraRotY, s.elytraRotZ);
                 submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> {

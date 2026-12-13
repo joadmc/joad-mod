@@ -104,11 +104,68 @@ public final class CosmeticEffects {
             spawnAround(level, p, ParticleTypes.REVERSE_PORTAL, 0.8);
         }
 
+        actionEffects(level, p, cfg, best);
+
         // pasos brillantes al caminar con algo legendario o mejor
         if (best != null && best.getTier() >= CosmeticRarity.LEGENDARY.getTier() && moving > 0.002 && p.onGround() && every(3)) {
             level.addParticle(best.getTier() >= CosmeticRarity.DIVINE.getTier() ? ParticleTypes.END_ROD : ParticleTypes.ENCHANT,
                 p.getX() + (R.nextDouble() - 0.5) * 0.4, p.getY() + 0.05, p.getZ() + (R.nextDouble() - 0.5) * 0.4, 0, 0.02, 0);
         }
+    }
+
+    // ---------------------------------------------------------------- partículas por acción
+    private static boolean wasOnGround = true, wasFlying = false;
+    private static float maxFall = 0.0F;
+
+    /** Destellos al saltar, onda al aterrizar, estela al volar con élitros y chispas al correr. */
+    private static void actionEffects(ClientLevel level, LocalPlayer p, CosmeticsConfig cfg, CosmeticRarity best) {
+        boolean onGround = p.onGround();
+        boolean flying = p.isFallFlying();
+        CosmeticItem wings = item(cfg, CosmeticCategory.WINGS);
+        CosmeticItem cape = item(cfg, CosmeticCategory.CAPES);
+        ParticleOptions signature = wings != null ? wingParticle(wings.getId())
+            : cape != null ? capeParticle(cape.getId())
+            : best != null && best.getTier() >= CosmeticRarity.LEGENDARY.getTier() ? ParticleTypes.END_ROD : null;
+
+        if (!onGround && p.getDeltaMovement().y < 0) maxFall = Math.max(maxFall, (float) -p.getDeltaMovement().y);
+
+        if (signature != null) {
+            // salto: pequeño destello bajo los pies
+            if (wasOnGround && !onGround && p.getDeltaMovement().y > 0.2) {
+                for (int i = 0; i < 6; i++) {
+                    level.addParticle(signature, p.getX() + (R.nextDouble() - 0.5) * 0.6, p.getY() + 0.05,
+                        p.getZ() + (R.nextDouble() - 0.5) * 0.6, 0, 0.04, 0);
+                }
+            }
+            // aterrizaje: onda en el suelo, más grande cuanto más alta la caída
+            if (!wasOnGround && onGround && maxFall > 0.45F) {
+                int n = Math.min(28, 8 + (int) (maxFall * 14));
+                double sp = Math.min(0.25, 0.06 + maxFall * 0.08);
+                for (int i = 0; i < n; i++) {
+                    double a = Math.PI * 2 * i / n;
+                    level.addParticle(signature, p.getX() + Math.cos(a) * 0.3, p.getY() + 0.1, p.getZ() + Math.sin(a) * 0.3,
+                        Math.cos(a) * sp, 0.01, Math.sin(a) * sp);
+                }
+            }
+            // vuelo con élitros: estela detrás de la espalda
+            if (flying && every(1)) {
+                var v = p.getDeltaMovement();
+                level.addParticle(signature, p.getX() - v.x * 1.5, p.getY() + 0.6 - v.y * 1.5, p.getZ() - v.z * 1.5,
+                    -v.x * 0.05, -v.y * 0.05, -v.z * 0.05);
+            }
+            // empezar a volar: estallido
+            if (flying && !wasFlying) {
+                for (int i = 0; i < 12; i++) spawnAround(level, p, signature, 0.7);
+            }
+            // correr: estela baja
+            if (p.isSprinting() && onGround && every(2)) {
+                float yaw = p.yBodyRot * Mth.DEG_TO_RAD;
+                level.addParticle(signature, p.getX() + Mth.sin(yaw) * 0.5, p.getY() + 0.15, p.getZ() - Mth.cos(yaw) * 0.5, 0, 0.01, 0);
+            }
+        }
+        if (onGround) maxFall = 0.0F;
+        wasOnGround = onGround;
+        wasFlying = flying;
     }
 
     private static void spawnAround(ClientLevel level, LocalPlayer p, ParticleOptions o, double r) {

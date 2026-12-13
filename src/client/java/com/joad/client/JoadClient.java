@@ -77,7 +77,7 @@ public class JoadClient implements ClientModInitializer {
             boolean jackpot = payload.amount() >= 10, big = payload.amount() >= 7;
             String color = jackpot ? "§d§l" : big ? "§6§l" : "§e";
             mc.player.displayClientMessage(Component.literal("§6● " + color + "+" + String.format("%,d", got) + " §7monedas" + (jackpot ? " §d§l¡PREMIO MAYOR!" : "")), true);
-            mc.player.playSound(jackpot ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : big ? SoundEvents.PLAYER_LEVELUP : SoundEvents.EXPERIENCE_ORB_PICKUP, 0.8F, 1.2F);
+            mc.player.playSound(jackpot ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : big ? SoundEvents.PLAYER_LEVELUP : SoundEvents.EXPERIENCE_ORB_PICKUP, 0.8F, 1.1F + mc.player.getRandom().nextFloat() * 0.2F);
         });
 
         // Regalo único: 10,000,000 de monedas para Joad_Pro

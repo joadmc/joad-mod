@@ -448,6 +448,7 @@ public class CosmeticsScreen extends Screen {
         if (!cfg.isUnlocked(it.getId())) {
             if (CoinManager.spendCoins(it.getCoinPrice())) {
                 cfg.unlock(it.getId());
+                com.joad.client.fx.JoadSounds.unlock();
                 toast("¡" + it.getName() + " desbloqueado!");
             } else {
                 toast("Te faltan " + String.format("%,d", it.getCoinPrice() - CoinManager.getCoins()) + " monedas · haz misiones");
@@ -457,8 +458,10 @@ public class CosmeticsScreen extends Screen {
         if (it.getCategory().isEquippable()) {
             if (it.getId().equals(cfg.getEquipped(it.getCategory()))) {
                 cfg.unequip(it.getCategory());
+                com.joad.client.fx.JoadSounds.unequip();
             } else {
                 cfg.setEquipped(it.getCategory(), it.getId());
+                com.joad.client.fx.JoadSounds.equip();
             }
         } else {
             if (it.getId().equals(EmoteManager.getCurrent())) EmoteManager.stop();

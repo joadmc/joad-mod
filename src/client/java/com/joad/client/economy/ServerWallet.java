@@ -37,6 +37,7 @@ public final class ServerWallet {
             active = true;
             if (!p.message().isEmpty() && ctx.client().player != null) {
                 ctx.client().player.displayClientMessage(Component.literal(p.message()), true);
+                if (p.message().startsWith("§a")) com.joad.client.fx.JoadSounds.unlock();
             }
         });
         ClientPlayConnectionEvents.DISCONNECT.register((h, c) -> reset());

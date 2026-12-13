@@ -1,3 +1,17 @@
+### Joad Cosmetics v2.6.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
+
+**Instalación:** copia `joad-2.6.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.
+
+- 🔒 **Economía segura en servidores**
+  - En servidores (y para los invitados de una partida LAN), las monedas, compras, cajas y misiones las guarda y valida el servidor en `joad_economy.json`, dentro de la carpeta del mundo. Editar archivos del cliente ya no da monedas.
+  - Las cajas se sortean en el servidor y las misiones avanzan con las estadísticas de Minecraft.
+  - El servidor solo muestra a los demás los cosméticos que cada jugador tiene comprados.
+  - En tu propia partida todo sigue igual, con tu saldo de siempre.
+- 🧥 **Inercia en capas y mascotas:** la capa se levanta al caer y se balancea al girar. Las mascotas se quedan un poco atrás al girar y flotan hacia arriba al caer.
+- ✨ **Partículas por acción:** destello al saltar, onda al aterrizar (más grande cuanto más alta la caída), estela al volar con élitros y al correr. Usan la partícula de tus alas o capa.
+- 🔊 **Sonidos:** al equipar, quitar, desbloquear y hacer emotes. Los sonidos de cajas y menas cambian un poco de tono cada vez.
+- 🗂️ **Íconos:** todos llevan el prefijo de su categoría (`acc_`, `aura_`…).
+
 ### Joad Cosmetics v2.5.1 (Minecraft 1.21.11 · Fabric)
 
 Revisión visual dentro del juego de las 72 alas, 68 capas, 52 sombreros y 49 mascotas.

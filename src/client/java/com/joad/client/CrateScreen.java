@@ -61,7 +61,7 @@ public class CrateScreen extends Screen {
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float pt) { }
 
     private void sound(SoundEvent ev, float pitch, float vol) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(ev, pitch, vol));
+        com.joad.client.fx.JoadSounds.ui(ev, pitch, vol);
     }
 
     private void toast(String s) {
