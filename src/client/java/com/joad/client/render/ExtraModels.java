@@ -129,7 +129,7 @@ public final class ExtraModels {
     }
 
     // punto a lo largo del brazo del ala (f = 0 raíz, 1 punta)
-    private static final float[] AX = {0, 7, 15, 21}, AY = {0, -5, -8, -8.5F};
+    private static final float[] AX = {0, 6, 12, 16.5F}, AY = {0, -6.5F, -11, -13};
 
     private static float armX(float f) { return arm(AX, f); }
     private static float armY(float f) { return arm(AY, f); }
@@ -151,8 +151,8 @@ public final class ExtraModels {
             for (int k = 0; k < n; k++) {
                 float f = 1.0F - k / (float) (n - 1);          // 1 = punta
                 float px = armX(0.05F + f * 0.95F), py = armY(0.05F + f * 0.95F);
-                float len = Mth.lerp(f, 8.5F, 15.0F) + Mth.sin(t * 0.08F + k) * 0.25F;
-                float deg = Mth.lerp(f, 98.0F, 32.0F);
+                float len = Mth.lerp(f, 8.0F, 13.5F) + Mth.sin(t * 0.08F + k) * 0.25F;
+                float deg = Mth.lerp(f, 95.0F, 58.0F);
                 int c1 = lerpRgb(base, mid, 0.3F + 0.4F * (1 - f));
                 ray(m, vc, px, py, deg, 0.0F, len * 0.68F, 0.85F, 0.26F, o(c1), l);
                 ray(m, vc, px, py, deg, len * 0.68F, len, 0.75F, 0.24F, o(tip), l);
@@ -164,7 +164,7 @@ public final class ExtraModels {
             for (int k = 0; k < 10; k++) {
                 float f = 1.0F - k / 9.0F;
                 float px = armX(0.02F + f * 0.9F), py = armY(0.02F + f * 0.9F);
-                float deg = Mth.lerp(f, 100.0F, 48.0F);
+                float deg = Mth.lerp(f, 100.0F, 64.0F);
                 ray(m, vc, px, py, deg, 0.0F, Mth.lerp(f, 4.5F, 6.5F), 0.95F, 0.24F, o(lerpRgb(base, mid, 0.15F)), l);
             }
             m.popPose();
@@ -172,8 +172,8 @@ public final class ExtraModels {
             for (int k = 0; k < n; k += divine ? 1 : 3) {
                 float f = 1.0F - k / (float) (n - 1);
                 float px = armX(0.05F + f * 0.95F), py = armY(0.05F + f * 0.95F);
-                float len = Mth.lerp(f, 8.5F, 15.0F);
-                float deg = Mth.lerp(f, 98.0F, 32.0F);
+                float len = Mth.lerp(f, 8.0F, 13.5F);
+                float deg = Mth.lerp(f, 95.0F, 58.0F);
                 float al = 0.35F + 0.4F * pulse(t, 0.12F, k * 0.7F);
                 ray(m, vc, px, py, deg, len * 0.8F, len + 0.6F, 0.95F, 0.3F, a(glowRgb, al), l);
             }

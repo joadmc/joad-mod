@@ -1,3 +1,12 @@
+### Joad Cosmetics v2.5.1 (Minecraft 1.21.11 · Fabric)
+
+Revisión visual dentro del juego de las 72 alas, 68 capas, 52 sombreros y 49 mascotas.
+
+- 🪽 **Alas de plumas** (cuervo, cisne, búho, halcón, serafín, arcángel, loro, pavo real, etc.): ya no se abren casi horizontales ni son tan anchas; ahora suben por encima de la cabeza y quedan más compactas.
+- 🌀 **Soberano del Abismo**: marco, halo y tentáculos reducidos para que no atraviesen el suelo.
+- 🐾 **Mascotas**: flotan más separadas del jugador; las alas de los dragoncitos ya no atraviesan la cabeza.
+- 🧑‍🚀 **Casco de Astronauta**: ahora tiene visor oscuro con brillo en vez de ser un cubo blanco que tapaba la cara.
+
 ### Joad Cosmetics v2.5.0 (Minecraft 1.21.11 · Fabric)
 
 - ✨ **240 cosméticos nuevos: 20 en cada módulo**, todos 3D animados y con partículas propias.

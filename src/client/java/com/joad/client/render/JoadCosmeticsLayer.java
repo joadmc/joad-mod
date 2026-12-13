@@ -54,7 +54,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 float t = ctx.t();
                 ps.pushPose();
                 ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                ps.translate(-11.0F, -3.0F + Mth.sin(t * 0.08F) * 1.2F, 1.0F);
+                ps.translate(-15.0F, -3.0F + Mth.sin(t * 0.08F) * 1.2F, 1.0F);
                 ps.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.03F) * 20.0F));
                 final String petId = pet.getId();
                 if (UniqueModels.isPet(petId)) submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> UniqueModels.pet(petId, m, vc, glow, l, x));
@@ -96,6 +96,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                     getParentModel().body.translateAndRotate(ps);
                     ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
                     ps.translate(0.0F, 0.0F, wingZ);
+                    ps.scale(0.72F, 0.72F, 0.72F);
                     submitBoth(ps, c, light, ctx, SovereignSet::back);
                     ps.popPose();
                 } else if (Models.isProceduralWing(wings.getId())) {
