@@ -78,7 +78,8 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                     ps.mulPose(Axis.ZP.rotationDegrees(Mth.clamp(in.turnLag * 0.35F, -9.0F, 9.0F)));
                 }
                 final String capeId = cape.getId();
-                submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.cape(capeId, m, vc, glow, l, x));
+                if (DivineCapes.has(capeId)) DivineCapes.submit(capeId, ps, c, light, ctx); // capas divinas/exclusivas de Blockbench
+                else submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.cape(capeId, m, vc, glow, l, x));
                 ps.popPose();
             }
 

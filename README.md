@@ -23,7 +23,7 @@ Mod de cosméticos inspirado en Essential para Minecraft Java **1.21.11** con Fa
 
 ## Instalación
 1. Instala Fabric Loader para 1.21.11 y Fabric API.
-2. Descarga el `.jar` de la última versión en [Releases](https://github.com/joadmc/joad-mod/releases/latest) (por ejemplo `joad-2.8.0.jar`, **no** el `-sources.jar`).
+2. Descarga el `.jar` de la última versión en [Releases](https://github.com/joadmc/joad-mod/releases/latest) (por ejemplo `joad-2.9.0.jar`, **no** el `-sources.jar`).
 3. Cópialo en tu carpeta `mods` (`.minecraft/mods` en PC, o la carpeta mods de tu launcher en Android/iOS).
 
 ## Multijugador
@@ -40,3 +40,5 @@ Mod de cosméticos inspirado en Essential para Minecraft Java **1.21.11** con Fa
 ## Modelos de Blockbench
 
 Las 14 alas divinas y exclusivas son proyectos de Blockbench (`.bbmodel`, formato Modded Entity) en la carpeta [`blockbench/`](blockbench/). El mod usa la copia de `src/main/resources/assets/joad/bbmodels/`; si editas un modelo, guarda el `.bbmodel` en las dos carpetas y exporta las texturas a `textures/cosmetics/wings_bb/`. Los huesos se animan por su nombre: `right_arm`/`left_arm` aletean, `*_hand` se dobla, `spin_*` gira en Y, `spinz_*` gira en Z, `bob` sube y baja y `flicker` parpadea.
+
+Las 19 capas divinas y exclusivas están en [`blockbench/capes/`](blockbench/capes/) (copia del mod en `bbmodels/capes/`, texturas en `textures/cosmetics/capes_bb/`). Cada una tiene un hueso `cape` y una cadena `row1`…`row8` que ondea fila a fila; las piezas extra usan los mismos nombres (`spin`, `spinz`, `bob`, `flicker`) y `fallN_*` hace caer las monedas.

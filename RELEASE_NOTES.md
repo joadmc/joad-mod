@@ -1,3 +1,15 @@
+### Joad Cosmetics v2.9.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
+
+**Instalación:** copia `joad-2.9.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.
+
+- 🧥 **Las 19 capas Divinas y Exclusivas, rehechas como modelos de Blockbench**
+  - Cada capa es ahora un proyecto de Blockbench (`.bbmodel`) con 8 filas de tela unidas como huesos: la capa ondea fila a fila con el viento y se abre más al correr.
+  - Arte pintado en HD (60×96) para el frente, forro propio por dentro, bordes elevados, broche con gemas y emblemas en relieve.
+  - Piezas 3D: escamas de dragón una por una (Dragón Divino, Dragón Arcoíris, Dragón Celestial) con cuernos y ojos que brillan, plumas en el borde y los hombros (Serafín, Ángel), halos y anillos de luz que giran, sol con rayos (Solar), lenguas de fuego y brasas (Fénix), prismas flotantes (Prisma), anillo galáctico con planeta (Cosmos), estrellas que parpadean (Luz Estelar, Luz Eterna, Celestial, Aurora).
+  - Exclusivas: cuello de armiño, moneda ● y flecos dorados (Rey Joad), monedas que caen (Lluvia de Monedas), disco de fuego girando alrededor del horizonte (Agujero Negro), corona y diamantes (Emperador Diamante), símbolo de infinito arcoíris (Infinito) y anillo de runas (Arcana).
+  - Segunda textura de brillo que se ve en la oscuridad (dorada, que late, de fuego o arcoíris).
+  - Íconos nuevos en la tienda, sacados de los mismos modelos. Los proyectos están en `blockbench/capes/`.
+
 ### Joad Cosmetics v2.8.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
 
 **Instalación:** copia `joad-2.8.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.
