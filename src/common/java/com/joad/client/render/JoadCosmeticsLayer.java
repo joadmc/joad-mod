@@ -10,7 +10,12 @@ import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.player.PlayerModel;
+import com.joad.client.compat.Sink;
+//? >=1.21.9
 import net.minecraft.client.renderer.SubmitNodeCollector;
+//? else
+import net.minecraft.client.renderer.MultiBufferSource;
+//? end
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
@@ -37,8 +42,14 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
         return Identifier.fromNamespaceAndPath("joad", "textures/cosmetics/" + path + ".png");
     }
 
+    //? >=1.21.9
     @Override
-    public void submit(PoseStack ps, SubmitNodeCollector c, int light, AvatarRenderState s, float yRot, float xRot) {
+    public void submit(PoseStack ps, SubmitNodeCollector out, int light, AvatarRenderState s, float yRot, float xRot) {
+    //? else
+    @Override
+    public void render(PoseStack ps, MultiBufferSource out, int light, AvatarRenderState s, float yRot, float xRot) {
+    //? end
+        Sink c = new Sink(out);
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || s.isInvisible || s.isSpectator) return;
         final java.util.function.Function<CosmeticCategory, String> look = com.joad.client.net.RemoteCosmetics.lookup(s.id);
@@ -140,7 +151,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
         }
     }
 
-    private void renderHeadPiece(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, String id) {
+    private void renderHeadPiece(PoseStack ps, Sink c, int light, Models.Ctx ctx, String id) {
         {
             CosmeticItem acc = CosmeticsRegistry.getItem(id);
             if (acc != null) {
@@ -167,14 +178,14 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
     }
 
     // ========================================================= modelos 3D nuevos
-    private static void submitBoth(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, Models.Part part) {
+    private static void submitBoth(PoseStack ps, Sink c, int light, Models.Ctx ctx, Models.Part part) {
         c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(WHITE),
             (p, vc) -> part.draw(Models.local(p), vc, false, light, ctx));
         c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE),
             (p, vc) -> part.draw(Models.local(p), vc, true, Geo.FULL_BRIGHT, ctx));
     }
 
-    private void renderArmor(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, java.util.function.Function<CosmeticCategory, String> look) {
+    private void renderArmor(PoseStack ps, Sink c, int light, Models.Ctx ctx, java.util.function.Function<CosmeticCategory, String> look) {
         PlayerModel model = getParentModel();
         CosmeticCategory[] cats = {CosmeticCategory.HELMETS, CosmeticCategory.CHESTPLATES, CosmeticCategory.ARM_ARMOR, CosmeticCategory.LEG_ARMOR};
         ModelPart[][] parts = {{model.head}, {model.body}, {model.rightArm, model.leftArm}, {model.rightLeg, model.leftLeg}};
@@ -195,7 +206,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
         }
     }
 
-    private void renderSpell(PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, String id) {
+    private void renderSpell(PoseStack ps, Sink c, int light, Models.Ctx ctx, String id) {
         if (Models.isHandSpell(id)) {
             PlayerModel model = getParentModel();
             ModelPart[] arms = {model.rightArm, model.leftArm};
@@ -215,7 +226,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
     }
 
     // ===================================================================== ALAS
-    private void renderWings(PoseStack ps, SubmitNodeCollector c, int light, AvatarRenderState s, Identifier texture, float depth) {
+    private void renderWings(PoseStack ps, Sink c, int light, AvatarRenderState s, Identifier texture, float depth) {
         boolean[][] mask = WingMask.get(texture);
         float t = s.ageInTicks;
         float move = Mth.clamp(s.walkAnimationSpeed, 0.0F, 1.0F);
@@ -274,7 +285,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
     }
 
     // ================================================================ ACCESORIOS
-    private void renderAccessory(PoseStack ps, SubmitNodeCollector c, int light, String id) {
+    private void renderAccessory(PoseStack ps, Sink c, int light, String id) {
         ps.pushPose();
         getParentModel().head.translateAndRotate(ps);
         ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
@@ -349,7 +360,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
     }
 
     // ===================================================================== AURAS
-    private void renderAura(PoseStack ps, SubmitNodeCollector c, AvatarRenderState s, String id) {
+    private void renderAura(PoseStack ps, Sink c, AvatarRenderState s, String id) {
         float t = s.ageInTicks;
         final int L = Geo.FULL_BRIGHT;
         ps.pushPose();
@@ -497,7 +508,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
         ps.popPose();
     }
 
-    private static void orbitSprites(PoseStack ps, SubmitNodeCollector c, Identifier tex, int count, float radius,
+    private static void orbitSprites(PoseStack ps, Sink c, Identifier tex, int count, float radius,
                                      float y, float rot, float size, float t, int light) {
         for (int i = 0; i < count; i++) {
             ps.pushPose();

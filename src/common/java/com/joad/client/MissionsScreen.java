@@ -170,13 +170,17 @@ public class MissionsScreen extends Screen {
         if (now < toastUntil) {
             int tw = this.font.width(toast) + 16, tx = (this.width - tw) / 2, ty = this.height - 22;
             UiUtil.round(g, tx, ty, tw, 16, 0xF0202020);
-            g.renderOutline(tx, ty, tw, 16, 0xFF3A3A3A);
+            UiUtil.outline(g, tx, ty, tw, 16, 0xFF3A3A3A);
             g.drawString(this.font, toast, tx + 8, ty + 4, TEXT, false);
         }
     }
 
     @Override
+    //? >=1.21.9
     public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+    //? else
+    public boolean mouseClicked(double joadX, double joadY, int joadB) { MouseButtonEvent e = new MouseButtonEvent(joadX, joadY, joadB); boolean doubleClick = false;
+    //? end
         double mx = e.x(), my = e.y();
         if (e.button() != 0) return super.mouseClicked(e, doubleClick);
         if (in(mx, my, 4, 4, 52, 16)) { click(); this.onClose(); return true; }

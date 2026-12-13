@@ -7,8 +7,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
+//? >=1.21.9
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
+//? else
+import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+//? end
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
@@ -93,7 +97,7 @@ public class CosmeticsScreen extends Screen {
             int w = this.font.width(toast) + 16;
             int x = gridX + (gridW - w) / 2, y = this.height - 24;
             round(g, x, y, w, 16, 0xF0202020);
-            g.renderOutline(x, y, w, 16, 0xFF3A3A3A);
+            UiUtil.outline(g, x, y, w, 16, 0xFF3A3A3A);
             g.drawString(this.font, toast, x + 8, y + 4, TEXT, false);
         }
     }
@@ -328,6 +332,7 @@ public class CosmeticsScreen extends Screen {
     }
 
     private void renderPlayer(GuiGraphics g, int x1, int y1, int x2, int y2, int size, LivingEntity entity) {
+        //? >=1.21.9
         var dispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
         var renderer = dispatcher.getRenderer(entity);
         EntityRenderState state = renderer.createRenderState(entity, 1.0F);
@@ -347,11 +352,40 @@ public class CosmeticsScreen extends Screen {
         rot.mul(cam);
         Vector3f offset = new Vector3f(0.0F, state.boundingBoxHeight / 2.0F + 0.0625F, 0.0F);
         g.submitEntityRenderState(state, size, offset, rot, cam, x1, y1, x2, y2);
+        //? else
+        float oBody = entity.yBodyRot, oYRot = entity.getYRot(), oXRot = entity.getXRot(), oHead = entity.yHeadRot, oHeadO = entity.yHeadRotO;
+        entity.yBodyRot = 180.0F + yaw;
+        entity.setYRot(180.0F + yaw);
+        entity.setXRot(0.0F);
+        entity.yHeadRot = entity.getYRot();
+        entity.yHeadRotO = entity.getYRot();
+        Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI);
+        Quaternionf cam = new Quaternionf().rotateX((float) Math.toRadians(-8));
+        rot.mul(cam);
+        Vector3f offset = new Vector3f(0.0F, entity.getBbHeight() / 2.0F + 0.0625F, 0.0F);
+        try {
+            //? >=1.21.6
+            InventoryScreen.renderEntityInInventory(g, x1, y1, x2, y2, size, offset, rot, cam, entity);
+            //? else
+            InventoryScreen.renderEntityInInventory(g, (x1 + x2) / 2.0F, (y1 + y2) / 2.0F, size, offset, rot, cam, entity);
+            //? end
+        } finally {
+            entity.yBodyRot = oBody;
+            entity.setYRot(oYRot);
+            entity.setXRot(oXRot);
+            entity.yHeadRot = oHead;
+            entity.yHeadRotO = oHeadO;
+        }
+        //? end
     }
 
     // ------------------------------------------------------------- input
     @Override
+    //? >=1.21.9
     public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+    //? else
+    public boolean mouseClicked(double joadX, double joadY, int joadB) { MouseButtonEvent e = new MouseButtonEvent(joadX, joadY, joadB); boolean doubleClick = false;
+    //? end
         double mx = e.x(), my = e.y();
         if (e.button() != 0) return super.mouseClicked(e, doubleClick);
         int[] b = headerButtons();
@@ -457,13 +491,21 @@ public class CosmeticsScreen extends Screen {
     }
 
     @Override
+    //? >=1.21.9
     public boolean mouseReleased(MouseButtonEvent e) {
+    //? else
+    public boolean mouseReleased(double joadX, double joadY, int joadB) { MouseButtonEvent e = new MouseButtonEvent(joadX, joadY, joadB); 
+    //? end
         dragging = false;
         return super.mouseReleased(e);
     }
 
     @Override
+    //? >=1.21.9
     public boolean mouseDragged(MouseButtonEvent e, double dx, double dy) {
+    //? else
+    public boolean mouseDragged(double joadX, double joadY, int joadB, double dx, double dy) { MouseButtonEvent e = new MouseButtonEvent(joadX, joadY, joadB); 
+    //? end
         if (dragging) {
             yaw -= (float) dx * 2.0F;
             return true;

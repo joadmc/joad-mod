@@ -51,6 +51,7 @@ ext.evalCond = { String cond, String mc, String loader ->
 ext.RENAMES = [
     ['1.21.11', 'net.minecraft.resources.Identifier', 'net.minecraft.resources.ResourceLocation'],
     ['1.21.11', 'Identifier', 'ResourceLocation'],
+    ['1.21.11', 'net.minecraft.client.renderer.rendertype.RenderType;', 'net.minecraft.client.renderer.RenderType;'],
     ['1.21.11', 'net.minecraft.client.renderer.rendertype.RenderTypes', 'net.minecraft.client.renderer.RenderType'],
     ['1.21.11', 'RenderTypes', 'RenderType'],
     ['1.21.11', 'net.minecraft.client.model.player.PlayerModel', 'net.minecraft.client.model.PlayerModel'],
@@ -58,6 +59,10 @@ ext.RENAMES = [
     ['1.21.9', 'AvatarRenderer', 'PlayerRenderer'],
     ['1.21.9', 'net.minecraft.client.renderer.entity.state.AvatarRenderState', 'net.minecraft.client.renderer.entity.state.PlayerRenderState'],
     ['1.21.9', 'AvatarRenderState', 'PlayerRenderState'],
+    ['1.21.9', 'net.minecraft.client.input.MouseButtonEvent', 'com.joad.client.compat.MouseButtonEvent'],
+    ['1.21.9', 'super.mouseClicked(e, doubleClick)', 'super.mouseClicked(e.x(), e.y(), e.button())'],
+    ['1.21.9', 'super.mouseReleased(e)', 'super.mouseReleased(e.x(), e.y(), e.button())'],
+    ['1.21.9', 'super.mouseDragged(e, dx, dy)', 'super.mouseDragged(e.x(), e.y(), e.button(), dx, dy)'],
     ['1.21.4', '.chestEquipment', '.chestItem'],
 ]
 

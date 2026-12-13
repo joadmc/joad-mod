@@ -100,7 +100,11 @@ public class EmoteWheelScreen extends Screen {
     }
 
     @Override
+    //? >=1.21.9
     public boolean mouseClicked(MouseButtonEvent e, boolean dbl) {
+    //? else
+    public boolean mouseClicked(double joadX, double joadY, int joadB) { MouseButtonEvent e = new MouseButtonEvent(joadX, joadY, joadB); boolean dbl = false;
+    //? end
         int h = hovered(e.x(), e.y());
         if (h >= 0) {
             if (!CosmeticsConfig.getInstance().isUnlocked(emotes.get(h).getId())) {

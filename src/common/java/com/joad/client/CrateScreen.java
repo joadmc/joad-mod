@@ -89,7 +89,7 @@ public class CrateScreen extends Screen {
         if (now < toastUntil) {
             int w = this.font.width(toast) + 16, x = (this.width - w) / 2, y = this.height - 22;
             UiUtil.round(g, x, y, w, 16, 0xF0202020);
-            g.renderOutline(x, y, w, 16, 0xFF3A3A3A);
+            UiUtil.outline(g, x, y, w, 16, 0xFF3A3A3A);
             g.drawString(this.font, toast, x + 8, y + 4, TEXT, false);
         }
         lastFrame = now;
@@ -140,7 +140,7 @@ public class CrateScreen extends Screen {
             UiUtil.round(g, x, y, w, h, hov ? 0xFF262626 : 0xFF1C1C1C);
             g.fillGradient(x + 1, y + 1, x + w - 1, y + h / 2, UiUtil.argb(t.getColor(), 0x40), 0x00000000);
             float pulse = 0.5F + 0.5F * (float) Math.sin(now / 400.0 + i);
-            g.renderOutline(x, y, w, h, UiUtil.argb(t.getAccent(), (int) (0x50 + 0x70 * (hov ? 1.0F : pulse * 0.6F))));
+            UiUtil.outline(g, x, y, w, h, UiUtil.argb(t.getAccent(), (int) (0x50 + 0x70 * (hov ? 1.0F : pulse * 0.6F))));
 
             int boxS = Math.min(w - 24, Math.max(16, h / 3));
             int bob = (int) (Math.sin(now / 350.0 + i * 1.3) * (hov ? 3 : 1.5));
@@ -214,7 +214,7 @@ public class CrateScreen extends Screen {
         // destello
         UiUtil.shine(g, x, y - lidLift, w, h + lidLift, now + t.ordinal() * 700L, 2600L);
         // borde
-        g.renderOutline(x - 1, y - lidLift, w + 2, h + lidLift, 0x80000000);
+        UiUtil.outline(g, x - 1, y - lidLift, w + 2, h + lidLift, 0x80000000);
     }
 
     // ---------------------------------------------------------------- ruleta
@@ -409,7 +409,11 @@ public class CrateScreen extends Screen {
 
     // ================================================================= input
     @Override
+    //? >=1.21.9
     public boolean mouseClicked(MouseButtonEvent e, boolean doubleClick) {
+    //? else
+    public boolean mouseClicked(double joadX, double joadY, int joadB) { MouseButtonEvent e = new MouseButtonEvent(joadX, joadY, joadB); boolean doubleClick = false;
+    //? end
         double mx = e.x(), my = e.y();
         if (e.button() != 0) return super.mouseClicked(e, doubleClick);
         if (in(mx, my, 4, 4, 52, 16) && state != State.SPIN) {

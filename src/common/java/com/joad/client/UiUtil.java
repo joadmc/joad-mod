@@ -14,6 +14,14 @@ public final class UiUtil {
         g.fill(x, y + 1, x + w, y + h - 1, c);
     }
 
+    /** Borde de 1 px (renderOutline cambió de nombre entre versiones; esto funciona en todas). */
+    public static void outline(GuiGraphics g, int x, int y, int w, int h, int c) {
+        g.fill(x, y, x + w, y + 1, c);
+        g.fill(x, y + h - 1, x + w, y + h, c);
+        g.fill(x, y + 1, x + 1, y + h - 1, c);
+        g.fill(x + w - 1, y + 1, x + w, y + h - 1, c);
+    }
+
     public static int argb(int rgb, int alpha) {
         return (Math.max(0, Math.min(255, alpha)) << 24) | (rgb & 0xFFFFFF);
     }
@@ -32,14 +40,14 @@ public final class UiUtil {
     public static void rarityGlow(GuiGraphics g, int x, int y, int w, int h, CosmeticRarity r, long now) {
         int col = r.getAnimatedColor(now);
         if (r.getTier() < CosmeticRarity.EPIC.getTier()) {
-            g.renderOutline(x, y, w, h, argb(col, 0x70));
+            outline(g, x, y, w, h, argb(col, 0x70));
             return;
         }
         float p = 0.5F + 0.5F * (float) Math.sin(now / 300.0);
         int layers = r.getTier() >= CosmeticRarity.MYTHIC.getTier() ? 3 : 2;
         for (int i = 0; i < layers; i++) {
             int al = (int) ((0xC0 - i * 0x40) * (0.55F + 0.45F * p));
-            g.renderOutline(x - i, y - i, w + i * 2, h + i * 2, argb(col, al));
+            outline(g, x - i, y - i, w + i * 2, h + i * 2, argb(col, al));
         }
     }
 
