@@ -1,5 +1,5 @@
 package com.joad.client;
-import com.joad.client.crate.CrateType;
+import com.joad.crate.CrateType;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 class CratePriceTest {

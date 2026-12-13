@@ -1,4 +1,4 @@
-package com.joad.client.cosmetics;
+package com.joad.cosmetics;
 
 public enum CosmeticCategory {
     WINGS("Alas", "Alas 3D animadas"),

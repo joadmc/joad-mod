@@ -1,6 +1,7 @@
 package com.joad.client;
 
 import com.joad.client.cosmetics.*;
+import com.joad.cosmetics.*;
 import com.joad.client.economy.CoinManager;
 import com.joad.client.emote.EmoteManager;
 import net.minecraft.client.Minecraft;
@@ -422,9 +423,9 @@ public class CosmeticsScreen extends Screen {
 
     /** De dónde sale un objeto que no se compra. */
     private static String sourceText(CosmeticItem it) {
-        com.joad.client.crate.CrateType ex = com.joad.client.crate.CrateType.exclusiveCrateOf(it.getId());
+        com.joad.crate.CrateType ex = com.joad.crate.CrateType.exclusiveCrateOf(it.getId());
         if (ex != null) return "§dExclusivo de la " + ex.getName();
-        com.joad.client.economy.MissionManager.Mission ms = com.joad.client.economy.MissionManager.missionFor(it.getId());
+        com.joad.economy.Missions.Mission ms = com.joad.client.economy.MissionManager.missionFor(it.getId());
         if (ms != null) return "§dPremio de misión: " + ms.title();
         return "§eSolo en Cajas";
     }
@@ -433,6 +434,15 @@ public class CosmeticsScreen extends Screen {
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         if (!cfg.isUnlocked(it.getId()) && it.isCrateOnly()) {
             toast("§e" + it.getName() + " §7· " + sourceText(it));
+            return;
+        }
+        if (!cfg.isUnlocked(it.getId()) && com.joad.client.economy.ServerWallet.isActive()) {
+            if (CoinManager.getCoins() < it.getCoinPrice()) {
+                toast("Te faltan " + String.format("%,d", it.getCoinPrice() - CoinManager.getCoins()) + " monedas · haz misiones");
+            } else {
+                com.joad.client.economy.ServerWallet.buy(it.getId());
+                toast("Comprando " + it.getName() + "…");
+            }
             return;
         }
         if (!cfg.isUnlocked(it.getId())) {

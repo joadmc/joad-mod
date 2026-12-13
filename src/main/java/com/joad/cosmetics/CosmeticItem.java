@@ -1,4 +1,4 @@
-package com.joad.client.cosmetics;
+package com.joad.cosmetics;
 
 import net.minecraft.resources.Identifier;
 

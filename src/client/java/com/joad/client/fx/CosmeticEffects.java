@@ -1,10 +1,10 @@
 package com.joad.client.fx;
 
-import com.joad.client.cosmetics.CosmeticCategory;
-import com.joad.client.cosmetics.CosmeticItem;
-import com.joad.client.cosmetics.CosmeticRarity;
+import com.joad.cosmetics.CosmeticCategory;
+import com.joad.cosmetics.CosmeticItem;
+import com.joad.cosmetics.CosmeticRarity;
 import com.joad.client.cosmetics.CosmeticsConfig;
-import com.joad.client.cosmetics.CosmeticsRegistry;
+import com.joad.cosmetics.CosmeticsRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;

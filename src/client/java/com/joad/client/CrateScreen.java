@@ -1,7 +1,8 @@
 package com.joad.client;
 
 import com.joad.client.cosmetics.*;
-import com.joad.client.crate.CrateType;
+import com.joad.cosmetics.*;
+import com.joad.crate.CrateType;
 import com.joad.client.economy.CoinManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -218,17 +219,48 @@ public class CrateScreen extends Screen {
     }
 
     // ---------------------------------------------------------------- ruleta
+    private boolean waitingServer = false;
+
     private void open(CrateType t) {
+        if (com.joad.client.economy.ServerWallet.isActive()) {
+            // en servidores la caja la sortea el servidor: pedimos y esperamos el resultado
+            if (waitingServer) return;
+            if (CoinManager.getCoins() < t.getPrice()) {
+                toast("§cNo tienes suficientes monedas");
+                return;
+            }
+            waitingServer = true;
+            com.joad.client.economy.ServerWallet.openCrate(t.name());
+            toast("§7Abriendo…");
+            return;
+        }
         if (!CoinManager.spendCoins(t.getPrice())) {
             toast("§cNo tienes suficientes monedas");
             return;
         }
-        crate = t;
         com.joad.client.economy.MissionManager.onCrateOpened();
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
-        won = t.rollPrize(rnd, cfg::isOwnedForReal);
-        duplicate = cfg.isOwnedForReal(won.getId());
-        refund = duplicate ? won.getRarity().getDuplicateRefund() : 0;
+        CosmeticItem prize = t.rollPrize(rnd, cfg::isOwnedForReal);
+        boolean dup = cfg.isOwnedForReal(prize.getId());
+        startSpin(t, prize, dup, dup ? prize.getRarity().getDuplicateRefund() : 0);
+    }
+
+    /** Respuesta del servidor a una caja pedida desde esta pantalla. */
+    public static void onServerResult(com.joad.net.CrateResultPayload r) {
+        if (!(Minecraft.getInstance().screen instanceof CrateScreen cs)) return;
+        cs.waitingServer = false;
+        CosmeticItem prize = r.itemId().isEmpty() ? null : CosmeticsRegistry.getItem(r.itemId());
+        CrateType t;
+        try { t = CrateType.valueOf(r.crate()); } catch (IllegalArgumentException e) { t = null; }
+        if (prize == null || t == null) return; // el servidor ya avisó el motivo
+        cs.startSpin(t, prize, r.duplicate(), r.refund());
+    }
+
+    private void startSpin(CrateType t, CosmeticItem prize, boolean dup, int refundCoins) {
+        crate = t;
+        won = prize;
+        duplicate = dup;
+        refund = refundCoins;
         reel.clear();
         for (int i = 0; i < REEL_LEN; i++) reel.add(i == WIN_INDEX ? won : t.roll(rnd));
         // un "casi" legendario justo después del ganador para dar emoción
@@ -301,9 +333,11 @@ public class CrateScreen extends Screen {
     private void finishSpin() {
         if (state != State.SPIN) return;
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
-        if (duplicate) CoinManager.addCoins(refund, "crate_dup");
-        else cfg.unlock(won.getId());
-        cfg.addCrateOpened();
+        if (!com.joad.client.economy.ServerWallet.isActive()) { // en servidores ya lo guardó el servidor
+            if (duplicate) CoinManager.addCoins(refund, "crate_dup");
+            else cfg.unlock(won.getId());
+            cfg.addCrateOpened();
+        }
         state = State.REVEAL;
         revealStart = System.currentTimeMillis();
         boolean high = won.getRarity().getTier() >= CosmeticRarity.LEGENDARY.getTier();

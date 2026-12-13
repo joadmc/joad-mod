@@ -1,11 +1,17 @@
 package com.joad.net;
 
 import com.joad.JoadMod;
+import com.joad.economy.ServerEconomy;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.server.level.ServerPlayer;
 
 import java.util.HashMap;
@@ -27,10 +33,16 @@ public final class JoadNetwork {
         PayloadTypeRegistry.playC2S().register(EquipPayload.TYPE, EquipPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(SyncPayload.TYPE, SyncPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(CoinRewardPayload.TYPE, CoinRewardPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(ShopActionPayload.TYPE, ShopActionPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(WalletPayload.TYPE, WalletPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(CrateResultPayload.TYPE, CrateResultPayload.CODEC);
+
+        ServerPlayNetworking.registerGlobalReceiver(ShopActionPayload.TYPE, (payload, context) ->
+            ServerEconomy.handle(context.player(), payload));
 
         ServerPlayNetworking.registerGlobalReceiver(EquipPayload.TYPE, (payload, context) -> {
             ServerPlayer sender = context.player();
-            Map<String, String> clean = sanitize(payload.equipped());
+            Map<String, String> clean = ServerEconomy.filterEquipped(sender, sanitize(payload.equipped()));
             if (clean.isEmpty()) EQUIPPED.remove(sender.getUUID());
             else EQUIPPED.put(sender.getUUID(), clean);
             broadcast(context.server(), new SyncPayload(sender.getUUID(), clean), sender);
@@ -38,6 +50,7 @@ public final class JoadNetwork {
 
         ServerPlayConnectionEvents.JOIN.register((handler, packetSender, server) -> {
             ServerPlayer joined = handler.getPlayer();
+            ServerEconomy.onJoin(joined);
             if (!ServerPlayNetworking.canSend(joined, SyncPayload.TYPE)) return;
             for (Map.Entry<UUID, Map<String, String>> e : EQUIPPED.entrySet()) {
                 if (!e.getKey().equals(joined.getUUID())) {
@@ -49,6 +62,14 @@ public final class JoadNetwork {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             UUID id = handler.getPlayer().getUUID();
             if (EQUIPPED.remove(id) != null) broadcast(server, new SyncPayload(id, Map.of()), handler.getPlayer());
+        });
+
+        ServerLifecycleEvents.SERVER_STARTED.register(ServerEconomy::onServerStarted);
+        ServerLifecycleEvents.SERVER_STOPPING.register(ServerEconomy::onServerStopping);
+        ServerTickEvents.END_SERVER_TICK.register(ServerEconomy::onServerTick);
+        AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
+            if (player instanceof ServerPlayer sp && entity instanceof LivingEntity) ServerEconomy.onHit(sp);
+            return InteractionResult.PASS;
         });
 
         JoadMod.LOGGER.info("Joad: sincronización multijugador de cosméticos activa");

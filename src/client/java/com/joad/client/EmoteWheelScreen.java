@@ -1,9 +1,9 @@
 package com.joad.client;
 
-import com.joad.client.cosmetics.CosmeticCategory;
-import com.joad.client.cosmetics.CosmeticItem;
+import com.joad.cosmetics.CosmeticCategory;
+import com.joad.cosmetics.CosmeticItem;
 import com.joad.client.cosmetics.CosmeticsConfig;
-import com.joad.client.cosmetics.CosmeticsRegistry;
+import com.joad.cosmetics.CosmeticsRegistry;
 import com.joad.client.emote.EmoteManager;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;

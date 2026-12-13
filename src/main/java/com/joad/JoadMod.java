@@ -88,6 +88,8 @@ public class JoadMod implements ModInitializer {
             if (!(player instanceof ServerPlayer sp)) return;
             if (!state.is(COIN_ORE) && !state.is(DEEPSLATE_COIN_ORE)) return;
             int amount = CoinOre.roll(level.getRandom());
+            // en servidores la moneda la guarda el servidor; el cliente solo muestra el aviso
+            com.joad.economy.ServerEconomy.rewardOre(sp, amount);
             if (ServerPlayNetworking.canSend(sp, CoinRewardPayload.TYPE)) ServerPlayNetworking.send(sp, new CoinRewardPayload(amount));
         });
     }

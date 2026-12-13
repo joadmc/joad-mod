@@ -1,9 +1,9 @@
 package com.joad.client.render;
 
-import com.joad.client.cosmetics.CosmeticCategory;
-import com.joad.client.cosmetics.CosmeticItem;
+import com.joad.cosmetics.CosmeticCategory;
+import com.joad.cosmetics.CosmeticItem;
 import com.joad.client.cosmetics.CosmeticsConfig;
-import com.joad.client.cosmetics.CosmeticsRegistry;
+import com.joad.cosmetics.CosmeticsRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -465,8 +465,8 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
             }
             case "aura_divine" -> {
                 ps.translate(0.0F, 6.0F, 0.0F);
-                final int c1 = 0xC8000000 | com.joad.client.cosmetics.CosmeticRarity.hsv(t * 0.008F, 0.6F, 1.0F);
-                final int c2 = 0xB4000000 | com.joad.client.cosmetics.CosmeticRarity.hsv(t * 0.008F + 0.5F, 0.6F, 1.0F);
+                final int c1 = 0xC8000000 | com.joad.cosmetics.CosmeticRarity.hsv(t * 0.008F, 0.6F, 1.0F);
+                final int c2 = 0xB4000000 | com.joad.cosmetics.CosmeticRarity.hsv(t * 0.008F + 0.5F, 0.6F, 1.0F);
                 ps.pushPose();
                 ps.mulPose(Axis.ZP.rotationDegrees(22.0F));
                 ps.mulPose(Axis.YP.rotationDegrees(t * 2.5F));
@@ -482,7 +482,7 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                     ps.mulPose(Axis.YP.rotationDegrees(t * 3.0F + i * 60.0F));
                     ps.translate(12.0F, Mth.sin(t * 0.1F + i * 1.1F) * 6.0F, 0.0F);
                     ps.mulPose(Axis.YP.rotationDegrees(t * 6.0F));
-                    final int cc = 0xE6000000 | com.joad.client.cosmetics.CosmeticRarity.hsv(t * 0.008F + i / 6.0F, 0.5F, 1.0F);
+                    final int cc = 0xE6000000 | com.joad.cosmetics.CosmeticRarity.hsv(t * 0.008F + i / 6.0F, 0.5F, 1.0F);
                     c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> crystal(vc, p, cc, L));
                     ps.popPose();
                 }
