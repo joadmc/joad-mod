@@ -1,0 +1,110 @@
+// Preprocesador de Joad: un solo código para todas las versiones de Minecraft y cargadores.
+//
+//   //? >=1.21.6          (también: <=, >, <, ==, fabric, forge, &&, ||, !, paréntesis)
+//   código para 1.21.6 o más nuevo
+//   //? elif >=1.21.2
+//   ...
+//   //? else
+//   código para versiones viejas
+//   //? end
+//
+// Las líneas de las ramas que no aplican se borran. Además, RENAMES traduce nombres de clases
+// que Mojang cambió: el código se escribe siempre con los nombres de 1.21.11.
+
+ext.mcCompare = { String a, String b ->
+    def pa = a.tokenize('.').collect { it as int }
+    def pb = b.tokenize('.').collect { it as int }
+    for (int i = 0; i < Math.max(pa.size(), pb.size()); i++) {
+        int x = i < pa.size() ? pa[i] : 0, y = i < pb.size() ? pb[i] : 0
+        if (x != y) return x <=> y
+    }
+    return 0
+}
+
+ext.evalCond = { String cond, String mc, String loader ->
+    def tokens = (cond =~ /\(|\)|&&|\|\||!|[<>=]=?|[A-Za-z0-9_.]+/).collect { it }
+    int pos = 0
+    def parseOr, parseAnd, parseUnary
+    parseUnary = {
+        def t = tokens[pos++]
+        if (t == '!') return !parseUnary()
+        if (t == '(') { def v = parseOr(); pos++; return v }
+        if (t in ['>=', '<=', '>', '<', '==']) {
+            int c = mcCompare(mc, tokens[pos++])
+            switch (t) {
+                case '>=': return c >= 0
+                case '<=': return c <= 0
+                case '>': return c > 0
+                case '<': return c < 0
+                default: return c == 0
+            }
+        }
+        if (t in ['fabric', 'forge']) return t == loader
+        throw new GradleException("Condición de preprocesador inválida: '${cond}' (token '${t}')")
+    }
+    parseAnd = { def v = parseUnary(); while (pos < tokens.size() && tokens[pos] == '&&') { pos++; def r = parseUnary(); v = v && r }; v }
+    parseOr = { def v = parseAnd(); while (pos < tokens.size() && tokens[pos] == '||') { pos++; def r = parseAnd(); v = v || r }; v }
+    return parseOr()
+}
+
+// [versión mínima en la que el nombre NUEVO existe, nombre nuevo (1.21.11), nombre viejo]
+ext.RENAMES = [
+    ['1.21.11', 'net.minecraft.resources.Identifier', 'net.minecraft.resources.ResourceLocation'],
+    ['1.21.11', 'Identifier', 'ResourceLocation'],
+    ['1.21.11', 'net.minecraft.client.renderer.rendertype.RenderTypes', 'net.minecraft.client.renderer.RenderType'],
+    ['1.21.11', 'RenderTypes', 'RenderType'],
+    ['1.21.11', 'net.minecraft.client.model.player.PlayerModel', 'net.minecraft.client.model.PlayerModel'],
+    ['1.21.9', 'net.minecraft.client.renderer.entity.player.AvatarRenderer', 'net.minecraft.client.renderer.entity.player.PlayerRenderer'],
+    ['1.21.9', 'AvatarRenderer', 'PlayerRenderer'],
+    ['1.21.9', 'net.minecraft.client.renderer.entity.state.AvatarRenderState', 'net.minecraft.client.renderer.entity.state.PlayerRenderState'],
+    ['1.21.9', 'AvatarRenderState', 'PlayerRenderState'],
+    ['1.21.4', '.chestEquipment', '.chestItem'],
+]
+
+ext.preprocessText = { String text, String mc, String loader ->
+    def out = new StringBuilder()
+    def stack = []   // cada nivel: [activo, alguna rama ya tomada, padre activo]
+    boolean active = true
+    text.eachLine { line ->
+        def m = line =~ /^\s*\/\/\?\s*(.*)$/
+        if (m.matches()) {
+            def d = m.group(1).trim()
+            if (d == 'end') {
+                def top = stack.pop(); active = top[2]
+            } else if (d == 'else') {
+                def top = stack[-1]; boolean take = top[2] && !top[1]
+                top[0] = take; top[1] = true; active = take
+            } else if (d.startsWith('elif ')) {
+                def top = stack[-1]
+                boolean take = top[2] && !top[1] && evalCond(d.substring(5), mc, loader)
+                top[0] = take; if (take) top[1] = true; active = take
+            } else {
+                boolean take = active && evalCond(d, mc, loader)
+                stack.push([take, take, active]); active = take
+            }
+            out.append('\n')   // conservar números de línea
+            return
+        }
+        out.append(active ? line : '').append('\n')
+    }
+    if (!stack.isEmpty()) throw new GradleException('Falta //? end')
+    def s = out.toString()
+    RENAMES.each { r ->
+        if (mcCompare(mc, r[0]) < 0) {
+            def from = r[1], to = r[2]
+            if (from.startsWith('.') || from.contains('.')) s = s.replace(from, to)
+            else s = s.replaceAll(/\b${java.util.regex.Pattern.quote(from)}\b/, to)
+        }
+    }
+    return s
+}
+
+ext.preprocessTree = { File src, File dst, String mc, String loader ->
+    src.eachFileRecurse(groovy.io.FileType.FILES) { f ->
+        def rel = src.toPath().relativize(f.toPath()).toString()
+        def target = new File(dst, rel)
+        target.parentFile.mkdirs()
+        if (f.name.endsWith('.java')) target.text = preprocessText(f.getText('UTF-8'), mc, loader)
+        else java.nio.file.Files.copy(f.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    }
+}

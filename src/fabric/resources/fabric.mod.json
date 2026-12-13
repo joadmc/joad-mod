@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "joad",
+  "version": "${version}",
+  "name": "Joad Cosmetics",
+  "description": "Cosméticos estilo Essential: alas 3D, capas, sombreros, armaduras, hechizos, auras, mascotas, cajas, misiones y emotes. Los demás jugadores con el mod ven tus cosméticos.",
+  "authors": [
+    "joadmc"
+  ],
+  "contact": {
+    "sources": "https://github.com/joadmc/joad-mod"
+  },
+  "license": "CC0-1.0",
+  "icon": "assets/joad/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.joad.fabric.JoadFabric"
+    ],
+    "client": [
+      "com.joad.fabric.JoadFabricClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${mc_range}",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    {
+      "config": "joad.client.mixins.json",
+      "environment": "client"
+    }
+  ]
+}
