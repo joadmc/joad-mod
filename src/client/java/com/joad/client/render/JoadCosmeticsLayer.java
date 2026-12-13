@@ -51,7 +51,6 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
 
             CosmeticItem pet = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.PETS));
             if (pet != null) {
-                final ArmorData.E[] petModel = ArmorData.get(pet.getId());
                 float t = ctx.t();
                 ps.pushPose();
                 ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
@@ -61,10 +60,8 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
                 ps.translate(-15.0F, -3.0F + Mth.sin(t * 0.08F) * 1.2F + lift, 1.0F);
                 ps.mulPose(Axis.XP.rotationDegrees(Mth.clamp(in.vy * 2.5F, -15.0F, 15.0F)));
                 ps.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.03F) * 20.0F));
-                final String petId = pet.getId();
-                if (UniqueModels.isPet(petId)) submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> UniqueModels.pet(petId, m, vc, glow, l, x));
-                else if (petModel != null) submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> ArmorData.draw(petModel, m, vc, glow, l, x.t()));
-                else if (ExtraPets.has(petId)) submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> ExtraPets.draw(petId, m, vc, glow, l, x));
+                Models.Part petPart = CosmeticModels.pet(pet.getId());
+                if (petPart != null) submitBoth(ps, c, light, ctx, petPart);
                 ps.popPose();
             }
 
@@ -93,29 +90,14 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
             boolean chestArmor = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.CHESTPLATES)) != null;
             final float wingZ = BackRenderPolicy.wingDepth(cape != null, chestArmor);
             if (wings != null && BackRenderPolicy.drawCosmeticWings(cape != null, glider)) {
-                if (UniqueModels.isWing(wings.getId())) {
+                CosmeticModels.Back back = CosmeticModels.wings(wings.getId());
+                if (back != null) {
                     ps.pushPose();
                     getParentModel().body.translateAndRotate(ps);
                     ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                    ps.translate(0.0F, 0.0F, wingZ);
-                    final String uwid = wings.getId();
-                    submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> UniqueModels.wings(uwid, m, vc, glow, l, x));
-                    ps.popPose();
-                } else if (SovereignSet.BACK_ID.equals(wings.getId())) {
-                    ps.pushPose();
-                    getParentModel().body.translateAndRotate(ps);
-                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                    ps.translate(0.0F, 0.0F, wingZ);
-                    ps.scale(0.72F, 0.72F, 0.72F);
-                    submitBoth(ps, c, light, ctx, SovereignSet::back);
-                    ps.popPose();
-                } else if (Models.isProceduralWing(wings.getId())) {
-                    ps.pushPose();
-                    getParentModel().body.translateAndRotate(ps);
-                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                    ps.translate(0.0F, 3.0F, wingZ);
-                    final String wid = wings.getId();
-                    submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.wings(wid, m, vc, glow, l, x));
+                    ps.translate(0.0F, back.y(), wingZ);
+                    if (back.scale() != 1.0F) ps.scale(back.scale(), back.scale(), back.scale());
+                    submitBoth(ps, c, light, ctx, back.part());
                     ps.popPose();
                 } else {
                     renderWings(ps, c, light, s, wings.getIcon(), wingZ + 0.2F);
@@ -133,17 +115,11 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
 
             CosmeticItem aura = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.AURAS));
             if (aura != null) {
-                if (UniqueModels.isAura(aura.getId())) {
-                    final String uaid = aura.getId();
+                Models.Part auraPart = CosmeticModels.aura(aura.getId());
+                if (auraPart != null) {
                     ps.pushPose();
                     ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                    submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> UniqueModels.aura(uaid, m, vc, glow, l, x));
-                    ps.popPose();
-                } else if (ExtraModels.isAura(aura.getId())) {
-                    final String auid = aura.getId();
-                    ps.pushPose();
-                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                    submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> ExtraModels.aura(auid, m, vc, glow, l, x));
+                    submitBoth(ps, c, light, ctx, auraPart);
                     ps.popPose();
                 } else renderAura(ps, c, s, aura.getId());
             }
@@ -155,19 +131,12 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
         {
             CosmeticItem acc = CosmeticsRegistry.getItem(id);
             if (acc != null) {
-                if (UniqueModels.isHead(acc.getId())) {
+                Models.Part headPart = CosmeticModels.head(acc.getId());
+                if (headPart != null) {
                     ps.pushPose();
                     getParentModel().head.translateAndRotate(ps);
                     ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                    final String hid = acc.getId();
-                    submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> UniqueModels.head(hid, m, vc, glow, l, x));
-                    ps.popPose();
-                } else if (Models.isProceduralAccessory(acc.getId())) {
-                    ps.pushPose();
-                    getParentModel().head.translateAndRotate(ps);
-                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                    final String aid = acc.getId();
-                    submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.accessory(aid, m, vc, glow, l, x));
+                    submitBoth(ps, c, light, ctx, headPart);
                     ps.popPose();
                 } else {
                     renderAccessory(ps, c, light, acc.getId());

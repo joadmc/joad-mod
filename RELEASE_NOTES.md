@@ -9,8 +9,10 @@
   - En tu propia partida todo sigue igual, con tu saldo de siempre.
 - 🧥 **Inercia en capas y mascotas:** la capa se levanta al caer y se balancea al girar. Las mascotas se quedan un poco atrás al girar y flotan hacia arriba al caer.
 - ✨ **Partículas por acción:** destello al saltar, onda al aterrizar (más grande cuanto más alta la caída), estela al volar con élitros y al correr. Usan la partícula de tus alas o capa.
-- 🔊 **Sonidos:** al equipar, quitar, desbloquear y hacer emotes. Los sonidos de cajas y menas cambian un poco de tono cada vez.
+- 🔊 **Sonidos propios del mod:** 9 sonidos nuevos para equipar, quitar, desbloquear, emotes, monedas y cajas (abrir, girar, premio y premio gordo). Cambian un poco de tono cada vez.
+- ⛏️ **Menas de monedas:** con Toque de seda sueltan el bloque entero, pero entonces no dan monedas. En creativo tampoco dan monedas.
 - 🗂️ **Íconos:** todos llevan el prefijo de su categoría (`acc_`, `aura_`…).
+- 🧩 **Modelos más ordenados:** un único punto decide qué modelo 3D dibuja cada cosmético y lo recuerda, en vez de preguntar a todas las clases en cada fotograma. Un test nuevo comprueba que todos los cosméticos a la venta tienen modelo.
 
 ### Joad Cosmetics v2.5.1 (Minecraft 1.21.11 · Fabric)
 

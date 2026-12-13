@@ -273,7 +273,7 @@ public class CrateScreen extends Screen {
         spinStart = System.currentTimeMillis();
         lastTickTile = -1;
         state = State.SPIN;
-        sound(SoundEvents.CHEST_OPEN, 1.0F, 0.8F);
+        sound(com.joad.JoadSoundEvents.CRATE_OPEN, 1.0F, 0.9F);
     }
 
     private int tileW() { return Math.max(40, Math.min(60, this.height / 4)); }
@@ -289,7 +289,7 @@ public class CrateScreen extends Screen {
         int tile = (int) (offset / step);
         if (tile != lastTickTile) {
             lastTickTile = tile;
-            sound(SoundEvents.NOTE_BLOCK_HAT.value(), 1.4F + p * 0.4F, 0.5F);
+            sound(com.joad.JoadSoundEvents.CRATE_TICK, 0.9F + p * 0.5F, 0.5F);
         }
         g.drawCenteredString(this.font, "§l" + crate.getName(), cx, 34, UiUtil.argb(crate.getAccent(), 0xFF));
         // franja
@@ -341,7 +341,7 @@ public class CrateScreen extends Screen {
         state = State.REVEAL;
         revealStart = System.currentTimeMillis();
         boolean high = won.getRarity().getTier() >= CosmeticRarity.LEGENDARY.getTier();
-        sound(high ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, 1.0F, 0.9F);
+        sound(high ? com.joad.JoadSoundEvents.CRATE_JACKPOT : com.joad.JoadSoundEvents.CRATE_WIN, 1.0F, 0.9F);
         if (won.getRarity() == CosmeticRarity.DIVINE) sound(SoundEvents.TOTEM_USE, 1.2F, 0.6F);
         sparks.clear();
         int n = 30 + won.getRarity().getTier() * 18;

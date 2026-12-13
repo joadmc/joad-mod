@@ -3,7 +3,7 @@ package com.joad.client.fx;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
+import com.joad.JoadSoundEvents;
 import net.minecraft.util.RandomSource;
 
 /** Sonidos de la interfaz con una pequeña variación de tono para que no suenen siempre iguales. */
@@ -18,11 +18,13 @@ public final class JoadSounds {
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(ev, p, volume));
     }
 
-    public static void equip() { ui(SoundEvents.ARMOR_EQUIP_ELYTRA.value(), 1.15F, 0.6F); }
+    public static void equip() { ui(JoadSoundEvents.EQUIP, 1.0F, 0.6F); }
 
-    public static void unequip() { ui(SoundEvents.ARMOR_EQUIP_LEATHER.value(), 0.85F, 0.5F); }
+    public static void unequip() { ui(JoadSoundEvents.UNEQUIP, 1.0F, 0.5F); }
 
-    public static void unlock() { ui(SoundEvents.AMETHYST_BLOCK_CHIME, 1.3F, 0.9F); }
+    public static void unlock() { ui(JoadSoundEvents.UNLOCK, 1.0F, 0.8F); }
 
-    public static void emote() { ui(SoundEvents.AMETHYST_CLUSTER_STEP, 1.4F, 0.6F); }
+    public static void emote() { ui(JoadSoundEvents.EMOTE, 1.0F, 0.5F); }
+
+    public static void coin() { ui(JoadSoundEvents.COIN, 1.0F, 0.7F); }
 }

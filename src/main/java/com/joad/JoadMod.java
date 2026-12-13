@@ -81,17 +81,27 @@ public class JoadMod implements ModInitializer {
         });
 
         // Las menas de monedas solo aparecen pegadas a diamantes y otras menas (después de generar las menas normales)
+        JoadSoundEvents.init();
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_DECORATION, COIN_ORE_PLACED);
 
         // Al minar una mena de monedas el servidor sortea el premio y se lo manda al jugador
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
             if (!(player instanceof ServerPlayer sp)) return;
             if (!state.is(COIN_ORE) && !state.is(DEEPSLATE_COIN_ORE)) return;
+            // sin monedas en creativo ni con Toque de seda: con seda la mena se suelta entera y se podría
+            // colocar y volver a minar sin fin
+            if (sp.isCreative() || hasSilkTouch(sp)) return;
             int amount = CoinOre.roll(level.getRandom());
             // en servidores la moneda la guarda el servidor; el cliente solo muestra el aviso
             com.joad.economy.ServerEconomy.rewardOre(sp, amount);
             if (ServerPlayNetworking.canSend(sp, CoinRewardPayload.TYPE)) ServerPlayNetworking.send(sp, new CoinRewardPayload(amount));
         });
+    }
+
+    private static boolean hasSilkTouch(ServerPlayer sp) {
+        var silk = sp.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+            .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH);
+        return net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(silk, sp.getMainHandItem()) > 0;
     }
 
     public static Identifier id(String path) {
