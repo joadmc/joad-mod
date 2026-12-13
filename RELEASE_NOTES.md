@@ -1,3 +1,14 @@
+### Joad Cosmetics v2.8.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
+
+**Instalación:** copia `joad-2.8.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.
+
+- 🪽 **Las 14 alas Divinas y Exclusivas, rehechas como modelos de Blockbench**
+  - Cada ala es ahora un proyecto de Blockbench (`.bbmodel`, formato Modded Entity) hecho de cubos con huesos: brazo, mano, plumas una por una, dedos y membranas de dragón, alas de mariposa y abanicos de cristal o de fuego.
+  - El mod lee esos archivos directamente y mueve los huesos: el brazo aletea, la mano se dobla, y los halos, runas, soles, anillos y monedas giran.
+  - Cada modelo trae una segunda textura de brillo que se ve en la oscuridad (dorada, que late, eléctrica o arcoíris).
+  - Los proyectos están en la carpeta `blockbench/` del repositorio, listos para abrir y editar en Blockbench.
+  - Íconos nuevos en la tienda, sacados de los mismos modelos.
+
 ### Joad Cosmetics v2.7.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
 
 **Instalación:** copia `joad-2.7.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.

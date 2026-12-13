@@ -88,14 +88,12 @@ public class JoadCosmeticsLayer extends RenderLayer<AvatarRenderState, PlayerMod
             if (wings != null && BackRenderPolicy.drawCosmeticWings(cape != null, glider)) {
                 CosmeticModels.Back back = CosmeticModels.wings(wings.getId());
                 if (DivineWings.has(wings.getId())) {
-                    // alas divinas y exclusivas en HD (textura pintada + brillo + piezas extra)
+                    // alas divinas y exclusivas hechas en Blockbench (.bbmodel con huesos animados y brillo)
                     ps.pushPose();
                     getParentModel().body.translateAndRotate(ps);
                     ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
                     ps.translate(0.0F, 3.0F, wingZ);
                     DivineWings.submit(wings.getId(), ps, c, light, ctx);
-                    Models.Part extra = DivineWings.extra(wings.getId());
-                    if (extra != null) submitBoth(ps, c, light, ctx, extra);
                     ps.popPose();
                 } else if (back != null) {
                     ps.pushPose();
