@@ -1,32 +1,8 @@
-### Joad Cosmetics v2.5.0 (Minecraft 1.21.11 · Fabric)
+### Joad Cosmetics v2.6.0 (Minecraft 1.21 – 1.21.11 · Fabric y Forge)
 
-- ✨ **240 cosméticos nuevos: 20 en cada módulo**, todos 3D animados y con partículas propias.
-  - 🪽 **Alas**: Alas de Búho Nival, Alas de Loro, Alas de Libélula, Alas de Hojas, Alas de Flamenco… hasta Serafín Arcoíris y Dragón Emperador (Divinas).
-  - 🧥 **Capas**: Capa del Mar Profundo, Capa de Otoño, Capa Escamas Verdes, Capa de Caramelo, Capa de Caballero… con llamas, rayos, escamas, runas y monedas.
-  - 🎩 **Sombreros**: Casco Vikingo, Gorro de Invierno, Gorra, Gorro de Chef, Sombrero Vaquero… hasta Corona de Halo Divino y Chistera Cósmica.
-  - 🕶️ **Accesorios**: Lentes de Sol, Orejas de Gato Negro, Orejas de Conejo Nevado, Diadema de Flores, Audífonos… halos, máscaras, cuernos, visores y órbitas.
-  - 🔮 **Hechizos**: Burbujas, Espiral de Hojas, Destellos, Lluvia de Corazones, Anillo de Fuego… espadas en órbita, rayos, dragones y hélices.
-  - 🌟 **Auras**: Burbujas Marinas, Lluvia de Pétalos, Hojas que Caen, Bichitos de Luz, Pilares de Fuego… pilares, anillos, hélices y cristales.
-  - 🐾 **Mascotas**: Slime Verde, Conejito Saltarín, Pollito, Gatito Naranja, Medusa Rosa… dragoncitos, medusas, robots y espíritus.
-  - 🛡️ **Armaduras**: 20 sets completos nuevos (casco, pechera, hombreras y grebas = 80 piezas), como Guardia de Hierro, Magma, Sculk, Luna de Sangre, Faraón Dorado y Dios Dragón Divino.
-  - 💃 **Emotes**: 20 nuevos: Mortal Atrás, Robot, Sentarse, Karate, Guitarra, Helicóptero, Vuelo de Dragón, Giro Divino y más.
-- 🎡 La rueda de emotes (B) ahora usa dos anillos para que quepan todos.
-- Los nuevos Divinos también salen en la Caja Divina.
+- 🧩 **Ahora para Fabric y Forge**, de Minecraft **1.21 a 1.21.11**. Descarga el `.jar` que coincida con tu cargador y versión, por ejemplo `joad-2.6.0+fabric-1.21.11.jar` o `joad-2.6.0+forge-1.21.1.jar`.
+  - Fabric: 1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10 y 1.21.11 (necesita Fabric API).
+  - Forge: las mismas, menos 1.21.2 (Forge no tiene versión estable para 1.21.2).
+- Incluye todo lo de la v2.5.0: 240 cosméticos, cajas, rarezas, monedas, menas, misiones y la rueda de emotes de dos anillos.
+- Multijugador en Forge también: los demás ven tus cosméticos si el servidor y ellos tienen el mod. Fabric y Forge no se mezclan en el mismo servidor.
 
-### Joad Cosmetics v2.4.0 (Minecraft 1.21.11 · Fabric)
-
-- 🪙 **Menas de monedas renovadas**
-  - Ahora dan de **1 a 10 monedas**: 1 → 20% · 2 → 17% · 3 → 15% · 4 → 12% · 5 → 10% · 6 → 8% · 7 → 6% · 8 → 5% · 9 → 4% · **10 → 3%**.
-  - Solo aparecen **pegadas a otras menas**: diamante (casi siempre), esmeralda, oro, lapislázuli, redstone, hierro, cobre y carbón. Salen en zonas nuevas del mapa.
-- ✨ **66 cosméticos nuevos en todos los módulos**, todos en 3D y animados, con partículas:
-  - 🪽 **10 alas**: Cisne, Halcón, Mariposa de Hielo, Dragón Tóxico, Mariposa de Brasas, Dragón de Lava, Monedas, *Luz Sagrada (Divina)*, *Dragón del Vacío (Divina)* y **Rey Arcano (Exclusiva)**.
-  - 🧥 **9 capas**: Jungla, Pirata, Atardecer, Rey de Hielo, Dios de la Tormenta, Rey Esmeralda, *Luz Estelar (Divina)*, *Dragón Arcoíris (Divina)* y **Arcana (Exclusiva)**.
-  - 🔮 **11 hechizos**: Luz Sanadora, Fuego de Almas, Tormenta de Arena, Lianas de Espinas, Magia Ender, Puños de Lava, Tormenta de Monedas, Dragón de Hielo, *Órbita Galáctica (Divino)*, *Plumas de Ángel (Divino)* y **Tormenta Arcana (Exclusivo)**.
-  - 🌟 **8 auras**: Luciérnagas, Nevada, Niebla Tóxica, Llamas de Almas, Fuente de Monedas, *Arcoíris (Divina)*, *Cosmos (Divina)* y **Grieta Arcana (Exclusiva)**.
-  - 🎩 **10 sombreros y accesorios**: Gorro de Oso, Mago Arcano, Corona de Monedas, Calavera de Dragón, *Estrella Divina*, **Corona Arcana (Exclusiva)**, Corona de Flores, Ojos de Dragón, Halo de Fuego y *Plumas Divinas*.
-  - 🐾 **6 mascotas**: Zorro, Monedita, Slime Dorado, Dragoncito de Lava, *Espíritu de Ángel (Divino)* y **Búho Arcano (Exclusivo)**.
-  - 🛡️ **2 armaduras completas** (casco, torso, brazos y piernas): **Rey Moneda** (Mítica) y **Mago Arcano** (Legendaria).
-  - 💃 **4 emotes**: Girar, Saltar de Alegría, Lanzar Moneda y Meditar.
-- 📦 Nueva **Caja Arcana (75,000)** con 6 exclusivos. Ahora hay **9 cajas**.
-
-Abre el menú con **J** o `/joad`. Pon `joad-2.4.0.jar` en la carpeta `mods` (no el `-sources.jar`).
