@@ -1,7 +1,7 @@
 package com.joad.client.mixin;
 
-import com.joad.client.cosmetics.CosmeticCategory;
-import com.joad.client.cosmetics.CosmeticsRegistry;
+import com.joad.client.cosmetics.*;
+import com.joad.cosmetics.*;
 import com.joad.client.render.BackRenderPolicy;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;

@@ -1,0 +1,35 @@
+import sys, os, json, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from PIL import Image
+import mats, bb, designs
+R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+A = R + '/src/main/resources/assets/joad'
+M = mats.build()
+names = list(M.keys())
+for i, n in enumerate(names): bb.MAT_INDEX[n] = i
+atlas = np.zeros((bb.ATLAS, bb.ATLAS, 4), np.uint8); glow = np.zeros((bb.ATLAS, bb.ATLAS, 4), np.uint8)
+for i, n in enumerate(names):
+    img, mode = M[n]; u = (i % bb.PER) * 32; v = (i // bb.PER) * 32
+    atlas[v:v + 32, u:u + 32, :3] = img.astype(np.uint8); atlas[v:v + 32, u:u + 32, 3] = 255
+    glow[v:v + 32, u:u + 32] = mats.glow_tile(img, mode).astype(np.uint8)
+os.makedirs(A + '/textures/cosmetics/divine', exist_ok=True)
+ai = Image.fromarray(atlas, 'RGBA'); gi = Image.fromarray(glow, 'RGBA')
+ai.save(A + '/textures/cosmetics/divine/atlas.png'); gi.save(A + '/textures/cosmetics/divine/atlas_glow.png')
+os.makedirs(A + '/bbmodels/divine', exist_ok=True); os.makedirs(R + '/blockbench/divine', exist_ok=True)
+tiny = Image.new('RGBA', (1, 1))
+out = {}
+for id, (f, g) in designs.D.items():
+    roots = f()
+    n = bb.write(A + '/bbmodels/divine/' + id + '.bbmodel', id, roots, tiny, tiny, 'atlas')
+    # copia para editar en Blockbench: apunta a la textura del mod en vez de incrustarla
+    d = json.load(open(A + '/bbmodels/divine/' + id + '.bbmodel'))
+    for t, nm in zip(d['textures'], ('atlas', 'atlas_glow')):
+        t['source'] = ''; t['relative_path'] = '../../src/main/resources/assets/joad/textures/cosmetics/divine/' + nm + '.png'
+        t['path'] = ''; t['internal'] = False
+    json.dump(d, open(R + '/blockbench/divine/' + id + '.bbmodel', 'w'), separators=(',', ':'))
+    # el del mod no necesita imagen incrustada
+    for t in d['textures']: t['relative_path'] = ''
+    json.dump(d, open(A + '/bbmodels/divine/' + id + '.bbmodel', 'w'), separators=(',', ':'))
+    out[id] = (g, n)
+json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out.json'), 'w'))
+print(len(out), 'models', sum(v[1] for v in out.values()), 'cubes')

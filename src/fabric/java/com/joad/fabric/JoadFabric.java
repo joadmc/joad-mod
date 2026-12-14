@@ -6,6 +6,14 @@ import com.joad.net.CoinRewardPayload;
 import com.joad.net.EquipPayload;
 import com.joad.net.JoadNetwork;
 import com.joad.net.SyncPayload;
+import com.joad.net.ShopActionPayload;
+import com.joad.net.WalletPayload;
+import com.joad.net.CrateResultPayload;
+import com.joad.economy.ServerEconomy;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.minecraft.world.InteractionResult;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -41,6 +49,7 @@ public class JoadFabric implements ModInitializer {
 
         JoadMod.registerBlocks((name, b) -> Registry.register(BuiltInRegistries.BLOCK, JoadMod.id(name), b));
         JoadMod.registerItems((name, i) -> Registry.register(BuiltInRegistries.ITEM, JoadMod.id(name), i));
+        JoadMod.registerSounds((name, e) -> Registry.register(BuiltInRegistries.SOUND_EVENT, JoadMod.id(name), e));
         JoadMod.registerFeatures((name, f) -> Registry.register(BuiltInRegistries.FEATURE, JoadMod.id(name), f));
 
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
@@ -62,6 +71,18 @@ public class JoadFabric implements ModInitializer {
         PayloadTypeRegistry.playC2S().register(EquipPayload.TYPE, EquipPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(SyncPayload.TYPE, SyncPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(CoinRewardPayload.TYPE, CoinRewardPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(ShopActionPayload.TYPE, ShopActionPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(WalletPayload.TYPE, WalletPayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(CrateResultPayload.TYPE, CrateResultPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(ShopActionPayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            //? >=1.21.2
+            var server = context.server();
+            //? else
+            var server = player.server;
+            //? end
+            server.execute(() -> JoadNetwork.onShopAction(player, payload));
+        });
         ServerPlayNetworking.registerGlobalReceiver(EquipPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
             //? >=1.21.2
@@ -73,6 +94,13 @@ public class JoadFabric implements ModInitializer {
         });
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> JoadNetwork.onJoin(handler.getPlayer()));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> JoadNetwork.onLeave(server, handler.getPlayer()));
+        ServerLifecycleEvents.SERVER_STARTED.register(ServerEconomy::onServerStarted);
+        ServerLifecycleEvents.SERVER_STOPPING.register(ServerEconomy::onServerStopping);
+        ServerTickEvents.END_SERVER_TICK.register(ServerEconomy::onServerTick);
+        AttackEntityCallback.EVENT.register((player, world, hand, entity, hit) -> {
+            if (player instanceof ServerPlayer sp) JoadNetwork.onAttack(sp, entity);
+            return InteractionResult.PASS;
+        });
         JoadNetwork.logReady();
     }
 }

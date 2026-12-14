@@ -1,9 +1,9 @@
 package com.joad.client;
 
-import com.joad.client.cosmetics.CosmeticCategory;
-import com.joad.client.cosmetics.CosmeticItem;
+import com.joad.cosmetics.CosmeticCategory;
+import com.joad.cosmetics.CosmeticItem;
 import com.joad.client.cosmetics.CosmeticsConfig;
-import com.joad.client.cosmetics.CosmeticsRegistry;
+import com.joad.cosmetics.CosmeticsRegistry;
 import com.joad.client.economy.CoinManager;
 import com.joad.client.economy.MissionManager;
 import com.joad.client.emote.EmoteManager;
@@ -36,6 +36,7 @@ public final class JoadClient {
     private JoadClient() {}
 
     public static void init() {
+        com.joad.cosmetics.Tr.setLookup(k -> net.minecraft.client.resources.language.I18n.exists(k) ? net.minecraft.client.resources.language.I18n.get(k) : null);
         CosmeticsConfig.getInstance();
         com.joad.client.net.RemoteCosmetics.init();
         LOGGER.info("Joad Cosmetics listo: [J] menú, [B] emotes, /joad cajas, /joad misiones");
@@ -70,19 +71,17 @@ public final class JoadClient {
         boolean jackpot = payload.amount() >= 10, big = payload.amount() >= 7;
         String color = jackpot ? "§d§l" : big ? "§6§l" : "§e";
         mc.player.displayClientMessage(Component.literal("§6● " + color + "+" + String.format("%,d", got) + " §7monedas" + (jackpot ? " §d§l¡PREMIO MAYOR!" : "")), true);
-        //? >=1.21.2
-        var sound = jackpot ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : big ? SoundEvents.PLAYER_LEVELUP : SoundEvents.EXPERIENCE_ORB_PICKUP;
-        //? else
-        var sound = jackpot ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : big ? SoundEvents.PLAYER_LEVELUP : SoundEvents.EXPERIENCE_ORB_PICKUP;
-        //? end
-        mc.player.playSound(sound, 0.8F, 1.2F);
+        com.joad.client.fx.JoadSounds.coin();
+        if (jackpot || big) mc.player.playSound(jackpot ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, 0.6F, 1.1F + mc.player.getRandom().nextFloat() * 0.2F);
     }
 
     /** Al entrar a un mundo o servidor. */
     public static void onJoin(Minecraft client) {
         com.joad.client.net.RemoteCosmetics.onJoin();
         // Regalo único: 10,000,000 de monedas para Joad_Pro
+        com.joad.client.economy.ServerWallet.reset();
         if (!"Joad_Pro".equalsIgnoreCase(client.getUser().getName())) return;
+        if (!client.isLocalServer()) return; // el regalo es solo para tus partidas locales
         if (!CosmeticsConfig.getInstance().claimGrant("joad_pro_10m")) return;
         CoinManager.addCoins(10_000_000, "regalo Joad_Pro");
         client.execute(() -> {
@@ -92,6 +91,7 @@ public final class JoadClient {
 
     public static void onDisconnect() {
         com.joad.client.net.RemoteCosmetics.onDisconnect();
+        com.joad.client.economy.ServerWallet.reset();
     }
 
     private static <S> LiteralArgumentBuilder<S> lit(String name) { return LiteralArgumentBuilder.literal(name); }

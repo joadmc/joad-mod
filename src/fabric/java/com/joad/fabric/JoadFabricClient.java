@@ -34,6 +34,10 @@ public class JoadFabricClient implements ClientModInitializer {
             context.client().execute(() -> RemoteCosmetics.onSync(payload)));
         ClientPlayNetworking.registerGlobalReceiver(CoinRewardPayload.TYPE, (payload, context) ->
             context.client().execute(() -> JoadClient.onCoinReward(payload)));
+        ClientPlayNetworking.registerGlobalReceiver(com.joad.net.WalletPayload.TYPE, (payload, context) ->
+            context.client().execute(() -> com.joad.client.economy.ServerWallet.onWallet(payload)));
+        ClientPlayNetworking.registerGlobalReceiver(com.joad.net.CrateResultPayload.TYPE, (payload, context) ->
+            context.client().execute(() -> com.joad.client.CrateScreen.onServerResult(payload)));
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> JoadClient.onJoin(client));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> JoadClient.onDisconnect());
 

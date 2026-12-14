@@ -1,9 +1,9 @@
 package com.joad.client;
-import com.joad.client.cosmetics.CosmeticCategory;
-import com.joad.client.cosmetics.CosmeticItem;
-import com.joad.client.cosmetics.CosmeticRarity;
-import com.joad.client.cosmetics.CosmeticsRegistry;
-import com.joad.client.crate.CrateType;
+import com.joad.cosmetics.CosmeticCategory;
+import com.joad.cosmetics.CosmeticItem;
+import com.joad.cosmetics.CosmeticRarity;
+import com.joad.cosmetics.CosmeticsRegistry;
+import com.joad.crate.CrateType;
 import org.junit.jupiter.api.Test;
 import java.io.File;
 import java.util.*;

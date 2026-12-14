@@ -1,5 +1,9 @@
 package com.joad.client.cosmetics;
 
+import com.joad.cosmetics.CosmeticCategory;
+import com.joad.cosmetics.CosmeticItem;
+import com.joad.cosmetics.CosmeticsRegistry;
+
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -76,6 +80,7 @@ public class CosmeticsConfig {
     }
 
     public boolean isOwnedForReal(String id) {
+        if (com.joad.client.economy.ServerWallet.isActive()) return com.joad.client.economy.ServerWallet.owns(id);
         CosmeticItem item = CosmeticsRegistry.getItem(id);
         if (item != null && item.isFree()) return true;
         return unlockedIds.contains(id);
@@ -89,12 +94,14 @@ public class CosmeticsConfig {
 
     public boolean isUnlocked(String id) {
         if (id == null || id.isEmpty() || "none".equalsIgnoreCase(id)) return true;
+        if (com.joad.client.economy.ServerWallet.isActive()) return com.joad.client.economy.ServerWallet.owns(id);
         CosmeticItem item = CosmeticsRegistry.getItem(id);
         if (item != null && item.isFree()) return true;
         return unlockedIds.contains(id);
     }
 
     public void unlock(String id) {
+        if (com.joad.client.economy.ServerWallet.isActive()) return; // en servidores solo desbloquea el servidor
         if (id != null && !id.isEmpty()) {
             unlockedIds.add(id);
             save();

@@ -418,7 +418,14 @@ public final class V25Models {
                     if (!glow) {
                         bx(m, vc, -5.0F, -9.0F, -5.0F, 5.0F, 0.5F, 5.0F, o(c1), l);
                         bx(m, vc, -2.0F, -10.4F, 1.0F, -0.8F, -9.0F, 2.2F, o(c3), l);
-                    } else bx(m, vc, -3.8F, -6.6F, -5.1F, 3.8F, -1.6F, -5.0F, a(c2, 0.55F + 0.3F * pulse(t, 0.1F, 0)), l);
+                        // visor oscuro: deja ver que es un casco y no un cubo blanco
+                        bx(m, vc, -3.8F, -6.6F, -5.2F, 3.8F, -1.6F, -5.0F, o(0x16243A), l);
+                        bx(m, vc, -4.2F, -7.0F, -5.15F, 4.2F, -6.6F, -5.0F, o(c3), l);
+                        bx(m, vc, -4.2F, -1.6F, -5.15F, 4.2F, -1.2F, -5.0F, o(c3), l);
+                    } else {
+                        bx(m, vc, -3.6F, -6.4F, -5.3F, 3.6F, -1.8F, -5.25F, a(c2, 0.35F + 0.25F * pulse(t, 0.1F, 0)), l);
+                        bx(m, vc, -2.8F, -5.8F, -5.35F, -1.6F, -4.6F, -5.3F, a(0xFFFFFF, 0.8F), l);
+                    }
                 } else if (s.x == 2) {
                     if (!glow) headBand(m, vc, -5.2F, -3.6F, 0.4F, o(c1), l);
                     else {

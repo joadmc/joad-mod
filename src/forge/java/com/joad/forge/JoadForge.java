@@ -7,7 +7,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.api.distmarker.Dist;
+import com.joad.economy.ServerEconomy;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import net.minecraftforge.event.server.ServerStartedEvent;
+import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -40,6 +45,10 @@ public final class JoadForge {
         BlockEvent.BreakEvent.BUS.addListener(JoadForge::onBreak);
         PlayerEvent.PlayerLoggedInEvent.BUS.addListener(e -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onJoin(sp); });
         PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(e -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onLeave(sp.level().getServer(), sp); });
+        ServerStartedEvent.BUS.addListener(e -> ServerEconomy.onServerStarted(e.getServer()));
+        ServerStoppingEvent.BUS.addListener(e -> ServerEconomy.onServerStopping(e.getServer()));
+        TickEvent.ServerTickEvent.Post.BUS.addListener(e -> ServerEconomy.onServerTick(e.server()));
+        AttackEntityEvent.BUS.addListener(e -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onAttack(sp, e.getTarget()); });
         //? else
         IEventBus modBus = context.getModEventBus();
         modBus.addListener(JoadForge::onRegister);
@@ -47,6 +56,10 @@ public final class JoadForge {
         MinecraftForge.EVENT_BUS.addListener(JoadForge::onBreak);
         MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onJoin(sp); });
         MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onLeave(sp.level().getServer(), sp); });
+        MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent e) -> ServerEconomy.onServerStarted(e.getServer()));
+        MinecraftForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> ServerEconomy.onServerStopping(e.getServer()));
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent.Post e) -> ServerEconomy.onServerTick(e.getServer()));
+        MinecraftForge.EVENT_BUS.addListener((AttackEntityEvent e) -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onAttack(sp, e.getTarget()); });
         //? end
 
         if (FMLEnvironment.dist == Dist.CLIENT) JoadForgeClient.init(modBus);
@@ -56,6 +69,7 @@ public final class JoadForge {
     private static void onRegister(RegisterEvent e) {
         e.register(ForgeRegistries.Keys.BLOCKS, h -> JoadMod.registerBlocks((name, b) -> h.register(JoadMod.id(name), b)));
         e.register(ForgeRegistries.Keys.ITEMS, h -> JoadMod.registerItems((name, i) -> h.register(JoadMod.id(name), i)));
+        e.register(ForgeRegistries.Keys.SOUND_EVENTS, h -> JoadMod.registerSounds((name, s) -> h.register(JoadMod.id(name), s)));
         e.register(ForgeRegistries.Keys.FEATURES, h -> JoadMod.registerFeatures((name, f) -> h.register(JoadMod.id(name), f)));
     }
 

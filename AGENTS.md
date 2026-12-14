@@ -6,3 +6,4 @@
 - Capture elytra rotations before deferred submission; reuse cape materials for the glider without changing flight mechanics.
 - Clothing was removed in v2.0.0. Hats live in the HATS category; new models go in ExtraModels (wings, capes, hats, spells, auras) and ExtraPets. CosmeticsConfig moves saved items to their current category. The Divine Crate is DIVINE-only (CatalogTest). BackRenderPolicy.wingDepth keeps wings outside cape and chest armor.
 - Cover price and back ownership rules in src/clientTest; run clientTest before shipping changes.
+- Divine/Unique armor, hats, accessories, pets, auras and spells are Blockbench models in assets/joad/bbmodels/divine, drawn by DivineModels with the shared atlas in textures/cosmetics/divine. Root group names pick the anchor (head, body, right_arm, left_arm, right_leg, left_leg, root, pet). Regenerate them with tools/blockbench_divine/build.py; editable copies live in blockbench/divine.

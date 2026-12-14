@@ -2,7 +2,7 @@ package com.joad.client;
 
 import com.joad.client.economy.CoinManager;
 import com.joad.client.economy.MissionManager;
-import com.joad.client.economy.MissionManager.Mission;
+import com.joad.economy.Missions.Mission;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
@@ -18,7 +18,7 @@ public class MissionsScreen extends Screen {
     private final Screen parent;
     private double scroll = 0;
     /** Filtro: null = todas, si no, la dificultad elegida. */
-    private MissionManager.Difficulty filter = null;
+    private com.joad.economy.Missions.Difficulty filter = null;
     private boolean onlyReady = false;
     private String toast = "";
     private long toastUntil = 0L;
@@ -44,7 +44,7 @@ public class MissionsScreen extends Screen {
 
     /** Pestañas de filtro: [x, w] por pestaña. 0 = Todas, 1..6 = dificultades, 7 = Listas. */
     private int[][] tabs() {
-        MissionManager.Difficulty[] ds = MissionManager.Difficulty.values();
+        com.joad.economy.Missions.Difficulty[] ds = com.joad.economy.Missions.Difficulty.values();
         String[] labels = new String[ds.length + 2];
         labels[0] = "Todas";
         for (int i = 0; i < ds.length; i++) labels[i + 1] = ds[i].label;
@@ -105,9 +105,9 @@ public class MissionsScreen extends Screen {
         for (int ti = 0; ti < tb.length; ti++) {
             boolean sel = ti == 0 ? (filter == null && !onlyReady)
                 : ti == tb.length - 1 ? onlyReady
-                : (!onlyReady && filter == MissionManager.Difficulty.values()[ti - 1]);
+                : (!onlyReady && filter == com.joad.economy.Missions.Difficulty.values()[ti - 1]);
             boolean hov = in(mx, my, tb[ti][0], 40, tb[ti][1], 13);
-            int col = ti == 0 || ti == tb.length - 1 ? 0x2F6BEA : MissionManager.Difficulty.values()[ti - 1].color;
+            int col = ti == 0 || ti == tb.length - 1 ? 0x2F6BEA : com.joad.economy.Missions.Difficulty.values()[ti - 1].color;
             UiUtil.round(g, tb[ti][0], 40, tb[ti][1], 13, sel ? UiUtil.argb(col, 0xCC) : (hov ? 0xFF383838 : 0xFF262626));
             g.drawString(this.font, tabLabels[ti], tb[ti][0] + 5, 43, sel ? TEXT : 0xFFBBBBBB, false);
         }
@@ -143,7 +143,7 @@ public class MissionsScreen extends Screen {
             String pt2 = String.format("%,d/%,d", p, m.goal());
             g.drawString(this.font, pt2, bx + bw + 4, by - 2, MUTED, false);
             if (m.itemId() != null) {
-                com.joad.client.cosmetics.CosmeticItem gift = com.joad.client.cosmetics.CosmeticsRegistry.getItem(m.itemId());
+                com.joad.cosmetics.CosmeticItem gift = com.joad.cosmetics.CosmeticsRegistry.getItem(m.itemId());
                 if (gift != null) {
                     boolean has = com.joad.client.cosmetics.CosmeticsConfig.getInstance().isOwnedForReal(gift.getId());
                     String gl = (has ? "§a✔ " : "§d❖ ") + gift.getName();
@@ -157,7 +157,7 @@ public class MissionsScreen extends Screen {
             if (done) {
                 boolean hov = in(mx, my, rbx, rby, rbw, 22);
                 float pl = 0.5F + 0.5F * (float) Math.sin(now / 250.0);
-                UiUtil.round(g, rbx, rby, rbw, 22, hov ? 0xFF3FB866 : (0xFF000000 | com.joad.client.cosmetics.CosmeticRarity.lerp(0x25603A, 0x2F8A4F, pl)));
+                UiUtil.round(g, rbx, rby, rbw, 22, hov ? 0xFF3FB866 : (0xFF000000 | com.joad.cosmetics.CosmeticRarity.lerp(0x25603A, 0x2F8A4F, pl)));
                 g.drawCenteredString(this.font, "Reclamar", rbx + rbw / 2, rby + 3, TEXT);
                 g.drawCenteredString(this.font, "§e" + rw, rbx + rbw / 2, rby + 12, TEXT);
             } else {
@@ -190,7 +190,7 @@ public class MissionsScreen extends Screen {
                 click();
                 if (ti == 0) { filter = null; onlyReady = false; }
                 else if (ti == tb.length - 1) { onlyReady = !onlyReady; filter = null; }
-                else { filter = MissionManager.Difficulty.values()[ti - 1]; onlyReady = false; }
+                else { filter = com.joad.economy.Missions.Difficulty.values()[ti - 1]; onlyReady = false; }
                 scroll = 0;
                 return true;
             }
@@ -211,7 +211,7 @@ public class MissionsScreen extends Screen {
                         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.4F, 1.0F));
                         String msg = "§a+" + String.format("%,d", got) + " monedas";
                         if (gift) {
-                            com.joad.client.cosmetics.CosmeticItem it = com.joad.client.cosmetics.CosmeticsRegistry.getItem(m.itemId());
+                            com.joad.cosmetics.CosmeticItem it = com.joad.cosmetics.CosmeticsRegistry.getItem(m.itemId());
                             if (it != null) msg += " §7y §d❖ " + it.getName();
                         }
                         toast(msg);

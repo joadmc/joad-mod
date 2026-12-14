@@ -11,7 +11,8 @@ import net.minecraft.world.item.ItemStack;
 public final class LegacyPlayerState {
     public int id;
     public boolean isInvisible, isSpectator, isFallFlying;
-    public float ageInTicks, walkAnimationSpeed;
+    public float ageInTicks, walkAnimationSpeed, bodyRot;
+    public double y;
     public float elytraRotX, elytraRotY, elytraRotZ;
     public ItemStack chestItem = ItemStack.EMPTY;
 
@@ -24,6 +25,9 @@ public final class LegacyPlayerState {
         s.isFallFlying = p.isFallFlying();
         s.ageInTicks = ageInTicks;
         s.walkAnimationSpeed = limbSwingAmount;
+        float partial = ageInTicks - p.tickCount;
+        s.bodyRot = net.minecraft.util.Mth.rotLerp(partial, p.yBodyRotO, p.yBodyRot);
+        s.y = net.minecraft.util.Mth.lerp(partial, p.yo, p.getY());
         s.elytraRotX = p.elytraRotX;
         s.elytraRotY = p.elytraRotY;
         s.elytraRotZ = p.elytraRotZ;

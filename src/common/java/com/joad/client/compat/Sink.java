@@ -2,6 +2,7 @@ package com.joad.client.compat;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.rendertype.RenderType;
 //? >=1.21.9
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -30,6 +31,24 @@ public final class Sink {
         c.submitCustomGeometry(ps, type, g::draw);
         //? else
         g.draw(ps.last(), c.getBuffer(type));
+        //? end
+    }
+
+    public void submitModelPart(ModelPart part, PoseStack ps, RenderType type, int light, int overlay) {
+        //? >=1.21.9
+        c.submitModelPart(part, ps, type, light, overlay, null);
+        //? else
+        part.render(ps, c.getBuffer(type), light, overlay);
+        //? end
+    }
+
+    /** Copia una "pose" (matrices) a la cima de una PoseStack nueva. */
+    public static void load(PoseStack s, PoseStack.Pose p) {
+        //? >=1.21.2
+        s.last().set(p);
+        //? else
+        s.last().pose().set(p.pose());
+        s.last().normal().set(p.normal());
         //? end
     }
 }

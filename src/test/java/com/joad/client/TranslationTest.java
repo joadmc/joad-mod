@@ -1,8 +1,8 @@
 package com.joad.client;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.joad.client.cosmetics.CosmeticItem;
-import com.joad.client.cosmetics.CosmeticsRegistry;
+import com.joad.cosmetics.CosmeticItem;
+import com.joad.cosmetics.CosmeticsRegistry;
 import org.junit.jupiter.api.Test;
 import java.io.FileReader;
 import static org.junit.jupiter.api.Assertions.*;

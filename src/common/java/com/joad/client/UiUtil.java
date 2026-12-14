@@ -1,8 +1,8 @@
 package com.joad.client;
 
-import com.joad.client.cosmetics.CosmeticCategory;
-import com.joad.client.cosmetics.CosmeticItem;
-import com.joad.client.cosmetics.CosmeticRarity;
+import com.joad.cosmetics.CosmeticCategory;
+import com.joad.cosmetics.CosmeticItem;
+import com.joad.cosmetics.CosmeticRarity;
 import net.minecraft.client.gui.GuiGraphics;
 
 /** Utilidades de dibujo compartidas por los menús. */

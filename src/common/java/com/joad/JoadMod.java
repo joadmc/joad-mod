@@ -60,6 +60,10 @@ public final class JoadMod {
         r.accept("deepslate_coin_ore", DEEPSLATE_COIN_ORE_ITEM);
     }
 
+    public static void registerSounds(Registrar<net.minecraft.sounds.SoundEvent> r) {
+        JoadSoundEvents.register(r);
+    }
+
     public static void registerFeatures(Registrar<Feature<?>> r) {
         COIN_ORE_FEATURE = new CoinOreFeature(NoneFeatureConfiguration.CODEC);
         r.accept("coin_ore_near_ores", COIN_ORE_FEATURE);
@@ -96,9 +100,20 @@ public final class JoadMod {
     /** Al minar una mena de monedas el servidor sortea el premio y se lo manda al jugador. */
     public static void onBlockBroken(Level level, ServerPlayer player, BlockPos pos, BlockState state) {
         if (!state.is(COIN_ORE) && !state.is(DEEPSLATE_COIN_ORE)) return;
+        // sin monedas en creativo ni con Toque de seda: con seda la mena se suelta entera y se podría
+        // colocar y volver a minar sin fin
+        if (player.isCreative() || hasSilkTouch(player)) return;
         int amount = CoinOre.roll(level.getRandom());
+        // en servidores la moneda la guarda el servidor; el cliente solo muestra el aviso
+        com.joad.economy.ServerEconomy.rewardOre(player, amount);
         Platform pf = Platform.get();
         if (pf.hasMod(player)) pf.sendToPlayer(player, new CoinRewardPayload(amount));
+    }
+
+    private static boolean hasSilkTouch(ServerPlayer sp) {
+        var silk = sp.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+            .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH);
+        return net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(silk, sp.getMainHandItem()) > 0;
     }
 
     public static Identifier id(String path) {

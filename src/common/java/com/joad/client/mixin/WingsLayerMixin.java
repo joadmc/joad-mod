@@ -1,7 +1,7 @@
 package com.joad.client.mixin;
 
-import com.joad.client.cosmetics.CosmeticCategory;
-import com.joad.client.cosmetics.CosmeticsRegistry;
+import com.joad.client.cosmetics.*;
+import com.joad.cosmetics.*;
 import com.joad.client.render.BackRenderPolicy;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
@@ -58,6 +58,7 @@ public abstract class WingsLayerMixin {
         //? else
         boolean glider = chest.is(net.minecraft.world.item.Items.ELYTRA);
         //? end
-        if (BackRenderPolicy.replaceVanillaWings(managed, cape, glider)) ci.cancel();
+        boolean wings = managed && CosmeticsRegistry.getItem(look.apply(CosmeticCategory.WINGS)) != null;
+        if (BackRenderPolicy.replaceVanillaWings(managed, cape, wings, glider)) ci.cancel();
     }
 }

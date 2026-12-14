@@ -2,6 +2,7 @@ package com.joad.net;
 
 import com.joad.JoadMod;
 import com.joad.Platform;
+import com.joad.economy.ServerEconomy;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -26,18 +27,29 @@ public final class JoadNetwork {
     }
 
     public static void onEquip(MinecraftServer server, ServerPlayer sender, EquipPayload payload) {
-        Map<String, String> clean = sanitize(payload.equipped());
+        Map<String, String> clean = ServerEconomy.filterEquipped(sender, sanitize(payload.equipped()));
         if (clean.isEmpty()) EQUIPPED.remove(sender.getUUID());
         else EQUIPPED.put(sender.getUUID(), clean);
         broadcast(server, new SyncPayload(sender.getUUID(), clean), sender);
     }
 
     public static void onJoin(ServerPlayer joined) {
+        ServerEconomy.onJoin(joined);
         Platform pf = Platform.get();
         if (!pf.hasMod(joined)) return;
         for (Map.Entry<UUID, Map<String, String>> e : EQUIPPED.entrySet()) {
             if (!e.getKey().equals(joined.getUUID())) pf.sendToPlayer(joined, new SyncPayload(e.getKey(), e.getValue()));
         }
+    }
+
+    /** Compras, cajas y misiones en servidores: el servidor decide y responde con el saldo nuevo. */
+    public static void onShopAction(ServerPlayer sender, ShopActionPayload payload) {
+        ServerEconomy.handle(sender, payload);
+    }
+
+    /** Los cargadores llaman a esto cuando el jugador golpea a una criatura (para las misiones). */
+    public static void onAttack(ServerPlayer player, net.minecraft.world.entity.Entity target) {
+        if (target instanceof net.minecraft.world.entity.LivingEntity) ServerEconomy.onHit(player);
     }
 
     public static void onLeave(MinecraftServer server, ServerPlayer player) {

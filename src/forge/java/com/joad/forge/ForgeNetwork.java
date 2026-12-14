@@ -5,6 +5,9 @@ import com.joad.net.CoinRewardPayload;
 import com.joad.net.EquipPayload;
 import com.joad.net.JoadNetwork;
 import com.joad.net.SyncPayload;
+import com.joad.net.ShopActionPayload;
+import com.joad.net.WalletPayload;
+import com.joad.net.CrateResultPayload;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
@@ -30,6 +33,11 @@ final class ForgeNetwork {
                         if (sp != null) JoadNetwork.onEquip(sp.level().getServer(), sp, p);
                         ctx.setPacketHandled(true);
                     })
+                    .addMain(ShopActionPayload.TYPE, ShopActionPayload.CODEC.<RegistryFriendlyByteBuf>cast(), (p, ctx) -> {
+                        ServerPlayer sp = ctx.getSender();
+                        if (sp != null) JoadNetwork.onShopAction(sp, p);
+                        ctx.setPacketHandled(true);
+                    })
                 .clientbound()
                     .addMain(SyncPayload.TYPE, SyncPayload.CODEC.<RegistryFriendlyByteBuf>cast(), (p, ctx) -> {
                         ClientHooks.onSync(p);
@@ -37,6 +45,14 @@ final class ForgeNetwork {
                     })
                     .addMain(CoinRewardPayload.TYPE, CoinRewardPayload.CODEC.<RegistryFriendlyByteBuf>cast(), (p, ctx) -> {
                         ClientHooks.onCoinReward(p);
+                        ctx.setPacketHandled(true);
+                    })
+                    .addMain(WalletPayload.TYPE, WalletPayload.CODEC.<RegistryFriendlyByteBuf>cast(), (p, ctx) -> {
+                        ClientHooks.onWallet(p);
+                        ctx.setPacketHandled(true);
+                    })
+                    .addMain(CrateResultPayload.TYPE, CrateResultPayload.CODEC.<RegistryFriendlyByteBuf>cast(), (p, ctx) -> {
+                        ClientHooks.onCrateResult(p);
                         ctx.setPacketHandled(true);
                     })
             .build();
@@ -62,6 +78,8 @@ final class ForgeNetwork {
     static final class ClientHooks {
         static void onSync(SyncPayload p) { com.joad.client.net.RemoteCosmetics.onSync(p); }
         static void onCoinReward(CoinRewardPayload p) { com.joad.client.JoadClient.onCoinReward(p); }
+        static void onWallet(WalletPayload p) { com.joad.client.economy.ServerWallet.onWallet(p); }
+        static void onCrateResult(CrateResultPayload p) { com.joad.client.CrateScreen.onServerResult(p); }
         static boolean serverHasMod(Channel<?> ch) {
             var conn = net.minecraft.client.Minecraft.getInstance().getConnection();
             return conn != null && ch.isRemotePresent(conn.getConnection());
