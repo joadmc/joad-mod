@@ -1,3 +1,11 @@
+### Joad Cosmetics v3.2.0 (Minecraft 1.21 – 1.21.11 · Fabric y Forge)
+
+- 🧩 **Todo lo de la v3.1.0, ahora para Fabric y Forge de Minecraft 1.21 a 1.21.11.** Descarga el `.jar` que coincida con tu cargador y versión, por ejemplo `joad-3.2.0+fabric-1.21.11.jar` o `joad-3.2.0+forge-1.21.1.jar` (**no** el `-sources.jar`).
+  - Fabric: 1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5, 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10 y 1.21.11 (necesita Fabric API).
+  - Forge: las mismas, menos 1.21.2 (Forge no tiene versión estable para 1.21.2).
+- Incluye los 451 cosméticos rehechos en Blockbench, los Divinos y Exclusivos HD, las alas y capas con élitros, los sonidos propios y la economía controlada por el servidor.
+- En servidores, el mod tiene que estar en el servidor y en cada jugador. Fabric y Forge no se mezclan en el mismo servidor.
+
 ### Joad Cosmetics v3.1.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
 
 **Instalación:** copia `joad-3.1.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.

@@ -1,0 +1,73 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+// Versión de Minecraft a compilar:  ./gradlew build -Pmc=1.21.4
+def mc = (project.findProperty('mc') ?: '1.21.11').toString()
+def modProps = new Properties(); file('../gradle.properties').withInputStream { modProps.load(it) }
+def vp = new Properties(); file("../versions/${mc}.properties").withInputStream { vp.load(it) }
+if (!vp.forge_version) throw new GradleException("Forge no tiene versión para Minecraft ${mc}")
+
+apply from: '../buildlogic/preprocess.gradle'
+
+version = "${modProps.version}+forge-${mc}"
+group = modProps.group
+base { archivesName = modProps.archives_base_name }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+def genDir = layout.buildDirectory.dir('gen').get().asFile
+sourceSets.main {
+    java.srcDirs = [new File(genDir, 'java')]
+    resources.srcDirs = [new File(genDir, 'resources')]
+}
+
+minecraft {
+    mappings channel: 'official', version: mc
+}
+
+repositories {
+    minecraft.mavenizer(it)
+    maven fg.forgeMaven
+    maven fg.minecraftLibsMaven
+    mavenCentral()
+}
+
+dependencies {
+    implementation minecraft.dependency("net.minecraftforge:forge:${vp.forge_version}")
+    if (mcCompare(mc, '1.21.6') >= 0) annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.5'
+}
+
+def preprocess = tasks.register('preprocess') {
+    inputs.dir('../src/common'); inputs.dir('../src/forge'); inputs.file('../buildlogic/preprocess.gradle')
+    inputs.property('mc', mc)
+    outputs.dir(genDir)
+    doLast {
+        project.delete(genDir)
+        ['common', 'forge'].each { s ->
+            ['java', 'resources'].each { k ->
+                def d = file("../src/${s}/${k}")
+                if (d.exists()) preprocessTree(d, new File(genDir, k), mc, 'forge')
+            }
+        }
+        // pack.mcmeta según la versión
+        int pf = vp.forge_pack as int
+        def meta = mcCompare(mc, '1.21.9') >= 0
+            ? """{"pack":{"description":"Joad Cosmetics","min_format":${pf},"max_format":${pf}}}"""
+            : """{"pack":{"description":"Joad Cosmetics","pack_format":${pf}}}"""
+        new File(genDir, 'resources/pack.mcmeta').text = meta
+    }
+}
+tasks.named('compileJava') { dependsOn preprocess }
+tasks.named('processResources') { dependsOn preprocess }
+
+processResources {
+    def props = [version: modProps.version, mc_range: vp.forge_mc_range, forge_major: vp.forge_version.tokenize('-')[1].tokenize('.')[0]]
+    inputs.properties(props)
+    filesMatching('META-INF/mods.toml') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}

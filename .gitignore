@@ -38,3 +38,9 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+
+# builds por cargador
+fabric/build/
+forge/build/
+fabric/.gradle/
+forge/.gradle/

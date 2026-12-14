@@ -1,0 +1,54 @@
+package com.joad.fabric;
+
+import com.joad.Platform;
+import com.joad.client.JoadClient;
+import com.joad.client.net.RemoteCosmetics;
+import com.joad.client.render.JoadCosmeticsLayer;
+import com.joad.net.CoinRewardPayload;
+import com.joad.net.EquipPayload;
+import com.joad.net.SyncPayload;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.renderer.entity.player.AvatarRenderer;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+
+public class JoadFabricClient implements ClientModInitializer {
+    @Override
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    public void onInitializeClient() {
+        Platform.set(new JoadFabric.FabricPlatform() {
+            @Override public boolean serverHasMod() { return ClientPlayNetworking.canSend(EquipPayload.TYPE); }
+            @Override public void sendToServer(CustomPacketPayload m) { ClientPlayNetworking.send(m); }
+        });
+        JoadClient.init();
+        for (KeyMapping k : JoadClient.createKeys()) KeyBindingHelper.registerKeyBinding(k);
+
+        ClientPlayNetworking.registerGlobalReceiver(SyncPayload.TYPE, (payload, context) ->
+            context.client().execute(() -> RemoteCosmetics.onSync(payload)));
+        ClientPlayNetworking.registerGlobalReceiver(CoinRewardPayload.TYPE, (payload, context) ->
+            context.client().execute(() -> JoadClient.onCoinReward(payload)));
+        ClientPlayNetworking.registerGlobalReceiver(com.joad.net.WalletPayload.TYPE, (payload, context) ->
+            context.client().execute(() -> com.joad.client.economy.ServerWallet.onWallet(payload)));
+        ClientPlayNetworking.registerGlobalReceiver(com.joad.net.CrateResultPayload.TYPE, (payload, context) ->
+            context.client().execute(() -> com.joad.client.CrateScreen.onServerResult(payload)));
+        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> JoadClient.onJoin(client));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> JoadClient.onDisconnect());
+
+        // Capa 3D de cosméticos sobre el jugador
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
+            if (renderer instanceof AvatarRenderer avatar) helper.register(new JoadCosmeticsLayer(avatar));
+        });
+
+        ClientTickEvents.END_CLIENT_TICK.register(JoadClient::onClientTick);
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
+            JoadClient.<FabricClientCommandSource>registerCommands(dispatcher,
+                FabricClientCommandSource::sendFeedback, FabricClientCommandSource::sendError));
+    }
+}

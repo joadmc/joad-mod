@@ -1,0 +1,78 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+}
+
+// Versión de Minecraft a compilar:  ./gradlew build -Pmc=1.21.4
+def mc = (project.findProperty('mc') ?: '1.21.11').toString()
+def modProps = new Properties(); file('../gradle.properties').withInputStream { modProps.load(it) }
+def vp = new Properties(); file("../versions/${mc}.properties").withInputStream { vp.load(it) }
+
+apply from: '../buildlogic/preprocess.gradle'
+
+version = "${modProps.version}+fabric-${mc}"
+group = modProps.group
+base { archivesName = modProps.archives_base_name }
+
+def genDir = layout.buildDirectory.dir('gen').get().asFile
+
+sourceSets {
+    main {
+        java.srcDirs = [new File(genDir, 'java')]
+        resources.srcDirs = [new File(genDir, 'resources')]
+    }
+    test {
+        java.srcDirs = ['../src/test/java']
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${mc}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${vp.fabric_api_version}"
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+def preprocess = tasks.register('preprocess') {
+    inputs.dir('../src/common'); inputs.dir('../src/fabric'); inputs.file('../buildlogic/preprocess.gradle')
+    inputs.property('mc', mc)
+    outputs.dir(genDir)
+    doLast {
+        project.delete(genDir)
+        ['common', 'fabric'].each { s ->
+            ['java', 'resources'].each { k ->
+                def d = file("../src/${s}/${k}")
+                if (d.exists()) preprocessTree(d, new File(genDir, k), mc, 'fabric')
+            }
+        }
+    }
+}
+tasks.named('compileJava') { dependsOn preprocess }
+tasks.named('processResources') { dependsOn preprocess }
+tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn preprocess }
+
+processResources {
+    def props = [version: project.version, mc_range: vp.fabric_mc_range]
+    inputs.properties(props)
+    filesMatching('fabric.mod.json') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+test {
+    useJUnitPlatform()
+    maxHeapSize = '256m'
+    workingDir = file('..')
+}
+
+jar {
+    from('../LICENSE') { rename { "${it}_joad" } }
+}
+
+// Las pruebas usan los nombres de 1.21.11; en las demás versiones solo se compila el mod.
+tasks.matching { it.name in ['compileTestJava', 'test'] }.configureEach { enabled = (mc == '1.21.11') }
