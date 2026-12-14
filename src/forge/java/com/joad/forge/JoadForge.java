@@ -47,7 +47,11 @@ public final class JoadForge {
         PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(e -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onLeave(sp.level().getServer(), sp); });
         ServerStartedEvent.BUS.addListener(e -> ServerEconomy.onServerStarted(e.getServer()));
         ServerStoppingEvent.BUS.addListener(e -> ServerEconomy.onServerStopping(e.getServer()));
+        //? >=1.21.9
         TickEvent.ServerTickEvent.Post.BUS.addListener(e -> ServerEconomy.onServerTick(e.server()));
+        //? else
+        TickEvent.ServerTickEvent.Post.BUS.addListener(e -> ServerEconomy.onServerTick(e.getServer()));
+        //? end
         AttackEntityEvent.BUS.addListener(e -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onAttack(sp, e.getTarget()); });
         //? else
         IEventBus modBus = context.getModEventBus();
