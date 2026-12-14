@@ -32,7 +32,11 @@ public final class JoadForge {
         //? >=1.21.6
         BusGroup modBus = context.getModBusGroup();
         RegisterEvent.getBus(modBus).addListener(JoadForge::onRegister);
+        //? >=1.21.9
         BuildCreativeModeTabContentsEvent.BUS.addListener(JoadForge::onCreativeTabs);
+        //? else
+        BuildCreativeModeTabContentsEvent.getBus(modBus).addListener(JoadForge::onCreativeTabs);
+        //? end
         BlockEvent.BreakEvent.BUS.addListener(JoadForge::onBreak);
         PlayerEvent.PlayerLoggedInEvent.BUS.addListener(e -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onJoin(sp); });
         PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(e -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onLeave(sp.level().getServer(), sp); });
