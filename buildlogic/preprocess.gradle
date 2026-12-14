@@ -80,7 +80,7 @@ ext.preprocessText = { String text, String mc, String loader ->
         if (m.matches()) {
             def d = m.group(1).trim()
             if (d == 'end') {
-                def top = stack.pop(); active = top[2]
+                def top = stack.remove(stack.size() - 1); active = top[2]
             } else if (d == 'else') {
                 def top = stack[-1]; boolean take = top[2] && !top[1]
                 top[0] = take; top[1] = true; active = take
@@ -90,7 +90,7 @@ ext.preprocessText = { String text, String mc, String loader ->
                 top[0] = take; if (take) top[1] = true; active = take
             } else {
                 boolean take = active && evalCond(d, mc, loader)
-                stack.push([take, take, active]); active = take
+                stack.add([take, take, active]); active = take
             }
             out.append('\n')   // conservar números de línea
             return
