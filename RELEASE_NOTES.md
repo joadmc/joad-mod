@@ -1,3 +1,21 @@
+### Joad Cosmetics v3.1.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
+
+**Instalación:** copia `joad-3.1.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.
+
+- 🎨 **Los 451 cosméticos Común, Raro, Épico, Legendario y Mítico de todos los módulos, rehechos como modelos de Blockbench**
+  - Cada uno es un proyecto de Blockbench (`.bbmodel`, Modded Entity) con grupos animados, en `blockbench/tier/`. En total son más de 15.000 cubos.
+  - Texturas pintadas en un atlas compartido con casi 700 materiales: metales, gemas, escamas, plumas, telas, pelaje, madera, piedra, cristal, runas, fuego, hielo, slime y más, con una segunda textura de brillo que se ve en la oscuridad.
+  - Cuanto más alta la rareza, más detalle: los comunes son limpios y sencillos; los raros suman bordes y adornos; los épicos, piezas que brillan y se mueven; los legendarios, partes animadas y efectos; y los míticos, coronas de luz, anillos que giran y partículas.
+  - **Alas (58)**: plumas una por una, membranas de dragón y murciélago, mariposas y polillas pintadas, alas mecánicas y de cristal. Aletean igual que las divinas.
+  - **Capas (49)**: 8 filas de tela que ondean, forro, bordes, broches y adornos 3D según la capa.
+  - **Armaduras (31 sets, 124 piezas)**: casco, pechera, brazos y piernas pegados a su parte del cuerpo, con temas propios por set.
+  - **Sombreros (46) y accesorios (44)**: coronas, gorros, máscaras, gafas, cuernos, halos, orejas y objetos que flotan.
+  - **Mascotas (40)**: dragones, animales, aves, slimes, fantasmas, robots y más, con ojos y partes animadas.
+  - **Auras (41) y hechizos (49)**: anillos, espirales, partículas que suben o caen y objetos que orbitan alrededor del jugador.
+  - Íconos nuevos en la tienda para los 451, sacados de los mismos modelos.
+  - Los Divinos y Exclusivos y los emotes no cambian.
+  - El generador está en `tools/blockbench_tier/`.
+
 ### Joad Cosmetics v3.0.0 (Minecraft 1.21.11 · Fabric Loader 0.16+ · Fabric API)
 
 **Instalación:** copia `joad-3.0.0.jar` y Fabric API en la carpeta `mods`. Para jugar en un servidor, el mod tiene que estar instalado en el servidor y en cada jugador.

@@ -20,26 +20,26 @@ public class CosmeticsRegistry {
             Y = CosmeticRarity.MYTHIC, D = CosmeticRarity.DIVINE;
 
         // ===== ALAS 3D =====
-        reg("wings_heart", "Heart Wings", "Alas de mariposa azul y morado", W, P, 0, "wings/heart_wings");
-        reg("wings_moth", "Moth Wings", "Alas de polilla con ojos", W, C, 150, "wings/moth_wings");
-        reg("wings_warden", "Warden Wings", "Alas oscuras con brillo sculk", W, R, 350, "wings/warden_wings");
-        reg("wings_dragon", "Dragon Wings", "Alas de dragón rojo fuego", W, L, 1200, "wings/dragon_wings");
-        reg("wings_angel", "Angel Wings", "Alas blancas de plumas", W, R, 350, "wings/angel_wings");
-        reg("wings_fairy", "Fairy Wings", "Alas rosas de hada", W, C, 150, "wings/fairy_wings");
-        reg("wings_void", "Void Wings", "Alas cósmicas del End", W, L, 1200, "wings/void_wings");
-        reg("wings_bone", "Bone Dragon", "Alas de huesos con membrana rasgada, calavera y brasas", W, R, 350, "wings/bone_wings");
-        reg("wings_cyber", "Cyber Wings", "Alas mecánicas con cuchillas de neón y anillos holográficos", W, P, 700, "wings/cyber_wings");
-        reg("wings_steam", "Steampunk Wings", "Engranajes que giran, plumas de latón, vapor y propulsores", W, R, 350, "wings/steam_wings");
-        reg("wings_crystal", "Crystal Wings", "Plumas de cristal brillante con destellos", W, P, 700, "wings/crystal_wings");
-        reg("wings_phoenix", "Phoenix Wings", "Plumas de fuego que brillan", W, L, 1200, "wings/phoenix_wings");
-        reg("wings_mecha_angel", "Mecha Angel", "Alas mecánicas blancas y doradas", W, P, 700, "wings/mecha_angel_wings");
+        reg("wings_heart", "Heart Wings", "Alas de mariposa azul y morado", W, P, 0, "icons/wings_heart");
+        reg("wings_moth", "Moth Wings", "Alas de polilla con ojos", W, C, 150, "icons/wings_moth");
+        reg("wings_warden", "Warden Wings", "Alas oscuras con brillo sculk", W, R, 350, "icons/wings_warden");
+        reg("wings_dragon", "Dragon Wings", "Alas de dragón rojo fuego", W, L, 1200, "icons/wings_dragon");
+        reg("wings_angel", "Angel Wings", "Alas blancas de plumas", W, R, 350, "icons/wings_angel");
+        reg("wings_fairy", "Fairy Wings", "Alas rosas de hada", W, C, 150, "icons/wings_fairy");
+        reg("wings_void", "Void Wings", "Alas cósmicas del End", W, L, 1200, "icons/wings_void");
+        reg("wings_bone", "Bone Dragon", "Alas de huesos con membrana rasgada, calavera y brasas", W, R, 350, "icons/wings_bone");
+        reg("wings_cyber", "Cyber Wings", "Alas mecánicas con cuchillas de neón y anillos holográficos", W, P, 700, "icons/wings_cyber");
+        reg("wings_steam", "Steampunk Wings", "Engranajes que giran, plumas de latón, vapor y propulsores", W, R, 350, "icons/wings_steam");
+        reg("wings_crystal", "Crystal Wings", "Plumas de cristal brillante con destellos", W, P, 700, "icons/wings_crystal");
+        reg("wings_phoenix", "Phoenix Wings", "Plumas de fuego que brillan", W, L, 1200, "icons/wings_phoenix");
+        reg("wings_mecha_angel", "Mecha Angel", "Alas mecánicas blancas y doradas", W, P, 700, "icons/wings_mecha_angel");
 
-        reg("wings_emerald", "Emerald Wings", "Plumas de esmeralda que brillan con luz verde", W, R, 350, "wings/emerald_wings");
-        reg("wings_frost", "Frost Wings", "Plumas de hielo con escarcha y copos de nieve", W, P, 700, "wings/frost_wings");
-        reg("wings_gold", "Golden Seraph", "Alas mecánicas de oro con cuchillas de luz", W, L, 1200, "wings/gold_wings");
-        reg("wings_blood", "Blood Moon Wings", "Alas carmesí que laten y sueltan brasas rojas", W, Y, 3000, "wings/blood_wings");
-        reg("wings_shadow", "Abyss Wings", "Plumas del abismo con humo morado y almas", W, Y, 3000, "wings/shadow_wings");
-        reg("wings_neon", "Neon Overdrive", "Cuchillas de neón rosa y cian a toda potencia", W, P, 700, "wings/neon_wings");
+        reg("wings_emerald", "Emerald Wings", "Plumas de esmeralda que brillan con luz verde", W, R, 350, "icons/wings_emerald");
+        reg("wings_frost", "Frost Wings", "Plumas de hielo con escarcha y copos de nieve", W, P, 700, "icons/wings_frost");
+        reg("wings_gold", "Golden Seraph", "Alas mecánicas de oro con cuchillas de luz", W, L, 1200, "icons/wings_gold");
+        reg("wings_blood", "Blood Moon Wings", "Alas carmesí que laten y sueltan brasas rojas", W, Y, 3000, "icons/wings_blood");
+        reg("wings_shadow", "Abyss Wings", "Plumas del abismo con humo morado y almas", W, Y, 3000, "icons/wings_shadow");
+        reg("wings_neon", "Neon Overdrive", "Cuchillas de neón rosa y cian a toda potencia", W, P, 700, "icons/wings_neon");
         reg("wings_celestial", "Celestial Wings", "Alas arcoíris divinas con estrellas y destellos", W, D, 6000, "wings/celestial_wings");
 
         reg("wings_dragon_ender", "Ender Dragon Wings", "Alas de dragón oscuras con venas moradas que brillan", W, L, 1200, "icons/wings_dragon_ender");

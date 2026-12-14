@@ -107,14 +107,20 @@ public final class DivineModels {
     private static final Identifier TEX = Identifier.fromNamespaceAndPath("joad", "textures/cosmetics/divine/atlas.png");
     private static final Identifier GLOW = Identifier.fromNamespaceAndPath("joad", "textures/cosmetics/divine/atlas_glow.png");
 
-    public static boolean has(String id) { return id != null && DEFS.containsKey(id); }
+    private static final Identifier TIER_TEX = Identifier.fromNamespaceAndPath("joad", TierModels.TEX);
+    private static final Identifier TIER_GLOW = Identifier.fromNamespaceAndPath("joad", TierModels.GLOW_TEX);
+
+    /** Cosméticos Común a Mítica de Blockbench (bbmodels/tier) que se dibujan con este mismo motor. */
+    static boolean isTier(String id) { return id != null && !DEFS.containsKey(id) && TierModels.is(id, TierModels.Kind.BODY); }
+
+    public static boolean has(String id) { return id != null && (DEFS.containsKey(id) || isTier(id)); }
     public static Set<String> ids() { return DEFS.keySet(); }
 
     private static final Map<String, BBModel> MODELS = new ConcurrentHashMap<>();
 
     static BBModel model(String id) {
         return MODELS.computeIfAbsent(id, k -> {
-            Identifier rl = Identifier.fromNamespaceAndPath("joad", "bbmodels/divine/" + k + ".bbmodel");
+            Identifier rl = Identifier.fromNamespaceAndPath("joad", (isTier(k) ? TierModels.DIR : "bbmodels/divine/") + k + ".bbmodel");
             try (Reader r = new InputStreamReader(Minecraft.getInstance().getResourceManager().open(rl), StandardCharsets.UTF_8)) {
                 return BBModel.parse(r);
             } catch (Exception ex) {
@@ -129,10 +135,14 @@ public final class DivineModels {
      */
     public static void submit(String id, PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx, Function<String, ModelPart> parts) {
         Glow g = DEFS.get(id);
+        boolean tier = false;
+        if (g == null && isTier(id)) { g = Glow.valueOf(TierModels.get(id).glow().name()); tier = true; }
         if (g == null) return;
+        final Glow gl = g;
+        final Identifier tex = tier ? TIER_TEX : TEX, glowTex = tier ? TIER_GLOW : GLOW;
         BBModel m = model(id);
         float t = ctx.t();
-        int tint = tint(g, t);
+        int tint = tint(gl, t);
         for (BBModel.Bone b : m.roots) {
             float[] pv = ANCHORS.get(b.name);
             if (pv == null) continue;
@@ -140,15 +150,15 @@ public final class DivineModels {
             ModelPart part = parts == null ? null : parts.apply(b.name);
             if (part != null) part.translateAndRotate(ps);
             ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-            c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(TEX), (p, vc) -> {
+            c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(tex), (p, vc) -> {
                 PoseStack s = new PoseStack();
                 s.last().set(p);
                 bone(s, vc, m, b, pv, t, light, -1, null);
             });
-            c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(GLOW), (p, vc) -> {
+            c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(glowTex), (p, vc) -> {
                 PoseStack s = new PoseStack();
                 s.last().set(p);
-                bone(s, vc, m, b, pv, t, Geo.FULL_BRIGHT, tint, g);
+                bone(s, vc, m, b, pv, t, Geo.FULL_BRIGHT, tint, gl);
             });
             ps.popPose();
         }

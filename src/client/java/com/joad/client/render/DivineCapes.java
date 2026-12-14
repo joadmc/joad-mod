@@ -56,7 +56,19 @@ public final class DivineCapes {
         Map.entry("cape_arcane", new Def("arcane", Glow.PULSE))
     );
 
-    public static boolean has(String id) { return DEFS.containsKey(id); }
+    public static boolean has(String id) { return DEFS.containsKey(id) || TierModels.is(id, TierModels.Kind.CAPE); }
+
+    /** Def de un cosmético: los divinos/exclusivos tienen la suya; los Común a Mítica salen de TierModels. */
+    private static Def def(String id) {
+        Def d = DEFS.get(id);
+        if (d != null) return d;
+        TierModels.Def td = TierModels.get(id);
+        if (td == null || td.kind() != TierModels.Kind.CAPE) return null;
+        return new Def(TIER + id, Glow.valueOf(td.glow().name()));
+    }
+
+    /** Prefijo de los modelos Común a Mítica: viven en bbmodels/tier y usan el atlas compartido. */
+    private static final String TIER = "@tier/";
 
     /** Nombre del archivo .bbmodel de cada capa (para pruebas y herramientas). */
     public static Map<String, String> models() {
@@ -69,7 +81,7 @@ public final class DivineCapes {
 
     private static BBModel model(String name) {
         return MODELS.computeIfAbsent(name, k -> {
-            Identifier id = Identifier.fromNamespaceAndPath("joad", "bbmodels/capes/" + k + ".bbmodel");
+            Identifier id = Identifier.fromNamespaceAndPath("joad", k.startsWith(TIER) ? TierModels.DIR + k.substring(TIER.length()) + ".bbmodel" : "bbmodels/capes/" + k + ".bbmodel");
             try (Reader r = new InputStreamReader(Minecraft.getInstance().getResourceManager().open(id), StandardCharsets.UTF_8)) {
                 return BBModel.parse(r);
             } catch (Exception ex) {
@@ -79,6 +91,7 @@ public final class DivineCapes {
     }
 
     private static Identifier tex(String name) {
+        if (name.startsWith(TIER)) return Identifier.fromNamespaceAndPath("joad", name.endsWith("_glow") ? TierModels.GLOW_TEX : TierModels.TEX);
         return Identifier.fromNamespaceAndPath("joad", "textures/cosmetics/capes_bb/" + name + ".png");
     }
 
@@ -89,7 +102,7 @@ public final class DivineCapes {
 
     /** La pose ya está en el cuello de la capa (1/16 de bloque), con la inercia aplicada. */
     public static void submit(String capeId, PoseStack ps, SubmitNodeCollector c, int light, Models.Ctx ctx) {
-        Def def = DEFS.get(capeId);
+        Def def = def(capeId);
         if (def == null) return;
         BBModel m = model(def.model());
         if (m.roots.isEmpty()) return;
