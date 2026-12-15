@@ -1216,5 +1216,15 @@
   "cosmetic.joad.emote_dragon_fly": "Dragon Flight",
   "cosmetic.joad.emote_dragon_fly.desc": "Flap and hover like a dragon",
   "cosmetic.joad.emote_divine_spin": "Divine Spin",
-  "cosmetic.joad.emote_divine_spin.desc": "Spin while floating in the air"
+  "cosmetic.joad.emote_divine_spin.desc": "Spin while floating in the air",
+  "cosmetic.joad.hat_phoenix_crown_divine": "Divine Phoenix Crown",
+  "cosmetic.joad.hat_phoenix_crown_divine.desc": "Golden crown with living flames and a phoenix head",
+  "cosmetic.joad.acc_phoenix_plume_divine": "Divine Phoenix Plume",
+  "cosmetic.joad.acc_phoenix_plume_divine.desc": "Fire and gold feathers with rising embers",
+  "cosmetic.joad.pet_phoenix_divine": "Divine Baby Phoenix",
+  "cosmetic.joad.pet_phoenix_divine.desc": "A fiery phoenix with a rainbow feather tail",
+  "cosmetic.joad.aura_phoenix_divine": "Divine Phoenix Aura",
+  "cosmetic.joad.aura_phoenix_divine.desc": "A ring of flames and a phoenix flying around you",
+  "cosmetic.joad.spell_phoenix_rebirth_divine": "Phoenix Rebirth",
+  "cosmetic.joad.spell_phoenix_rebirth_divine.desc": "A sun with fire wings above your head that sheds embers"
 }

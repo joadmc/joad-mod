@@ -92,7 +92,12 @@ public final class DivineModels {
         Map.entry("armor_dragon_god_divine_head", Glow.FLICKER),
         Map.entry("armor_dragon_god_divine_chest", Glow.FLICKER),
         Map.entry("armor_dragon_god_divine_arm", Glow.FLICKER),
-        Map.entry("armor_dragon_god_divine_leg", Glow.FLICKER)
+        Map.entry("armor_dragon_god_divine_leg", Glow.FLICKER),
+        Map.entry("hat_phoenix_crown_divine", Glow.FLICKER),
+        Map.entry("acc_phoenix_plume_divine", Glow.FLICKER),
+        Map.entry("pet_phoenix_divine", Glow.FLICKER),
+        Map.entry("aura_phoenix_divine", Glow.FLICKER),
+        Map.entry("spell_phoenix_rebirth_divine", Glow.FLICKER)
     );
 
     /** Grupos raíz válidos y su pivote en coordenadas de Blockbench. */
@@ -142,6 +147,8 @@ public final class DivineModels {
         final Identifier tex = tier ? TIER_TEX : TEX, glowTex = tier ? TIER_GLOW : GLOW;
         BBModel m = model(id);
         float t = ctx.t();
+        final float jump = ctx.jump();
+        final float pop = ctx.pop();
         int tint = tint(gl, t);
         for (BBModel.Bone b : m.roots) {
             float[] pv = ANCHORS.get(b.name);
@@ -150,15 +157,23 @@ public final class DivineModels {
             ModelPart part = parts == null ? null : parts.apply(b.name);
             if (part != null) part.translateAndRotate(ps);
             ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+            if (pop != 1.0F && !BODY_ANCHORS.contains(b.name)) {
+                // al equiparlo aparece con un rebote y una media vuelta
+                float[] o = toModel(pv, pv[0], pv[1], pv[2]);
+                ps.translate(o[0], o[1], o[2]);
+                ps.scale(pop, pop, pop);
+                ps.mulPose(Axis.YP.rotationDegrees(ctx.equip() * ctx.equip() * 180.0F));
+                ps.translate(-o[0], -o[1], -o[2]);
+            }
             c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(tex), (p, vc) -> {
                 PoseStack s = new PoseStack();
                 com.joad.client.compat.Sink.load(s, p);
-                bone(s, vc, m, b, pv, t, light, -1, null);
+                bone(s, vc, m, b, pv, t, jump, light, -1, null);
             });
             c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(glowTex), (p, vc) -> {
                 PoseStack s = new PoseStack();
                 com.joad.client.compat.Sink.load(s, p);
-                bone(s, vc, m, b, pv, t, Geo.FULL_BRIGHT, tint, gl);
+                bone(s, vc, m, b, pv, t, jump, Geo.FULL_BRIGHT, tint, gl);
             });
             ps.popPose();
         }
@@ -186,7 +201,7 @@ public final class DivineModels {
         if (r[0] != 0) s.mulPose(Axis.XP.rotationDegrees(-r[0]));
     }
 
-    private static void bone(PoseStack s, VertexConsumer vc, BBModel m, BBModel.Bone b, float[] pv, float t, int light, int tint, Glow g) {
+    private static void bone(PoseStack s, VertexConsumer vc, BBModel m, BBModel.Bone b, float[] pv, float t, float jump, int light, int tint, Glow g) {
         String[] tk = b.name.split("_");
         float ph = (b.name.hashCode() & 0xFF) / 40.0F;
         if (tag(tk, "flicker") && rnd((int) (t * 0.25F) * 7 + (int) (ph * 10)) <= 0.35F) return;
@@ -205,8 +220,10 @@ public final class DivineModels {
         if (tag(tk, "spinz")) s.mulPose(Axis.ZP.rotationDegrees(t * 1.5F * sp));
         if (tag(tk, "spinzr")) s.mulPose(Axis.ZP.rotationDegrees(-t * 1.5F * sp));
         if (tag(tk, "spinx")) s.mulPose(Axis.XP.rotationDegrees(t * 3.0F * sp));
-        if (tag(tk, "flapl")) s.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.25F) * 22.0F));
-        if (tag(tk, "flapr")) s.mulPose(Axis.YP.rotationDegrees(-Mth.sin(t * 0.25F) * 22.0F));
+        // al saltar o caer las aletas se abren y baten más rápido y más amplio
+        float fs = 0.25F + jump * 0.2F, fa = 22.0F + jump * 16.0F, fo = jump * 25.0F;
+        if (tag(tk, "flapl")) s.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * fs) * fa + fo));
+        if (tag(tk, "flapr")) s.mulPose(Axis.YP.rotationDegrees(-Mth.sin(t * fs) * fa - fo));
         if (tag(tk, "sway")) s.mulPose(Axis.ZP.rotationDegrees(Mth.sin(t * 0.1F + ph) * 8.0F));
         if (tag(tk, "pulse")) {
             float k = 1.0F + 0.08F * Mth.sin(t * 0.15F + ph);
@@ -214,7 +231,7 @@ public final class DivineModels {
         }
         s.translate(-o[0], -o[1], -o[2]);
         for (BBModel.Cube cu : b.cubes) cube(s, vc, m, cu, pv, light, tint, g, t);
-        for (BBModel.Bone ch : b.children) bone(s, vc, m, ch, pv, t, light, tint, g);
+        for (BBModel.Bone ch : b.children) bone(s, vc, m, ch, pv, t, jump, light, tint, g);
         s.popPose();
     }
 

@@ -99,8 +99,12 @@ public final class DivineWings {
         float t = ctx.t();
         boolean air = ctx.air();
         float move = ctx.move();
-        Anim an = new Anim(t, air ? 0.42F : 0.085F + move * 0.18F, air ? 20.0F : 6.0F + move * 10.0F,
-            air ? 6.0F : 14.0F + move * 8.0F, rnd((int) (t * 0.25F) * 7) > 0.35F);
+        float jump = air ? 0.0F : ctx.jump(), eq = ctx.equip();
+        // al saltar se abren de golpe y baten fuerte; al equiparlas se despliegan del todo y vuelven a su sitio
+        float reveal = eq > 0.0F ? Mth.sin(eq * (float) Math.PI) * 38.0F : 0.0F;
+        Anim an = new Anim(t, (air ? 0.42F : 0.085F + move * 0.18F) + jump * 0.3F + eq * 0.35F,
+            (air ? 20.0F : 6.0F + move * 10.0F) + jump * 14.0F,
+            (air ? 6.0F : 14.0F + move * 8.0F) + jump * 26.0F + reveal, rnd((int) (t * 0.25F) * 7) > 0.35F);
         int tint = tint(def.glow(), t);
         Glow g = def.glow();
         c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(tex(def.model())), (p, vc) -> {

@@ -53,7 +53,7 @@ class BlockbenchDivineTest {
         }
         for (String t : new String[]{"atlas", "atlas_glow"})
             if (!Files.exists(ASSETS.resolve("textures/cosmetics/divine/" + t + ".png"))) bad.add("falta textura " + t);
-        assertEquals(53, DivineModels.ids().size());
+        assertEquals(58, DivineModels.ids().size());
         assertTrue(bad.isEmpty(), String.join("\n", bad));
     }
 

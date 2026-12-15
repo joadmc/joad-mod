@@ -668,3 +668,104 @@ for style, key in (('celestial', 'armor_celestial_divine'), ('dragon', 'armor_dr
     D[key + '_chest'] = ((lambda mk=mk: [mk()[1]]), glow)
     D[key + '_arm'] = ((lambda mk=mk: list(mk()[2])), glow)
     D[key + '_leg'] = ((lambda mk=mk: list(mk()[3])), glow)
+
+# ======================================================= COLECCIÓN FÉNIX DIVINO (v3.3)
+def phoenix_feathers(g, base, side, n, length, spread, start=-10, tilt=0, w=1.4):
+    """Abanico de plumas en tres capas: oro por fuera, fuego en medio y arcoíris en las puntas."""
+    feather_fan(g, base, n, length, spread, 'feather_gold', side, tilt=tilt, w=w, start=start)
+    feather_fan(g, (base[0], base[1] - 0.2, base[2] + 0.35), n - 1, length * 0.78, spread * 0.85, 'fire', side, tilt=tilt, w=w * 0.85, th=0.4, start=start + 4)
+    feather_fan(g, (base[0], base[1] - 0.3, base[2] + 0.7), max(2, n - 2), length * 0.5, spread * 0.6, 'feather_rainbow', side, tilt=tilt, w=w * 0.7, th=0.35, start=start + 8)
+
+def flame(g, c, h, w=1.2, mat='fire', tip='e_orange'):
+    x, y, z = c
+    g.cbox((x, y + h * 0.3, z), (w, h * 0.6, w), mat, rot=(0, 45, 0))
+    g.cbox((x, y + h * 0.7, z), (w * 0.6, h * 0.45, w * 0.6), tip, rot=(0, 45, 0))
+    g.cbox((x, y + h * 0.95, z), (w * 0.3, h * 0.25, w * 0.3), 'e_gold', rot=(0, 45, 0))
+
+@item('hat_phoenix_crown_divine', 'FLICKER')
+def _():
+    h = HEAD(); crown(h, 31.2, 4.7, 'gold', 'scale_red', ['ruby', 'topaz', 'ruby', 'diamond'], n=10, spike=2.4)
+    f = h.g('flames_flicker', (0, 34, 0))
+    for i in range(10):
+        a = 2 * math.pi * i / 10; flame(f, (4.9 * math.cos(a), 33.6, 4.9 * math.sin(a)), 3.4 if i % 2 == 0 else 2.4, 0.9)
+    # cabeza de fénix al frente, con cresta
+    p = h.g('phoenix_bob', (0, 36, -4.6))
+    p.cbox((0, 35.6, -4.8), (2.0, 2.0, 2.0), 'scale_red'); p.cbox((0, 35.2, -6.2), (0.9, 0.7, 1.4), 'gold', rot=(15, 0, 0))
+    for sx in (-1, 1): p.cbox((sx * 1.02, 35.9, -5.2), (0.2, 0.5, 0.5), 'eye_gold')
+    for k in range(4): p.cbox((0, 37.0 + k * 0.6, -4.4 + k * 0.7), (0.4, 1.4, 0.4), ('fire', 'e_orange', 'feather_gold', 'e_gold')[k], rot=(-30 - k * 10, 0, 0))
+    for sd, nm in ((-1, 'wr_flapr'), (1, 'wl_flapl')):
+        w = h.g(nm, (sd * 1.0, 35.6, -4.4)); phoenix_feathers(w, (sd * 1.0, 35.6, -4.4), sd, 5, 4.2, 70, start=0, w=1.0)
+    halo(h, 'halo_spin_slow', 39.5, 3.0, 'e_orange', 14)
+    return [h]
+
+@item('acc_phoenix_plume_divine', 'FLICKER')
+def _():
+    h = HEAD()
+    ring(h, (0, 30.6, 0), 4.45, 16, 0.7, 0.4, 'gold')
+    for sx in (-1, 1): gem(h, (sx * 4.55, 30.6, -1.0), 0.9, 'ruby')
+    # penacho que cae hacia atrás desde el lado derecho
+    pl = h.g('plume_sway', (-4.4, 31.0, 1.0))
+    for k in range(7):
+        y = 31.0 + k * 0.9; z = 1.0 + k * 1.1
+        pl.cbox((-4.6 - k * 0.15, y, z), (0.5, 3.2 - k * 0.15, 1.2), ('feather_gold', 'fire', 'feather_rainbow')[k % 3], rot=(-40 - k * 6, 0, 10))
+    pl.cbox((-4.5, 31.0, 1.0), (1.2, 1.2, 1.2), 'gold', rot=(0, 45, 0))
+    # brasas que suben del penacho
+    for i in range(3):
+        e = h.g('ember%d_rise%d' % (i, i), (-4.8 + i * 0.4, 34 + i, 3 + i)); e.cbox((-4.8 + i * 0.4, 34 + i, 3 + i), (0.5, 0.5, 0.5), 'e_orange', rot=(45, 45, 0))
+    # pluma pequeña al otro lado para equilibrar
+    w = h.g('wl_flapl', (4.4, 30.8, 0.8)); phoenix_feathers(w, (4.4, 30.8, 0.8), 1, 4, 3.4, 55, start=10, tilt=-20, w=0.9)
+    return [h]
+
+@item('pet_phoenix_divine', 'FLICKER')
+def _():
+    p = PET()
+    p.cbox((0, 4.4, 0), (2.8, 2.8, 3.6), 'scale_red'); p.cbox((0, 3.7, -0.4), (2.2, 1.6, 2.8), 'feather_gold')
+    hd = p.g('head_bob', (0, 6.5, -1.6))
+    hd.cbox((0, 6.9, -2.0), (2.2, 2.2, 2.2), 'scale_red'); hd.cbox((0, 6.6, -3.5), (0.9, 0.7, 1.2), 'gold', rot=(15, 0, 0))
+    for sx in (-1, 1): hd.cbox((sx * 1.12, 7.2, -2.4), (0.2, 0.6, 0.6), 'eye_gold')
+    for k in range(4): hd.cbox((0, 8.3 + k * 0.5, -1.6 + k * 0.6), (0.4, 1.3, 0.4), ('fire', 'e_orange', 'feather_gold', 'e_gold')[k], rot=(-25 - k * 12, 0, 0))
+    for sx in (-1, 1):
+        w = p.g('w%s_flap%s' % ('r' if sx < 0 else 'l', 'r' if sx < 0 else 'l'), (sx * 1.4, 5.4, 0))
+        phoenix_feathers(w, (sx * 1.4, 5.4, 0.0), sx, 5, 5.2, 65, start=-5, w=1.3)
+        p.cbox((sx * 0.7, 2.6, -0.2), (0.4, 1.2, 0.4), 'gold')
+    t = p.g('tail_sway', (0, 4.2, 1.8))
+    for k in range(5):
+        for sx in (-1, 0, 1):
+            t.cbox((sx * (0.6 + k * 0.25), 4.0 - k * 0.45, 2.6 + k * 1.1), (0.6, 0.35, 1.6), ('feather_gold', 'fire', 'feather_rainbow', 'fire', 'e_orange')[k], rot=(18, sx * 12, 0))
+    f = p.g('embers_spin_fast', (0, 4, 0))
+    for i in range(4):
+        a = i * math.pi / 2; f.cbox((3.6 * math.cos(a), 4 + (i % 2), 3.6 * math.sin(a)), (0.5, 0.5, 0.5), 'e_orange', rot=(45, 45, 0))
+    halo(p, 'halo_spin', 10.4, 1.6, 'e_gold', 12)
+    return [p]
+
+@item('aura_phoenix_divine', 'FLICKER')
+def _():
+    r = ROOT()
+    base = r.g('fire_spin', (0, 0.3, 0)); ring(base, (0, 0.3, 0), 8.0, 26, 0.3, 0.8, 'ring_orange'); ring(base, (0, 0.4, 0), 6.8, 26, 0.25, 0.3, 'e_gold')
+    fl = r.g('flames_flicker', (0, 0.5, 0))
+    for i in range(14):
+        a = 2 * math.pi * i / 14; flame(fl, (8.0 * math.cos(a), 0.5, 8.0 * math.sin(a)), 3.0 + (i % 3), 1.0)
+    for i in range(10):
+        a = 2 * math.pi * i / 10 + 0.3; x, z = 6.0 * math.cos(a), 6.0 * math.sin(a); y = (i * 3.3) % 28
+        f = r.g('rise%d_f%d_sway' % (i, i), (x, y, z)); f.cbox((x, y, z), (0.9, 3.0, 0.3), ('feather_gold', 'fire', 'feather_rainbow')[i % 3], rot=(0, -math.degrees(a), 25))
+    # fénix grande que gira alrededor del jugador
+    ph = r.g('bird_spin_slow', (0, 18, 0))
+    x0 = 10.0
+    ph.cbox((x0, 18, 0), (1.8, 1.6, 3.2), 'scale_red'); ph.cbox((x0, 18.6, -2.0), (1.4, 1.4, 1.4), 'scale_red'); ph.cbox((x0, 18.4, -3.0), (0.6, 0.5, 0.9), 'gold')
+    for sd, nm in ((-1, 'bwr_flapr'), (1, 'bwl_flapl')):
+        w = ph.g(nm, (x0 + sd * 0.9, 18.4, 0)); phoenix_feathers(w, (x0 + sd * 0.9, 18.4, 0.0), sd, 4, 4.4, 50, start=-10, tilt=-60, w=1.1)
+    for k in range(4): ph.cbox((x0, 17.8 - k * 0.2, 2.0 + k * 1.1), (1.2 - k * 0.2, 0.3, 1.4), ('feather_gold', 'fire', 'feather_rainbow', 'e_orange')[k])
+    return [r]
+
+@item('spell_phoenix_rebirth_divine', 'FLICKER')
+def _():
+    r = ROOT(); c = r.g('core_pulse', (0, 41, 0)); sphere(c, (0, 41, 0), 1.6, 'core_white', 'e_orange')
+    gem(c, (0, 41, 0), 1.6, 'topaz')
+    for sd, nm in ((-1, 'wr_flapr'), (1, 'wl_flapl')):
+        w = r.g(nm, (sd * 1.4, 41.4, 0.4)); phoenix_feathers(w, (sd * 1.4, 41.4, 0.4), sd, 6, 6.5, 80, start=-20, w=1.4)
+    rg = r.g('ring_spinz_slow', (0, 41, 0.6)); vring(rg, (0, 41, 0.6), 4.6, 18, 0.35, 0.35, 'e_gold')
+    rg2 = r.g('ring2_spin', (0, 41, 0), (70, 0, 0)); ring(rg2, (0, 41, 0), 5.6, 20, 0.25, 0.25, 'e_orange', gap=0.6)
+    for i in range(6):
+        a = 2 * math.pi * i / 6; e = r.g('ember%d_fall%d' % (i, i), (3.5 * math.cos(a), 37, 3.5 * math.sin(a)))
+        e.cbox((3.5 * math.cos(a), 37, 3.5 * math.sin(a)), (0.5, 0.9, 0.5), ('e_orange', 'fire', 'e_gold')[i % 3])
+    return [r]

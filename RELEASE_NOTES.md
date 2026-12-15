@@ -1,3 +1,21 @@
+### Joad Cosmetics v3.3.0 (Minecraft 1.21 – 1.21.11 · Fabric y Forge)
+
+- 🖌️ **Texturas más finas en los Divinos y Exclusivos**
+  - Alas (14) y capas (19): texturas de 256×256 a 512×512, con más sombreado en plumas, escamas y tela, y su brillo a juego.
+  - Los otros 53 (sombreros, accesorios, mascotas, auras, hechizos y armaduras): atlas de 512×512 a 2048×2048, con metal cepillado, gemas con facetas, plumas con barbas y escamas con relieve.
+  - La forma y el mapeo de los modelos no cambian: solo se ven más nítidos.
+- ✨ **Partículas propias para cada Divino y Exclusivo**, según su tema (fénix, ángel, dragón, vacío, arcano, tormenta, cosmos, sol, oro o arcoíris):
+  - Al planear con alas o volar con élitros: plumas, brasas o polvo de estrellas que se quedan flotando detrás.
+  - Al correr: chispas en los pies. Al saltar: una columna que sube. Al caer fuerte: un anillo en el suelo.
+  - Al equiparlo: un estallido alrededor del jugador.
+- 🪽 **Animaciones especiales**
+  - Las alas se abren de golpe y baten más fuerte al saltar o caer.
+  - Al equipar unas alas se despliegan del todo y vuelven a su sitio; las capas ondean hacia atrás.
+  - Sombreros, accesorios, mascotas, auras y hechizos aparecen con un rebote y media vuelta al equiparlos; las aletas de mascotas y accesorios también se abren al saltar.
+- 🔥 **5 Divinos nuevos: colección Fénix Divino** (6,000 monedas cada uno, también en la Caja Divina)
+  - Corona del Fénix Divino, Penacho de Fénix Divino, Fénix Bebé Divino, Aura del Fénix Divino y Renacer del Fénix.
+  - Combinan con la Capa del Fénix Divino que ya existía.
+
 ### Joad Cosmetics v3.2.0 (Minecraft 1.21 – 1.21.11 · Fabric y Forge)
 
 - 🧩 **Todo lo de la v3.1.0, ahora para Fabric y Forge de Minecraft 1.21 a 1.21.11.** Descarga el `.jar` que coincida con tu cargador y versión, por ejemplo `joad-3.2.0+fabric-1.21.11.jar` o `joad-3.2.0+forge-1.21.1.jar` (**no** el `-sources.jar`).

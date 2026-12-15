@@ -107,7 +107,9 @@ public final class DivineCapes {
         BBModel m = model(def.model());
         if (m.roots.isEmpty()) return;
         float t = ctx.t();
-        Anim an = new Anim(t, ctx.air() ? 0 : BackRenderPolicy.capeAngle(ctx.move()), ctx.move(), ctx.air(),
+        // al equiparla la capa ondea hacia atrás y vuelve a caer
+        float billow = ctx.equip() > 0.0F ? Mth.sin(ctx.equip() * (float) Math.PI) * 40.0F : 0.0F;
+        Anim an = new Anim(t, (ctx.air() ? 0 : BackRenderPolicy.capeAngle(ctx.move())) + billow, ctx.move(), ctx.air(),
             rnd((int) (t * 0.25F) * 7) > 0.35F);
         int tint = tint(def.glow(), t);
         Glow g = def.glow();

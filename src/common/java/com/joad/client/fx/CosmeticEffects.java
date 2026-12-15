@@ -163,6 +163,44 @@ public final class CosmeticEffects {
                 level.addParticle(signature, p.getX() + Mth.sin(yaw) * 0.5, p.getY() + 0.15, p.getZ() - Mth.cos(yaw) * 0.5, 0, 0.01, 0);
             }
         }
+        DivineFx.Sig div = divineSig(cfg);
+        if (div != null) {
+            var v = p.getDeltaMovement();
+            float yaw = p.yBodyRot * Mth.DEG_TO_RAD;
+            double bx = Mth.sin(yaw), bz = -Mth.cos(yaw);
+            // salto: columna de la firma que sube desde los pies
+            if (wasOnGround && !onGround && v.y > 0.2) {
+                for (int i = 0; i < 10; i++) {
+                    double a = Math.PI * 2 * i / 10;
+                    level.addParticle(div.burst(), p.getX() + Math.cos(a) * 0.35, p.getY() + 0.1, p.getZ() + Math.sin(a) * 0.35,
+                        Math.cos(a) * 0.03, 0.12 + R.nextDouble() * 0.05, Math.sin(a) * 0.03);
+                }
+            }
+            // planear (cayendo con alas o volando con élitros): plumas, brasas o polvo que se quedan flotando atrás
+            boolean gliding = flying || (!onGround && v.y < -0.25 && wings != null);
+            if (gliding && every(2)) {
+                for (int s = -1; s <= 1; s += 2) {
+                    double side = 0.6 + R.nextDouble() * 0.6;
+                    level.addParticle(div.glide(), p.getX() + bx * 0.4 - bz * side * s, p.getY() + 1.1 + R.nextDouble() * 0.5,
+                        p.getZ() + bz * 0.4 + bx * side * s, (R.nextDouble() - 0.5) * 0.02, -0.02, (R.nextDouble() - 0.5) * 0.02);
+                }
+            }
+            // correr: chispas a los pies que saltan hacia atrás
+            if (p.isSprinting() && onGround && every(2)) {
+                for (int i = 0; i < 2; i++) {
+                    level.addParticle(div.run(), p.getX() + bx * 0.3 + (R.nextDouble() - 0.5) * 0.4, p.getY() + 0.1,
+                        p.getZ() + bz * 0.3 + (R.nextDouble() - 0.5) * 0.4, bx * 0.08, 0.06 + R.nextDouble() * 0.04, bz * 0.08);
+                }
+            }
+            // aterrizaje fuerte: anillo de la firma
+            if (!wasOnGround && onGround && maxFall > 0.6F) {
+                for (int i = 0; i < 16; i++) {
+                    double a = Math.PI * 2 * i / 16;
+                    level.addParticle(div.burst(), p.getX(), p.getY() + 0.2, p.getZ(), Math.cos(a) * 0.15, 0.08, Math.sin(a) * 0.15);
+                }
+            }
+        }
+        equipBurst(level, p, cfg);
         if (onGround) maxFall = 0.0F;
         wasOnGround = onGround;
         wasFlying = flying;
@@ -175,6 +213,45 @@ public final class CosmeticEffects {
     }
 
     private static boolean every(int n) { return tick % n == 0; }
+
+    /** Divinos y Exclusivos sin partícula escrita a mano usan la de su tema; el resto, la del catálogo v2.5. */
+    private static ParticleOptions fallback(String id) {
+        ParticleOptions o = DivineFx.idle(id);
+        return o != null ? o : com.joad.client.render.V25Models.particle(id);
+    }
+
+    /** El Divino o Exclusivo que manda en las partículas de acción: alas, capa, mascota, aura, hechizo, sombrero, accesorio. */
+    private static DivineFx.Sig divineSig(CosmeticsConfig cfg) {
+        for (CosmeticCategory cat : new CosmeticCategory[]{CosmeticCategory.WINGS, CosmeticCategory.CAPES, CosmeticCategory.PETS,
+                CosmeticCategory.AURAS, CosmeticCategory.SPELLS, CosmeticCategory.HATS, CosmeticCategory.ACCESSORIES,
+                CosmeticCategory.CHESTPLATES, CosmeticCategory.HELMETS}) {
+            CosmeticItem it = item(cfg, cat);
+            DivineFx.Sig g = it == null ? null : DivineFx.of(it.getId());
+            if (g != null) return g;
+        }
+        return null;
+    }
+
+    private static final java.util.Map<CosmeticCategory, String> LAST_EQUIPPED = new java.util.EnumMap<>(CosmeticCategory.class);
+    private static boolean equipSeen = false;
+
+    /** Estallido de la firma del Divino al ponérselo (no al entrar al mundo). */
+    private static void equipBurst(ClientLevel level, LocalPlayer p, CosmeticsConfig cfg) {
+        for (CosmeticCategory cat : CosmeticCategory.values()) {
+            String now = cfg.getEquipped(cat);
+            String before = LAST_EQUIPPED.put(cat, now);
+            if (!equipSeen || now == null || now.equals(before)) continue;
+            DivineFx.Sig g = DivineFx.of(now);
+            if (g == null) continue;
+            for (int i = 0; i < 24; i++) {
+                double a = Math.PI * 2 * i / 24, y = 0.2 + (i % 6) * 0.3;
+                level.addParticle(g.burst(), p.getX() + Math.cos(a) * 0.6, p.getY() + y, p.getZ() + Math.sin(a) * 0.6,
+                    Math.cos(a) * 0.08, 0.06, Math.sin(a) * 0.08);
+            }
+            for (int i = 0; i < 10; i++) spawnAround(level, p, g.idle(), 0.5);
+        }
+        equipSeen = true;
+    }
 
     private static CosmeticItem item(CosmeticsConfig cfg, CosmeticCategory cat) {
         return CosmeticsRegistry.getItem(cfg.getEquipped(cat));
@@ -202,7 +279,7 @@ public final class CosmeticEffects {
             case "wings_holy_light" -> ParticleTypes.TOTEM_OF_UNDYING;
             case "wings_void_dragon_divine" -> ParticleTypes.REVERSE_PORTAL;
             case "wings_arcane_king" -> ParticleTypes.WITCH;
-            default -> com.joad.client.render.V25Models.particle(id);
+            default -> fallback(id);
         };
     }
 
@@ -221,7 +298,7 @@ public final class CosmeticEffects {
             case "cape_sunset" -> ParticleTypes.FLAME;
             case "cape_starlight_divine", "cape_rainbow_dragon_divine" -> ParticleTypes.END_ROD;
             case "cape_arcane" -> ParticleTypes.WITCH;
-            default -> com.joad.client.render.V25Models.particle(id);
+            default -> fallback(id);
         };
     }
 
@@ -242,7 +319,7 @@ public final class CosmeticEffects {
             case "aura_toxic" -> ParticleTypes.HAPPY_VILLAGER;
             case "aura_cosmic_divine" -> ParticleTypes.END_ROD;
             case "aura_arcane_rift" -> ParticleTypes.REVERSE_PORTAL;
-            default -> com.joad.client.render.V25Models.particle(id);
+            default -> fallback(id);
         };
     }
 
@@ -272,7 +349,7 @@ public final class CosmeticEffects {
             case "spell_dragon_ice" -> ParticleTypes.SNOWFLAKE;
             case "spell_galaxy_divine", "spell_angel_divine" -> ParticleTypes.END_ROD;
             case "spell_arcane_storm" -> ParticleTypes.WITCH;
-            default -> com.joad.client.render.V25Models.particle(id);
+            default -> fallback(id);
         };
     }
 
@@ -287,7 +364,7 @@ public final class CosmeticEffects {
             case "acc_fire_halo", "acc_dragon_eyes" -> ParticleTypes.FLAME;
             case "acc_divine_feathers" -> ParticleTypes.END_ROD;
             case "acc_flower_crown" -> ParticleTypes.HAPPY_VILLAGER;
-            default -> com.joad.client.render.V25Models.particle(id);
+            default -> fallback(id);
         };
     }
 }

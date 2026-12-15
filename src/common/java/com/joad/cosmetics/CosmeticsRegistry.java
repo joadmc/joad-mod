@@ -634,6 +634,12 @@ public class CosmeticsRegistry {
         reg("emote_worm", "Gusano", "Ondula como gusano", E, L, 1200, "icons/emote_worm");
         reg("emote_dragon_fly", "Vuelo de Dragón", "Aletea y flota como un dragón", E, Y, 3000, "icons/emote_dragon_fly");
         reg("emote_divine_spin", "Giro Divino", "Gira y flota en el aire", E, D, 6000, "icons/emote_divine_spin");
+        // ===== COLECCIÓN FÉNIX DIVINO =====
+        reg("hat_phoenix_crown_divine", "Corona del Fénix Divino", "Corona dorada con llamas vivas y una cabeza de fénix", Z, D, 6000, "icons/hat_phoenix_crown_divine");
+        reg("acc_phoenix_plume_divine", "Penacho de Fénix Divino", "Plumas de fuego y oro con brasas que suben", A, D, 6000, "icons/acc_phoenix_plume_divine");
+        reg("pet_phoenix_divine", "Fénix Bebé Divino", "Un fénix de fuego con cola de plumas arcoíris", M, D, 6000, "icons/pet_phoenix_divine");
+        reg("aura_phoenix_divine", "Aura del Fénix Divino", "Un círculo de llamas y un fénix que vuela a tu alrededor", U, D, 6000, "icons/aura_phoenix_divine");
+        reg("spell_phoenix_rebirth_divine", "Renacer del Fénix", "Un sol con alas de fuego sobre tu cabeza que suelta brasas", S, D, 6000, "icons/spell_phoenix_rebirth_divine");
     }
 
     private static void reg(String id, String name, String desc, CosmeticCategory cat, CosmeticRarity rarity, int price, String icon) {

@@ -1216,5 +1216,15 @@
   "cosmetic.joad.emote_dragon_fly": "Vuelo de Dragón",
   "cosmetic.joad.emote_dragon_fly.desc": "Aletea y flota como un dragón",
   "cosmetic.joad.emote_divine_spin": "Giro Divino",
-  "cosmetic.joad.emote_divine_spin.desc": "Gira y flota en el aire"
+  "cosmetic.joad.emote_divine_spin.desc": "Gira y flota en el aire",
+  "cosmetic.joad.hat_phoenix_crown_divine": "Corona del Fénix Divino",
+  "cosmetic.joad.hat_phoenix_crown_divine.desc": "Corona dorada con llamas vivas y una cabeza de fénix",
+  "cosmetic.joad.acc_phoenix_plume_divine": "Penacho de Fénix Divino",
+  "cosmetic.joad.acc_phoenix_plume_divine.desc": "Plumas de fuego y oro con brasas que suben",
+  "cosmetic.joad.pet_phoenix_divine": "Fénix Bebé Divino",
+  "cosmetic.joad.pet_phoenix_divine.desc": "Un fénix de fuego con cola de plumas arcoíris",
+  "cosmetic.joad.aura_phoenix_divine": "Aura del Fénix Divino",
+  "cosmetic.joad.aura_phoenix_divine.desc": "Un círculo de llamas y un fénix que vuela a tu alrededor",
+  "cosmetic.joad.spell_phoenix_rebirth_divine": "Renacer del Fénix",
+  "cosmetic.joad.spell_phoenix_rebirth_divine.desc": "Un sol con alas de fuego sobre tu cabeza que suelta brasas"
 }

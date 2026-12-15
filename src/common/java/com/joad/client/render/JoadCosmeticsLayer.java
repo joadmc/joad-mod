@@ -68,13 +68,15 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
         final java.util.function.Function<CosmeticCategory, String> look = com.joad.client.net.RemoteCosmetics.lookup(s.id);
         if (look == null) return;
         try {
-            Models.Ctx ctx = new Models.Ctx(s.ageInTicks, Mth.clamp(s.walkAnimationSpeed, 0.0F, 1.0F), s.isFallFlying);
             final Inertia.State in = Inertia.update(s.id, s.bodyRot, s.y);
+            Models.Ctx ctx = new Models.Ctx(s.ageInTicks, Mth.clamp(s.walkAnimationSpeed, 0.0F, 1.0F), s.isFallFlying,
+                s.isFallFlying ? 0.0F : EquipPulse.jump(in.vy), 0.0F);
 
             renderArmor(ps, c, light, ctx, look);
 
             CosmeticItem pet = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.PETS));
             if (pet != null) {
+                final Models.Ctx petCtx = withEquip(ctx, s.id, "pet", pet.getId());
                 float t = ctx.t();
                 ps.pushPose();
                 ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
@@ -87,10 +89,10 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
                 if (DivineModels.has(pet.getId())) {
                     // mascotas divinas y exclusivas de Blockbench (DivineModels ya escala a 1/16)
                     ps.scale(16.0F, 16.0F, 16.0F);
-                    DivineModels.submit(pet.getId(), ps, c, light, ctx, null);
+                    DivineModels.submit(pet.getId(), ps, c, light, petCtx, null);
                 } else {
                     Models.Part petPart = CosmeticModels.pet(pet.getId());
-                    if (petPart != null) submitBoth(ps, c, light, ctx, petPart);
+                    if (petPart != null) submitBoth(ps, c, light, petCtx, petPart);
                 }
                 ps.popPose();
             }
@@ -112,7 +114,8 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
                     ps.mulPose(Axis.ZP.rotationDegrees(Mth.clamp(in.turnLag * 0.35F, -9.0F, 9.0F)));
                 }
                 final String capeId = cape.getId();
-                if (DivineCapes.has(capeId)) DivineCapes.submit(capeId, ps, c, light, ctx); // capas divinas/exclusivas de Blockbench
+                final Models.Ctx capeCtx = withEquip(ctx, s.id, "cape", capeId);
+                if (DivineCapes.has(capeId)) DivineCapes.submit(capeId, ps, c, light, capeCtx); // capas divinas/exclusivas de Blockbench
                 else submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.cape(capeId, m, vc, glow, l, x));
                 ps.popPose();
             }
@@ -128,7 +131,7 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
                     getParentModel().body.translateAndRotate(ps);
                     ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
                     ps.translate(0.0F, 3.0F, wingZ);
-                    DivineWings.submit(wings.getId(), ps, c, light, ctx);
+                    DivineWings.submit(wings.getId(), ps, c, light, withEquip(ctx, s.id, "wings", wings.getId()));
                     ps.popPose();
                 } else if (back != null) {
                     ps.pushPose();
@@ -144,17 +147,17 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
             }
 
             CosmeticItem hat = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.HATS));
-            if (hat != null) renderHeadPiece(ps, c, light, ctx, hat.getId());
+            if (hat != null) renderHeadPiece(ps, c, light, withEquip(ctx, s.id, "hat", hat.getId()), hat.getId());
 
             CosmeticItem acc = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.ACCESSORIES));
-            if (acc != null) renderHeadPiece(ps, c, light, ctx, acc.getId());
+            if (acc != null) renderHeadPiece(ps, c, light, withEquip(ctx, s.id, "acc", acc.getId()), acc.getId());
 
             CosmeticItem spell = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.SPELLS));
-            if (spell != null) renderSpell(ps, c, light, ctx, spell.getId());
+            if (spell != null) renderSpell(ps, c, light, withEquip(ctx, s.id, "spell", spell.getId()), spell.getId());
 
             CosmeticItem aura = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.AURAS));
             if (aura != null && DivineModels.has(aura.getId())) {
-                DivineModels.submit(aura.getId(), ps, c, light, ctx, null);
+                DivineModels.submit(aura.getId(), ps, c, light, withEquip(ctx, s.id, "aura", aura.getId()), null);
             } else if (aura != null) {
                 Models.Part auraPart = CosmeticModels.aura(aura.getId());
                 if (auraPart != null) {
@@ -197,6 +200,11 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
     }
 
     // ========================================================= modelos 3D nuevos
+    /** Copia del contexto con el impulso de "recién equipado" de esa ranura. */
+    private static Models.Ctx withEquip(Models.Ctx base, int entityId, String slot, String id) {
+        return new Models.Ctx(base.t(), base.move(), base.air(), base.jump(), EquipPulse.get(entityId, slot, id));
+    }
+
     private static void submitBoth(PoseStack ps, Sink c, int light, Models.Ctx ctx, Models.Part part) {
         c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(WHITE),
             (p, vc) -> part.draw(Models.local(p), vc, false, light, ctx));

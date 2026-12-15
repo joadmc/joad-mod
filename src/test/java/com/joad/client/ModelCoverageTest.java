@@ -17,6 +17,8 @@ class ModelCoverageTest {
         List<String> missing = new ArrayList<>();
         for (CosmeticItem it : CosmeticsRegistry.getAllItems()) {
             String id = it.getId();
+            // los Divinos y Exclusivos de Blockbench se dibujan con DivineModels antes que con cualquier otro modelo
+            if (com.joad.client.render.DivineModels.has(id)) continue;
             boolean ok = switch (it.getCategory()) {
                 case PETS -> CosmeticModels.pet(id) != null;
                 case HATS, ACCESSORIES -> CosmeticModels.head(id) != null || CosmeticModels.isLegacyHead(id) || CosmeticModels.isTexturedHead(id);

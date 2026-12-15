@@ -1,17 +1,27 @@
 """Pinta la biblioteca de materiales (teselas de 32x32) para el atlas de los modelos divinos."""
 import numpy as np, colorsys, math, random
 T = 32
+S = 1  # escala HD: las teselas miden 32*S px (los UV del modelo no cambian)
+def setup(scale):
+    global T, S, yy, xx
+    S = scale; T = 32 * scale
+    yy, xx = np.mgrid[0:T, 0:T] / (T - 1.0)
 def hexc(h): return np.array([(h >> 16) & 255, (h >> 8) & 255, h & 255], float)
 def rng(seed): return np.random.default_rng(seed)
 def clamp(a): return np.clip(a, 0, 255)
 yy, xx = np.mgrid[0:T, 0:T] / (T - 1.0)
 
 def bevel(img, k=0.28):
-    out = img.copy()
-    out[0:2, :] = out[0:2, :] * (1 + k) + 20
-    out[:, 0:2] = out[:, 0:2] * (1 + k * 0.7) + 12
-    out[-2:, :] *= (1 - k)
-    out[:, -2:] *= (1 - k * 0.8)
+    out = np.broadcast_to(img, (T, T, 3)).astype(float).copy(); b = 2 * S
+    out[0:b, :] = out[0:b, :] * (1 + k) + 20
+    out[:, 0:b] = out[:, 0:b] * (1 + k * 0.7) + 12
+    out[-b:, :] *= (1 - k)
+    out[:, -b:] *= (1 - k * 0.8)
+    if S > 1:
+        # sombreado HD: oclusión suave hacia los bordes y brillo fino en la arista
+        edge = np.minimum(np.minimum(xx, 1 - xx), np.minimum(yy, 1 - yy))
+        out *= (0.9 + 0.1 * np.clip(edge * 8, 0, 1))[..., None]
+        out[S:S + max(1, S // 2), b:-b] = out[S:S + max(1, S // 2), b:-b] * 1.08 + 14
     return out
 
 def metal(c, seed=1, engrave=True):
@@ -19,9 +29,13 @@ def metal(c, seed=1, engrave=True):
     g = 1.18 - 0.42 * yy + 0.10 * np.sin(xx * 9 + yy * 3)
     img = c[None, None, :] * g[..., None]
     img += r.normal(0, 5, (T, T, 1))
+    if S > 1:
+        # metal cepillado: vetas horizontales finas
+        img *= (1 + 0.035 * np.repeat(r.normal(0, 1, (T, 1)), T, 1))[..., None]
     if engrave:
         for k in (10, 21):
-            img[k, 3:-3] *= 0.72; img[k + 1, 3:-3] = img[k + 1, 3:-3] * 1.15 + 10
+            k *= S; m = 3 * S
+            img[k:k + S, m:-m] *= 0.72; img[k + S:k + 2 * S, m:-m] = img[k + S:k + 2 * S, m:-m] * 1.15 + 10
     spec = np.exp(-((xx - 0.3) ** 2 + (yy - 0.25) ** 2) / 0.02) * 70
     img += spec[..., None]
     return bevel(img)
@@ -44,7 +58,12 @@ def gem(c, seed=3):
     shade = 0.65 + 0.35 * facet - rad * 0.5 + (rad < 0.22) * 0.35
     img = c[None, None, :] * shade[..., None]
     img += (np.exp(-((xx - 0.32) ** 2 + (yy - 0.28) ** 2) / 0.006) * 200)[..., None]
-    img[0:1, :] *= 0.6; img[-1:, :] *= 0.6; img[:, 0:1] *= 0.6; img[:, -1:] *= 0.6
+    if S > 1:
+        # destellos internos y aristas finas entre facetas
+        edge = np.abs(((ang * 8) % 1) - 0.5) > 0.46
+        img[edge] = img[edge] * 1.25 + 25
+        img += (np.exp(-((xx - 0.62) ** 2 + (yy - 0.66) ** 2) / 0.002) * 120)[..., None]
+    img[0:S, :] *= 0.6; img[-S:, :] *= 0.6; img[:, 0:S] *= 0.6; img[:, -S:] *= 0.6
     return img
 
 def feather(c, tip=None, seed=4):
@@ -55,12 +74,16 @@ def feather(c, tip=None, seed=4):
     shaft = np.abs(xx - 0.5) < 0.04
     img[shaft] = img[shaft] * 0.7 + 60
     img *= (1 - np.abs(xx - 0.5) * 0.5)[..., None]
+    if S > 1:
+        # barbas finas en diagonal desde el raquis y pequeñas separaciones
+        fine = np.sin((yy * 90 - np.abs(xx - 0.5) * 60))
+        img *= (1 + 0.06 * fine * (np.abs(xx - 0.5) > 0.05))[..., None]
     return img
 
 def scales(c, c2=None, seed=5):
     c = hexc(c); d = hexc(c2) if c2 is not None else c * 0.6
     img = np.zeros((T, T, 3))
-    s = 8
+    s = 8 * S
     for y in range(T):
         for x in range(T):
             row = y // (s // 2 + 2)
@@ -68,7 +91,7 @@ def scales(c, c2=None, seed=5):
             lx = ((x + ox) % s) / s - 0.5
             ly = (y % (s // 2 + 2)) / (s // 2 + 2)
             v = 1 - (lx * lx * 2.6 + ly * 0.9)
-            img[y, x] = c * (0.55 + 0.6 * max(0, v)) if v > 0.05 else d
+            img[y, x] = c * (0.55 + 0.6 * max(0, v) + (0.25 * max(0, v - 0.75) if S > 1 else 0)) if v > 0.05 else d
     return bevel(img, 0.12)
 
 def cloud(c=0xE8EEF8, seed=6):
@@ -98,7 +121,12 @@ def stars(bg=0x1A1040, seed=9, dens=0.03):
     img = bg[None, None, :] * (0.8 + 0.4 * (1 - yy))[..., None]
     neb = np.sin(xx * 5 + seed) * np.cos(yy * 4 - seed)
     img += (np.clip(neb, 0, 1) * 50)[..., None] * np.array([0.9, 0.3, 1.0])
-    m = r.random((T, T)) < dens
+    m = r.random((T, T)) < dens / (S * 1.4 if S > 1 else 1)
+    if S > 1:
+        # estrellas grandes con cruz de luz, además de las pequeñas
+        for _ in range(int(dens * 40)):
+            x, y = r.integers(S * 2, T - S * 2, 2)
+            m[y, x - S:x + S + 1] = True; m[y - S:y + S + 1, x] = True
     img[m] = 255
     return img, m
 
@@ -106,23 +134,33 @@ def rune(bg=0x2A1A48, glyph=0xC88CFF, seed=10):
     r = rng(seed); bg = hexc(bg)
     img = bg[None, None, :] * (0.9 + r.normal(0, .05, (T, T, 1)))
     m = np.zeros((T, T), bool)
-    m[6:26, 15:17] = True; m[6:8, 9:23] = True
-    a = r.integers(0, 3)
-    if a == 0: m[14:16, 9:23] = True
-    if a == 1: [m.__setitem__((slice(10 + i, 11 + i), slice(9 + i // 2, 10 + i // 2)), True) for i in range(14)]
-    if a == 2: m[24:26, 11:21] = True; m[16:18, 19:23] = True
+    q = lambda a, b: slice(a * S, b * S)
+    m[q(6, 26), q(15, 17)] = True; m[q(6, 8), q(9, 23)] = True
+    a = rng(seed).integers(0, 3)
+    if a == 0: m[q(14, 16), q(9, 23)] = True
+    if a == 1: [m.__setitem__((q(10 + i, 11 + i), slice((9 + i // 2) * S, (10 + i // 2) * S)), True) for i in range(14)]
+    if a == 2: m[q(24, 26), q(11, 21)] = True; m[q(16, 18), q(19, 23)] = True
+    if S > 1:
+        # círculo grabado alrededor del glifo
+        rr = np.sqrt((xx - 0.5) ** 2 + (yy - 0.5) ** 2)
+        m |= np.abs(rr - 0.44) < 0.018
     img[m] = hexc(glyph)
     return bevel(img, 0.2), m
 
 def velvet(c, seed=11):
     c = hexc(c); r = rng(seed)
     img = c[None, None, :] * (0.85 + 0.25 * np.sin(xx * 3.14)[..., None]) * (1 + r.normal(0, .04, (T, T, 1)))
+    if S > 1:
+        img *= (1 + 0.05 * np.sin(xx * 9 + np.sin(yy * 4) * 1.5))[..., None]  # pliegues del terciopelo
     return img
 
 def ermine():
     img = np.full((T, T, 3), 245.0)
     for (x, y) in [(6, 6), (20, 10), (10, 20), (26, 24), (16, 28)]:
-        img[y:y + 4, x:x + 2] = 20; img[y + 1:y + 2, x - 1:x + 3] = 20
+        x *= S; y *= S
+        img[y:y + 4 * S, x:x + 2 * S] = 20; img[y + S:y + 2 * S, x - S:x + 3 * S] = 20
+    if S > 1:
+        img *= (1 + 0.04 * np.sin(yy * 120 + np.sin(xx * 30) * 2))[..., None]  # pelo fino
     return img * (1 - yy[..., None] * 0.1)
 
 def rainbow():
@@ -162,10 +200,10 @@ def solid(c, shade=True):
 
 def bolt():
     img = np.full((T, T, 3), 0.0); m = np.zeros((T, T), bool)
-    xs = [16, 10, 18, 12, 20]
+    xs = [16 * S, 10 * S, 18 * S, 12 * S, 20 * S]
     for i in range(T):
-        x = int(np.interp(i, [0, 8, 16, 24, 31], xs))
-        m[i, max(0, x - 2):x + 3] = True
+        x = int(np.interp(i, [0, 8 * S, 16 * S, 24 * S, T - 1], xs))
+        m[i, max(0, x - 2 * S):x + 3 * S] = True
     img[m] = hexc(0xFFF27A); img[~m] = hexc(0xFFE040) * 0.8
     return img
 

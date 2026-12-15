@@ -13,7 +13,20 @@ public final class Models {
     private Models() {}
 
     /** Estado de animación compartido. */
-    public record Ctx(float t, float move, boolean air) {}
+    /**
+     * Estado de animación compartido. {@code jump} (0..1) sube al saltar o caer y abre alas y aletas;
+     * {@code equip} (1 → 0 en 1.5 s) es el impulso justo después de ponerse un cosmético.
+     */
+    public record Ctx(float t, float move, boolean air, float jump, float equip) {
+        public Ctx(float t, float move, boolean air) { this(t, move, air, 0.0F, 0.0F); }
+
+        /** Rebote elástico al equipar: 0.55 → 1.12 → 1.0. */
+        public float pop() {
+            if (equip <= 0.0F) return 1.0F;
+            float k = 1.0F - equip; // 0 → 1
+            return 1.0F + (float) (Math.exp(-6.0 * k) * -0.45 * Math.cos(k * 9.0));
+        }
+    }
 
     @FunctionalInterface
     public interface Part {

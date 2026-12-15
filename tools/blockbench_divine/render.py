@@ -2,7 +2,7 @@
 import json, math, numpy as np
 from PIL import Image
 import os
-A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src/main/resources/assets/joad')
+A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src/common/resources/assets/joad')
 ATL = np.asarray(Image.open(A + '/textures/cosmetics/divine/atlas.png').convert('RGBA')).astype(float)
 GLW = np.asarray(Image.open(A + '/textures/cosmetics/divine/atlas_glow.png').convert('RGBA')).astype(float)
 ANCH = {'head': (0, 24, 0), 'body': (0, 24, 0), 'right_arm': (-5, 22, 0), 'left_arm': (5, 22, 0), 'right_leg': (-1.9, 12, 0),
@@ -117,7 +117,8 @@ def draw(qs, cam_yaw, cam_pitch, center, scale, W, H, t, glowmode, solids=(), bg
                 img[y0:y1 + 1, x0:x1 + 1][m] = np.array(col) * SH[f]; gl[y0:y1 + 1, x0:x1 + 1][m] = 0; continue
             tuv = np.array([[uv[0], uv[1]], [uv[0], uv[3]], [uv[2], uv[3]], [uv[2], uv[1]]], float)[list(tri)]
             u = w0 * tuv[0, 0] + w1 * tuv[1, 0] + w2 * tuv[2, 0]; v = w0 * tuv[0, 1] + w1 * tuv[1, 1] + w2 * tuv[2, 1]
-            ui = np.clip(u.astype(int), 0, 511); vi = np.clip(v.astype(int), 0, 511)
+            K = ATL.shape[0] / 512.0  # el atlas puede estar en HD; los UV van en la rejilla de 512
+            ui = np.clip((u * K).astype(int), 0, ATL.shape[1] - 1); vi = np.clip((v * K).astype(int), 0, ATL.shape[0] - 1)
             base = ATL[vi, ui, :3] * SH[f]; g = GLW[vi, ui]
             ga = g[..., 3:4] / 255.0 * 0.9
             gc = g[..., :3]

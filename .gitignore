@@ -44,3 +44,6 @@ fabric/build/
 forge/build/
 fabric/.gradle/
 forge/.gradle/
+tools/hd_textures/.orig/
+tools/**/__pycache__/
+tools/blockbench_divine/out.json
