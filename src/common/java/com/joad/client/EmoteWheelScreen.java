@@ -13,7 +13,7 @@ import net.minecraft.network.chat.Component;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Rueda rápida de emotes (tecla B), como en Essential. */
+/** Rueda rápida de emotes (tecla B). */
 public class EmoteWheelScreen extends Screen {
     private final List<CosmeticItem> emotes = new ArrayList<>();
 

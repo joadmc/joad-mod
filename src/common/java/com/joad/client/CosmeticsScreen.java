@@ -25,9 +25,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/** Guardarropa estilo Essential: categorías, cuadrícula de tarjetas y vista previa 3D giratoria. */
+/** Guardarropa: categorías, cuadrícula de tarjetas y vista previa 3D giratoria. */
 public class CosmeticsScreen extends Screen {
-    // Paleta (estilo Essential oscuro)
+    // Paleta (tema oscuro)
     private static final int BG = 0xF0121212, HEADER = 0xFF1A1A1A, SIDEBAR = 0xFF161616, LINE = 0xFF2C2C2C;
     private static final int CARD = 0xFF242424, CARD_HOVER = 0xFF2E2E2E, CARD_SEL = 0xFFE8E8E8;
     private static final int TEXT = 0xFFFFFFFF, MUTED = 0xFF8A8A8A, BLUE = 0xFF2F6BEA, GREEN = 0xFF3BD16F;
@@ -142,7 +142,7 @@ public class CosmeticsScreen extends Screen {
         // cerrar
         round(g, b[0], y, 16, h, in(mx, my, b[0], y, 16, h) ? 0xFF5A2020 : 0xFF2A2A2A);
         g.drawCenteredString(this.font, "✕", b[0] + 8, y + 4, TEXT);
-        // monedas (chip azul como en Essential)
+        // monedas (chip azul)
         round(g, b[1], y, b[2], h, BLUE);
         g.drawString(this.font, coinText(), b[1] + 6, y + 4, TEXT, false);
         g.drawString(this.font, "●", b[1] + b[2] - 10, y + 4, 0xFFFFD34D, false);

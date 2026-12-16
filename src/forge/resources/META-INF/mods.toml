@@ -9,7 +9,7 @@ version="${version}"
 displayName="Joad Cosmetics"
 authors="Joad"
 logoFile="assets/joad/icon.png"
-description='''Cosméticos estilo Essential: alas 3D, capas, sombreros, armaduras, hechizos, auras, mascotas, cajas, misiones y emotes. Los demás jugadores con el mod ven tus cosméticos.'''
+description='''Cosméticos 3D para tu personaje: alas 3D, capas, sombreros, armaduras, hechizos, auras, mascotas, cajas, misiones y emotes. Los demás jugadores con el mod ven tus cosméticos.'''
 
 [[mixins]]
 config="joad.client.mixins.json"

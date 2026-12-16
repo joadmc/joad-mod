@@ -1,3 +1,8 @@
+### Joad Cosmetics v3.3.1 (Minecraft 1.21 – 1.21.11 · Fabric y Forge)
+
+- 📄 **Licencia MIT**: el mod ahora tiene una única licencia (MIT) en el archivo LICENSE, en Fabric y en Forge.
+- ✏️ Descripción del mod actualizada. Sin cambios en los cosméticos ni en el juego.
+
 ### Joad Cosmetics v3.3.0 (Minecraft 1.21 – 1.21.11 · Fabric y Forge)
 
 - 🖌️ **Texturas más finas en los Divinos y Exclusivos**

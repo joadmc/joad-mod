@@ -314,7 +314,7 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
         Geo.quad(vc, p, x0, y0, -th, x0, y1, -th, x1, y1, -th, x1, y0, -th, 0, 0, 1, 1, col, light, 0, 0, -1);
         Geo.quad(vc, p, x0, y0, th, x0, y1, th, x1, y1, th, x1, y0, th, 0, 0, 1, 1, col, light, 0, 0, 1);
         if (mask == null) return;
-        // Bordes extruidos por píxel (look voxel como en Essential)
+        // Bordes extruidos por píxel (look voxel)
         for (int j = 0; j < n; j++) {
             for (int i = 0; i < n; i++) {
                 if (!mask[j][i]) continue;

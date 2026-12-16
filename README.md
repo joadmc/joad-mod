@@ -1,6 +1,6 @@
 # Joad Cosmetics (Minecraft 1.21 – 1.21.11 · Fabric y Forge)
 
-Mod de cosméticos inspirado en Essential para Minecraft Java **1.21 a 1.21.11**, con **Fabric** o **Forge**.
+Mod de cosméticos 3D para Minecraft Java **1.21 a 1.21.11**, con **Fabric** o **Forge**.
 
 ## Contenido
 - Alas 3D animadas, capas, armaduras 3D por piezas, sombreros, accesorios, mascotas, hechizos, auras y emotes.
@@ -48,3 +48,6 @@ Las 14 alas divinas y exclusivas son proyectos de Blockbench (`.bbmodel`, format
 Las 19 capas divinas y exclusivas están en [`blockbench/capes/`](blockbench/capes/) (copia del mod en `bbmodels/capes/`, texturas en `textures/cosmetics/capes_bb/`). Cada una tiene un hueso `cape` y una cadena `row1`…`row8` que ondea fila a fila; las piezas extra usan los mismos nombres (`spin`, `spinz`, `bob`, `flicker`) y `fallN_*` hace caer las monedas.
 
 Los 451 cosméticos Común, Raro, Épico, Legendario y Mítico (todos los módulos menos los emotes) están en [`blockbench/tier/`](blockbench/tier/), separados por carpeta (`wings`, `capes`, `armor`, `hats`, `accessories`, `pets`, `auras`, `spells`). La copia del mod está en `bbmodels/tier/` y todos comparten el atlas `textures/cosmetics/tier/atlas.png` (más `atlas_glow.png` para el brillo). Las alas usan los mismos huesos que las divinas, las capas la cadena `row1`…`row8`, y el resto los grupos de `DivineModels` (`head`, `body`, brazos, piernas, `root`, `pet`) con las animaciones `spin`, `spinr`, `spinz`, `spinx`, `bob`, `pulse`, `sway`, `flap`, `flicker`, `riseN` y `fallN`. Se regeneran con `python3 tools/blockbench_tier/build.py` y los iconos con `python3 tools/blockbench_tier/icons.py`.
+
+## Licencia
+Joad Cosmetics se publica bajo la [licencia MIT](LICENSE). © 2026 Joad (joadmc).

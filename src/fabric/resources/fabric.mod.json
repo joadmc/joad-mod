@@ -3,14 +3,14 @@
   "id": "joad",
   "version": "${version}",
   "name": "Joad Cosmetics",
-  "description": "Cosméticos estilo Essential: alas 3D, capas, sombreros, armaduras, hechizos, auras, mascotas, cajas, misiones y emotes. Los demás jugadores con el mod ven tus cosméticos.",
+  "description": "Cosméticos 3D para tu personaje: alas 3D, capas, sombreros, armaduras, hechizos, auras, mascotas, cajas, misiones y emotes. Los demás jugadores con el mod ven tus cosméticos.",
   "authors": [
     "joadmc"
   ],
   "contact": {
     "sources": "https://github.com/joadmc/joad-mod"
   },
-  "license": "CC0-1.0",
+  "license": "MIT",
   "icon": "assets/joad/icon.png",
   "environment": "*",
   "entrypoints": {
