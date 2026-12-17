@@ -156,6 +156,53 @@ def rainbow():
         for x in range(T): img[y, x] = np.array(colorsys.hsv_to_rgb((x + y) / (2 * T), 0.6, 1)) * 255
     return img
 
+
+def scales3(c, d, hi, size=T, w=None, cw=8, ch=8, r=None):
+    """Escamas de dragón de tres tonos que apuntan hacia abajo, como tejas: sombra oscura entre escamas,
+    tono medio en el cuerpo y un brillo en el borde de cada escama. Devuelve (rgb, máscara del borde)."""
+    w = w or size
+    Y, X = np.mgrid[0:size, 0:w].astype(float)
+    img = np.ones((size, w, 3)) * d * 0.8; rim = np.zeros((size, w), bool)
+    if r is not None: img *= (1 + r.normal(0, 0.03, (size, w, 1)))
+    nr = int(size / ch) + 2
+    for row in range(nr, -2, -1):               # de abajo arriba: la fila de arriba tapa a la de abajo
+        top = row * ch - ch * 0.35; ox = (row % 2) * cw / 2
+        for col in range(-1, int(w / cw) + 2):
+            cx = col * cw + ox
+            for wrap in ((0,) if w != size else (0, -w, w)):
+                u = (X - cx - wrap) / (cw * 0.58); v = (Y - top) / (ch * 1.25)
+                half = np.sqrt(np.clip(1 - v ** 2, 0, 1)) * (1.0 - 0.12 * v)
+                inside = (v >= 0) & (v <= 1) & (np.abs(u) <= half)
+                if not inside.any(): continue
+                e = np.minimum(half - np.abs(u), 1 - v)            # distancia al contorno
+                shade = 0.5 + 0.6 * v - 0.18 * np.abs(u)
+                colr = c[None, None, :] * shade[..., None]
+                spec = ((u + 0.28) ** 2 + (v - 0.42) ** 2) < 0.025
+                colr = np.where(spec[..., None], colr * 0.4 + hi * 0.6, colr)
+                edge = (e < 0.2) & (v > 0.3)
+                colr = np.where(edge[..., None], colr * 0.25 + hi * 0.75, colr)
+                colr = np.where((e < 0.07)[..., None], d * 0.7, colr)
+                img[inside] = colr[inside]; rim[inside] = edge[inside]; rim[inside & (e < 0.07)] = False
+    return img, rim
+
+def membrane2(c, vein, edge, r):
+    """Membrana de dragón: tono que se aclara hacia el borde, manchas suaves y venas que se ramifican."""
+    img = c[None, None, :] * (0.7 + 0.45 * yy)[..., None] * (1 + 0.06 * np.sin(xx * 13 + yy * 7) * np.cos(yy * 9 - xx * 4))[..., None]
+    img += r.normal(0, 3.5, (T, T, 1))
+    m = np.zeros((T, T), bool)
+    for k in range(2):
+        x0 = 8 + k * 16 + r.integers(-2, 3)
+        for y in range(T):
+            x = int(x0 + math.sin(y * 0.25 + k) * 1.6 + (y - T / 2) * (k - 1) * 0.18)
+            if 0 <= x < T: m[y, x] = True
+            if y > 12 and y % 9 == k * 2:                         # ramitas
+                for j in range(1, 5):
+                    xb = x + j * (1 if k % 2 else -1)
+                    if 0 <= xb < T and y + j < T: m[y + j, xb] = True
+    img[m] = img[m] * 0.5 + vein * 0.5
+    img[-3:] = img[-3:] * 0.45 + edge * 0.55                      # borde más claro
+    return img, m
+
 def _paint(key):
     """Devuelve (rgb, alfa, brillo) ; brillo: None | 'full' | 'spec' | 'gem' | máscara bool."""
     p = key.split(':'); k = p[0]; r = rng(key)
@@ -174,6 +221,12 @@ def _paint(key):
     if k == 'scale': return scales(c, c2 if c2 is not None else c * 0.55), A, None
     if k == 'mem':
         img, m = membrane(c, c2 if c2 is not None else c * 0.6, r); return img, A, None
+    if k in ('dscale', 'dscaleG'):     # escamas de tres tonos: 'dscale:medio:sombra:brillo'
+        hi = hexc(p[3]) if len(p) > 3 else np.minimum(c * 1.6 + 40, 255)
+        img, rim = scales3(c, c2 if c2 is not None else c * 0.4, hi, r=r); return bevel(img, 0.08), A, (rim if k == 'dscaleG' else None)
+    if k in ('dmem', 'dmemv'):         # membrana de dragón: 'dmem:base:vena:borde'
+        e3 = hexc(p[3]) if len(p) > 3 else np.minimum(c * 1.5 + 30, 255)
+        img, m = membrane2(c, c2, e3, r); return img, A, (m if k == 'dmemv' else None)
     if k == 'memv':
         img, m = membrane(c, c2, r); return img, A, m
     if k == 'e':
@@ -290,6 +343,9 @@ def _paint(key):
         img = c[None, None, :] * (0.88 + 0.12 * np.sin(xx * 30 + np.sin(yy * 5) * 3))[..., None]; return bevel(img, 0.1), A, None
     if k == 'straw':
         img = c[None, None, :] * (0.85 + 0.2 * (np.sin(yy * 60 + xx * 4) > 0))[..., None]; return img, A, None
+    if k == 'horn':   # cuerno / garra: oscuro en la base, claro en la punta, con brillo
+        img = c[None, None, :] * (0.55 + 0.7 * yy + r.normal(0, .03, (T, T)))[..., None]
+        img += (np.exp(-((xx - .3) ** 2) / .004) * 60)[..., None]; return bevel(img, 0.18), A, None
     if k == 'bone':
         img = hexc('E8E0C8')[None, None, :] * (1.05 - 0.25 * yy + r.normal(0, .03, (T, T)))[..., None]; return bevel(img, 0.15), A, None
     if k == 'slime':

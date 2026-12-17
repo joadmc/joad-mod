@@ -1,6 +1,6 @@
 """Dibujos grandes (64x128) para capas y alas de mariposa: la tela entera de la capa o el par de alas pintado."""
 import numpy as np, math, colorsys
-from mats2 import hexc, sdf_star
+from mats2 import hexc, sdf_star, scales3
 W, H = 64, 128
 
 def grid(h=H, w=W):
@@ -136,6 +136,19 @@ def cape(spec, seed):
             c = hexc(a[0]); d = c * 0.55
             rows = (y * 26).astype(int); off = (rows % 2) * 0.5; lx = ((x * 7 + off) % 1.0) - 0.5; ly = (y * 26) % 1.0
             v = 1 - (lx * lx * 2.6 + ly * 0.9); img = np.where((v > 0.05)[..., None], c * (0.55 + 0.6 * np.clip(v, 0, 1))[..., None], d)
+        elif k == 'dscales':   # escamas de dragón de tres tonos: ('dscales', medio, sombra, brillo, brillo_que_brilla)
+            c, d, hi = hexc(a[0]), hexc(a[1]), hexc(a[2])
+            sc, rim = scales3(c, d, hi, size=H, w=W, cw=8, ch=7, r=r)
+            fade = np.clip((y - 0.04) / 0.08, 0, 1)[..., None]           # bajo el cuello se funde con la tela
+            img = img * (1 - fade) + sc * fade
+            if len(a) > 3 and a[3]: glow |= rim & (fade[..., 0] > 0.5)
+        elif k == 'hue':       # tiñe todo en arcoíris conservando las luces y sombras
+            lum = img.mean(2, keepdims=True) / 255.0; h = (y * float(a[0]) + x * 0.25) % 1.0
+            hc = np.stack(np.vectorize(lambda v: colorsys.hsv_to_rgb(v, 0.75, 1.0))(h), -1) * 255
+            img = np.clip(lum * hc * 1.25, 0, 255)
+        elif k == 'spine':     # franja oscura por el centro donde nacen las púas
+            c = hexc(a[0]); m = np.abs(x - 0.5) < 0.06 + 0.02 * np.sin(y * 60)
+            img[m] = img[m] * 0.35 + c * 0.65
         elif k == 'diamonds':
             c = hexc(a[0]); g = len(a) > 1
             m = ((np.abs(((x * 4) % 1) - 0.5) + np.abs(((y * 8) % 1) - 0.5)) < 0.12); stamp(img, glow, m, c, g)
@@ -194,6 +207,11 @@ def cape(spec, seed):
     if spec.get('torn'):
         for xi in range(W):
             cut = int(H - 4 - abs(math.sin(xi * 0.7)) * 10 - r.integers(0, 4)); alpha[cut:, xi] = 0
+    if spec.get('points'):   # borde inferior en picos
+        n = int(spec['points'])
+        for xi in range(W):
+            f = (xi + 0.5) / W * n; tri = 1 - abs((f % 1.0) - 0.5) * 2      # 1 en la punta, 0 entre picos
+            cut = int(H - 13 + tri * 13); alpha[cut:, xi] = 0
     if spec.get('lining'):
         pass
     img = np.clip(img, 0, 255)

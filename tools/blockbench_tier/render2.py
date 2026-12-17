@@ -2,7 +2,7 @@
 import json, math, os, numpy as np, colorsys
 from PIL import Image, ImageFilter
 import common
-A = common.ROOT + '/src/main/resources/assets/joad'
+A = common.ROOT + '/src/common/resources/assets/joad'
 _T = {}
 def tex():
     if not _T:
@@ -143,3 +143,23 @@ def sheet(ids, path, cols=6, size=260, yaw=200):
     S = Image.new('RGB', (cols * size, rows * size))
     for i, t in enumerate(tiles): S.paste(t, ((i % cols) * size, (i // cols) * size))
     S.save(path)
+
+# ---- visor para proyectos sueltos (capas divinas en bbmodels/capes): su propia textura en vez del atlas
+def load_file(path):
+    d = json.load(open(path)); els = {e['uuid']: e for e in d['elements']}
+    def node(n):
+        return dict(name=n['name'], origin=n['origin'], rot=n.get('rotation', [0, 0, 0]),
+                    cubes=[els[c] for c in n['children'] if isinstance(c, str)], kids=[node(c) for c in n['children'] if not isinstance(c, str)])
+    return [node(n) for n in d['outliner']], d['resolution']
+def view_file(path, texp, glowp, kind='cape', yaw=20, pitch=12, size=300, glowmode='GOLD'):
+    roots, res = load_file(path)
+    a = np.asarray(Image.open(texp).convert('RGBA')).astype(float); g = np.asarray(Image.open(glowp).convert('RGBA')).astype(float)
+    k = a.shape[1] / res['width']
+    qs = [(q, [u * k for u in uv], f) for q, uv, f in quads(roots, kind)]
+    old = dict(_T); _T['a'], _T['g'] = a, g
+    try:
+        sol = steve(); pts = np.concatenate([q for q, _, _ in qs] + [q for q, _, _ in sol])
+        lo, hi = pts.min(0), pts.max(0); c = (lo + hi) / 2; ext = max(hi - lo) * 0.58
+        return draw(qs, yaw, pitch, c, (size / 2) / ext, size, size, sol, glowmode=glowmode)
+    finally:
+        _T.clear(); _T.update(old)

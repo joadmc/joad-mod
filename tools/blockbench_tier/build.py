@@ -24,6 +24,8 @@ def run(only=None):
     for id, (kind, f, glow) in common.D.items():
         if only and id not in only: continue
         built[id] = (kind, f(), glow)
+    import dragons_divine
+    div = dragons_divine.prebuild() if not only or 'divine' in only else {}
     open(bb2._ORDER, 'w').write('\n'.join(bb2.USED) + '\n')
     n_mat = len(bb2.USED); assert n_mat <= 1024, 'demasiados materiales: %d' % n_mat
     assert len(common.ART) <= 128, 'demasiados dibujos: %d' % len(common.ART)
@@ -40,6 +42,7 @@ def run(only=None):
     os.makedirs(A + '/textures/cosmetics/tier', exist_ok=True)
     Image.fromarray(atlas, 'RGBA').save(A + '/textures/cosmetics/tier/atlas.png', optimize=True)
     Image.fromarray(glow, 'RGBA').save(A + '/textures/cosmetics/tier/atlas_glow.png', optimize=True)
+    dragons_divine.export(div, atlas, glow, A, R, save)
     os.makedirs(A + '/bbmodels/tier', exist_ok=True)
     out = {}
     for id, (kind, roots, gl) in built.items():

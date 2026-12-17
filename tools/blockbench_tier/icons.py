@@ -3,7 +3,7 @@ import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from multiprocessing import Pool
 import build, render2, common
-OUT = common.ROOT + '/src/main/resources/assets/joad/textures/cosmetics/icons/'
+OUT = common.ROOT + '/src/common/resources/assets/joad/textures/cosmetics/icons/'
 def one(id):
     kind, f, g = common.D[id]
     small, big = render2.icon(id, kind, g)

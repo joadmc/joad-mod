@@ -156,6 +156,11 @@ public final class DivineCapes {
         }
         if (b.name.contains("bob")) s.translate(0.0F, Mth.sin(t * 0.08F) * 0.4F, 0.0F);
         rot(s, b.rot);
+        if (b.name.equals("jaw")) {   // cabeza de dragón de las capas: abre la boca de vez en cuando
+            float c = (t * 0.018F) % 1.0F;
+            float open = c < 0.16F ? Mth.sin(c / 0.16F * Mth.PI) : 0.0F;
+            s.mulPose(Axis.XP.rotationDegrees(-open * 24.0F));
+        }
         if (b.name.contains("spinz")) s.mulPose(Axis.ZP.rotationDegrees(t * 1.2F));
         else if (b.name.contains("spin")) s.mulPose(Axis.YP.rotationDegrees(t * 2.5F));
         s.translate(-o[0], -o[1], -o[2]);
