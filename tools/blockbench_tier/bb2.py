@@ -3,11 +3,17 @@
 Los materiales se piden por nombre ('metal:E8B530', 'fea:FFFFFF:C0C8E0'...) y mats2.py los pinta al final.
 Los cubos con material 'ART|slot|u0|v0|u1|v1' usan un dibujo grande (capas, alas de mariposa) del atlas.
 """
-import json, math, uuid
+import os, json, math, uuid
 ATLAS_W = 2048; ATLAS_H = 1024; TILE = 32; PER = ATLAS_W // TILE
 ART_Y = 512; ART_W = 64; ART_H = 128; ART_PER = ATLAS_W // ART_W
 MAT_INDEX = {}
 USED = []          # materiales en el orden en que se usan
+# Orden fijo del atlas: los materiales que ya existían conservan su casilla y los nuevos van al final,
+# así cambiar un diseño no mueve las texturas de todos los demás modelos.
+_ORDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'materials.txt')
+if os.path.exists(_ORDER):
+    for _m in open(_ORDER).read().split('\n'):
+        if _m and _m not in MAT_INDEX: MAT_INDEX[_m] = len(USED); USED.append(_m)
 SHAPED = set()     # materiales con forma (alfa): solo se dibujan sus caras grandes
 
 _UID = ['', 0]

@@ -24,6 +24,7 @@ def run(only=None):
     for id, (kind, f, glow) in common.D.items():
         if only and id not in only: continue
         built[id] = (kind, f(), glow)
+    open(bb2._ORDER, 'w').write('\n'.join(bb2.USED) + '\n')
     n_mat = len(bb2.USED); assert n_mat <= 1024, 'demasiados materiales: %d' % n_mat
     assert len(common.ART) <= 128, 'demasiados dibujos: %d' % len(common.ART)
     atlas = np.zeros((bb2.ATLAS_H, bb2.ATLAS_W, 4), np.uint8); glow = np.zeros_like(atlas)
