@@ -65,6 +65,16 @@ def quads(roots, t, place=None, glowmode='GOLD'):
         if 'flapr' in tk: L = L @ M4(Ry(-math.sin(t * 0.25) * 22))
         if 'sway' in tk: L = L @ M4(Rz(-math.sin(t * 0.1 + ph) * 8))
         if 'pulse' in tk: L = L @ M4(S=1 + 0.08 * math.sin(t * 0.15 + ph))
+        if 'nod' in tk: L = L @ M4(Ry(math.sin(t * 0.031 + ph) * 16)) @ M4(Rx(-(math.sin(t * 0.07 + ph) * 5)))
+        for w in tk:
+            if w.startswith('wag') and w[3:].isdigit():
+                n = int(w[3:]); L = L @ M4(Ry(math.sin(t * 0.12 - n * 0.7) * (5 + n * 1.2)))
+        if 'jaw' in tk:
+            c = (t * 0.018 + ph) % 1.0; op = math.sin(c / 0.16 * math.pi) if c < 0.16 else 0.0
+            L = L @ M4(Rx(-op * 28))
+        if 'breathe' in tk:
+            k = math.sin(t * 0.09); L = L @ np.diag([1 + 0.035 * k, 1 + 0.025 * k, 1 + 0.02 * k, 1])
+        if 'blink' in tk and (t * 0.012 + ph) % 1.0 < 0.035: L = L @ np.diag([1, 0.12, 1, 1])
         L = L @ M4(T=-o); N = M @ L
         for c in b['cubes']:
             co = np.array(c['origin'], float); C = N @ M4(T=co) @ rotm(c['rotation']) @ M4(T=-co)
@@ -117,7 +127,7 @@ def draw(qs, cam_yaw, cam_pitch, center, scale, W, H, t, glowmode, solids=(), bg
                 img[y0:y1 + 1, x0:x1 + 1][m] = np.array(col) * SH[f]; gl[y0:y1 + 1, x0:x1 + 1][m] = 0; continue
             tuv = np.array([[uv[0], uv[1]], [uv[0], uv[3]], [uv[2], uv[3]], [uv[2], uv[1]]], float)[list(tri)]
             u = w0 * tuv[0, 0] + w1 * tuv[1, 0] + w2 * tuv[2, 0]; v = w0 * tuv[0, 1] + w1 * tuv[1, 1] + w2 * tuv[2, 1]
-            K = ATL.shape[0] / 512.0  # el atlas puede estar en HD; los UV van en la rejilla de 512
+            K = globals().get('ATL_K') or ATL.shape[0] / 512.0  # el atlas puede estar en HD; los UV van en la rejilla de 512
             ui = np.clip((u * K).astype(int), 0, ATL.shape[1] - 1); vi = np.clip((v * K).astype(int), 0, ATL.shape[0] - 1)
             base = ATL[vi, ui, :3] * SH[f]; g = GLW[vi, ui]
             ga = g[..., 3:4] / 255.0 * 0.9

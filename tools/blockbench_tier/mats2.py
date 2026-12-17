@@ -1,9 +1,10 @@
 """Pinta cada material pedido por nombre ('tipo:color:color2') como una tesela de 32x32 RGBA y dice cómo brilla."""
 import numpy as np, colorsys, math
+import zlib
 T = 32
 yy, xx = np.mgrid[0:T, 0:T] / (T - 1.0)
 def hexc(h): h = int(h, 16) if isinstance(h, str) else h; return np.array([(h >> 16) & 255, (h >> 8) & 255, h & 255], float)
-def rng(key): return np.random.default_rng(abs(hash(key)) % (2 ** 32))
+def rng(key): return np.random.default_rng(zlib.crc32(key.encode()))  # estable entre ejecuciones
 def clamp(a): return np.clip(a, 0, 255)
 def full(c): return np.ones((T, T)) * 255
 

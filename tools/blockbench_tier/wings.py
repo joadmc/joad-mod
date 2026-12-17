@@ -2,6 +2,7 @@
 Mismo esqueleto que las divinas: right_arm / right_hand (y right2_* en las míticas de dos pares) que el mod
 anima, más grupos spin / spinz / bob / flicker."""
 import math
+import zlib
 from bb2 import G, ring, vring, gem, sphere, card, xcard, mirror_x, bolt, cloud
 from common import add, art, artmat, tier
 import art as ART
@@ -87,7 +88,7 @@ def butterfly_wing(t, slot, P):
 def butterfly(id, glow, spec, P=None, extras=()):
     P = P or {}
     def f():
-        t = tier(id); slot = art(ART.butterfly, spec, hash(id) % 10000)
+        t = tier(id); slot = art(ART.butterfly, spec, zlib.crc32(id.encode()) % 10000)
         P2 = dict(P); P2['shape'] = spec.get('shape')
         roots = pair(butterfly_wing(t, slot, P2))
         c = G('clasp', (0, 22, 2.4)); gem(c, (0, 22.2, 2.5), 1.1 + 0.1 * t, 'gem:' + spec['c2'])

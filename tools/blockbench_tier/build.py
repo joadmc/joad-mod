@@ -5,7 +5,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
 import bb2, mats2, common
 import wings, capes, heads, armor, pets, fx   # noqa: registran los diseños
-R = common.ROOT; A = R + '/src/main/resources/assets/joad'
+R = common.ROOT; A = R + '/src/common/resources/assets/joad'
+
+def _no_uuid(x):
+    if isinstance(x, dict): return {k: _no_uuid(v) for k, v in x.items() if k != 'uuid'}
+    if isinstance(x, list): return [_no_uuid(v) for v in x if not (isinstance(v, str) and len(v) == 36 and v.count('-') == 4)]
+    return x
+
+def save(path, d):
+    """Solo reescribe el .bbmodel si cambió algo más que los UUID, para no ensuciar git."""
+    try:
+        if _no_uuid(json.load(open(path))) == _no_uuid(d): return
+    except (OSError, ValueError): pass
+    json.dump(d, open(path, 'w'), separators=(',', ':'))
 
 def run(only=None):
     built = {}
@@ -32,12 +44,12 @@ def run(only=None):
     for id, (kind, roots, gl) in built.items():
         cat = common.ITEMS[id][0]
         d, n = bb2.project(id, roots, '')
-        json.dump(d, open(A + '/bbmodels/tier/' + id + '.bbmodel', 'w'), separators=(',', ':'))
+        save(A + '/bbmodels/tier/' + id + '.bbmodel', d)
         sub = {'W': 'wings', 'K': 'capes', 'Z': 'hats', 'A': 'accessories', 'H': 'armor', 'T': 'armor', 'B': 'armor', 'G': 'armor',
                'M': 'pets', 'U': 'auras', 'S': 'spells'}[cat]
         os.makedirs(R + '/blockbench/tier/' + sub, exist_ok=True)
-        d2, _ = bb2.project(id, roots, '../../../src/main/resources/assets/joad/textures/cosmetics/tier/')
-        json.dump(d2, open(R + '/blockbench/tier/%s/%s.bbmodel' % (sub, id), 'w'), separators=(',', ':'))
+        d2, _ = bb2.project(id, roots, '../../../src/common/resources/assets/joad/textures/cosmetics/tier/')
+        save(R + '/blockbench/tier/%s/%s.bbmodel' % (sub, id), d2)
         out[id] = (kind, gl, n)
     return out
 
@@ -74,7 +86,7 @@ public final class TierModels {
     public static boolean is(String id, Kind k) { Def d = get(id); return d != null && d.kind() == k; }
 }
 ''' % ',\n'.join(rows)
-    open(R + '/src/client/java/com/joad/client/render/TierModels.java', 'w').write(src)
+    open(R + '/src/common/java/com/joad/client/render/TierModels.java', 'w').write(src)
 
 if __name__ == '__main__':
     out = run()

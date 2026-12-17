@@ -10,7 +10,10 @@ MAT_INDEX = {}
 USED = []          # materiales en el orden en que se usan
 SHAPED = set()     # materiales con forma (alfa): solo se dibujan sus caras grandes
 
-def uid(): return str(uuid.uuid4())
+_UID = ['', 0]
+def uid():
+    # estables: el mismo modelo genera los mismos UUID, así regenerar no ensucia el historial de git
+    _UID[1] += 1; return str(uuid.uuid5(uuid.NAMESPACE_URL, 'joad/tier/%s/%d' % (_UID[0], _UID[1])))
 
 def use(mat):
     if not mat.startswith('ART|') and mat not in MAT_INDEX:
@@ -83,6 +86,7 @@ def outline(g, elements):
 
 def project(ident, roots, rel_dir):
     """Proyecto .bbmodel; las texturas apuntan al atlas del mod (relative_path) sin incrustarlo."""
+    _UID[0] = ident; _UID[1] = 0
     elements = []; out = [outline(r, elements) for r in roots]
     tex = []
     for i, n in enumerate(('atlas', 'atlas_glow')):

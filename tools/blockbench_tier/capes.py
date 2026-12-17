@@ -1,6 +1,7 @@
 """Las capas Común a Mítica como proyectos de Blockbench: 8 filas de tela encadenadas (row1..row8) que el mod
 hace ondear, con la tela pintada entera en el atlas, forro, bordes, broche y adornos 3D según la rareza."""
 import math
+import zlib
 from bb2 import G, gem, card, xcard, ring
 from common import add, art, artmat, tier
 import art as ART
@@ -154,7 +155,7 @@ def o_bolts():
 # ================================================================== CATÁLOGO
 def C(id, glow, art_spec, **P):
     def f():
-        t = tier(id); slot = art(ART.cape, art_spec, abs(hash(id)) % 10000)
+        t = tier(id); slot = art(ART.cape, art_spec, zlib.crc32(id.encode()) % 10000)
         P2 = dict(P); P2['torn'] = art_spec.get('torn')
         if t >= 1: P2.setdefault('trim', 'metal:E8B530')
         if t >= 1: P2.setdefault('collar', P2.get('trim'))
