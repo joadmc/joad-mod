@@ -23,7 +23,7 @@ final class ForgeNetwork {
 
     static void init() {
         CHANNEL = ChannelBuilder.named(JoadMod.id("main"))
-            .networkProtocolVersion(1)
+            .networkProtocolVersion(2)
             .optional()
             .payloadChannel()
             .play()
@@ -36,6 +36,11 @@ final class ForgeNetwork {
                     .addMain(ShopActionPayload.TYPE, ShopActionPayload.CODEC.<RegistryFriendlyByteBuf>cast(), (p, ctx) -> {
                         ServerPlayer sp = ctx.getSender();
                         if (sp != null) JoadNetwork.onShopAction(sp, p);
+                        ctx.setPacketHandled(true);
+                    })
+                    .addMain(com.joad.net.EmotePayload.TYPE, com.joad.net.EmotePayload.CODEC.<RegistryFriendlyByteBuf>cast(), (p, ctx) -> {
+                        ServerPlayer sp = ctx.getSender();
+                        if (sp != null) { var srv = sp.level().getServer(); if (srv != null) srv.execute(() -> JoadNetwork.onEmote(srv, sp, p)); }
                         ctx.setPacketHandled(true);
                     })
                 .clientbound()
@@ -53,6 +58,10 @@ final class ForgeNetwork {
                     })
                     .addMain(CrateResultPayload.TYPE, CrateResultPayload.CODEC.<RegistryFriendlyByteBuf>cast(), (p, ctx) -> {
                         ClientHooks.onCrateResult(p);
+                        ctx.setPacketHandled(true);
+                    })
+                    .addMain(com.joad.net.EmoteSyncPayload.TYPE, com.joad.net.EmoteSyncPayload.CODEC.<RegistryFriendlyByteBuf>cast(), (p, ctx) -> {
+                        ClientHooks.onEmote(p);
                         ctx.setPacketHandled(true);
                     })
             .build();
@@ -77,6 +86,9 @@ final class ForgeNetwork {
     /** Separado para que el servidor dedicado no cargue clases de cliente. */
     static final class ClientHooks {
         static void onSync(SyncPayload p) { com.joad.client.net.RemoteCosmetics.onSync(p); }
+        static void onEmote(com.joad.net.EmoteSyncPayload p) {
+            net.minecraft.client.Minecraft.getInstance().execute(() -> com.joad.client.emote.RemoteEmotes.onSync(p));
+        }
         static void onCoinReward(CoinRewardPayload p) { com.joad.client.JoadClient.onCoinReward(p); }
         static void onWallet(WalletPayload p) { com.joad.client.economy.ServerWallet.onWallet(p); }
         static void onCrateResult(CrateResultPayload p) { com.joad.client.CrateScreen.onServerResult(p); }

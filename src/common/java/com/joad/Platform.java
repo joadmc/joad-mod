@@ -12,10 +12,14 @@ public interface Platform {
     /** ¿El cliente de este jugador tiene Joad? */
     boolean hasMod(ServerPlayer player);
     void sendToPlayer(ServerPlayer player, CustomPacketPayload payload);
+    /** ¿El cliente de este jugador entiende este paquete? (versiones viejas del mod no conocen los nuevos) */
+    default boolean canReceive(ServerPlayer player, CustomPacketPayload.Type<?> type) { return hasMod(player); }
 
     /** Cliente: ¿el servidor tiene Joad? */
     boolean serverHasMod();
     void sendToServer(CustomPacketPayload payload);
+    /** Cliente: ¿el servidor entiende este paquete? */
+    default boolean serverAccepts(CustomPacketPayload.Type<?> type) { return serverHasMod(); }
 
     Platform[] HOLDER = new Platform[1];
 

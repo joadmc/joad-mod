@@ -19,6 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class JoadNetwork {
     public static final int MAX_ENTRIES = 32;
     private static final Map<UUID, Map<String, String>> EQUIPPED = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> LAST_EMOTE = new ConcurrentHashMap<>();
 
     private JoadNetwork() {}
 
@@ -42,6 +43,26 @@ public final class JoadNetwork {
         }
     }
 
+    /** Emotes: el servidor revisa que el emote exista (y que sea tuyo si el servidor lleva la economía) y lo reenvía. */
+    public static void onEmote(MinecraftServer server, ServerPlayer sender, EmotePayload payload) {
+        String id = payload.emote() == null ? "" : payload.emote();
+        if (!id.isEmpty()) {
+            com.joad.cosmetics.CosmeticItem it = com.joad.cosmetics.CosmeticsRegistry.getItem(id);
+            if (it == null || it.getCategory() != com.joad.cosmetics.CosmeticCategory.EMOTES) return;
+            if (ServerEconomy.filterEquipped(sender, Map.of("EMOTES", id)).isEmpty()) return;
+            Long last = LAST_EMOTE.get(sender.getUUID());
+            long now = System.currentTimeMillis();
+            if (last != null && now - last < 250) return; // anti-spam
+            LAST_EMOTE.put(sender.getUUID(), now);
+        }
+        if (server == null) return;
+        EmoteSyncPayload out = new EmoteSyncPayload(sender.getUUID(), id);
+        Platform pf = Platform.get();
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            if (p != sender && pf.canReceive(p, EmoteSyncPayload.TYPE)) pf.sendToPlayer(p, out);
+        }
+    }
+
     /** Compras, cajas y misiones en servidores: el servidor decide y responde con el saldo nuevo. */
     public static void onShopAction(ServerPlayer sender, ShopActionPayload payload) {
         ServerEconomy.handle(sender, payload);
@@ -54,6 +75,7 @@ public final class JoadNetwork {
 
     public static void onLeave(MinecraftServer server, ServerPlayer player) {
         UUID id = player.getUUID();
+        LAST_EMOTE.remove(id);
         if (EQUIPPED.remove(id) != null) broadcast(server, new SyncPayload(id, Map.of()), player);
     }
 

@@ -1,3 +1,14 @@
+### Joad Cosmetics v3.5.0 (Minecraft 1.21 – 1.21.11 · Fabric y Forge) · Dragones que vuelan
+
+- 💃 **Los demás jugadores ven tus emotes**: cuando haces un emote (rueda B, comando o menú), el servidor se lo manda a los jugadores que tienen el mod y lo ven con tu personaje, con su sonido. El servidor revisa que el emote exista y que sea tuyo, y frena el spam. El mod tiene que estar instalado también en el servidor (en Forge, el servidor y los jugadores necesitan la v3.5.0).
+- 🐉 **Dragón serpiente nuevo** para auras y hechizos: cabeza con cuernos curvos, cejas, ojos que brillan y parpadean, colmillos y mandíbula que se abre, aletas en las mejillas, cresta, cuerpo de 24-34 tramos con placas en la panza, púas y membrana en el lomo, cuatro patas con garras y cola en abanico con llama. Vuela con la cabeza por delante, mira alrededor y el cuerpo ondula como una ola de la cabeza a la cola.
+  - **Aura Dragones Gemelos**: un dragón rojo y uno de brasas que se persiguen en espiral, con brasas que suben y anillo de lava.
+  - **Aura Anillo de Dragón**: un dragón de fuego que da vueltas a ras del suelo entre columnas de fuego.
+  - **Aura de Dragón Divino**: un dragón dorado y uno blanco en doble hélice, con melena, bigotes largos y una perla que persiguen.
+  - **Hechizos de dragón**: Dragón de Jade (ahora verde jade, con bigotes, melena y perla), Dragón de Fuego (escupe fuego mientras vuela), Dragón de Hielo (con bigotes y perla de hielo), Dragón Llameante y Dragón Divino (dragón dorado gigante que persigue su perla).
+- 🏛️ **Vista previa tipo lobby** en el menú (J): escenario con foco de luz, pedestal que brilla del color de tu cosmético más raro y chispas que suben. El personaje gira solo cuando no lo tocas, arrastras para girarlo y la rueda del ratón acerca o aleja.
+- 🛍️ Iconos nuevos para las 3 auras y los 5 hechizos de dragón.
+
 ### Joad Cosmetics v3.4.0 (Minecraft 1.21 – 1.21.11 · Fabric y Forge) · Dragones vivos
 
 Todos los cosméticos de dragón rehechos en Blockbench para que se vean vivos.

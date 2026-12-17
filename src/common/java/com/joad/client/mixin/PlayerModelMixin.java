@@ -23,10 +23,15 @@ public abstract class PlayerModelMixin {
     private void joad$applyEmote(net.minecraft.world.entity.LivingEntity joadEntity, float a, float b, float c, float d, float e, CallbackInfo ci) {
         int joadId = joadEntity.getId();
     //? end
-        String emote = EmoteManager.getCurrent();
-        if (emote == null) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || joadId != mc.player.getId()) return;
-        EmoteAnimator.apply((PlayerModel) (Object) this, emote, EmoteManager.getSeconds());
+        if (mc.player == null) return;
+        if (joadId == mc.player.getId()) {
+            String emote = EmoteManager.getCurrent();
+            if (emote != null) EmoteAnimator.apply((PlayerModel) (Object) this, emote, EmoteManager.getSeconds());
+            return;
+        }
+        // Emotes de los demás jugadores (los manda el servidor)
+        String remote = com.joad.client.emote.RemoteEmotes.current(joadId);
+        if (remote != null) EmoteAnimator.apply((PlayerModel) (Object) this, remote, com.joad.client.emote.RemoteEmotes.seconds(joadId));
     }
 }

@@ -91,6 +91,7 @@ public final class JoadClient {
 
     public static void onDisconnect() {
         com.joad.client.net.RemoteCosmetics.onDisconnect();
+        com.joad.client.emote.RemoteEmotes.clear();
         com.joad.client.economy.ServerWallet.reset();
     }
 

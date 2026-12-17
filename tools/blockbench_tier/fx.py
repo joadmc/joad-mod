@@ -3,6 +3,7 @@ Las piezas se animan con las palabras del nombre del grupo: spin, spinr, bob, pu
 import math
 from bb2 import G, ring, vring, gem, card, xcard, sphere, cloud, bolt, sword, star3, rays
 from common import add, tier
+from serpent import serpent as dragon_serpent
 
 def ROOT(): return G('root', (0, 24, 0))
 def fx(id, glow):
@@ -138,15 +139,18 @@ def _(r, t):
 def _(r, t):
     risers(r, 'flake:E0FFFF', 14, 7.5, 1.2, 'fall'); base_ring(r, 'ice:BFEFFF', 7.0, 0.4, 'ice_spin_slow', 22, 0.6, 1.2)
     for i in range(6): a = 2 * math.pi * i / 6; r.cbox((8 * math.cos(a), 1.6, 8 * math.sin(a)), (1.0, 3.2, 1.0), 'crys:BFEFFF', rot=(0, 45, 15))
+RED = dict(scale='dscale:B8242E:2A0408:FF9A50', dark='dscale:6A0E14:140204:C04A30', belly='scale:E8B060:8A5A20', horn='horn:2A1814',
+           tip='horn:E8D8B0', eye='e:FFD34A', pupil='flat:0A0A0A', tooth='metal:F4ECD8', mouth='flat:5A0E16', fin='dmem:5A0C14:C0303A:FF7A3A',
+           whisker='e:FFB040')
+EMBER = dict(RED, scale='dscale:2A2024:0A0608:FF6A1A', dark='dscale:140E10:050304:FF4A0A', belly='lava:FF7A1A', horn='horn:1A1012',
+             tip='horn:FFB04A', eye='e:FF5A1A', fin='dmem:2A0A06:FF5A1A:FFB040', whisker='e:FF7A1A')
 @aura('aura_dragon', 'FLICKER', 'glow:FF8A2A')
 def _(r, t):
-    g = r.g('dragon_spin', (0, 14, 0))
-    for i in range(18):
-        f = i / 18; a = 2 * math.pi * f * 1.3; y = 4 + 20 * f; s = 2.2 - f * 1.2
-        g.cbox((8 * math.cos(a), y, 8 * math.sin(a)), (s, s, s * 1.4), 'scale:C0283A:5A0C14', rot=(0, -math.degrees(a), 0))
-        if i % 3 == 0: g.cbox((8 * math.cos(a), y + s * 0.6, 8 * math.sin(a)), (0.4, 0.9, 0.9), 'metal:E8B530', rot=(0, -math.degrees(a), 0))
-    hd = (8 * math.cos(2 * math.pi * 1.3), 25, 8 * math.sin(2 * math.pi * 1.3)); g.cbox(hd, (2.6, 2.2, 3.2), 'scale:C0283A:5A0C14'); g.cbox((hd[0], hd[1] + 1.6, hd[2]), (0.5, 1.6, 0.5), 'metal:E8B530', rot=(-30, 0, 0))
-    risers(r, 'glow:FFA040', 8, 7.0, 0.5)
+    # Dos dragones (rojo y de brasas) que se persiguen en espiral alrededor del jugador
+    dragon_serpent(r, 'd1', RED, R=8.6, y_head=31, y_tail=5, turns=1.15, n=30, S=2.5, a0=0.0, tail_flame='flame:FFF6A0:FF4A1A')
+    dragon_serpent(r, 'd2', EMBER, R=8.6, y_head=31, y_tail=5, turns=1.15, n=30, S=2.5, a0=math.pi, tail_flame='flame:FFE080:FF5A1A')
+    risers(r, 'glow:FFA040', 10, 7.0, 0.5)
+    base_ring(r, 'lava:FF7A1A', 7.5, 0.3, 'base_spinr_slow', 24, 0.3, 0.9)
 @aura('aura_galaxy', 'RAINBOW', 'star:FFFFFF')
 def _(r, t):
     g = r.g('disc_spin_slow', (0, 2, 0), (8, 0, 0)); ring(g, (0, 2, 0), 7.5, 26, 0.3, 1.4, 'stars:2A1A5A:FF6AD8'); ring(g, (0, 2, 0), 9.0, 28, 0.2, 0.8, 'stars:1A0A3A:6AD8FF')
@@ -165,9 +169,10 @@ def _(r, t):
     risers(r, 'ink:B060FF', 12, 6.5, 0.8)
 @aura('aura_dragon_ring', 'FLICKER', 'glow:FF8A2A')
 def _(r, t):
-    g = r.g('ring_spin', (0, 1.0, 0))
-    for i in range(20): a = 2 * math.pi * i / 20; s = 1.6 if i else 2.4; g.cbox((7 * math.cos(a), 1.0, 7 * math.sin(a)), (s * 1.3, s, s), 'scale:C0283A:5A0C14', rot=(0, -math.degrees(a), 0))
-    pillars(r, 'flame:FFF6A0:FF4A1A', 6, 7.0, 4.0, 2.0)
+    # Un dragón de fuego da vueltas a ras del suelo, casi mordiéndose la cola, entre columnas de fuego
+    dragon_serpent(r, 'dr', RED, R=8.2, y_head=3.2, y_tail=1.6, turns=0.9, n=30, S=2.3, a0=0.0, tail_flame='flame:FFF6A0:FF4A1A', legs=(0.15, 0.55))
+    pillars(r, 'flame:FFF6A0:FF4A1A', 6, 10.0, 4.0, 2.0)
+    risers(r, 'flame:FFE080:FF5A1A', 8, 9.0, 0.9, x=True)
 @aura('aura_aurora', 'RAINBOW', 'e:7AFFC0')
 def _(r, t):
     for k, (y, mat) in enumerate(((10, 'e:3AFFB0'), (18, 'e:9A4AFF'), (26, 'e:3AD8FF'))):
@@ -364,15 +369,28 @@ def _(r, t):
     for k, (tilt, nm) in enumerate((((20, 0, 0), 'spin'), ((-30, 0, 30), 'spinr'), ((60, 0, -20), 'spin_fast'))):
         o = r.g('o%d_%s' % (k, nm), (0, 18, 0), tilt); ring(o, (0, 18, 0), 8.0 + k, 24, 0.2, 0.3, 'e:B060FF', gap=0.6)
         for i in range(3): a = 2 * math.pi * i / 3 + k; o.cbox(((8 + k) * math.cos(a), 18, (8 + k) * math.sin(a)), (1.2, 1.2, 1.2), 'crys:B25CFF', rot=(45, 45, 0))
-@spell('spell_dragon', 'FLICKER', 'glow:FFA040')
-def _(r, t): serpent(r, 'scale:C0283A:5A0C14', 'cloth:E8B060', 'metal:E8B530', 'e:FFC020'); risers(r, 'glow:FFA040', 8, 7.0, 0.5)
+ICE = dict(RED, scale='dscale:BFEFFF:3A6AA0:FFFFFF', dark='dscale:7AB0E0:1A3A6A:E0FAFF', belly='ice:F0FAFF', horn='crys:7AF0FF',
+           tip='crys:E0FFFF', eye='e:3AD8FF', mouth='flat:1A3A5A', fin='dmemv:14222E:3AD8FF:2A6A8A', whisker='e:CFFFFF')
+BLAZE = dict(RED, scale='lava:FF7A1A', dark='rock:5A3A28', belly='lava:FFB040', horn='pmetal:2A1A18', tip='horn:FFB04A', eye='e:FFE040',
+             fin='dmem:2A0A06:FF5A1A:FFB040', whisker='e:FF7A1A')
+JADE = dict(RED, scale='dscale:2AA060:0A3A20:9AFFC0', dark='dscale:146A3A:04200E:5AE090', belly='metal:E8D890', horn='metal:E8B530',
+            tip='metal:FFF0A0', eye='e:FFE040', mouth='flat:3A0A10', fin='dmem:0A3A20:2AC070:9AFFC0', whisker='e:FFE680')
+@spell('spell_dragon', 'FLICKER', 'glow:7AFFC0')
+def _(r, t):
+    # dragón oriental de jade con bigotes y melena que persigue una perla
+    dragon_serpent(r, 'sd', JADE, R=7.5, y_head=34, y_tail=6, turns=1.3, n=28, S=2.2, whiskers=True, mane=True, pearl=('crys:E0FFE8', 'glow:7AFFC0'))
+    risers(r, 'glow:7AFFC0', 8, 7.0, 0.5)
 @spell('spell_dragon_fire', 'FLICKER', 'glow:FFA040')
 def _(r, t):
-    g = serpent(r, 'scale:C0283A:5A0C14', 'cloth:E8B060', 'pmetal:1A1414', 'e:FFC020', 6.0, 20, 40, 1.0, 12)
-    a = 2 * math.pi * 1.0; f = g.g('breath_flicker', (6, 41, 0))
-    for k in range(4): xcard(f, (6 - k * 1.5, 41 - k * 0.3, -1 - k * 1.5), 2.0 + k * 0.6, 'flame:FFF6A0:FF4A1A')
+    # el dragón escupe fuego por delante mientras da vueltas
+    g = dragon_serpent(r, 'sf', RED, R=7.0, y_head=38, y_tail=18, turns=1.0, n=24, S=2.2, tail_flame='flame:FFF6A0:FF4A1A')
+    f = g.g('breath_flicker', (7.0, 38, -3))
+    for k in range(5): xcard(f, (7.0 - k * 0.2, 37.6 - k * 0.5, -4.2 - k * 1.6), 1.6 + k * 0.7, 'flame:FFF6A0:FF4A1A')
 @spell('spell_dragon_ice', 'PULSE', 'flake:E0FFFF')
-def _(r, t): serpent(r, 'scale:BFEFFF:5A9AD0', 'ice:F0FAFF', 'crys:7AF0FF', 'e:3AD8FF'); falling(r, 'flake:FFFFFF', 10, 1.0, 8, 4, 40)
+def _(r, t):
+    dragon_serpent(r, 'si', ICE, R=7.8, y_head=34, y_tail=5, turns=1.3, n=28, S=2.2, spin='spinr', whiskers=True, pearl=('crys:E0FFFF', 'glow:7AD8FF'))
+    falling(r, 'flake:FFFFFF', 10, 1.0, 8, 4, 40)
 @spell('spell_dragon_blaze', 'FLICKER', 'glow:FFA040')
 def _(r, t):
-    serpent(r, 'lava:FF7A1A', 'rock:5A3A28', 'pmetal:2A1A18', 'e:FFE040', 7.5, 4, 36, 1.6, 18); pillars(r, 'flame:FFF6A0:FF4A1A', 6, 8.0, 5.0, 2.2)
+    dragon_serpent(r, 'sb', BLAZE, R=8.0, y_head=36, y_tail=3, turns=1.55, n=32, S=2.4, tail_flame='flame:FFE080:FF5A1A')
+    pillars(r, 'flame:FFF6A0:FF4A1A', 6, 10.0, 5.0, 2.2)

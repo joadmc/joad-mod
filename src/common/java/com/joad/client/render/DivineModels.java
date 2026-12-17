@@ -230,6 +230,9 @@ public final class DivineModels {
             s.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.031F + ph) * 16.0F));
             s.mulPose(Axis.XP.rotationDegrees(Mth.sin(t * 0.07F + ph) * 5.0F - jump * 12.0F));
         }
+        // v3.5: cuerpo de dragón serpiente que ondula; la ola viaja de la cabeza a la cola
+        int und = num(tk, "und");
+        if (und >= 0) s.translate(0.0F, Mth.sin(t * 0.16F - und * 0.45F) * 0.9F, 0.0F);
         int wag = num(tk, "wag");
         if (wag >= 0) s.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.12F - wag * 0.7F) * (5.0F + wag * 1.2F)));
         if (tag(tk, "jaw")) {

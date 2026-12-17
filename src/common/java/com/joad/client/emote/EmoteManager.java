@@ -17,6 +17,7 @@ public class EmoteManager {
         current = id;
         startMs = System.currentTimeMillis();
         try { com.joad.client.fx.JoadSounds.emote(); } catch (Throwable ignored) { }
+        RemoteEmotes.sendLocal(id);
         Minecraft mc = Minecraft.getInstance();
         if (switchCamera && mc.options.getCameraType() == CameraType.FIRST_PERSON) {
             previousCamera = CameraType.FIRST_PERSON;
@@ -27,6 +28,7 @@ public class EmoteManager {
     public static void play(String id) { play(id, true); }
 
     public static void stop() {
+        if (current != null) RemoteEmotes.sendLocal(null);
         current = null;
         if (previousCamera != null) {
             Minecraft.getInstance().options.setCameraType(previousCamera);

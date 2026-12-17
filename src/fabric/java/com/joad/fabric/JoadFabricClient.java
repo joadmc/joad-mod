@@ -26,12 +26,15 @@ public class JoadFabricClient implements ClientModInitializer {
         Platform.set(new JoadFabric.FabricPlatform() {
             @Override public boolean serverHasMod() { return ClientPlayNetworking.canSend(EquipPayload.TYPE); }
             @Override public void sendToServer(CustomPacketPayload m) { ClientPlayNetworking.send(m); }
+            @Override public boolean serverAccepts(CustomPacketPayload.Type<?> t) { return ClientPlayNetworking.canSend(t); }
         });
         JoadClient.init();
         for (KeyMapping k : JoadClient.createKeys()) KeyBindingHelper.registerKeyBinding(k);
 
         ClientPlayNetworking.registerGlobalReceiver(SyncPayload.TYPE, (payload, context) ->
             context.client().execute(() -> RemoteCosmetics.onSync(payload)));
+        ClientPlayNetworking.registerGlobalReceiver(com.joad.net.EmoteSyncPayload.TYPE, (payload, context) ->
+            context.client().execute(() -> com.joad.client.emote.RemoteEmotes.onSync(payload)));
         ClientPlayNetworking.registerGlobalReceiver(CoinRewardPayload.TYPE, (payload, context) ->
             context.client().execute(() -> JoadClient.onCoinReward(payload)));
         ClientPlayNetworking.registerGlobalReceiver(com.joad.net.WalletPayload.TYPE, (payload, context) ->

@@ -38,6 +38,8 @@ public class CosmeticsScreen extends Screen {
     private double scroll = 0;
     private float yaw = 25.0F;
     private boolean dragging = false;
+    private float zoom = 1.0F;          // v3.5: rueda sobre la vista previa = acercar/alejar
+    private long lastTouch = 0L, lastFrame = 0L; // gira solo cuando no lo tocas
     private String toast = "";
     private long toastUntil = 0L;
 
@@ -307,29 +309,81 @@ public class CosmeticsScreen extends Screen {
         }
     }
 
-    private void renderPreview(GuiGraphics g, int mx, int my) {
-        g.fill(prevX, headerH + 1, this.width, this.height, 0xFF0E0E0E);
-        g.fill(prevX - 1, headerH + 1, prevX, this.height, LINE);
-        g.drawCenteredString(this.font, "§lVista previa", prevX + prevW / 2, headerH + 8, TEXT);
-        g.drawCenteredString(this.font, "Arrastra para girar", prevX + prevW / 2, headerH + 19, MUTED);
+    /** Rareza más alta que llevas puesta: da color al escenario. */
+    private CosmeticRarity stageRarity() {
+        CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+        CosmeticRarity best = null;
+        for (CosmeticCategory c : CosmeticCategory.values()) {
+            if (!c.isEquippable()) continue;
+            CosmeticItem it = CosmeticsRegistry.getItem(cfg.getEquipped(c));
+            if (it != null && it.getRarity() != null && (best == null || it.getRarity().getTier() > best.getTier())) best = it.getRarity();
+        }
+        return best;
+    }
 
-        int top = headerH + 30, bottom = this.height - 34;
-        // pedestal
+    private void renderPreview(GuiGraphics g, int mx, int my) {
+        long now = System.currentTimeMillis();
+        // v3.5: escenario tipo lobby: fondo con foco, pedestal que brilla del color de tu rareza y chispas que suben
+        CosmeticRarity sr = stageRarity();
+        int col = sr == null ? 0x6A7AFF : sr.getAnimatedColor(now) & 0xFFFFFF;
+        int top0 = headerH + 1;
+        g.fillGradient(prevX, top0, this.width, this.height, 0xFF10101A, 0xFF050508);
+        g.fill(prevX - 1, top0, prevX, this.height, LINE);
         int cxp = prevX + prevW / 2;
-        g.fill(cxp - 36, bottom - 2, cxp + 36, bottom, 0x55FFFFFF);
+        int top = headerH + 30, bottom = this.height - 34;
+        // foco de luz desde arriba
+        for (int i = 0; i < 10; i++) {
+            int hw = 10 + i * (prevW / 22), al = 0x16 - i;
+            if (al > 0) g.fill(cxp - hw, top - 6, cxp + hw, bottom, UiUtil.argb(col, al));
+        }
+        // pedestal: elipses apiladas
+        float pulse = 0.6F + 0.4F * (float) Math.sin(now / 420.0);
+        int rx = Math.min(prevW / 2 - 6, 46), ry = 7;
+        for (int k = -ry; k <= ry; k++) {
+            int w = (int) (rx * Math.sqrt(1.0 - (k * k) / (double) (ry * ry)));
+            int c = k < 0 ? 0xFF1C1C26 : 0xFF12121A;
+            g.fill(cxp - w, bottom + k, cxp + w, bottom + k + 1, c);
+        }
+        for (int k = -ry; k <= ry; k++) { // borde que brilla
+            int w = (int) (rx * Math.sqrt(1.0 - (k * k) / (double) (ry * ry)));
+            int a = (int) (0xB0 * pulse);
+            g.fill(cxp - w - 1, bottom + k, cxp - w + 1, bottom + k + 1, UiUtil.argb(col, a));
+            g.fill(cxp + w - 1, bottom + k, cxp + w + 1, bottom + k + 1, UiUtil.argb(col, a));
+        }
+        g.fill(cxp - rx + 4, bottom - ry - 1, cxp + rx - 4, bottom - ry, UiUtil.argb(col, (int) (0x90 * pulse)));
+        // chispas que suben alrededor del jugador
+        for (int i = 0; i < 18; i++) {
+            float ph = (now / 2600.0F + i * 0.137F) % 1.0F;
+            int sx = cxp + (int) (Math.sin(i * 2.4 + now / 1700.0) * (rx - 4));
+            int sy = bottom - (int) (ph * (bottom - top));
+            int a = (int) (0xC0 * Math.sin(ph * Math.PI));
+            g.fill(sx, sy, sx + (i % 3 == 0 ? 2 : 1), sy + (i % 3 == 0 ? 2 : 1), UiUtil.argb(i % 4 == 0 ? 0xFFFFFF : col, a));
+        }
+        g.drawCenteredString(this.font, "§lVista previa", cxp, headerH + 8, TEXT);
+        g.drawCenteredString(this.font, "Arrastra: girar · Rueda: zoom", cxp, headerH + 19, MUTED);
+
+        // gira solo cuando no lo tocas
+        if (lastFrame != 0L && !dragging && now - lastTouch > 2500L) yaw += Math.min(100L, now - lastFrame) * 0.03F;
+        lastFrame = now;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
-            int size = Math.max(30, Math.min(70, (bottom - top) / 3));
+            int size = (int) (Math.max(30, Math.min(70, (bottom - top) / 3)) * zoom);
             try {
                 renderPlayer(g, prevX + 4, top, this.width - 4, bottom, size, mc.player);
             } catch (Throwable ignored) {
             }
-            g.drawCenteredString(this.font, mc.player.getName().getString(), cxp, bottom + 6, TEXT);
+            String nm = mc.player.getName().getString();
+            int nw = this.font.width(nm) + 12;
+            UiUtil.round(g, cxp - nw / 2, bottom + 10, nw, 13, 0xC0101016);
+            UiUtil.outline(g, cxp - nw / 2, bottom + 10, nw, 13, UiUtil.argb(col, 0x90));
+            g.drawCenteredString(this.font, nm, cxp, bottom + 13, TEXT);
         }
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         int eq = 0;
         for (CosmeticCategory c : CosmeticCategory.values()) if (c.isEquippable() && CosmeticsRegistry.getItem(cfg.getEquipped(c)) != null) eq++;
-        g.drawCenteredString(this.font, eq + " cosmético" + (eq == 1 ? "" : "s") + " equipado" + (eq == 1 ? "" : "s"), cxp, bottom + 18, MUTED);
+        String sub = eq + " cosmético" + (eq == 1 ? "" : "s") + " equipado" + (eq == 1 ? "" : "s");
+        if (sr != null) sub += " · " + sr.getName();
+        g.drawCenteredString(this.font, sub, cxp, bottom + 26, MUTED);
     }
 
     private void renderPlayer(GuiGraphics g, int x1, int y1, int x2, int y2, int size, LivingEntity entity) {
@@ -521,6 +575,7 @@ public class CosmeticsScreen extends Screen {
     //? end
         if (dragging) {
             yaw -= (float) dx * 2.0F;
+            lastTouch = System.currentTimeMillis();
             return true;
         }
         return super.mouseDragged(e, dx, dy);
@@ -533,7 +588,8 @@ public class CosmeticsScreen extends Screen {
             return true;
         }
         if (in(mx, my, prevX, headerH, prevW, this.height - headerH)) {
-            yaw += (float) v * 15.0F;
+            zoom = Math.max(0.6F, Math.min(1.8F, zoom + (float) v * 0.1F));
+            lastTouch = System.currentTimeMillis();
             return true;
         }
         return super.mouseScrolled(mx, my, h, v);

@@ -38,6 +38,7 @@ public class JoadFabric implements ModInitializer {
         @Override public Path configDir() { return FabricLoader.getInstance().getConfigDir(); }
         @Override public boolean hasMod(ServerPlayer p) { return ServerPlayNetworking.canSend(p, SyncPayload.TYPE); }
         @Override public void sendToPlayer(ServerPlayer p, CustomPacketPayload m) { ServerPlayNetworking.send(p, m); }
+        @Override public boolean canReceive(ServerPlayer p, CustomPacketPayload.Type<?> t) { return ServerPlayNetworking.canSend(p, t); }
         @Override public boolean serverHasMod() { return false; }
         @Override public void sendToServer(CustomPacketPayload m) { }
     }
@@ -74,6 +75,17 @@ public class JoadFabric implements ModInitializer {
         PayloadTypeRegistry.playC2S().register(ShopActionPayload.TYPE, ShopActionPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(WalletPayload.TYPE, WalletPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(CrateResultPayload.TYPE, CrateResultPayload.CODEC);
+        PayloadTypeRegistry.playC2S().register(com.joad.net.EmotePayload.TYPE, com.joad.net.EmotePayload.CODEC);
+        PayloadTypeRegistry.playS2C().register(com.joad.net.EmoteSyncPayload.TYPE, com.joad.net.EmoteSyncPayload.CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(com.joad.net.EmotePayload.TYPE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            //? >=1.21.2
+            var server = context.server();
+            //? else
+            var server = player.server;
+            //? end
+            server.execute(() -> JoadNetwork.onEmote(server, player, payload));
+        });
         ServerPlayNetworking.registerGlobalReceiver(ShopActionPayload.TYPE, (payload, context) -> {
             ServerPlayer player = context.player();
             //? >=1.21.2
