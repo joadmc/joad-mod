@@ -1,3 +1,12 @@
+### Joad Cosmetics v3.6.0 (Minecraft 1.21 – 1.21.11 · Fabric y Forge) · Conjuntos y opciones
+
+- 👗 **Conjuntos guardados**: guarda lo que llevas puesto y póntelo de nuevo con un comando (hasta 10 conjuntos).
+  - `/joad outfit guardar <nombre>` guarda tus alas, capa, sombrero, aura, mascota, etc.
+  - `/joad outfit poner <nombre>` te lo pone todo de una vez (los que aún no tienes desbloqueados se saltan).
+  - `/joad outfit` muestra tus conjuntos y `/joad outfit borrar <nombre>` borra uno.
+- 👀 **Ver u ocultar los cosméticos de los demás**: botón nuevo **Otros: ON/OFF** en el menú (J) y comando `/joad otros`. Con OFF los demás jugadores se ven con su capa normal de Minecraft. Tus cosméticos no cambian y los demás te siguen viendo igual.
+- ⚡ **Más FPS en servidores llenos**: los cosméticos de jugadores a más de 64 bloques ya no se dibujan. Se puede cambiar con `othersDistance` en `config/joad_cosmetics.json` (0 = sin límite).
+
 ### Joad Cosmetics v3.5.0 (Minecraft 1.21 – 1.21.11 · Fabric y Forge) · Dragones que vuelan
 
 - 💃 **Los demás jugadores ven tus emotes**: cuando haces un emote (rueda B, comando o menú), el servidor se lo manda a los jugadores que tienen el mod y lo ven con tu personaje, con su sonido. El servidor revisa que el emote exista y que sea tuyo, y frena el spam. El mod tiene que estar instalado también en el servidor (en Forge, el servidor y los jugadores necesitan la v3.5.0).

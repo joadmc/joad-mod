@@ -185,6 +185,12 @@ public class CosmeticsScreen extends Screen {
         boolean he = in(mx, my, 4, eyb, sideW - 8, 14);
         round(g, 4, eyb, sideW - 8, 14, he ? 0xFF333333 : 0xFF242424);
         g.drawCenteredString(this.font, "Efectos: " + (fx ? "§aON" : "§cOFF"), sideW / 2, eyb + 3, TEXT);
+        // Ver cosméticos de otros jugadores ON/OFF
+        int oyb = othersBtnY();
+        boolean others = CosmeticsConfig.getInstance().isShowOthers();
+        boolean ho = in(mx, my, 4, oyb, sideW - 8, 14);
+        round(g, 4, oyb, sideW - 8, 14, ho ? 0xFF333333 : 0xFF242424);
+        g.drawCenteredString(this.font, "Otros: " + (others ? "§aON" : "§cOFF"), sideW / 2, oyb + 3, TEXT);
         int by = this.height - 22;
         boolean hov = in(mx, my, 4, by, sideW - 8, 16);
         round(g, 4, by, sideW - 8, 16, hov ? 0xFF5A2020 : 0xFF2A1A1A);
@@ -193,13 +199,15 @@ public class CosmeticsScreen extends Screen {
 
     private int rowStep() {
         int n = CosmeticCategory.values().length;
-        int avail = this.height - headerH - 8 - 62;
+        int avail = this.height - headerH - 8 - 78;
         return Math.max(9, Math.min(21, avail / n));
     }
 
     private int effectsBtnY() { return this.height - 38; }
 
-    private int cratesBtnY() { return this.height - 58; }
+    private int cratesBtnY() { return this.height - 74; }
+
+    private int othersBtnY() { return this.height - 54; }
 
     private List<CosmeticItem> items() {
         List<CosmeticItem> sorted = new ArrayList<>(CosmeticsRegistry.getCategoryItems(category));
@@ -473,6 +481,12 @@ public class CosmeticsScreen extends Screen {
             click();
             CosmeticsConfig.getInstance().toggleEffects();
             toast(CosmeticsConfig.getInstance().isEffectsEnabled() ? "Efectos activados" : "Efectos desactivados");
+            return true;
+        }
+        if (in(mx, my, 4, othersBtnY(), sideW - 8, 14)) {
+            click();
+            CosmeticsConfig.getInstance().toggleShowOthers();
+            toast(CosmeticsConfig.getInstance().isShowOthers() ? "Ves los cosméticos de los demás" : "Cosméticos de los demás ocultos");
             return true;
         }
         if (in(mx, my, sortBtnX(), headerH + 3, this.font.width(sortLabel()) + 8, 12)) {

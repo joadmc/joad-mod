@@ -27,6 +27,11 @@ public class CosmeticsConfig {
     private long coins = 1000; // Regalo gratis inicial
     private boolean effectsEnabled = true; // Partículas y efectos en el mundo
     private int cratesOpened = 0;
+    private boolean showOthers = true; // Ver los cosméticos de los demás jugadores
+    private int othersDistance = 64; // Bloques; 0 = sin límite
+    /** Conjuntos guardados: nombre -> (categoría -> id). */
+    private final Map<String, Map<String, String>> outfits = new LinkedHashMap<>();
+    public static final int MAX_OUTFITS = 10;
     private final Set<String> unlockedIds = new HashSet<>();
     /** Regalos de una sola vez que ya se entregaron (p. ej. "joad_pro_10m"). */
     private final Set<String> grants = new HashSet<>();
@@ -63,6 +68,58 @@ public class CosmeticsConfig {
     public void toggleEffects() {
         effectsEnabled = !effectsEnabled;
         save();
+    }
+
+    public boolean isShowOthers() { return showOthers; }
+
+    public void toggleShowOthers() {
+        showOthers = !showOthers;
+        save();
+    }
+
+    /** Distancia máxima (en bloques) a la que se dibujan los cosméticos de otros; 0 = sin límite. */
+    public int getOthersDistance() { return othersDistance; }
+
+    public List<String> getOutfitNames() { return new ArrayList<>(outfits.keySet()); }
+
+    private static String outfitKey(String name) { return name == null ? "" : name.trim().toLowerCase(Locale.ROOT); }
+
+    /** Guarda lo que llevas puesto como conjunto. Devuelve false si ya hay demasiados conjuntos. */
+    public boolean saveOutfit(String name) {
+        String key = outfitKey(name);
+        if (key.isEmpty()) return false;
+        if (!outfits.containsKey(key) && outfits.size() >= MAX_OUTFITS) return false;
+        Map<String, String> set = new LinkedHashMap<>();
+        for (Map.Entry<CosmeticCategory, String> e : equipped.entrySet()) {
+            if (e.getKey().isEquippable()) set.put(e.getKey().name(), e.getValue());
+        }
+        outfits.put(key, set);
+        save();
+        return true;
+    }
+
+    /** Se pone un conjunto guardado. Devuelve cuántos objetos se saltaron por no tenerlos, o -1 si no existe. */
+    public int applyOutfit(String name) {
+        Map<String, String> set = outfits.get(outfitKey(name));
+        if (set == null) return -1;
+        int skipped = 0;
+        for (CosmeticCategory c : CosmeticCategory.values()) {
+            if (!c.isEquippable()) continue;
+            String id = set.get(c.name());
+            CosmeticItem it = id == null ? null : CosmeticsRegistry.getItem(id);
+            if (it == null) { equipped.remove(c); continue; }
+            if (!isUnlocked(id)) { skipped++; continue; }
+            equipped.put(it.getCategory(), id);
+        }
+        save();
+        equipListener.run();
+        return skipped;
+    }
+
+    public boolean deleteOutfit(String name) {
+        if (outfits.remove(outfitKey(name)) == null) return false;
+        save();
+        return true;
     }
 
     /** Marca un regalo como entregado. Devuelve false si ya se había entregado antes. */
@@ -164,6 +221,20 @@ public class CosmeticsConfig {
             if (json.has("effects")) {
                 this.effectsEnabled = json.get("effects").getAsBoolean();
             }
+            if (json.has("showOthers")) {
+                this.showOthers = json.get("showOthers").getAsBoolean();
+            }
+            if (json.has("othersDistance")) {
+                this.othersDistance = Math.max(0, json.get("othersDistance").getAsInt());
+            }
+            if (json.has("outfits") && json.get("outfits").isJsonObject()) {
+                for (Map.Entry<String, JsonElement> o : json.getAsJsonObject("outfits").entrySet()) {
+                    if (!o.getValue().isJsonObject() || outfits.size() >= MAX_OUTFITS) continue;
+                    Map<String, String> set = new LinkedHashMap<>();
+                    for (Map.Entry<String, JsonElement> e : o.getValue().getAsJsonObject().entrySet()) set.put(e.getKey(), e.getValue().getAsString());
+                    outfits.put(outfitKey(o.getKey()), set);
+                }
+            }
             if (json.has("cratesOpened")) {
                 this.cratesOpened = json.get("cratesOpened").getAsInt();
             }
@@ -206,6 +277,15 @@ public class CosmeticsConfig {
             json.addProperty("coins", coins);
             json.addProperty("effects", effectsEnabled);
             json.addProperty("cratesOpened", cratesOpened);
+            json.addProperty("showOthers", showOthers);
+            json.addProperty("othersDistance", othersDistance);
+            JsonObject outfitsObj = new JsonObject();
+            for (Map.Entry<String, Map<String, String>> o : outfits.entrySet()) {
+                JsonObject set = new JsonObject();
+                for (Map.Entry<String, String> e : o.getValue().entrySet()) set.addProperty(e.getKey(), e.getValue());
+                outfitsObj.add(o.getKey(), set);
+            }
+            json.add("outfits", outfitsObj);
 
             JsonArray unlockedArr = new JsonArray();
             for (String id : unlockedIds) {

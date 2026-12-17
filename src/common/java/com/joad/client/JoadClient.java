@@ -112,6 +112,58 @@ public final class JoadClient {
                 ok.accept(ctx.getSource(), Component.literal("§6[Joad] §eEfectos: " + (CosmeticsConfig.getInstance().isEffectsEnabled() ? "§aON" : "§cOFF")));
                 return 1;
             }))
+            .then(JoadClient.<S>lit("otros").executes(ctx -> {
+                CosmeticsConfig.getInstance().toggleShowOthers();
+                ok.accept(ctx.getSource(), Component.literal("§6[Joad] §eCosméticos de los demás: " + (CosmeticsConfig.getInstance().isShowOthers() ? "§aON" : "§cOFF")));
+                return 1;
+            }))
+            .then(JoadClient.<S>lit("outfit")
+                .executes(ctx -> {
+                    java.util.List<String> names = CosmeticsConfig.getInstance().getOutfitNames();
+                    ok.accept(ctx.getSource(), Component.literal(names.isEmpty()
+                        ? "§6[Joad] §7No tienes conjuntos. Usa §e/joad outfit guardar <nombre>"
+                        : "§6[Joad] §eConjuntos (" + names.size() + "/" + CosmeticsConfig.MAX_OUTFITS + "): §f" + String.join(", ", names)));
+                    return 1;
+                })
+                .then(JoadClient.<S>lit("guardar").then(RequiredArgumentBuilder.<S, String>argument("nombre", StringArgumentType.word())
+                    .executes(ctx -> {
+                        String name = StringArgumentType.getString(ctx, "nombre");
+                        if (!CosmeticsConfig.getInstance().saveOutfit(name)) {
+                            err.accept(ctx.getSource(), Component.literal("Máximo " + CosmeticsConfig.MAX_OUTFITS + " conjuntos. Borra uno con /joad outfit borrar <nombre>"));
+                            return 0;
+                        }
+                        ok.accept(ctx.getSource(), Component.literal("§6[Joad] §aConjunto guardado: §f" + name));
+                        return 1;
+                    })))
+                .then(JoadClient.<S>lit("poner").then(RequiredArgumentBuilder.<S, String>argument("nombre", StringArgumentType.word())
+                    .suggests((c, b) -> {
+                        for (String n : CosmeticsConfig.getInstance().getOutfitNames()) b.suggest(n);
+                        return b.buildFuture();
+                    })
+                    .executes(ctx -> {
+                        String name = StringArgumentType.getString(ctx, "nombre");
+                        int skipped = CosmeticsConfig.getInstance().applyOutfit(name);
+                        if (skipped < 0) {
+                            err.accept(ctx.getSource(), Component.literal("No existe el conjunto " + name));
+                            return 0;
+                        }
+                        ok.accept(ctx.getSource(), Component.literal("§6[Joad] §aTe pusiste el conjunto §f" + name + (skipped > 0 ? " §7(" + skipped + " sin desbloquear)" : "")));
+                        return 1;
+                    })))
+                .then(JoadClient.<S>lit("borrar").then(RequiredArgumentBuilder.<S, String>argument("nombre", StringArgumentType.word())
+                    .suggests((c, b) -> {
+                        for (String n : CosmeticsConfig.getInstance().getOutfitNames()) b.suggest(n);
+                        return b.buildFuture();
+                    })
+                    .executes(ctx -> {
+                        String name = StringArgumentType.getString(ctx, "nombre");
+                        if (!CosmeticsConfig.getInstance().deleteOutfit(name)) {
+                            err.accept(ctx.getSource(), Component.literal("No existe el conjunto " + name));
+                            return 0;
+                        }
+                        ok.accept(ctx.getSource(), Component.literal("§6[Joad] §eConjunto borrado: §f" + name));
+                        return 1;
+                    }))))
             .then(JoadClient.<S>lit("coins").executes(ctx -> {
                 ok.accept(ctx.getSource(), Component.literal("§6[Joad] §eSaldo: " + CoinManager.getFormattedCoins()));
                 return 1;
