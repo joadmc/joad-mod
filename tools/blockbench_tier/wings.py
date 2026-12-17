@@ -2,6 +2,7 @@
 Mismo esqueleto que las divinas: right_arm / right_hand (y right2_* en las míticas de dos pares) que el mod
 anima, más grupos spin / spinz / bob / flicker."""
 import math
+import zlib
 from bb2 import G, ring, vring, gem, sphere, card, xcard, mirror_x, bolt, cloud
 from common import add, art, artmat, tier
 import art as ART
@@ -66,6 +67,125 @@ def membrane_wing(t, P):
     for ex in P.get('arm_extra', []): ex(arm, 1.0, 1.0 + La, y0, z0, t, s)
     return arm
 
+
+# ------------------------------------------------------------------ v3.4 dragones vivos: alas de dragón articuladas
+def _seg(g, p, q, w, mat, h=None, name=None):
+    d = [q[k] - p[k] for k in range(3)]; L = math.sqrt(sum(v * v for v in d)) or 0.01
+    a = math.degrees(math.asin(max(-1.0, min(1.0, -d[1] / L)))); b = math.degrees(math.atan2(d[0], d[2]))
+    g.cbox([(p[k] + q[k]) / 2 for k in range(3)], (w, h if h is not None else w, L + w * 0.25), mat, rot=(a, b, 0), name=name)
+
+def _pol(o, ang, L):
+    a = math.radians(ang); return (o[0] + math.cos(a) * L, o[1] + math.sin(a) * L, o[2])
+
+def dragon_wing(t, P):
+    """Ala de dragón de verdad: hombro con espolón, brazo con púas en el borde de arriba, muñeca con pulgar
+    en garra, 4-5 dedos de hueso con nudillos que se curvan, garra en cada punta y membrana en tiras con el
+    borde recortado en picos (las tiras de cada hueco se acortan hacia el centro)."""
+    s = 1.0 + 0.08 * t; L0 = P.get('len', 1.0)
+    y0, z0 = 21.0, 2.0; La = 7.2 * s
+    bone, sc, mem, claw = P['bone'], P['scale'], P['mem'], P.get('claw', 'horn:3A3030')
+    spike = P.get('spike', bone); edge = P.get('edge', sc)
+    arm = G('right_arm', (1.0, y0, z0), (0, 0, P.get('raise', 32)))
+    # hombro y espolón
+    arm.cbox((1.5, y0, z0), (2.0, 2.0, 1.8), sc, name='shoulder')
+    _seg(arm, (1.9, y0 + 0.7, z0 + 0.4), (2.4, y0 + 2.6, z0 + 1.0), 0.7, spike, name='shoulder_spur')
+    _seg(arm, (2.4, y0 + 2.5, z0 + 1.0), (2.2, y0 + 3.4, z0 + 1.5), 0.4, claw, name='spur_tip')
+    # húmero: grueso en el hombro, más fino hacia la muñeca, con placas de escama encima y vientre claro debajo
+    arm.box((1.0, y0 - 0.8, z0 - 0.8), (1.0 + La * 0.55, y0 + 0.8, z0 + 0.8), bone, name='arm_bone')
+    arm.box((1.0 + La * 0.5, y0 - 0.6, z0 - 0.6), (1.0 + La, y0 + 0.6, z0 + 0.6), bone, name='forearm_bone')
+    arm.box((1.4, y0 - 1.0, z0 - 0.5), (1.0 + La * 0.9, y0 - 0.55, z0 + 0.5), P.get('belly', edge), name='arm_belly')
+    n = 3 + t
+    for i in range(n):
+        f = (i + 0.5) / n; x = 1.6 + f * (La - 1.4); h = (1.3 - 0.6 * f) * (1 + 0.1 * t)
+        arm.cbox((x, y0 + 0.75 - 0.15 * f, z0 + 0.1), (1.3, 0.4, 1.5 - 0.4 * f), sc, rot=(0, 0, -10), name='plate')
+        _seg(arm, (x, y0 + 0.8 - 0.15 * f, z0), (x + 0.7, y0 + 0.8 + h, z0 + 0.25), 0.45 - 0.1 * f, spike, name='edge_spike')
+    # membrana del brazo: columnas que cuelgan hasta el costado; el borde de abajo baja en una curva recortada
+    nb = 6 + t
+    for i in range(nb):
+        f = (i + 0.5) / nb; x = 0.7 + f * (La + 0.3); w = (La + 0.3) / nb + 0.12
+        D = (5.6 + 4.0 * f) * s - 1.4 * math.sin(min(1.0, f * 1.6) * math.pi)
+        z = z0 - 0.1 + (i % 2) * 0.04
+        arm.box((x - w / 2, y0 - D, z), (x + w / 2, y0 - 0.4, z + 0.2), mem, name='arm_membrane_%d' % (i + 1))
+        arm.box((x - w / 2, y0 - D - 0.1, z - 0.04), (x + w / 2, y0 - D + 0.3, z + 0.24), edge, name='arm_edge_%d' % (i + 1))
+    # muñeca, pulgar y dedos
+    hx = 1.0 + La; hub = (hx, y0, z0)
+    hand = arm.g('right_hand', hub, (0, 0, P.get('fold', -18)))
+    hand.cbox(hub, (1.6, 1.6, 1.6), sc, rot=(0, 0, 45), name='wrist')
+    th = _pol(hub, 112, 1.9); th = (th[0], th[1], z0 - 0.4)
+    _seg(hand, hub, th, 0.6, bone, name='thumb')
+    th2 = (th[0] - 0.3, th[1] + 0.9, th[2] - 0.5); _seg(hand, th, th2, 0.45, claw, name='thumb_claw')
+    _seg(hand, th2, (th2[0] - 0.6, th2[1] + 0.1, th2[2] - 0.4), 0.3, claw, name='thumb_hook')
+    angs = [24, -6, -36, -64] + ([-90] if t >= 3 else [])
+    lens = [14.5, 13.5, 12.0, 10.0, 8.0]
+    tips = []
+    for i, a in enumerate(angs):
+        L = lens[i] * s * L0; p = hub; ang = a; w = 0.75
+        for k in range(3):                                   # tres falanges que se curvan hacia abajo
+            q = _pol(p, ang, L / 3); _seg(hand, p, q, w, bone, name='finger_%d_%d' % (i + 1, k + 1))
+            if k < 2: hand.cbox(q, (w + 0.35, w + 0.35, w + 0.35), sc, rot=(0, 0, ang + 45), name='knuckle')
+            p = q; ang -= 4 + i; w *= 0.8
+        c1 = _pol(p, ang, 1.2); _seg(hand, p, c1, 0.42, claw, name='claw_%d' % (i + 1))
+        c2 = _pol(c1, ang - 55, 0.8); _seg(hand, c1, c2, 0.28, claw, name='claw_hook_%d' % (i + 1))
+        tips.append((math.hypot(p[0] - hx, p[1] - y0), math.degrees(math.atan2(p[1] - y0, p[0] - hx))))
+        if i == 0:                                           # púas por el borde de ataque del primer dedo
+            for k in range(2 + t // 2):
+                f = (k + 0.7) / (2.5 + t // 2); b = _pol(hub, a - f * 6, L * f)
+                _seg(hand, (b[0], b[1], z0), _pol((b[0], b[1], z0 + 0.2), a + 70, 0.9 + 0.2 * t), 0.35, spike, name='finger_spike')
+    # membrana entre dedos: tiras paralelas al borde de cada hueco (una lámina sin huecos); cerca del borde el
+    # centro se recorta en curva -> el borde queda en picos que terminan en cada dedo
+    cut = P.get('cut', 0.24)
+    rays = [(R, A) for R, A in tips] + [(7.0 * s * L0, tips[-1][1] - 30)]
+    for i in range(len(rays) - 1):
+        (R0, A0), (R1, A1) = rays[i], rays[i + 1]
+        P0 = _pol(hub, A0, R0); P1 = _pol(hub, A1, R1)
+        def at(u, f): return (hx + ((P0[0] - hx) * (1 - f) + (P1[0] - hx) * f) * u, y0 + ((P0[1] - y0) * (1 - f) + (P1[1] - y0) * f) * u)
+        ns = 7 + t
+        tear = P.get('torn') and i % 2 == 1
+        for k in range(ns):
+            u0, u1 = 0.06 + 0.94 * k / ns, 0.06 + 0.94 * (k + 1) / ns; u = (u0 + u1) / 2
+            c = cut * (1.5 if tear else 1.0)
+            if u <= 1 - c: pieces = [(0.0, 1.0)]
+            else:
+                f1 = math.asin(min(1.0, (1 - u) / c)) / math.pi; pieces = [(0.0, f1), (1 - f1, 1.0)]
+            for (fa, fb) in pieces:
+                A = at(u, fa); B = at(u, fb); L = math.hypot(B[0] - A[0], B[1] - A[1])
+                if L < 0.15: continue
+                ang = math.degrees(math.atan2(B[1] - A[1], B[0] - A[0])); m = ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2)
+                hgt = (u1 - u0) * math.hypot((P0[0] + P1[0]) / 2 - hx, (P0[1] + P1[1]) / 2 - y0) * 1.15 + 0.1
+                z = z0 - 0.12 + (k % 2) * 0.04
+                hand.cbox((m[0], m[1], z + 0.1), (L + 0.5, hgt, 0.2), mem, rot=(0, 0, ang), name='membrane_%d_%d' % (i + 1, k + 1))
+        prev = None                                              # borde recortado (más oscuro)
+        for q in range(9):
+            f = q / 8; u = 1 - (c if False else cut * (1.5 if tear else 1.0)) * math.sin(f * math.pi); p = at(u, f)
+            if prev is not None: _seg(hand, (prev[0], prev[1], z0 - 0.05), (p[0], p[1], z0 - 0.05), 0.32, edge, h=0.28, name='edge_%d' % (i + 1))
+            prev = p
+    for ex in P.get('hand_extra', []): ex(hand, hx, hx + 10 * s, y0, z0, t, s)
+    for ex in P.get('tip_extra', []):
+        for i, (R, A) in enumerate(tips): ex(hand, _pol(hub, A, R + 1.2), i, t)
+    for ex in P.get('arm_extra', []): ex(arm, 1.0, 1.0 + La, y0, z0, t, s)
+    return arm
+
+def DW(id, glow, **P):
+    add('wings', id, glow, lambda: pair(dragon_wing(tier(id), P)))
+
+def tip_cards(mat, nm, size=1.2, every=1):
+    def f(g, p, i, t):
+        if i % every: return
+        b = g.g('%s%d' % (nm, i), (p[0], p[1] - 1, p[2])); card(b, (p[0], p[1] - 1.4, p[2] + 0.3), size, mat)
+    return f
+def icicles(mat='ice:DFF8FF'):
+    def f(g, p, i, t):
+        for k in range(2): g.cbox((p[0] - 0.4 + k * 0.7, p[1] - 1.0 - k * 0.3, p[2]), (0.35, 1.6 - k * 0.5, 0.35), mat, rot=(0, 45, 0), name='icicle')
+    return f
+def ex_veinglow(mat, n=5):
+    """Brasas o chispas que flotan pegadas a la membrana."""
+    def f(g, x0, x1, y, z, t, s):
+        e = g.g('flicker_veins', (x1, y - 6, z))
+        for i in range(n + t * 2):
+            a = math.radians(-20 - i * 13); r = (4 + (i * 3.7) % 9) * s
+            e.cbox((x0 + math.cos(a) * r, y + math.sin(a) * r, z + 0.35), (0.35, 0.35, 0.35), mat, name='ember')
+    return f
+
 # ------------------------------------------------------------------ mariposa (dibujo grande)
 def butterfly_wing(t, slot, P):
     S = (13.5 + t * 1.2) * P.get('size', 1.0)
@@ -87,7 +207,7 @@ def butterfly_wing(t, slot, P):
 def butterfly(id, glow, spec, P=None, extras=()):
     P = P or {}
     def f():
-        t = tier(id); slot = art(ART.butterfly, spec, hash(id) % 10000)
+        t = tier(id); slot = art(ART.butterfly, spec, zlib.crc32(id.encode()) % 10000)
         P2 = dict(P); P2['shape'] = spec.get('shape')
         roots = pair(butterfly_wing(t, slot, P2))
         c = G('clasp', (0, 22, 2.4)); gem(c, (0, 22.2, 2.5), 1.1 + 0.1 * t, 'gem:' + spec['c2'])
@@ -266,15 +386,15 @@ F('wings_shadow', 'PULSE', 'fea:2A1A3A:6A3AA0', 'fea:1A1028:8A4AD0', 'fea:3A2A4A
 F('wings_storm', 'FLICKER', 'cloudp:E8EEF8', 'cloudp:C8D0E0', 'cloudp:F4F6FF', 'cloud:9AA4B8', hand_extra=[ex_sparks('bolt2:FFF27A', 4)], extras=(root_cloud('cloud:5A6478'),), single=True)
 F('wings_glacier', 'PULSE', 'shard:BFEFFF', 'shard:9AE8FF', 'ice:DFF8FF', 'ice:BFEFFF', hand_extra=[ex_tipgems('crys:9AE8FF'), ex_cards('flake:FFFFFF', 4, 'bob_flakes', 1.6)], tipgem='gem:7AF0FF')
 # --- membrana
-M('wings_dragon', 'FLICKER', 'memv:A01A1A:FF7A1A', 'scale:C0283A:5A0C14', spike='bone', claw='fang', hand_extra=[ex_embers('glow:FF8A2A', 4)])
+DW('wings_dragon', 'FLICKER', mem='dmemv:6A0E12:FF7A1A:C83A2A', scale='dscale:B0242A:2A0606:FF9A60', bone='dscale:A8323A:2A0606:FFB080', edge='dscale:3A0808:120202:A03020', belly='scale:E8A070:8A4A30', spike='horn:4A2A24', claw='horn:2A2020', hand_extra=[ex_embers('glow:FF8A2A', 5), ex_veinglow('glow:FFB04A', 4)])
 M('wings_wyvern', 'GOLD', 'mem:2A6A2A:1A4A1A', 'scale:3A8A3A:1A4A1A', spike='bone', claw='fang')
 M('wings_bat', 'PULSE', 'memv:3A2A2A:C02020', 'leather:2A2020', claw='fang', len=0.8)
 M('wings_void', 'PULSE', 'stars:1A1040:9A40FF', 'pmetal:2A2236', spike='crys:B25CFF', claw='crys:B25CFF', hand_extra=[ex_cards('star:E0C0FF', 4, 'flicker_stars', 1.2)])
-M('wings_dragon_ender', 'PULSE', 'memv:1A1424:B040FF', 'scale:2A2236:120A1A', spike='crys:B25CFF', claw='crys:B25CFF', hand_extra=[ex_cards('ink:B040FF', 4, 'bob_particles', 1.0)])
-M('wings_dragon_frost', 'GOLD', 'memv:7AB8E0:DFF8FF', 'scale:9AD8F8:3A6A9A', spike='ice:DFF8FF', claw='crys:9AE8FF', hand_extra=[ex_cards('flake:FFFFFF', 3, 'bob_flakes', 1.4)])
-M('wings_toxic_dragon', 'PULSE', 'memv:2A5A1A:7AFF3A', 'scale:4A8A2A:1A3A0A', spike='bone', claw='fang', hand_extra=[ex_cards('drop:7AFF3A', 4, 'bob_venom', 1.2)])
-M('wings_lava_dragon', 'FLICKER', 'lava:FF7A1A', 'rock:3A2A28', spike='rock:2A1A18', claw='fang', hand_extra=[ex_embers('glow:FF8A2A', 8)])
-M('wings_soul_dragon', 'FLICKER', 'memv:1A2A3A:3AD8FF', 'scale:2A3A4A:0A141A', spike='bone', claw='fang', hand_extra=[ex_flames('flame:CFFFFF:2AA8FF', 3)])
+DW('wings_dragon_ender', 'PULSE', mem='dmemv:1A1028:B040FF:5A3A7A', scale='dscaleG:2A2236:0A0612:C07AFF', bone='dscale:1A1424:06040A:8A5AC0', edge='dscale:3A2A50:0A0612:B07AFF', belly='scale:4A3A60:2A1A3A', spike='crys:B25CFF', claw='crys:B25CFF', hand_extra=[ex_cards('ink:B040FF', 4, 'bob_particles', 1.0)], tip_extra=[tip_cards('star:E0A0FF', 'bob_tip', 1.0, 2)])
+DW('wings_dragon_frost', 'GOLD', mem='dmemv:6AA8D8:DFF8FF:C8EEFF', scale='dscale:9AD8F8:2A5A8A:F4FFFF', bone='dscale:7AB8E0:2A4A7A:E8FAFF', edge='ice:DFF8FF', belly='scale:E8F8FF:A0C8E8', spike='ice:DFF8FF', claw='crys:9AE8FF', hand_extra=[ex_cards('flake:FFFFFF', 3, 'bob_flakes', 1.4)], tip_extra=[icicles()])
+DW('wings_toxic_dragon', 'PULSE', mem='dmemv:24501A:7AFF3A:5AB02A', scale='dscaleG:3A7A24:0E2A06:A8FF5A', bone='dscale:2A5A1A:0A1A04:7ACF4A', edge='dscale:1A3A0A:061004:5A9A2A', belly='scale:C8E870:7A9A30', spike='horn:2A3A1A', claw='horn:1A2414', hand_extra=[ex_cards('drop:7AFF3A', 4, 'bob_venom', 1.2)], tip_extra=[tip_cards('drop:9AFF4A', 'bob_drip', 0.9)])
+DW('wings_lava_dragon', 'FLICKER', mem='lava:FF7A1A', scale='dscaleG:3A2A28:120808:FF8A2A', bone='rock:3A2A28', edge='dscaleG:2A1A18:0A0404:FFB04A', belly='rock:4A3430', spike='horn:2A1A18', claw='horn:1A1010', cut=0.3, hand_extra=[ex_embers('glow:FF8A2A', 8), ex_veinglow('glow:FFD04A', 6)])
+DW('wings_soul_dragon', 'FLICKER', mem='dmemv:14222E:3AD8FF:2A6A8A', scale='dscaleG:2A3A4A:080E14:7AF0FF', bone='dscale:1E2A36:06080C:5AA8C8', edge='dscale:0E1820:040608:3AB8E0', belly='scale:4A6A7A:2A3A4A', spike='horn:2A3440', claw='horn:3AB8E0', torn=True, hand_extra=[ex_flames('flame:CFFFFF:2AA8FF', 3)], tip_extra=[tip_cards('flame:CFFFFF:2AA8FF', 'flicker_tip', 1.4)])
 M('wings_magma', 'FLICKER', 'lava:FF6A1A', 'rock:4A3A34', spike='rock:3A2A24', claw='rock:2A1A18', hand_extra=[ex_embers('glow:FF6A1A', 6)], len=0.85)
 M('wings_inferno_demon', 'FLICKER', 'memv:140A0A:FF4A1A', 'pmetal:1A1414', spike='fang', claw='fang', hand_extra=[ex_flames('flame:FFE080:FF2A0A', 5), ex_embers('glow:FF5A1A', 8)], extras=(halo('flame:FFE080:FF2A0A', 34, 3.0),))
 M('wings_warden', 'PULSE', 'sculk:3AF0F0', 'pmetal:0E2A30', spike='bone', claw='bone')

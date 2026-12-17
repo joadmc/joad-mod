@@ -58,20 +58,99 @@ def bird(p, t, body, belly, wing, beak, eye='pupil', crest=None, tail=None, size
     if tail:
         tl = p.g('tail_sway', (0, 2.6 * s, 1.6 * s))
         for k in range(3): tl.cbox(((k - 1) * 0.7, 2.4 * s, 2.6 * s), (0.8, 0.3, 2.4 * s), tail, rot=(-20, (k - 1) * 20, 0))
+def _seg(g, p, q, w, mat, h=None, name=None):
+    """Un cubo que va del punto p al q (para huesos, cuernos y dedos)."""
+    d = [q[k] - p[k] for k in range(3)]; L = math.sqrt(sum(v * v for v in d)) or 0.01
+    a = math.degrees(math.asin(max(-1.0, min(1.0, -d[1] / L)))); b = math.degrees(math.atan2(d[0], d[2]))
+    c = [(p[k] + q[k]) / 2 for k in range(3)]
+    g.cbox(c, (w, h if h is not None else w, L + w * 0.3), mat, rot=(a, b, 0), name=name)
+
+def _dk(mat):
+    """Versión oscura de un material (escamas del lomo, cejas)."""
+    p = mat.split(':')
+    if p[0] in ('scale', 'mem', 'memv') and len(p) >= 3: return 'scale:%s:%s' % (p[2], p[2])
+    if p[0] == 'lava': return 'rock:2A1A18'
+    if len(p) >= 2 and len(p[1]) == 6:
+        c = int(p[1], 16); c = ((c >> 16 & 255) * 6 // 10) << 16 | ((c >> 8 & 255) * 6 // 10) << 8 | (c & 255) * 6 // 10
+        return '%s:%06X' % (p[0], c)
+    return mat
+
+TEETH = 'metal:F4ECD8'; CLAW = 'pmetal:1A1418'; MOUTH = 'flat:5A0E16'; DARK = 'flat:0A0A0A'
+
 def mini_dragon(p, t, body, belly, wing, horn, eye, tip):
-    p.cbox((0, 4, 0), (3.6, 3.2, 5.0), body); p.cbox((0, 3.0, 0), (3.0, 1.4, 4.4), belly)
-    hd = p.g('head_bob', (0, 6, -2.5))
-    hd.cbox((0, 6.4, -3.5), (3.2, 2.8, 3.0), body); hd.cbox((0, 5.8, -5.5), (2.2, 1.6, 2.0), body); hd.cbox((0, 5.1, -5.4), (2.0, 0.5, 1.8), belly)
+    """v3.4: dragoncito vivo. Respira, mira a los lados, abre la boca, parpadea, bate unas alas con dedos y garras
+    y latiguea la cola. Grupos: body_breathe, head_nod, jaw, eyes_blink, wingX_flapX, tail_wag0..6."""
+    dk = _dk(body)
+    b = p.g('body_breathe', (0, 4.0, 0))
+    # torso: pecho, caderas, panza con placas y púas del lomo
+    b.cbox((0, 4.3, -0.9), (3.6, 3.2, 3.0), body); b.cbox((0, 4.0, 1.5), (3.2, 2.8, 2.6), body)
+    b.cbox((0, 5.85, 0.2), (2.2, 0.4, 4.4), dk)
+    for k in range(5): b.cbox((0, 2.72, -2.0 + k * 1.0), (2.5 - abs(k - 2) * 0.2, 0.35, 0.85), belly)
+    for k in range(5): b.cbox((0, 6.2 - k * 0.12, -1.8 + k * 1.05), (0.3, 0.9 - k * 0.08, 0.9 - k * 0.08), horn, rot=(45, 0, 0))
+    # cuello
+    b.cbox((0, 5.6, -2.7), (2.3, 2.1, 1.6), body, rot=(-15, 0, 0)); b.cbox((0, 6.3, -3.4), (2.0, 1.9, 1.4), body, rot=(-25, 0, 0))
+    b.cbox((0, 5.0, -3.0), (1.6, 0.3, 1.6), belly, rot=(-30, 0, 0))
+    # cabeza
+    hd = b.g('head_nod', (0, 6.8, -3.9))
+    hd.cbox((0, 7.2, -5.0), (3.0, 2.4, 2.6), body)
+    hd.cbox((0, 7.0, -7.0), (2.0, 1.2, 1.8), body); hd.cbox((0, 7.65, -6.7), (1.4, 0.2, 1.4), dk)
     for sx in (-1, 1):
-        hd.cbox((sx * 1.62, 6.8, -4.2), (0.2, 0.8, 0.8), eye); hd.cbox((sx * 1.0, 8.4, -2.6), (0.6, 2.0, 0.6), horn, rot=(-35, 0, -sx * 10))
-        p.cbox((sx * 1.3, 2.0, -1.5), (1.0, 1.6, 1.0), body); p.cbox((sx * 1.3, 2.0, 1.5), (1.0, 1.6, 1.0), body)
-        w = p.g('wing%s_flap%s' % ('r' if sx < 0 else 'l', 'r' if sx < 0 else 'l'), (sx * 1.8, 5.4, 0))
-        w.cbox((sx * 4.0, 7.0, 0.2), (4.6, 0.4, 0.4), horn, rot=(0, 0, sx * 30))
-        for k in range(3): w.box((sx * 1.8, 5.4, 0), (sx * (3.2 + k * 1.3), 8.2 - k * 1.4, 0.15), wing, origin=(sx * 1.8, 5.4, 0), rot=(0, 0, sx * (10 - k * 14)))
-    tl = p.g('tail_sway', (0, 3.8, 2.5))
-    for k in range(5): tl.cbox((0, 3.8 - k * 0.2, 3.0 + k * 1.2), (1.6 - k * 0.25, 1.4 - k * 0.2, 1.4), body)
-    gem(tl, (0, 3.0, 9.0), 0.9, tip)
-    for k in range(4): p.cbox((0, 5.8, -1.5 + k * 1.2), (0.4, 0.8, 0.6), horn, rot=(45, 0, 0))
+        hd.cbox((sx * 0.5, 7.4, -7.92), (0.35, 0.25, 0.1), DARK)                                   # orificios de la nariz
+        hd.cbox((sx * 0.95, 8.5, -5.7), (1.2, 0.4, 1.5), dk, rot=(0, 0, -sx * 12))                 # cejas
+        hd.cbox((sx * 0.8, 6.25, -7.6), (0.25, 0.45, 0.25), TEETH)                                 # colmillos de arriba
+        hd.cbox((sx * 0.95, 6.3, -6.7), (0.2, 0.3, 0.2), TEETH)
+        hd.cbox((sx * 1.6, 7.0, -4.2), (0.15, 1.7, 1.5), wing, rot=(0, sx * 25, 0))                # aletas de las mejillas
+        hd.cbox((sx * 1.55, 6.4, -4.9), (0.5, 0.5, 0.5), dk, rot=(45, 0, 45))
+        # cuernos curvos hacia atrás, en 4 segmentos
+        q = (sx * 0.9, 8.3, -4.4)
+        for k in range(4):
+            a = math.radians(50 - k * 18); n = (q[0] + sx * 0.18, q[1] + math.sin(a) * 0.85, q[2] + math.cos(a) * 0.9)
+            _seg(hd, q, n, 0.75 - k * 0.14, horn if k < 3 else tip); q = n
+        _seg(hd, (sx * 1.3, 7.6, -4.0), (sx * 1.7, 7.9, -2.9), 0.35, horn)                         # cuernito de atrás
+    e = hd.g('eyes_blink', (0, 7.75, -5.9))
+    for sx in (-1, 1):
+        e.cbox((sx * 1.52, 7.75, -5.9), (0.12, 0.75, 0.95), eye); e.cbox((sx * 1.58, 7.75, -5.9), (0.08, 0.7, 0.22), DARK)
+    jw = hd.g('jaw', (0, 6.4, -5.3))
+    jw.cbox((0, 6.05, -6.6), (1.8, 0.6, 2.6), body); jw.cbox((0, 5.72, -6.4), (1.5, 0.15, 2.2), belly)
+    jw.cbox((0, 6.38, -6.5), (1.4, 0.1, 2.1), MOUTH)
+    for sx in (-1, 1): jw.cbox((sx * 0.6, 6.5, -7.6), (0.22, 0.35, 0.22), TEETH)
+    # patas con muslo, pierna, pie y tres garras
+    for sx in (-1, 1):
+        for z, big in ((-1.6, 1.0), (1.9, 1.2)):
+            b.cbox((sx * 1.65, 3.4, z), (1.1 * big, 1.8, 1.4 * big), body)
+            b.cbox((sx * 1.7, 1.7, z + 0.25), (0.85, 1.7, 0.85), body)
+            b.cbox((sx * 1.7, 0.45, z - 0.25), (1.15, 0.6, 1.5), dk)
+            for k in (-1, 0, 1): b.cbox((sx * 1.7 + k * 0.38, 0.35, z - 1.15), (0.24, 0.32, 0.45), CLAW, rot=(20, 0, 0))
+    # alas: brazo, antebrazo, muñeca con garra, tres dedos y membrana entre ellos
+    for sx in (-1, 1):
+        sd = 'r' if sx < 0 else 'l'
+        w = b.g('wing%s_flap%s' % (sd, sd), (sx * 1.6, 5.7, -0.4))
+        sh, el, wr = (sx * 1.6, 5.7, -0.4), (sx * 3.4, 7.7, 0.2), (sx * 5.1, 8.4, 0.7)
+        _seg(w, sh, el, 0.55, horn); _seg(w, el, wr, 0.45, horn)
+        w.cbox(el, (0.6, 0.6, 0.6), dk, rot=(45, 0, 45)); w.cbox(wr, (0.55, 0.55, 0.55), dk, rot=(45, 0, 45))
+        _seg(w, wr, (sx * 5.4, 9.3, 0.6), 0.25, CLAW)                                               # garra del pulgar
+        tips = [(sx * 9.0, 7.0, 1.2), (sx * 8.0, 4.6, 1.6), (sx * 6.0, 3.3, 1.8)]
+        for tp in tips: _seg(w, wr, tp, 0.28, horn)
+        # membrana: tiras finas en el plano del ala que tapan el hueco entre dedos (y del último dedo al cuerpo)
+        pts = [wr] + tips + [(sx * 2.0, 4.2, 1.4)]
+        fan = [(tips[0], tips[1]), (tips[1], tips[2]), (tips[2], (sx * 2.0, 4.2, 1.4))]
+        for a2, b2 in fan:
+            for f in (0.15, 0.38, 0.62, 0.85):
+                m = tuple(a2[k] * (1 - f) + b2[k] * f for k in range(3))
+                src = wr if a2 is not tips[2] else (sx * 3.4 * (1 - f) + sx * 5.1 * f, 7.7 * (1 - f) + 8.4 * f, 0.4)
+                _seg(w, src, m, 0.14, wing, h=1.5)
+        _seg(w, sh, (sx * 2.0, 4.2, 1.4), 0.14, wing, h=1.0)
+    # cola: 7 segmentos encadenados; cada uno sigue al anterior con retraso, así ondula como un látigo
+    parent = b; z = 2.8; y = 4.1; w0 = 1.7
+    for k in range(7):
+        tl = parent.g('tail_wag%d' % k, (0, y, z))
+        L = 1.25; ny = y - 0.35 + k * 0.12; nz = z + L; wk = w0 - k * 0.2
+        _seg(tl, (0, y, z), (0, ny, nz), wk, body, h=wk * 0.85)
+        tl.cbox((0, (y + ny) / 2 - wk * 0.42, (z + nz) / 2), (wk * 0.7, 0.18, L * 0.8), belly)
+        if k % 2 == 0: tl.cbox((0, (y + ny) / 2 + wk * 0.5, (z + nz) / 2), (0.25, 0.7 - k * 0.06, 0.7 - k * 0.06), horn, rot=(45, 0, 0))
+        parent = tl; y = ny; z = nz
+    for sx in (-1, 1): parent.cbox((sx * 0.55, y, z + 0.4), (1.2, 0.18, 1.3), horn, rot=(0, sx * 35, 0))
+    gem(parent, (0, y, z + 0.9), 0.7, tip)
 def jelly(p, t, bell, tent, inner):
     b = p.g('body_bob', (0, 5, 0))
     b.cbox((0, 6.0, 0), (4.4, 2.6, 4.4), bell); b.cbox((0, 7.4, 0), (3.0, 1.0, 3.0), bell); b.cbox((0, 5.8, 0), (2.4, 1.8, 2.4), inner)
@@ -194,7 +273,7 @@ def _(p, t): mini_dragon(p, t, 'scale:1A1424:06040A', 'pmetal:2A2236', 'mem:2A1A
 @pet('pet_lava_dragon', 'FLICKER', 'glow:FFA040')
 def _(p, t): mini_dragon(p, t, 'lava:FF7A1A', 'rock:5A3A28', 'memv:3A1A10:FF7A1A', 'rock:2A1A18', 'e:FFE040', 'gem:FF6A1A')
 @pet('pet_gold_dragon', 'GOLD', 'coin')
-def _(p, t): mini_dragon(p, t, 'scale:F2C232:A07A10', 'metal:FFF0A0', 'fea:FFE680', 'metal:FFF6D0', 'e:FFFFFF', 'gem:FFC83A')
+def _(p, t): mini_dragon(p, t, 'scale:F2C232:A07A10', 'metal:FFF0A0', 'mem:E8B530:A07A10', 'metal:FFF6D0', 'e:FFE680', 'gem:FFC83A')
 @pet('pet_phoenix', 'FLICKER', 'glow:FFB040')
 def _(p, t):
     bird(p, t, 'feaG:FF6A1A:FFC040', 'e:FFE080', 'feaG:FF4A1A:FFE040', 'flat:FFE040', 'e:FFFFFF', 'flame:FFF6A0:FF4A1A', 'feaG:FF4A1A:FFE040', 1.1)

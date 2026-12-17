@@ -1,3 +1,22 @@
+### Joad Cosmetics v3.4.0 (Minecraft 1.21 – 1.21.11 · Fabric y Forge) · Dragones vivos
+
+Todos los cosméticos de dragón rehechos en Blockbench para que se vean vivos.
+
+- 🐉 **Mascotas dragón (6)**: Dragón, Escarcha, Hielo, End, Lava y Dorado con cabeza con cejas y aletas, cuernos curvos, colmillos, ojos de pupila rasgada, patas con garras, púas en el lomo, alas con dedos y cola de 7 segmentos. Respiran, miran alrededor, abren la boca, parpadean y mueven la cola como un látigo.
+- 🐲 **Cabeza**: Capucha de Dragón roja y verde (la cara asoma por la boca abierta), Calavera, Cuernos, Máscara y Ojos de Dragón, con mandíbula que se abre y ojos que parpadean.
+- 🪽 **Alas de dragón (6)**: Dragón, Ender, Escarcha, Tóxico, Lava y Almas.
+  - Esqueleto de verdad: hombro con espolón, brazo con placas de escama y púas en el borde de arriba, muñeca con pulgar en garra y 4-5 dedos de hueso con nudillos que se curvan.
+  - Una garra en la punta de cada dedo y membrana entera entre los dedos, con el borde recortado en picos y más oscuro.
+  - Extras por tema: carámbanos en las puntas (Escarcha), gotas de veneno (Tóxico), llamas azules y membrana rasgada (Almas), estrellas del End (Ender) y brasas (Dragón y Lava).
+- 🧥 **Capas de dragón (5)**: Capa de Dragón, Capa de Brasas de Dragón y las Divinas de Dragón, Dragón Celestial y Dragón Arcoíris.
+  - Escamas pintadas en la tela con tres tonos: sombra oscura, tono medio y un brillo en el borde de cada escama (que brilla en la oscuridad).
+  - Fila de púas por el centro de la espalda que ondea con la tela y el borde de abajo en picos.
+  - Cabeza de dragón en la nuca con cuernos, ojos que brillan, dientes y mandíbula que se abre de vez en cuando.
+  - Una garra en cada esquina del cuello que agarra la capa.
+  - Las tres Divinas además llevan alitas plegadas en los hombros y su propio brillo (dorado, blanco celestial o arcoíris).
+- 🛍️ Iconos nuevos en la tienda para las alas y capas de dragón.
+- 🛠️ Los proyectos editables de `blockbench/tier/` vuelven a encontrar su textura (apuntaban a la carpeta vieja `src/main`).
+
 ### Joad Cosmetics v3.3.1 (Minecraft 1.21 – 1.21.11 · Fabric y Forge)
 
 - 📄 **Licencia MIT**: el mod ahora tiene una única licencia (MIT) en el archivo LICENSE, en Fabric y en Forge.

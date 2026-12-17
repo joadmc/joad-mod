@@ -225,6 +225,23 @@ public final class DivineModels {
         if (tag(tk, "flapl")) s.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * fs) * fa + fo));
         if (tag(tk, "flapr")) s.mulPose(Axis.YP.rotationDegrees(-Mth.sin(t * fs) * fa - fo));
         if (tag(tk, "sway")) s.mulPose(Axis.ZP.rotationDegrees(Mth.sin(t * 0.1F + ph) * 8.0F));
+        // v3.4: animaciones de criaturas (dragones): mirar alrededor, cola que latiguea, mandíbula, respirar y parpadear
+        if (tag(tk, "nod")) {
+            s.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.031F + ph) * 16.0F));
+            s.mulPose(Axis.XP.rotationDegrees(Mth.sin(t * 0.07F + ph) * 5.0F - jump * 12.0F));
+        }
+        int wag = num(tk, "wag");
+        if (wag >= 0) s.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.12F - wag * 0.7F) * (5.0F + wag * 1.2F)));
+        if (tag(tk, "jaw")) {
+            float c = (t * 0.018F + ph) % 1.0F;
+            float open = c < 0.16F ? Mth.sin(c / 0.16F * Mth.PI) : 0.0F;
+            s.mulPose(Axis.XP.rotationDegrees(open * 28.0F + jump * 14.0F));
+        }
+        if (tag(tk, "breathe")) {
+            float k = Mth.sin(t * 0.09F);
+            s.scale(1.0F + 0.035F * k, 1.0F + 0.025F * k, 1.0F + 0.02F * k);
+        }
+        if (tag(tk, "blink") && (t * 0.012F + ph) % 1.0F < 0.035F) s.scale(1.0F, 0.12F, 1.0F);
         if (tag(tk, "pulse")) {
             float k = 1.0F + 0.08F * Mth.sin(t * 0.15F + ph);
             s.scale(k, k, k);

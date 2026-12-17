@@ -39,6 +39,123 @@ def item(id, glow, spark='star:FFF6C0'):
         add('body', id, glow, build); return fn
     return deco
 
+# ------------------------------------------------ v3.4: piezas de dragón vivas
+TEETH = 'metal:F4ECD8'; MOUTH = 'flat:5A0E16'; DARK = 'flat:0A0A0A'
+def seg(g, p, q, w, mat, h=None):
+    """Un cubo que va del punto p al q (cuernos, púas, huesos)."""
+    d = [q[k] - p[k] for k in range(3)]; L = math.sqrt(sum(v * v for v in d)) or 0.01
+    a = math.degrees(math.asin(max(-1.0, min(1.0, -d[1] / L)))); b = math.degrees(math.atan2(d[0], d[2]))
+    g.cbox([(p[k] + q[k]) / 2 for k in range(3)], (w, h if h is not None else w, L + w * 0.3), mat, rot=(a, b, 0))
+def dk(mat):
+    """Versión oscura de un material (escamas del lomo, cejas)."""
+    p = mat.split(':')
+    if p[0] in ('scale', 'mem', 'memv') and len(p) >= 3: return 'scale:%s:%s' % (p[2], p[2])
+    if len(p) >= 2 and len(p[1]) == 6:
+        c = int(p[1], 16); c = ((c >> 16 & 255) * 6 // 10) << 16 | ((c >> 8 & 255) * 6 // 10) << 8 | (c & 255) * 6 // 10
+        return '%s:%06X' % (p[0], c)
+    return mat
+def bez(p0, p1, p2, f):
+    return tuple((1 - f) ** 2 * p0[k] + 2 * (1 - f) * f * p1[k] + f * f * p2[k] for k in range(3))
+def curved_horn(g, p0, p1, p2, w0, w1, mat, tip, n=7, ring=None):
+    """Cuerno curvo hecho de n tramos que se afinan; 'ring' pone anillos (grietas de lava, estrías)."""
+    for i in range(n):
+        a = bez(p0, p1, p2, i / n); b = bez(p0, p1, p2, (i + 1) / n); w = w0 + (w1 - w0) * i / (n - 1)
+        seg(g, a, b, w, tip if i == n - 1 else mat)
+        if ring and 0 < i < n - 1 and i % 3 == 1: seg(g, a, bez(p0, p1, p2, (i + 0.14) / n), w + 0.12, ring)
+def spine_row(g, pts, mat, h0=1.6, h1=0.6):
+    """Cresta de púas a lo largo de una línea (lomo, nuca)."""
+    for i, (p, up) in enumerate(pts):
+        h = h0 + (h1 - h0) * i / max(1, len(pts) - 1)
+        seg(g, p, (p[0], p[1] + up[1] * h, p[2] + up[2] * h), 0.45 + 0.25 * (1 - i / max(1, len(pts) - 1)), mat, h=0.3)
+def slit_eyes(g, xs, y, z, eye, brow, side=False, w=1.6, h=0.95):
+    """Ojos de reptil que parpadean, con ceja de escama encima."""
+    e = g.g('eyes_blink', (0, y, z))
+    for sx in xs:
+        e.cbox((sx, y, z), (w, h, 0.1), eye)
+        g.cbox((sx, y + h * 0.75, z - 0.2), (w + 0.7, 0.55, 0.9), brow, rot=(0, 0, -math.copysign(14, sx)))
+
+def dragon_hood(g, t, scale, belly, horn, eye, tip=None):
+    """Capucha de cabeza de dragón: la cara del jugador asoma por la boca abierta."""
+    d = dk(scale); tip = tip or horn
+    # cráneo/capucha abierta por delante
+    g.box((-4.9, 31.4, -4.9), (4.9, 33.2, 4.9), scale)                    # techo
+    g.box((-4.9, 22.8, 4.0), (4.9, 31.4, 4.9), scale)                     # nuca
+    for sx in (-1, 1):
+        g.box((sx * 4.0, 22.8, -4.9), (sx * 4.9, 31.4, 4.0), scale)       # lados
+        g.box((sx * 4.0, 22.8, -4.95), (sx * 4.95, 30.6, -4.5), belly)    # borde de la cara
+    for k in range(5): g.cbox((0, 33.3, -3.6 + k * 1.9), (8.2 - k * 0.3, 0.35, 1.7), d, rot=(-10, 0, 0))   # placas del cráneo
+    # hocico superior que se afina
+    g.box((-4.1, 30.2, -7.2), (4.1, 33.4, -4.6), scale)
+    g.box((-3.3, 30.4, -9.6), (3.3, 32.6, -7.0), scale)
+    g.box((-2.5, 30.6, -11.0), (2.5, 31.9, -9.4), scale)
+    g.box((-3.0, 32.55, -9.5), (3.0, 32.9, -7.1), d)                      # puente de la nariz
+    g.box((-2.2, 31.85, -10.9), (2.2, 32.1, -9.5), d)
+    g.box((-3.1, 30.2, -9.4), (3.1, 30.5, -4.7), MOUTH)                    # paladar
+    br = g.g('breathe', (0, 31.4, -11.0))
+    for sx in (-1, 1):
+        br.cbox((sx * 1.1, 31.45, -11.05), (0.7, 0.45, 0.1), DARK); br.cbox((sx * 1.1, 31.45, -11.1), (0.3, 0.15, 0.1), 'flat:3A0A08')
+    # dientes: colmillos grandes y fila de dientes
+    for sx in (-1, 1):
+        g.cbox((sx * 2.0, 29.6, -10.3), (0.45, 1.6, 0.45), TEETH, rot=(0, 0, sx * 6))
+        for k in range(4): g.cbox((sx * (2.9 - k * 0.05), 29.9, -9.0 + k * 1.1), (0.3, 0.9 - k * 0.1, 0.3), TEETH)
+        g.cbox((sx * 0.8, 30.0, -10.8), (0.3, 0.7, 0.3), TEETH)
+    # ojos de reptil y cejas
+    slit_eyes(g, (-3.6, 3.6), 32.4, -7.25, eye, d, w=0.9, h=1.1)
+    for sx in (-1, 1): g.cbox((sx * 4.15, 32.2, -6.0), (0.1, 1.0, 1.9), eye)
+    # mandíbula inferior bajo la barbilla, se abre y se cierra
+    jw = g.g('jaw', (0, 23.4, -4.6))
+    jw.box((-3.7, 22.4, -9.6), (3.7, 23.5, -4.6), scale); jw.box((-3.3, 22.2, -9.4), (3.3, 22.45, -4.8), belly)
+    jw.box((-3.0, 23.45, -9.3), (3.0, 23.7, -4.8), MOUTH)
+    for sx in (-1, 1):
+        jw.cbox((sx * 2.2, 24.2, -9.2), (0.4, 1.2, 0.4), TEETH)
+        for k in range(3): jw.cbox((sx * 2.9, 24.0, -8.0 + k * 1.1), (0.3, 0.7, 0.3), TEETH)
+    # aletas de las mejillas: púas en abanico con membrana
+    for sx in (-1, 1):
+        for k in range(4):
+            a = math.radians(-30 + k * 26); p = (sx * 4.9, 27.0 + k * 0.6, -1.5 + k * 0.5)
+            q = (sx * (6.8 + 0.3 * k), p[1] + math.sin(a) * 2.6, p[2] + 2.0 + math.cos(a) * 0.6)
+            seg(g, p, q, 0.45, horn, h=0.45); g.cbox(((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, p[2] + 0.5), (0.12, 1.2, 1.6), d)
+    # cuernos curvos hacia atrás y cuernitos laterales
+    for sx in (-1, 1):
+        curved_horn(g, (sx * 2.9, 32.9, -0.5), (sx * 4.6, 37.0, 1.8), (sx * 5.4, 36.0, 7.4), 1.9, 0.5, horn, tip, 8, ring=d if horn == tip else tip)
+        curved_horn(g, (sx * 4.6, 31.5, -2.0), (sx * 6.2, 32.8, 0.6), (sx * 6.8, 31.8, 3.4), 0.9, 0.35, horn, tip, 4)
+    # cresta: púas por el centro del cráneo y bajando por la nuca
+    spine_row(g, [((0, 33.3, -6.0 + k * 2.4), (0, 1, 0.5)) for k in range(5)], horn, 1.4, 2.0)
+    spine_row(g, [((0, 31.0 - k * 2.0, 4.9), (0, 0.4, 1)) for k in range(4)], horn, 1.8, 0.8)
+
+def dragon_skull(g, t):
+    """Calavera de dragón: cráneo con grietas, cuencas huecas con brasas, hocico con fosas y mandíbula suelta."""
+    B = 'bone'; C = 'flat:6A5E48'; HN = 'pmetal:2A2420'; GL = 'e:FF6A2A'
+    g.box((-4.8, 28.2, -4.8), (4.8, 33.4, 4.8), B)                       # cráneo
+    g.box((-4.4, 33.3, -3.8), (4.4, 33.9, 3.6), B)
+    for z in (-2.0, 1.2): g.cbox((0.6, 33.95, z), (0.25, 0.1, 2.6), C, rot=(0, 25, 0))   # grietas
+    g.cbox((-3.0, 31.0, -4.85), (0.1, 2.2, 0.25), C, rot=(0, 0, 20))
+    for sx in (-1, 1):                                                   # pómulos
+        g.box((sx * 4.6, 27.6, -6.8), (sx * 5.4, 29.4, -1.0), B)
+    g.box((-3.8, 27.8, -7.6), (3.8, 31.0, -4.6), B)                     # hocico
+    g.box((-3.0, 28.0, -10.4), (3.0, 30.4, -7.4), B)
+    g.box((-2.2, 28.2, -11.8), (2.2, 29.8, -10.2), B)
+    for sx in (-1, 1):                                                   # fosas nasales y cuencas
+        g.cbox((sx * 1.0, 29.3, -11.85), (0.7, 0.5, 0.1), DARK)
+        g.box((sx * 1.2, 30.4, -8.0), (sx * 3.6, 31.4, -4.5), B)         # ceja ósea
+        g.box((sx * 1.3, 29.2, -4.9), (sx * 3.5, 30.9, -4.75), DARK)    # cuenca
+    e = g.g('eyes_blink', (0, 30.0, -4.9))
+    for sx in (-1, 1): e.cbox((sx * 2.4, 30.0, -4.95), (0.9, 0.7, 0.1), GL)
+    for sx in (-1, 1):                                                   # dientes de arriba
+        g.cbox((sx * 1.9, 27.0, -10.8), (0.45, 1.6, 0.45), TEETH, rot=(0, 0, sx * 6))
+        for k in range(4): g.cbox((sx * 2.7, 27.4, -9.6 + k * 1.2), (0.3, 0.9, 0.3), TEETH)
+    jw = g.g('jaw', (0, 27.6, -3.6))                                     # mandíbula
+    for sx in (-1, 1):
+        jw.box((sx * 2.6, 25.6, -10.4), (sx * 3.6, 27.0, -3.6), B)
+        for k in range(4): jw.cbox((sx * 2.9, 27.4, -9.6 + k * 1.3), (0.3, 0.8, 0.3), TEETH)
+    jw.box((-2.6, 25.6, -10.4), (2.6, 26.2, -9.0), B)
+    for sx in (-1, 1):                                                   # cuernos curvos con estrías
+        curved_horn(g, (sx * 3.4, 33.0, 0.5), (sx * 6.0, 36.5, 2.6), (sx * 6.2, 34.0, 8.2), 1.8, 0.45, HN, HN, 8, ring='pmetal:4A3E34')
+        for k in range(3): seg(g, (sx * 4.8, 29.0 - k * 0.6, 1.0 + k * 1.4), (sx * 6.6, 28.6 - k * 0.8, 2.6 + k * 1.6), 0.4, B)
+    spine_row(g, [((0, 33.8, -3.0 + k * 2.2), (0, 1, 0.4)) for k in range(4)], B, 1.2, 1.8)
+    em = g.g('flicker_embers', (0, 31, -5))                              # brasas que salen de las cuencas
+    for k, (x, y) in enumerate(((-2.4, 31.6), (2.6, 31.9), (-1.8, 32.6), (2.2, 33.1))): em.cbox((x, y, -5.0 - k * 0.2), (0.3, 0.3, 0.3), GL)
+
 # =========================================================== SOMBREROS
 def top_hat(g, t, body, band, gemm=None, h=7.0):
     disc(g, (0, TOP + 0.2, 0), 6.0, 0.6, body)
@@ -200,24 +317,11 @@ def _(g, t):
     g.box((-5.0, 23.0, -5.0), (5.0, 33.4, 5.0), 'metal:F0F0F4'); g.box((-4.0, 25.0, -5.2), (4.0, 31.0, -4.9), 'glass:3A5ACF')
     g.box((-5.2, 22.6, -5.2), (5.2, 24.0, 5.2), 'pmetal:8A92A0'); g.cbox((5.2, 29, 0), (0.6, 2.4, 2.4), 'pmetal:8A92A0'); g.box((3.6, 33.4, 2.0), (4.0, 36.4, 2.4), 'pmetal:8A92A0'); sphere(g, (3.8, 36.8, 2.2), 0.5, 'e:FF3A3A')
 @item('hat_dragon_skull', 'FLICKER', 'glow:FF6A2A')
-def _(g, t):
-    g.box((-4.8, 27.0, -4.8), (4.8, 33.2, 4.8), 'bone'); g.box((-3.6, 27.0, -9.2), (3.6, 30.6, -4.6), 'bone')
-    for sx in (-1, 1):
-        g.box((sx * 1.2, 30.6, -9.3), (sx * 3.4, 31.2, -6.4), 'bone'); g.cbox((sx * 2.4, 30.0, -4.85), (1.6, 1.2, 0.1), 'e:FF6A2A')
-        for k in range(4): g.cbox((sx * (4.6 + k * 0.7), 33.2 + k * 1.0, 1.0 + k * 0.9), (1.2 - k * 0.2, 1.4, 1.2 - k * 0.2), 'pmetal:2A2420', rot=(-35, 0, -sx * 20))
-        for k in range(3): g.cbox((sx * 2.8, 26.5, -5.5 - k * 1.3), (0.4, 1.1, 0.4), 'fang', rot=(0, 0, 180))
-def hood_dragon(g, t, scale, belly, horn, eye):
-    g.box((-4.9, 23.4, -4.9), (4.9, 33.0, 4.9), scale); g.box((-3.8, 31.0, -8.8), (3.8, 33.6, -4.6), scale)
-    g.box((-3.4, 30.0, -8.6), (3.4, 31.0, -4.6), belly)
-    for sx in (-1, 1):
-        g.cbox((sx * 2.4, 32.4, -4.95), (1.4, 0.9, 0.1), eye)
-        for k in range(4): g.cbox((sx * (3.4 + k * 0.6), 33.8 + k * 1.0, 0.6 + k * 1.0), (1.2 - k * 0.2, 1.4, 1.2 - k * 0.2), horn, rot=(-35, 0, -sx * 15))
-        for k in range(3): g.cbox((sx * 3.0, 29.6, -5.5 - k * 1.2), (0.4, 1.0, 0.4), 'fang', rot=(0, 0, 180))
-    for k in range(4): g.cbox((0, 33.6 - k * 2.2, 5.2), (0.5, 1.4, 1.4), horn, rot=(45, 0, 0))
+def _(g, t): dragon_skull(g, t)
 @item('hat_dragon', 'FLICKER', 'glow:FFA040')
-def _(g, t): hood_dragon(g, t, 'scale:C0283A:5A0C14', 'cloth:E8B060', 'pmetal:1A1414', 'e:FFC020')
-@item('hat_dragon_hood', 'FLICKER', 'glow:5AD8FF')
-def _(g, t): hood_dragon(g, t, 'scale:2A3A6A:0A1A3A', 'cloth:8AC0E0', 'crys:7AF0FF', 'e:5AD8FF')
+def _(g, t): dragon_hood(g, t, 'scale:C0283A:5A0C14', 'cloth:E8B060', 'pmetal:1A1414', 'eye:FFC020', 'e:FF6A1A')
+@item('hat_dragon_hood', 'FLICKER', 'glow:9AFF5A')
+def _(g, t): dragon_hood(g, t, 'scale:2A7A3A:0A2A14', 'cloth:C8E0A0', 'bone', 'eye:9AFF3A', 'e:9AFF5A')
 @item('hat_nightmare_raider', 'PULSE', 'glow:FF3A3A')
 def _(g, t):
     g.box((-4.8, 24.0, -4.8), (4.8, 33.0, 4.8), 'pmetal:1A1418'); g.box((-3.6, 28.6, -5.0), (3.6, 29.6, -4.7), 'flat:0A0A0A')
@@ -318,9 +422,13 @@ def _(g, t):
     g.cbox((-5.2, 29.6, -2.0), (0.6, 2.4, 0.6), 'pmetal:2A2A34'); gem(g, (-5.2, 31.2, -2.0), 0.7, 'gem:FF3A3A')
 @item('acc_dragon_eyes', 'PULSE')
 def _(g, t):
+    S = 'scale:C0283A:5A0C14'; D = dk(S)
+    slit_eyes(g, (-2.2, 2.2), 28.6, -4.72, 'eye:FFB020', D, w=2.2, h=1.3)
     for sx in (-1, 1):
-        g.cbox((sx * 2.2, 28.6, -4.7), (2.4, 1.4, 0.12), 'eye:FFB020'); g.cbox((sx * 2.2, 29.7, -4.75), (2.8, 0.5, 0.4), 'scale:C0283A:5A0C14', rot=(0, 0, -sx * 12))
-        for k in range(3): g.cbox((sx * (4.3 - k * 0.1), 28.4 - k * 0.9, -3.4 + k * 0.4), (0.3, 0.7, 0.7), 'scale:C0283A:5A0C14', rot=(45, 0, 0))
+        g.cbox((sx * 2.2, 28.6, -4.66), (2.6, 1.7, 0.1), S)                                  # párpado de escama
+        for k in range(4): g.cbox((sx * (4.2 - k * 0.15), 28.9 - k * 0.8, -4.2 + k * 0.55), (0.35, 0.8 - k * 0.1, 0.9), D if k % 2 else S, rot=(40, 0, 0))
+        for k in range(3): g.cbox((sx * (3.3 + k * 0.4), 27.2 - k * 0.3, -4.75), (0.6, 0.5, 0.1), S, rot=(0, 0, sx * 30))
+        seg(g, (sx * 3.6, 30.2, -4.7), (sx * 5.0, 31.4, -3.6), 0.4, 'pmetal:1A1414')         # espolón de la ceja
 def horns(g, mat, tip, n=5, up=1.0, spread=30, x=3.0, fwd=0.5, s=1.0, nm='horn'):
     for sx in (-1, 1):
         for k in range(n): g.cbox((sx * (x + k * 0.8 * s), TOP + 0.4 + k * up * s - k * k * 0.06, fwd * k * 0.6), ((1.4 - k * 0.2) * s, 1.3 * s, (1.4 - k * 0.2) * s), mat if k < n - 1 else tip, rot=(-15, 0, -sx * spread))
@@ -332,8 +440,14 @@ def _(g, t): horns(g, 'pmetal:C01818', 'e:FF5A3A', 5, 1.2, 15); g.cbox((0, 24.8,
 def _(g, t): horns(g, 'crys:7AF0FF', 'crys:DFFFFF', 5, 1.2, 18)
 @item('acc_dragon_horns', 'FLICKER', 'glow:FF8A2A')
 def _(g, t):
-    horns(g, 'pmetal:2A1A1A', 'e:FF6A1A', 6, 1.0, 40, 3.0, 2.2, 1.2)
-    for k in range(4): g.cbox((0, TOP + 0.6, -1.5 + k * 1.6), (0.5, 1.4, 1.2), 'scale:C0283A:5A0C14', rot=(30, 0, 0))
+    H_ = 'pmetal:2A1A1A'; L = 'e:FF6A1A'
+    for sx in (-1, 1):
+        curved_horn(g, (sx * 2.6, TOP + 0.2, -0.5), (sx * 4.8, TOP + 6.8, 0.4), (sx * 6.2, TOP + 7.4, 5.6), 2.0, 0.55, H_, L, 9, ring='flat:FF5A10')
+        curved_horn(g, (sx * 4.2, TOP - 1.2, -1.6), (sx * 6.2, TOP + 0.4, 0.4), (sx * 7.0, TOP - 0.6, 3.4), 0.9, 0.35, H_, L, 4)
+        for k in range(3): seg(g, (sx * 4.0, TOP - 0.2, -2.6 + k * 1.6), (sx * 4.9, TOP + 1.0, -2.0 + k * 1.6), 0.4, H_)
+    spine_row(g, [((0, TOP + 0.3, -2.4 + k * 1.6), (0, 1, 0.5)) for k in range(5)], 'scale:C0283A:5A0C14', 0.7, 1.1)
+    em = g.g('flicker_embers', (0, TOP + 4, 3))
+    for k, (x, y, z) in enumerate(((-6.0, TOP + 6.0, 5.0), (6.4, TOP + 5.4, 6.0), (-5.0, TOP + 7.0, 2.0), (5.2, TOP + 7.4, 3.0))): em.cbox((x, y, z), (0.35, 0.35, 0.35), L)
 @item('acc_antlers', 'GOLD', 'leaf:9AE070')
 def _(g, t):
     for sx in (-1, 1):
@@ -393,9 +507,20 @@ def _(g, t):
     ears(g, 'flat:F4F4F4', 'flat:FF4A4A', 2.6, 2.0, 2.6, 15)
 @item('acc_dragon_mask', 'FLICKER', 'glow:FFA040')
 def _(g, t):
-    g.box((-4.3, 24.2, -5.2), (4.3, 31.0, -4.55), 'scale:C0283A:5A0C14'); g.box((-2.8, 24.4, -7.8), (2.8, 27.6, -5.1), 'scale:C0283A:5A0C14')
-    for sx in (-1, 1): g.cbox((sx * 2.0, 29.0, -5.25), (1.6, 0.9, 0.1), 'eye:FFB020'); g.cbox((sx * 1.6, 24.2, -7.0), (0.4, 1.0, 0.4), 'fang', rot=(0, 0, 180))
-    horns(g, 'pmetal:2A1A1A', 'e:FF6A1A', 5, 1.0, 35, 3.6, 1.6)
+    S = 'scale:C0283A:5A0C14'; D = dk(S); HN = 'pmetal:2A1A1A'
+    g.box((-4.3, 25.6, -5.2), (4.3, 31.2, -4.55), S)                                          # placa de la cara
+    g.box((-3.0, 24.6, -7.4), (3.0, 28.2, -5.1), S); g.box((-2.2, 24.8, -8.8), (2.2, 27.4, -7.2), S)   # hocico
+    g.box((-2.6, 28.1, -7.3), (2.6, 28.5, -5.1), D); g.box((-1.8, 27.3, -8.7), (1.8, 27.6, -7.3), D)
+    for sx in (-1, 1):
+        g.cbox((sx * 0.9, 26.6, -8.85), (0.6, 0.4, 0.1), DARK); None
+        g.cbox((sx * 1.7, 24.0, -8.0), (0.4, 1.2, 0.4), TEETH); g.cbox((sx * 2.6, 24.3, -6.4), (0.3, 0.8, 0.3), TEETH)
+        g.cbox((sx * 2.1, 30.3, -5.3), (2.8, 0.6, 1.0), D, rot=(0, 0, -sx * 14))                   # ceja
+        for k in range(3):                                                                    # aletas de las mejillas
+            p = (sx * 4.3, 28.6 - k * 1.3, -4.9); q = (sx * (6.2 - k * 0.3), 29.4 - k * 1.6, -3.4)
+            seg(g, p, q, 0.4, HN, h=0.4); g.cbox(((p[0] + q[0]) / 2, (p[1] + q[1]) / 2 - 0.3, -4.1), (1.4, 0.9, 0.1), D, rot=(0, -sx * 40, 0))
+    slit_eyes(g, (-2.0, 2.0), 29.2, -5.25, 'eye:FFB020', D, w=1.7, h=0.95)
+    for sx in (-1, 1): curved_horn(g, (sx * 2.6, 31.0, -4.9), (sx * 4.2, 34.2, -4.0), (sx * 5.2, 34.6, -0.6), 1.2, 0.4, HN, 'e:FF6A1A', 6)
+    spine_row(g, [((0, 31.2, -5.0 + k * 0.1), (0, 1, 0.6)) for k in range(1)], HN, 1.6, 1.6)
 @item('acc_mustache', 'GOLD')
 def _(g, t):
     for sx in (-1, 1): g.cbox((sx * 1.4, 25.9, -4.75), (2.6, 0.9, 0.3), 'fur:3A2414', rot=(0, 0, sx * 12)); g.cbox((sx * 2.9, 26.4, -4.75), (0.9, 0.9, 0.3), 'fur:3A2414', rot=(0, 0, sx * 40))

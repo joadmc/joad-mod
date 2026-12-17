@@ -1,6 +1,7 @@
 """Las capas Común a Mítica como proyectos de Blockbench: 8 filas de tela encadenadas (row1..row8) que el mod
 hace ondear, con la tela pintada entera en el atlas, forro, bordes, broche y adornos 3D según la rareza."""
 import math
+import zlib
 from bb2 import G, gem, card, xcard, ring
 from common import add, art, artmat, tier
 import art as ART
@@ -154,11 +155,88 @@ def o_bolts():
 # ================================================================== CATÁLOGO
 def C(id, glow, art_spec, **P):
     def f():
-        t = tier(id); slot = art(ART.cape, art_spec, abs(hash(id)) % 10000)
+        t = tier(id); slot = art(ART.cape, art_spec, zlib.crc32(id.encode()) % 10000)
         P2 = dict(P); P2['torn'] = art_spec.get('torn')
         if t >= 1: P2.setdefault('trim', 'metal:E8B530')
         if t >= 1: P2.setdefault('collar', P2.get('trim'))
         if t >= 2: P2.setdefault('clasp', 'gem:FFC83A')
+        return [cape_model(t, slot, P2)]
+    add('cape', id, glow, f)
+
+
+# ------------------------------------------------------------------ v3.4 dragones vivos: capas dragón
+from heads import seg, curved_horn
+
+def o_dragon_spine(mat, tipm=None):
+    """Fila de púas por el centro de la espalda: una grande por fila de tela y otra chica entre medio;
+    van en cada fila, así ondean con la tela."""
+    tipm = tipm or mat
+    def f(cape, rows, t):
+        for i in range(8):
+            y1 = TOP - i * 2; h = (1.9 - 0.14 * i) * (1 + 0.06 * t)
+            seg(rows[i], (0, y1 - 0.4, Z0 + 0.5), (0, y1 - 0.4 - h * 0.55, Z0 + 0.6 + h), 0.6 - 0.03 * i, mat, h=0.35)
+            seg(rows[i], (0, y1 - 0.4 - h * 0.5, Z0 + 0.6 + h * 0.92), (0, y1 - 0.6 - h * 0.75, Z0 + 0.6 + h * 1.15), 0.3, tipm, h=0.22)
+            seg(rows[i], (0, y1 - 1.5, Z0 + 0.5), (0, y1 - 1.9, Z0 + 0.6 + h * 0.45), 0.35, mat, h=0.25)
+    return f
+
+def o_dragon_head(sc, horn, eye, belly, tip=None):
+    """Cabeza de dragón en la nuca, mirando hacia atrás, con cuernos, cejas, ojos que brillan y la boca
+    entreabierta (la mandíbula se abre de vez en cuando)."""
+    tip = tip or horn; TE = 'metal:F4ECD8'; MO = 'flat:4A0A10'
+    def f(cape, rows, t):
+        r = rows[0]; y = 24.4; z = Z0 + 1.1
+        r.box((-1.7, y - 0.8, z - 0.4), (1.7, y + 1.4, z + 2.2), sc, name='head')                       # cráneo
+        for k in range(3): r.cbox((0, y + 1.45, z + 0.2 + k * 0.75), (3.0 - k * 0.4, 0.3, 0.7), dk2(sc), rot=(-8, 0, 0), name='head_plate')
+        r.box((-1.2, y - 0.6, z + 2.2), (1.2, y + 0.8, z + 4.0), sc, name='snout')                       # hocico
+        r.box((-0.9, y - 0.5, z + 4.0), (0.9, y + 0.55, z + 4.7), sc, name='snout_tip')
+        for sx in (-1, 1):
+            r.cbox((sx * 0.45, y + 0.35, z + 4.72), (0.3, 0.25, 0.1), 'flat:0A0A0A', name='nostril')
+            r.cbox((sx * 1.72, y + 0.55, z + 1.4), (0.1, 0.55, 0.9), eye, name='eye')                   # ojos a los lados
+            r.cbox((sx * 1.4, y + 1.15, z + 1.4), (0.9, 0.35, 1.3), dk2(sc), rot=(0, 0, -sx * 18), name='brow')
+            r.cbox((sx * 0.85, y - 0.95, z + 4.3), (0.22, 0.6, 0.22), TE, name='fang')                  # colmillos
+            for k in range(3): r.cbox((sx * 1.05, y - 0.75, z + 2.5 + k * 0.55), (0.18, 0.35, 0.18), TE, name='tooth')
+            curved_horn(r, (sx * 1.2, y + 1.2, z + 0.2), (sx * 2.4, y + 3.0, z - 0.2), (sx * 2.9, y + 3.6, z - 1.6), 0.8, 0.3, horn, tip, 5)
+            curved_horn(r, (sx * 1.6, y + 0.2, z + 0.4), (sx * 2.6, y + 0.6, z + 0.2), (sx * 3.1, y + 0.1, z - 0.8), 0.45, 0.22, horn, tip, 3)
+        r.box((-1.1, y - 0.62, z + 2.2), (1.1, y - 0.5, z + 4.0), MO, name='mouth')
+        jw = r.g('jaw', (0, y - 0.8, z + 1.8))                                                              # mandíbula
+        jw.box((-1.1, y - 1.4, z + 1.8), (1.1, y - 0.8, z + 4.2), sc, name='jaw')
+        jw.box((-0.9, y - 1.48, z + 1.9), (0.9, y - 1.38, z + 4.0), belly, name='jaw_belly')
+        jw.box((-0.85, y - 0.82, z + 2.0), (0.85, y - 0.7, z + 4.0), MO, name='tongue_bed')
+        for sx in (-1, 1): jw.cbox((sx * 0.75, y - 0.55, z + 3.7), (0.2, 0.45, 0.2), TE, name='fang')
+    return f
+
+def o_dragon_claws(claw, gemm=None):
+    """Una garra en cada esquina del cuello que agarra la capa (tres dedos que pasan por encima del borde)."""
+    def f(cape, rows, t):
+        r = rows[0]
+        for sx in (-1, 1):
+            x0 = sx * 4.3; z = Z0 + 0.8
+            r.cbox((x0, 23.3, z + 0.2), (1.6, 1.4, 0.9), claw[0], name='paw')
+            for k in range(3):
+                x = x0 + sx * (k - 1) * 0.55; a = (x, 23.8, z + 0.6); b = (x + sx * 0.1, 24.7, z + 0.2); c = (x + sx * 0.1, 24.6, z - 0.9)
+                seg(r, a, b, 0.4, claw[0]); seg(r, b, c, 0.32, claw[1]); seg(r, c, (c[0], 23.9, c[2] - 0.5), 0.22, claw[1])
+            if gemm: gem(r, (x0, 23.2, z + 0.75), 0.75, gemm)
+    return f
+
+def o_hem_spikes(mat):
+    """Una púa en la punta de cada pico del borde inferior."""
+    def f(cape, rows, t):
+        for k in range(5):
+            x = -5 + 10 * (k + 0.5) / 5
+            seg(rows[7], (x, 8.3, Z0 + 0.3), (x, 7.4, Z0 + 0.4), 0.42, mat, h=0.3)
+    return f
+
+def dk2(mat):
+    p = mat.split(':')
+    if p[0] in ('dscale', 'dscaleG') and len(p) >= 3: return 'dscale:%s:%s:%s' % (p[2], p[2], p[1])
+    return dk(mat)
+from heads import dk
+
+def DC(id, glow, art_spec, **P):
+    """Capa dragón: escamas de tres tonos, borde en picos sin forro abajo y piezas 3D de dragón."""
+    def f():
+        t = tier(id); slot = art(ART.cape, art_spec, zlib.crc32(id.encode()) % 10000)
+        P2 = dict(P); P2['torn'] = True
         return [cape_model(t, slot, P2)]
     add('cape', id, glow, f)
 
@@ -200,7 +278,7 @@ C('cape_thunder_lord', 'FLICKER', dict(base=('2A2A50', '0A0A20'), pattern=[('bol
 C('cape_toxic_waste', 'PULSE', dict(base=('2A4A1A', '0A1A08'), pattern=[('drips', '9AFF3A', 1), ('bubbles', '9AFF3A', 6)]), trim='pmetal:3A3A20', lining='cloth:0A1A08', orn=[o_falling('drop:9AFF3A', 5, 1.0)])
 # legendarias
 C('cape_void', 'PULSE', dict(base=('140A2A', '04020A'), pattern=[('stars', 60), ('swirl', '3A1A6A')]), trim='crys:B25CFF', lining='cloth:04020A', clasp='gem:B25CFF', orn=[o_bob_cards('star:E0C0FF', 5, 1.2, 'flicker_stars'), o_runering('e:B060FF')])
-C('cape_dragon', 'FLICKER', dict(base=('C0283A', '5A0C14'), pattern=[('scales', 'C0283A'), ('eyes', 'FFB020', 2)]), trim=GOLD, lining='cloth:3A0A10', clasp='gem:FF2E4C', orn=[o_hem_flames(), o_high_collar('scale:C0283A:5A0C14', 'cloth:3A0A10')])
+DC('cape_dragon', 'FLICKER', dict(base=('A01A26', '3A060C'), pattern=[('dscales', 'B8242E', '2A0408', 'FF9A50', 1), ('spine', '1A0204'), ('eyes', 'FFB020', 2)], points=5), trim=GOLD, lining='cloth:3A0A10', collar=None, orn=[o_high_collar('dscale:B8242E:2A0408:FF9A50', 'cloth:3A0A10'), o_dragon_spine('horn:3A2420', 'horn:E8D8B0'), o_dragon_head('dscale:B8242E:2A0408:FF9A50', 'horn:3A2420', 'glow:FFB020', 'scale:E8A070:8A4A30', 'horn:E8D8B0'), o_dragon_claws(('dscale:7A1418:1A0404:E0603A', 'horn:2A2020'), 'gem:FF2E4C'), o_hem_spikes('horn:3A2420'), o_falling('glow:FF8A2A', 4, 0.5)])
 C('cape_vampire', 'PULSE', dict(base=('1A1014', '0A0608'), pattern=[('drips', 'D01828', 1), ('border', '8A0A18', 0.06)]), trim='metal:8A0A18', lining='cloth:A01020', clasp='gem:FF2E4C', orn=[o_high_collar('cloth:1A1014', 'cloth:A01020'), o_falling('drop:FF2030', 4, 0.9)])
 C('cape_soul', 'FLICKER', dict(base=('1A2A3A', '0A0E14'), pattern=[('flames', 'CFFFFF', '2AA8FF', 0.35), ('emblem', 'skull', '5AD8FF', 0.3, 1)]), trim='pmetal:2A3A4A', lining='cloth:0A0E14', clasp='gem:5AD8FF', orn=[o_hem_flames('flame:CFFFFF:2AA8FF'), o_bob_cards('ink:3AD8FF', 4, 1.3, 'bob_souls')])
 C('cape_diamond', 'PULSE', dict(base=('5AD8E8', '1A7A9A'), pattern=[('diamonds', 'DFFFFF', 1), ('emblem', 'diamond', 'BFFFFF', 0.3, 1)]), trim='crys:7AF0FF', lining='cloth:0A3A4A', clasp='gem:7AF0FF', orn=[o_studs('gem:7AF0FF'), o_bob_cards('star:E0FFFF', 4, 1.2, 'flicker_glints')])
@@ -213,6 +291,6 @@ C('cape_blood', 'PULSE', dict(base=('A01020', '3A0408'), pattern=[('drips', '5A0
 C('cape_crimson_king', 'FLICKER', dict(base=('B01828', '4A0610'), pattern=[('emblem', 'crown', 'F2C232', 0.28, 1), ('border', 'F2C232', 0.06, 1), ('flames', 'FFB040', 'C01818', 0.2)]), trim=GOLD, lining='cloth:F6F4FF', clasp='gem:FF2E4C', orn=[o_fur(), o_crown(), o_falling('glow:FF6A2A', 5, 0.5), o_epaulettes(GOLD, GOLD)])
 C('cape_netherite', 'PULSE', dict(base=('3A3436', '1A1618'), pattern=[('cracks', 'F2C232')]), trim='metal:4A4446', lining='cloth:141012', clasp='gem:FFC83A', orn=[o_epaulettes('metal:4A4446', GOLD), o_studs('gem:FFC83A', 2), o_emblem('metal:E8B530', 3, 3.0)])
 C('cape_emerald_king', 'GOLD', dict(base=('1A8A40', '0A3A1A'), pattern=[('emblem', 'crown', 'F2C232', 0.26, 1), ('diamonds', '7AFFA8', 1), ('border', 'F2C232', 0.06)]), trim=GOLD, lining='cloth:F6F4FF', clasp='gem:2EE07A', orn=[o_fur(), o_crown(gems=('gem:2EE07A',)), o_studs('gem:2EE07A'), o_bob_cards('star:C0FFD8', 3, 1.2, 'flicker_glints')])
-C('cape_dragon_ember', 'FLICKER', dict(base=('B0202A', '3A0408'), pattern=[('scales', 'C0283A'), ('flames', 'FFE040', 'FF3A0A', 0.4)]), trim=GOLD, lining='cloth:2A0408', clasp='gem:FF2E4C', orn=[o_hem_flames(), o_high_collar('scale:C0283A:5A0C14', 'cloth:2A0408'), o_falling('glow:FFA040', 6, 0.5)])
+DC('cape_dragon_ember', 'FLICKER', dict(base=('9A1A20', '2A0406'), pattern=[('dscales', 'B0202A', '220306', 'FFC060', 1), ('spine', '140202'), ('flames', 'FFE040', 'FF3A0A', 0.34)], points=5), trim=GOLD, lining='cloth:2A0408', collar=None, orn=[o_hem_flames(), o_high_collar('dscale:B0202A:220306:FFC060', 'cloth:2A0408'), o_dragon_spine('horn:2A1814', 'horn:FFB04A'), o_dragon_head('dscaleG:B0202A:220306:FFC060', 'horn:2A1814', 'glow:FFE040', 'scale:FFB060:A04A20', 'horn:FFB04A'), o_dragon_claws(('dscale:6A1014:180303:E0603A', 'horn:1A1010'), 'gem:FF7A1A'), o_falling('glow:FFA040', 7, 0.5), o_bob_cards('flame:FFF6A0:FF4A1A', 3, 1.4, 'flicker_embers')])
 C('cape_aurora_borealis', 'RAINBOW', dict(base=('0A1A3A', '04081A'), pattern=[('stars', 40), ('aurora', ['3AFFB0', '9A4AFF', '3AD8FF'])]), trim=SILV, lining='cloth:04081A', clasp='gem:7AF0FF', orn=[o_bob_cards('star:E0FFF0', 5, 1.2, 'flicker_stars'), o_runering('e:5AFFC0')])
 C('cape_obsidian_king', 'PULSE', dict(base=('1A1424', '06040A'), pattern=[('emblem', 'rune', 'B040FF', 0.35), ('border', '6A3AA0', 0.05, 1)]), trim='crys:6A2AA0', lining='cloth:06040A', clasp='gem:B25CFF', orn=[o_runering('e:B040FF'), o_crown('pmetal:2A2236', ('gem:B25CFF',)), o_epaulettes('pmetal:2A2236', 'crys:B25CFF')])
