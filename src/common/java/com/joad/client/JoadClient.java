@@ -79,8 +79,8 @@ public final class JoadClient {
     private record Gift(String nick, long coins, String key) {}
     private static final java.util.List<Gift> GIFTS = java.util.List.of(
         new Gift("Joad_Pro", 10_000_000L, "joad_pro_10m"), // la clave original: no se vuelve a entregar a quien ya lo tuvo
-        new Gift("xd6767", 6_000_000L, "gift_xd6767_6m")
-        // David: new Gift("<nick de David>", 6_000_000L, "gift_<nick>_6m")
+        new Gift("xd6767", 6_000_000L, "gift_xd6767_6m"),
+        new Gift("david", 6_000_000L, "gift_david_6m")
     );
 
     /** Al entrar a un mundo o servidor. */
