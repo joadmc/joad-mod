@@ -75,18 +75,30 @@ public final class JoadClient {
         if (jackpot || big) mc.player.playSound(jackpot ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, 0.6F, 1.1F + mc.player.getRandom().nextFloat() * 0.2F);
     }
 
+    /** Regalos únicos de monedas por nick (sin distinguir mayúsculas). Para añadir uno: new Gift("nick", monedas, "clave_unica"). */
+    private record Gift(String nick, long coins, String key) {}
+    private static final java.util.List<Gift> GIFTS = java.util.List.of(
+        new Gift("Joad_Pro", 10_000_000L, "joad_pro_10m"), // la clave original: no se vuelve a entregar a quien ya lo tuvo
+        new Gift("xd6767", 6_000_000L, "gift_xd6767_6m")
+        // David: new Gift("<nick de David>", 6_000_000L, "gift_<nick>_6m")
+    );
+
     /** Al entrar a un mundo o servidor. */
     public static void onJoin(Minecraft client) {
         com.joad.client.net.RemoteCosmetics.onJoin();
-        // Regalo único: 10,000,000 de monedas para Joad_Pro
         com.joad.client.economy.ServerWallet.reset();
-        if (!"Joad_Pro".equalsIgnoreCase(client.getUser().getName())) return;
-        if (!client.isLocalServer()) return; // el regalo es solo para tus partidas locales
-        if (!CosmeticsConfig.getInstance().claimGrant("joad_pro_10m")) return;
-        CoinManager.addCoins(10_000_000, "regalo Joad_Pro");
-        client.execute(() -> {
-            if (client.player != null) client.player.displayClientMessage(Component.literal("§6[Joad] §e§l¡Regalo! §f+10,000,000 §6● §7monedas para §bJoad_Pro"), false);
-        });
+        // Regalos únicos de monedas: solo en partidas locales (en servidores las monedas las controla el servidor)
+        if (!client.isLocalServer()) return;
+        String name = client.getUser().getName();
+        for (Gift g : GIFTS) {
+            if (!g.nick().equalsIgnoreCase(name)) continue;
+            if (!CosmeticsConfig.getInstance().claimGrant(g.key())) continue;
+            CoinManager.addCoins(g.coins(), "regalo " + g.nick());
+            String amount = String.format("%,d", g.coins());
+            client.execute(() -> {
+                if (client.player != null) client.player.displayClientMessage(Component.literal("§6[Joad] §e§l¡Regalo! §f+" + amount + " §6● §7monedas para §b" + name), false);
+            });
+        }
     }
 
     public static void onDisconnect() {

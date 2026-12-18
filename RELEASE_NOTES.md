@@ -6,6 +6,7 @@
   - `/joad outfit` muestra tus conjuntos y `/joad outfit borrar <nombre>` borra uno.
 - 👀 **Ver u ocultar los cosméticos de los demás**: botón nuevo **Otros: ON/OFF** en el menú (J) y comando `/joad otros`. Con OFF los demás jugadores se ven con su capa normal de Minecraft. Tus cosméticos no cambian y los demás te siguen viendo igual.
 - ⚡ **Más FPS en servidores llenos**: los cosméticos de jugadores a más de 64 bloques ya no se dibujan. Se puede cambiar con `othersDistance` en `config/joad_cosmetics.json` (0 = sin límite).
+- 🎁 Regalo de 6,000,000 monedas para xd6767 (una sola vez, en partidas locales).
 
 ### Joad Cosmetics v3.5.0 (Minecraft 1.21 – 1.21.11 · Fabric y Forge) · Dragones que vuelan
 
