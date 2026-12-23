@@ -454,7 +454,7 @@ public class CosmeticsScreen extends Screen {
     public boolean mouseClicked(double joadX, double joadY, int joadB) { MouseButtonEvent e = new MouseButtonEvent(joadX, joadY, joadB); boolean doubleClick = false;
     //? end
         double mx = e.x(), my = e.y();
-        if (e.button() != 0) return super.mouseClicked(e, doubleClick);
+        if (e.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(e, doubleClick);
         int[] b = headerButtons();
         int y = 4, h = 16;
         if (in(mx, my, b[0], y, 16, h)) { click(); this.onClose(); return true; }
