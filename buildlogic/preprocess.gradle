@@ -71,6 +71,24 @@ ext.RENAMES = [
     ['1.21.2', 'WingsLayer', 'ElytraLayer'],
 ]
 
+// [versión desde la que aplica, nombre de 1.21.11, nombre nuevo]: lo contrario de RENAMES,
+// para las versiones 26.x en las que Mojang volvió a cambiar nombres.
+ext.FORWARD = [
+    ['26.1', 'GuiGraphics', 'GuiGraphicsExtractor'],
+    ['26.1', '.drawString(', '.text('],
+    ['26.1', '.drawCenteredString(', '.centeredText('],
+    ['26.1', '.submitEntityRenderState(', '.entity('],
+    ['26.3', '.mulPose(Axis.', '.rotate(Axis.'],
+    ['26.4', 'Mth.clamp(', 'Math.clamp('],
+    ['26.1', 'RenderTypes.entityCutoutNoCull(', 'RenderTypes.entityCutout('],
+    ['26.1', 'PayloadTypeRegistry.playC2S()', 'PayloadTypeRegistry.serverboundPlay()'],
+    ['26.1', 'PayloadTypeRegistry.playS2C()', 'PayloadTypeRegistry.clientboundPlay()'],
+    ['26.1', 'RegisterKeyMappingsEvent.getBus(modBus)', 'RegisterKeyMappingsEvent.BUS'],
+    ['26.1', 'AddLayers.getBus(modBus)', 'AddLayers.BUS'],
+    // 26.2 movió las constantes de EntityType a EntityTypes
+    ['26.2', ~/\bEntityType\.([A-Z][A-Z0-9_]+)\b/, 'net.minecraft.world.entity.EntityTypes.$1'],
+]
+
 ext.preprocessText = { String text, String mc, String loader ->
     def out = new StringBuilder()
     def stack = []   // cada nivel: [activo, alguna rama ya tomada, padre activo]
@@ -106,15 +124,34 @@ ext.preprocessText = { String text, String mc, String loader ->
             else s = s.replaceAll(/\b${java.util.regex.Pattern.quote(from)}\b/, to)
         }
     }
+    FORWARD.each { r ->
+        if (mcCompare(mc, r[0]) >= 0) {
+            def from = r[1], to = r[2]
+            if (from instanceof java.util.regex.Pattern) s = s.replaceAll(from, to)
+            else if (from.startsWith('.') || from.contains('.') || from.contains('(')) s = s.replace(from, to)
+            else s = s.replaceAll(/\b${java.util.regex.Pattern.quote(from)}\b/, to)
+        }
+    }
     return s
+}
+
+// 26.3 quitó configured_feature: los features van directo en worldgen/feature y sin "config".
+ext.resourcePath = { String rel, String mc ->
+    if (mcCompare(mc, '26.3') >= 0) return rel.replace('worldgen/configured_feature', 'worldgen/feature')
+    return rel
 }
 
 ext.preprocessTree = { File src, File dst, String mc, String loader ->
     src.eachFileRecurse(groovy.io.FileType.FILES) { f ->
         def rel = src.toPath().relativize(f.toPath()).toString()
-        def target = new File(dst, rel)
+        def target = new File(dst, resourcePath(rel.replace(File.separator, '/'), mc))
         target.parentFile.mkdirs()
         if (f.name.endsWith('.java')) target.text = preprocessText(f.getText('UTF-8'), mc, loader)
+        else if (rel.replace(File.separator, '/').contains('worldgen/configured_feature') && mcCompare(mc, '26.3') >= 0) {
+            def j = new groovy.json.JsonSlurper().parse(f)
+            j.remove('config')
+            target.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(j))
+        }
         else java.nio.file.Files.copy(f.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
     }
 }

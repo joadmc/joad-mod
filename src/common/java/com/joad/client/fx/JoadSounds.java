@@ -15,7 +15,7 @@ public final class JoadSounds {
     /** Toca un sonido de interfaz con ±6% de variación de tono. */
     public static void ui(SoundEvent ev, float pitch, float volume) {
         float p = pitch * (0.94F + R.nextFloat() * 0.12F);
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(ev, p, volume));
+        com.joad.client.compat.Mc.ui(ev, p, volume);
     }
 
     public static void equip() { ui(JoadSoundEvents.EQUIP, 1.0F, 0.6F); }

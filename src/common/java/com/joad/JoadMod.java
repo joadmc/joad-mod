@@ -16,7 +16,9 @@ import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
+//? <26.3
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+//? end
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,7 +36,11 @@ public final class JoadMod {
     public static Item ALAS, AURICULARES;
     public static Block COIN_ORE, DEEPSLATE_COIN_ORE;
     public static Item COIN_ORE_ITEM, DEEPSLATE_COIN_ORE_ITEM;
+    //? >=26.3
+    public static com.mojang.serialization.MapCodec<CoinOreFeature> COIN_ORE_FEATURE;
+    //? else
     public static Feature<NoneFeatureConfiguration> COIN_ORE_FEATURE;
+    //? end
     public static final ResourceKey<PlacedFeature> COIN_ORE_PLACED = ResourceKey.create(Registries.PLACED_FEATURE, id("coin_ore"));
 
     private JoadMod() {}
@@ -64,8 +70,14 @@ public final class JoadMod {
         JoadSoundEvents.register(r);
     }
 
+    //? >=26.3
+    /** Desde 26.3 se registra el tipo de feature (su codec), no un objeto Feature. */
+    public static void registerFeatures(Registrar<com.mojang.serialization.MapCodec<? extends Feature>> r) {
+        COIN_ORE_FEATURE = CoinOreFeature.CODEC;
+    //? else
     public static void registerFeatures(Registrar<Feature<?>> r) {
         COIN_ORE_FEATURE = new CoinOreFeature(NoneFeatureConfiguration.CODEC);
+    //? end
         r.accept("coin_ore_near_ores", COIN_ORE_FEATURE);
     }
 

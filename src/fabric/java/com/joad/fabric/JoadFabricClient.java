@@ -11,10 +11,18 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+//? >=26.1
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+//? else
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+//? end
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+//? >=26.1
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
+//? else
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+//? end
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -29,7 +37,11 @@ public class JoadFabricClient implements ClientModInitializer {
             @Override public boolean serverAccepts(CustomPacketPayload.Type<?> t) { return ClientPlayNetworking.canSend(t); }
         });
         JoadClient.init();
+        //? >=26.1
+        for (KeyMapping k : JoadClient.createKeys()) KeyMappingHelper.registerKeyMapping(k);
+        //? else
         for (KeyMapping k : JoadClient.createKeys()) KeyBindingHelper.registerKeyBinding(k);
+        //? end
 
         ClientPlayNetworking.registerGlobalReceiver(SyncPayload.TYPE, (payload, context) ->
             context.client().execute(() -> RemoteCosmetics.onSync(payload)));
@@ -45,7 +57,12 @@ public class JoadFabricClient implements ClientModInitializer {
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> JoadClient.onDisconnect());
 
         // Capa 3D de cosméticos sobre el jugador
-        LivingEntityFeatureRendererRegistrationCallback.EVENT.register((type, renderer, helper, ctx) -> {
+        //? >=26.1
+        LivingEntityRenderLayerRegistrationCallback.EVENT.register(
+        //? else
+        LivingEntityFeatureRendererRegistrationCallback.EVENT.register(
+        //? end
+(type, renderer, helper, ctx) -> {
             if (renderer instanceof AvatarRenderer avatar) helper.register(new JoadCosmeticsLayer(avatar));
         });
 

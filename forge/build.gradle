@@ -14,7 +14,10 @@ apply from: '../buildlogic/preprocess.gradle'
 version = "${modProps.version}+forge-${mc}"
 group = modProps.group
 base { archivesName = modProps.archives_base_name }
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+// 26.x viene sin ofuscar (nombres de Mojang) y pide Java 25
+def unobf = !mc.startsWith('1.')
+def javaLevel = unobf ? 25 : 21
+java.toolchain.languageVersion = JavaLanguageVersion.of(javaLevel)
 
 def genDir = layout.buildDirectory.dir('gen').get().asFile
 sourceSets.main {
@@ -23,7 +26,7 @@ sourceSets.main {
 }
 
 minecraft {
-    mappings channel: 'official', version: mc
+    if (!unobf) mappings channel: 'official', version: mc
 }
 
 repositories {
@@ -35,7 +38,8 @@ repositories {
 
 dependencies {
     implementation minecraft.dependency("net.minecraftforge:forge:${vp.forge_version}")
-    if (mcCompare(mc, '1.21.6') >= 0) annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.5'
+    if (mcCompare(mc, '26.3') >= 0) annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.6'
+    else if (mcCompare(mc, '1.21.6') >= 0) annotationProcessor 'net.minecraftforge:eventbus-validator:7.0.5'
 }
 
 def preprocess = tasks.register('preprocess') {
@@ -69,5 +73,5 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
-    options.release = 21
+    options.release = javaLevel
 }

@@ -74,7 +74,11 @@ public final class JoadForge {
         e.register(ForgeRegistries.Keys.BLOCKS, h -> JoadMod.registerBlocks((name, b) -> h.register(JoadMod.id(name), b)));
         e.register(ForgeRegistries.Keys.ITEMS, h -> JoadMod.registerItems((name, i) -> h.register(JoadMod.id(name), i)));
         e.register(ForgeRegistries.Keys.SOUND_EVENTS, h -> JoadMod.registerSounds((name, s) -> h.register(JoadMod.id(name), s)));
+        //? >=26.3
+        e.register(net.minecraft.core.registries.Registries.FEATURE_TYPE, h -> JoadMod.registerFeatures((name, f) -> h.register(JoadMod.id(name), f)));
+        //? else
         e.register(ForgeRegistries.Keys.FEATURES, h -> JoadMod.registerFeatures((name, f) -> h.register(JoadMod.id(name), f)));
+        //? end
     }
 
     private static void onCreativeTabs(BuildCreativeModeTabContentsEvent e) {

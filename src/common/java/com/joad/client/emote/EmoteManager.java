@@ -50,7 +50,7 @@ public class EmoteManager {
         if (player == null) { current = null; previousCamera = null; return; }
         float t = getSeconds();
         if (t > EmoteAnimator.getDuration(current)) { stop(); return; }
-        if (t > 0.3F && client.screen == null) {
+        if (t > 0.3F && com.joad.client.compat.Mc.screen() == null) {
             //? >=1.21.2
             Input in = player.input.keyPresses;
             boolean moving = in.forward() || in.backward() || in.left() || in.right() || in.jump() || in.shift();

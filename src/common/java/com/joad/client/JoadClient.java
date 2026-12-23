@@ -21,7 +21,6 @@ import net.minecraft.sounds.SoundEvents;
 //? >=1.21.9
 import net.minecraft.resources.Identifier;
 //? end
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -36,7 +35,7 @@ public final class JoadClient {
     private JoadClient() {}
 
     public static void init() {
-        com.joad.cosmetics.Tr.setLookup(k -> net.minecraft.client.resources.language.I18n.exists(k) ? net.minecraft.client.resources.language.I18n.get(k) : null);
+        com.joad.cosmetics.Tr.setLookup(k -> net.minecraft.locale.Language.getInstance().has(k) ? net.minecraft.client.resources.language.I18n.get(k) : null);
         CosmeticsConfig.getInstance();
         com.joad.client.net.RemoteCosmetics.init();
         LOGGER.info("Joad Cosmetics listo: [J] menú, [B] emotes, /joad cajas, /joad misiones");
@@ -49,14 +48,14 @@ public final class JoadClient {
         //? else
         String cat = "key.category.joad.cosmetics";
         //? end
-        OPEN_MENU_KEY = new KeyMapping("key.joad.cosmetics_menu", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, cat);
-        EMOTE_WHEEL_KEY = new KeyMapping("key.joad.emote_wheel", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, cat);
+        OPEN_MENU_KEY = new KeyMapping("key.joad.cosmetics_menu", InputConstants.KEY_J, cat);
+        EMOTE_WHEEL_KEY = new KeyMapping("key.joad.emote_wheel", InputConstants.KEY_B, cat);
         return new KeyMapping[]{OPEN_MENU_KEY, EMOTE_WHEEL_KEY};
     }
 
     public static void onClientTick(Minecraft client) {
-        if (OPEN_MENU_KEY != null) while (OPEN_MENU_KEY.consumeClick()) client.setScreen(new CosmeticsScreen());
-        if (EMOTE_WHEEL_KEY != null) while (EMOTE_WHEEL_KEY.consumeClick()) client.setScreen(new EmoteWheelScreen());
+        if (OPEN_MENU_KEY != null) while (OPEN_MENU_KEY.consumeClick()) com.joad.client.compat.Mc.setScreen(new CosmeticsScreen());
+        if (EMOTE_WHEEL_KEY != null) while (EMOTE_WHEEL_KEY.consumeClick()) com.joad.client.compat.Mc.setScreen(new EmoteWheelScreen());
         EmoteManager.onClientTick(client);
         try { com.joad.client.net.RemoteCosmetics.onClientTick(client); } catch (Throwable t) { LOGGER.debug("Joad sync", t); }
         try { CosmeticEffects.onClientTick(client); } catch (Throwable ignored) { }
@@ -70,9 +69,9 @@ public final class JoadClient {
         if (mc.player == null || got <= 0) return;
         boolean jackpot = payload.amount() >= 10, big = payload.amount() >= 7;
         String color = jackpot ? "§d§l" : big ? "§6§l" : "§e";
-        mc.player.displayClientMessage(Component.literal("§6● " + color + "+" + String.format("%,d", got) + " §7monedas" + (jackpot ? " §d§l¡PREMIO MAYOR!" : "")), true);
+        com.joad.client.compat.Mc.message(mc.player, Component.literal("§6● " + color + "+" + String.format("%,d", got) + " §7monedas" + (jackpot ? " §d§l¡PREMIO MAYOR!" : "")), true);
         com.joad.client.fx.JoadSounds.coin();
-        if (jackpot || big) mc.player.playSound(jackpot ? SoundEvents.UI_TOAST_CHALLENGE_COMPLETE : SoundEvents.PLAYER_LEVELUP, 0.6F, 1.1F + mc.player.getRandom().nextFloat() * 0.2F);
+        if (jackpot || big) mc.player.playSound(jackpot ? com.joad.client.compat.Mc.ev(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE) : com.joad.client.compat.Mc.ev(SoundEvents.PLAYER_LEVELUP), 0.6F, 1.1F + mc.player.getRandom().nextFloat() * 0.2F);
     }
 
     /** Al entrar a un mundo o servidor. */
@@ -85,7 +84,7 @@ public final class JoadClient {
         if (!CosmeticsConfig.getInstance().claimGrant("joad_pro_10m")) return;
         CoinManager.addCoins(10_000_000, "regalo Joad_Pro");
         client.execute(() -> {
-            if (client.player != null) client.player.displayClientMessage(Component.literal("§6[Joad] §e§l¡Regalo! §f+10,000,000 §6● §7monedas para §bJoad_Pro"), false);
+            if (client.player != null) com.joad.client.compat.Mc.message(client.player, Component.literal("§6[Joad] §e§l¡Regalo! §f+10,000,000 §6● §7monedas para §bJoad_Pro"), false);
         });
     }
 
@@ -104,7 +103,7 @@ public final class JoadClient {
             .then(JoadClient.<S>lit("menu").executes(ctx -> { openMenu(); return 1; }))
             .then(JoadClient.<S>lit("cajas").executes(ctx -> {
                 Minecraft mc = Minecraft.getInstance();
-                mc.execute(() -> mc.setScreen(new CrateScreen(null)));
+                mc.execute(() -> com.joad.client.compat.Mc.setScreen(new CrateScreen(null)));
                 return 1;
             }))
             .then(JoadClient.<S>lit("efectos").executes(ctx -> {
@@ -118,7 +117,7 @@ public final class JoadClient {
             }))
             .then(JoadClient.<S>lit("misiones").executes(ctx -> {
                 Minecraft mc = Minecraft.getInstance();
-                mc.execute(() -> mc.setScreen(new MissionsScreen(null)));
+                mc.execute(() -> com.joad.client.compat.Mc.setScreen(new MissionsScreen(null)));
                 return 1;
             }))
             .then(JoadClient.<S>lit("clear").executes(ctx -> {
@@ -131,7 +130,7 @@ public final class JoadClient {
         dispatcher.register(JoadClient.<S>lit("emote")
             .executes(ctx -> {
                 Minecraft mc = Minecraft.getInstance();
-                mc.execute(() -> mc.setScreen(new EmoteWheelScreen()));
+                mc.execute(() -> com.joad.client.compat.Mc.setScreen(new EmoteWheelScreen()));
                 return 1;
             })
             .then(RequiredArgumentBuilder.<S, String>argument("nombre", StringArgumentType.word())
@@ -158,6 +157,6 @@ public final class JoadClient {
 
     private static void openMenu() {
         Minecraft mc = Minecraft.getInstance();
-        mc.execute(() -> mc.setScreen(new CosmeticsScreen()));
+        mc.execute(() -> com.joad.client.compat.Mc.setScreen(new CosmeticsScreen()));
     }
 }

@@ -38,8 +38,8 @@ public final class MissionStats {
         List<Block> o = new ArrayList<>(), l = new ArrayList<>();
         for (Block b : BuiltInRegistries.BLOCK) {
             var s = b.defaultBlockState();
-            if (s.is(BlockTags.COAL_ORES) || s.is(BlockTags.IRON_ORES) || s.is(BlockTags.GOLD_ORES) || s.is(BlockTags.COPPER_ORES)
-                || s.is(BlockTags.DIAMOND_ORES) || s.is(BlockTags.EMERALD_ORES) || s.is(BlockTags.LAPIS_ORES) || s.is(BlockTags.REDSTONE_ORES)
+            if (s.is(com.joad.OreTags.COAL_ORES) || s.is(com.joad.OreTags.IRON_ORES) || s.is(com.joad.OreTags.GOLD_ORES) || s.is(com.joad.OreTags.COPPER_ORES)
+                || s.is(com.joad.OreTags.DIAMOND_ORES) || s.is(com.joad.OreTags.EMERALD_ORES) || s.is(com.joad.OreTags.LAPIS_ORES) || s.is(com.joad.OreTags.REDSTONE_ORES)
                 || b == Blocks.NETHER_QUARTZ_ORE || b == Blocks.ANCIENT_DEBRIS || b == JoadMod.COIN_ORE || b == JoadMod.DEEPSLATE_COIN_ORE) o.add(b);
             if (s.is(BlockTags.LOGS)) l.add(b);
         }

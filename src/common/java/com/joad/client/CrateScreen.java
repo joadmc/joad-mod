@@ -51,14 +51,20 @@ public class CrateScreen extends Screen {
     @Override
     public void onClose() {
         if (state == State.SPIN) finishSpin();
-        Minecraft.getInstance().setScreen(parent);
+        com.joad.client.compat.Mc.setScreen(parent);
     }
 
     @Override
     public boolean isPauseScreen() { return false; }
 
     @Override
+    //? >=26.4
+    public void extractBackground(GuiGraphics g) { int mouseX = g.mouseX(), mouseY = g.mouseY(); float pt = g.partialTicks(); }
+    //? elif >=26.1
+    public void extractBackground(GuiGraphics g, int mouseX, int mouseY, float pt) { }
+    //? else
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float pt) { }
+    //? end
 
     private void sound(SoundEvent ev, float pitch, float vol) {
         com.joad.client.fx.JoadSounds.ui(ev, pitch, vol);
@@ -75,7 +81,13 @@ public class CrateScreen extends Screen {
 
     // ================================================================= render
     @Override
+    //? >=26.4
+    public void extractRenderState(GuiGraphics g) { int mx = g.mouseX(), my = g.mouseY(); float pt = g.partialTicks();
+    //? elif >=26.1
+    public void extractRenderState(GuiGraphics g, int mx, int my, float pt) {
+    //? else
     public void render(GuiGraphics g, int mx, int my, float pt) {
+    //? end
         long now = System.currentTimeMillis();
         // fondo con degradado
         g.fillGradient(0, 0, this.width, this.height, 0xF2100C18, 0xF2060608);
@@ -247,7 +259,7 @@ public class CrateScreen extends Screen {
 
     /** Respuesta del servidor a una caja pedida desde esta pantalla. */
     public static void onServerResult(com.joad.net.CrateResultPayload r) {
-        if (!(Minecraft.getInstance().screen instanceof CrateScreen cs)) return;
+        if (!(com.joad.client.compat.Mc.screen() instanceof CrateScreen cs)) return;
         cs.waitingServer = false;
         CosmeticItem prize = r.itemId().isEmpty() ? null : CosmeticsRegistry.getItem(r.itemId());
         CrateType t;
@@ -491,6 +503,6 @@ public class CrateScreen extends Screen {
     }
 
     private void click() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        com.joad.client.compat.Mc.ui(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F);
     }
 }

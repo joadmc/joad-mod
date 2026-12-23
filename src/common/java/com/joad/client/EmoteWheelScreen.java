@@ -26,7 +26,13 @@ public class EmoteWheelScreen extends Screen {
     }
 
     @Override
+    //? >=26.4
+    public void extractBackground(GuiGraphics g) { int mx = g.mouseX(), my = g.mouseY(); float pt = g.partialTicks();
+    //? elif >=26.1
+    public void extractBackground(GuiGraphics g, int mx, int my, float pt) {
+    //? else
     public void renderBackground(GuiGraphics g, int mx, int my, float pt) {
+    //? end
         g.fill(0, 0, this.width, this.height, 0x88000000);
     }
 
@@ -72,8 +78,20 @@ public class EmoteWheelScreen extends Screen {
     }
 
     @Override
+    //? >=26.4
+    public void extractRenderState(GuiGraphics g) { int mx = g.mouseX(), my = g.mouseY(); float pt = g.partialTicks();
+    //? elif >=26.1
+    public void extractRenderState(GuiGraphics g, int mx, int my, float pt) {
+    //? else
     public void render(GuiGraphics g, int mx, int my, float pt) {
+    //? end
+        //? >=26.4
+        extractBackground(g);
+        //? elif >=26.1
+        extractBackground(g, mx, my, pt);
+        //? else
         renderBackground(g, mx, my, pt);
+        //? end
         int cx = this.width / 2, cy = this.height / 2;
         int n = emotes.size();
         int[][] sl = slots();
@@ -108,7 +126,7 @@ public class EmoteWheelScreen extends Screen {
         int h = hovered(e.x(), e.y());
         if (h >= 0) {
             if (!CosmeticsConfig.getInstance().isUnlocked(emotes.get(h).getId())) {
-                this.minecraft.setScreen(new CosmeticsScreen());
+                com.joad.client.compat.Mc.setScreen(new CosmeticsScreen());
                 return true;
             }
             this.onClose();

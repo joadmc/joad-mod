@@ -79,16 +79,28 @@ public class CosmeticsScreen extends Screen {
     }
 
     private void click() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        com.joad.client.compat.Mc.ui(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F);
     }
 
     // ------------------------------------------------------------- render
     @Override
+    //? >=26.4
+    public void extractBackground(GuiGraphics g) { int mouseX = g.mouseX(), mouseY = g.mouseY(); float pt = g.partialTicks();
+    //? elif >=26.1
+    public void extractBackground(GuiGraphics g, int mouseX, int mouseY, float pt) {
+    //? else
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float pt) {
+    //? end
     }
 
     @Override
+    //? >=26.4
+    public void extractRenderState(GuiGraphics g) { int mx = g.mouseX(), my = g.mouseY(); float pt = g.partialTicks();
+    //? elif >=26.1
+    public void extractRenderState(GuiGraphics g, int mx, int my, float pt) {
+    //? else
     public void render(GuiGraphics g, int mx, int my, float pt) {
+    //? end
         layout();
         long now = System.currentTimeMillis();
         g.fillGradient(0, 0, this.width, this.height, 0xF2141218, 0xF2080808);
@@ -448,7 +460,7 @@ public class CosmeticsScreen extends Screen {
         if (in(mx, my, b[0], y, 16, h)) { click(); this.onClose(); return true; }
         if (in(mx, my, b[3], y, b[4], h)) {
             click();
-            Minecraft.getInstance().setScreen(new MissionsScreen(this));
+            com.joad.client.compat.Mc.setScreen(new MissionsScreen(this));
             return true;
         }
         // categorías
@@ -466,7 +478,7 @@ public class CosmeticsScreen extends Screen {
         }
         if (in(mx, my, 4, cratesBtnY(), sideW - 8, 18)) {
             click();
-            Minecraft.getInstance().setScreen(new CrateScreen(this));
+            com.joad.client.compat.Mc.setScreen(new CrateScreen(this));
             return true;
         }
         if (in(mx, my, 4, effectsBtnY(), sideW - 8, 14)) {

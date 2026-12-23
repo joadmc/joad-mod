@@ -72,7 +72,7 @@ public class MissionsScreen extends Screen {
     }
 
     private void click() {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        com.joad.client.compat.Mc.ui(SoundEvents.UI_BUTTON_CLICK, 1.0F, 0.25F);
     }
 
     private static boolean in(double mx, double my, int x, int y, int w, int h) {
@@ -80,11 +80,23 @@ public class MissionsScreen extends Screen {
     }
 
     @Override
+    //? >=26.4
+    public void extractBackground(GuiGraphics g) { int mouseX = g.mouseX(), mouseY = g.mouseY(); float pt = g.partialTicks();
+    //? elif >=26.1
+    public void extractBackground(GuiGraphics g, int mouseX, int mouseY, float pt) {
+    //? else
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float pt) {
+    //? end
     }
 
     @Override
+    //? >=26.4
+    public void extractRenderState(GuiGraphics g) { int mx = g.mouseX(), my = g.mouseY(); float pt = g.partialTicks();
+    //? elif >=26.1
+    public void extractRenderState(GuiGraphics g, int mx, int my, float pt) {
+    //? else
     public void render(GuiGraphics g, int mx, int my, float pt) {
+    //? end
         long now = System.currentTimeMillis();
         g.fillGradient(0, 0, this.width, this.height, 0xF2141218, 0xF2080808);
         // cabecera
@@ -208,7 +220,7 @@ public class MissionsScreen extends Screen {
                     } else {
                         boolean gift = m.itemId() != null && !com.joad.client.cosmetics.CosmeticsConfig.getInstance().isOwnedForReal(m.itemId());
                         int got = MissionManager.claim(m);
-                        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.PLAYER_LEVELUP, 1.4F, 1.0F));
+                        com.joad.client.compat.Mc.ui(SoundEvents.PLAYER_LEVELUP, 1.4F, 1.0F);
                         String msg = "§a+" + String.format("%,d", got) + " monedas";
                         if (gift) {
                             com.joad.cosmetics.CosmeticItem it = com.joad.cosmetics.CosmeticsRegistry.getItem(m.itemId());
@@ -236,7 +248,7 @@ public class MissionsScreen extends Screen {
 
     @Override
     public void onClose() {
-        Minecraft.getInstance().setScreen(parent);
+        com.joad.client.compat.Mc.setScreen(parent);
     }
 
     @Override

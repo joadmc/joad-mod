@@ -1,9 +1,14 @@
 plugins {
-    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+    id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
 }
 
 // Versión de Minecraft a compilar:  ./gradlew build -Pmc=1.21.4
 def mc = (project.findProperty('mc') ?: '1.21.11').toString()
+// 26.x viene sin ofuscar (nombres de Mojang): Loom sin remapeo y Java 25
+def unobf = !mc.startsWith('1.')
+apply plugin: (unobf ? 'net.fabricmc.fabric-loom' : 'net.fabricmc.fabric-loom-remap')
+def javaLevel = unobf ? 25 : 21
 def modProps = new Properties(); file('../gradle.properties').withInputStream { modProps.load(it) }
 def vp = new Properties(); file("../versions/${mc}.properties").withInputStream { vp.load(it) }
 
@@ -27,9 +32,14 @@ sourceSets {
 
 dependencies {
     minecraft "com.mojang:minecraft:${mc}"
-    mappings loom.officialMojangMappings()
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${vp.fabric_api_version}"
+    if (unobf) {
+        implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+        implementation "net.fabricmc.fabric-api:fabric-api:${vp.fabric_api_version}"
+    } else {
+        mappings loom.officialMojangMappings()
+        modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+        modImplementation "net.fabricmc.fabric-api:fabric-api:${vp.fabric_api_version}"
+    }
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
 }
@@ -58,10 +68,10 @@ processResources {
     filesMatching('fabric.mod.json') { expand props }
 }
 
-tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
+tasks.withType(JavaCompile).configureEach { it.options.release = javaLevel; it.options.encoding = 'UTF-8' }
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.toVersion(javaLevel)
+    targetCompatibility = JavaVersion.toVersion(javaLevel)
 }
 
 test {

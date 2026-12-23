@@ -18,7 +18,11 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+//? >=26.1
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+//? else
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+//? end
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -51,13 +55,25 @@ public class JoadFabric implements ModInitializer {
         JoadMod.registerBlocks((name, b) -> Registry.register(BuiltInRegistries.BLOCK, JoadMod.id(name), b));
         JoadMod.registerItems((name, i) -> Registry.register(BuiltInRegistries.ITEM, JoadMod.id(name), i));
         JoadMod.registerSounds((name, e) -> Registry.register(BuiltInRegistries.SOUND_EVENT, JoadMod.id(name), e));
+        //? >=26.3
+        JoadMod.registerFeatures((name, f) -> Registry.register(BuiltInRegistries.FEATURE_TYPE, JoadMod.id(name), f));
+        //? else
         JoadMod.registerFeatures((name, f) -> Registry.register(BuiltInRegistries.FEATURE, JoadMod.id(name), f));
+        //? end
 
+        //? >=26.1
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(entries -> {
+        //? else
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT).register(entries -> {
+        //? end
             entries.accept(JoadMod.ALAS);
             entries.accept(JoadMod.AURICULARES);
         });
+        //? >=26.1
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
+        //? else
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.NATURAL_BLOCKS).register(entries -> {
+        //? end
             entries.accept(JoadMod.COIN_ORE_ITEM);
             entries.accept(JoadMod.DEEPSLATE_COIN_ORE_ITEM);
         });

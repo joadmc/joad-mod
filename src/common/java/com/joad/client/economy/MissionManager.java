@@ -109,7 +109,7 @@ public final class MissionManager {
     private static void announce(Mission m) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
-            mc.player.displayClientMessage(Component.literal("§6§l[Joad] §a¡Misión completada! §f" + m.title()
+            com.joad.client.compat.Mc.message(mc.player, Component.literal("§6§l[Joad] §a¡Misión completada! §f" + m.title()
                 + " §7· §e+" + String.format("%,d", m.reward()) + " §7(reclámala en §fJ → Misiones§7)"), false);
         }
     }

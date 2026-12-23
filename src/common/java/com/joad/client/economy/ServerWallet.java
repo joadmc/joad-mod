@@ -36,7 +36,7 @@ public final class ServerWallet {
         completions = new HashMap<>(p.completions());
         active = true;
         if (!p.message().isEmpty() && mc.player != null) {
-            mc.player.displayClientMessage(Component.literal(p.message()), true);
+            com.joad.client.compat.Mc.message(mc.player, Component.literal(p.message()), true);
             if (p.message().startsWith("§a")) com.joad.client.fx.JoadSounds.unlock();
         }
     }
