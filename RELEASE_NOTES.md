@@ -1,3 +1,8 @@
+## Arreglo / Fix (23 dic 2026)
+
+- Arreglado: el clic izquierdo no funcionaba en el guardarropa, cajas y misiones en Minecraft 26.3, 26.4 y 26.4.1 (Fabric y Forge).
+- Fixed: left click didn't work in the wardrobe, crates and missions on Minecraft 26.3, 26.4 and 26.4.1 (Fabric and Forge).
+
 ### Joad Cosmetics v3.5.0 (Minecraft 26.1 – 26.4.1 · Fabric y Forge) · Minecraft 26.x
 
 **Español**
