@@ -461,7 +461,7 @@ public class CrateScreen extends Screen {
     public boolean mouseClicked(double joadX, double joadY, int joadB) { MouseButtonEvent e = new MouseButtonEvent(joadX, joadY, joadB); boolean doubleClick = false;
     //? end
         double mx = e.x(), my = e.y();
-        if (e.button() != 0) return super.mouseClicked(e, doubleClick);
+        if (e.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(e, doubleClick);
         if (in(mx, my, 4, 4, 52, 16) && state != State.SPIN) {
             click();
             if (state == State.REVEAL) state = State.SELECT;
