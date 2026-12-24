@@ -25,6 +25,7 @@ public abstract class PlayerModelMixin {
     //? end
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
+        joad$hideCoveredSkin((PlayerModel) (Object) this, joadId);
         if (joadId == mc.player.getId()) {
             String emote = EmoteManager.getCurrent();
             if (emote != null) EmoteAnimator.apply((PlayerModel) (Object) this, emote, EmoteManager.getSeconds());
@@ -33,5 +34,22 @@ public abstract class PlayerModelMixin {
         // Emotes de los demás jugadores (los manda el servidor)
         String remote = com.joad.client.emote.RemoteEmotes.current(joadId);
         if (remote != null) EmoteAnimator.apply((PlayerModel) (Object) this, remote, com.joad.client.emote.RemoteEmotes.seconds(joadId));
+    }
+
+    /** v3.6: esconde la capa exterior de la skin que queda debajo de un cosmético (casco, torso, brazos, piernas) para que no asome. */
+    private static void joad$hideCoveredSkin(PlayerModel m, int id) {
+        try {
+            java.util.function.Function<com.joad.cosmetics.CosmeticCategory, String> look = com.joad.client.net.RemoteCosmetics.lookup(id);
+            if (look == null) return;
+            if (joad$has(look, com.joad.cosmetics.CosmeticCategory.HELMETS)) m.hat.visible = false;
+            if (joad$has(look, com.joad.cosmetics.CosmeticCategory.CHESTPLATES)) m.jacket.visible = false;
+            if (joad$has(look, com.joad.cosmetics.CosmeticCategory.ARM_ARMOR)) { m.leftSleeve.visible = false; m.rightSleeve.visible = false; }
+            if (joad$has(look, com.joad.cosmetics.CosmeticCategory.LEG_ARMOR)) { m.leftPants.visible = false; m.rightPants.visible = false; }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private static boolean joad$has(java.util.function.Function<com.joad.cosmetics.CosmeticCategory, String> look, com.joad.cosmetics.CosmeticCategory c) {
+        return com.joad.cosmetics.CosmeticsRegistry.getItem(look.apply(c)) != null;
     }
 }

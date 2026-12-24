@@ -27,10 +27,23 @@ public class CosmeticsConfig {
     private long coins = 1000; // Regalo gratis inicial
     private boolean effectsEnabled = true; // Partículas y efectos en el mundo
     private int cratesOpened = 0;
+    private boolean showOthers = true; // Ver los cosméticos de los demás jugadores
+    private int othersDistance = 64; // Bloques; 0 = sin límite
+    /** Conjuntos guardados: nombre -> (categoría -> id). */
+    private final Map<String, Map<String, String>> outfits = new LinkedHashMap<>();
+    public static final int MAX_OUTFITS = 10;
     private final Set<String> unlockedIds = new HashSet<>();
     /** Regalos de una sola vez que ya se entregaron (p. ej. "joad_pro_10m"). */
     private final Set<String> grants = new HashSet<>();
     private final Map<CosmeticCategory, String> equipped = new EnumMap<>(CosmeticCategory.class);
+    /** v3.6: cosméticos favoritos (salen primero en el guardarropa). */
+    private final Set<String> favorites = new LinkedHashSet<>();
+    /** v3.6: conjuntos favoritos (salen primero y se cambian con /joad outfit siguiente). */
+    private final Set<String> favoriteOutfits = new LinkedHashSet<>();
+    /** v3.6: variante de color elegida por cosmético (0 = original). */
+    private final Map<String, Integer> variants = new HashMap<>();
+    /** v3.6: la armadura de verdad tapa los cosméticos de esa ranura. */
+    private boolean armorHidesCosmetics = true;
 
     private static Runnable equipListener = () -> { };
 
@@ -63,6 +76,128 @@ public class CosmeticsConfig {
     public void toggleEffects() {
         effectsEnabled = !effectsEnabled;
         save();
+    }
+
+    public boolean isShowOthers() { return showOthers; }
+
+    public void toggleShowOthers() {
+        showOthers = !showOthers;
+        save();
+    }
+
+    /** Distancia máxima (en bloques) a la que se dibujan los cosméticos de otros; 0 = sin límite. */
+    public int getOthersDistance() { return othersDistance; }
+
+    /** Conjuntos guardados, primero los favoritos. */
+    public List<String> getOutfitNames() {
+        List<String> out = new ArrayList<>();
+        for (String n : outfits.keySet()) if (favoriteOutfits.contains(n)) out.add(n);
+        for (String n : outfits.keySet()) if (!favoriteOutfits.contains(n)) out.add(n);
+        return out;
+    }
+
+    public boolean isFavoriteOutfit(String name) { return favoriteOutfits.contains(outfitKey(name)); }
+
+    public void toggleFavoriteOutfit(String name) {
+        String k = outfitKey(name);
+        if (!outfits.containsKey(k)) return;
+        if (!favoriteOutfits.remove(k)) favoriteOutfits.add(k);
+        save();
+    }
+
+    /** Nombre del conjunto que coincide con lo que llevas puesto, o null. */
+    public String currentOutfit() {
+        for (Map.Entry<String, Map<String, String>> o : outfits.entrySet()) {
+            boolean same = true;
+            for (CosmeticCategory c : CosmeticCategory.values()) {
+                if (!c.isEquippable()) continue;
+                if (!Objects.equals(o.getValue().get(c.name()), equipped.get(c))) { same = false; break; }
+            }
+            if (same) return o.getKey();
+        }
+        return null;
+    }
+
+    /** Pone el siguiente conjunto (favoritos si hay, si no todos). Devuelve su nombre o null si no hay conjuntos. */
+    public String nextOutfit() {
+        List<String> pool = new ArrayList<>();
+        for (String n : getOutfitNames()) if (favoriteOutfits.contains(n)) pool.add(n);
+        if (pool.isEmpty()) pool.addAll(outfits.keySet());
+        if (pool.isEmpty()) return null;
+        int i = pool.indexOf(currentOutfit());
+        String next = pool.get((i + 1) % pool.size());
+        applyOutfit(next);
+        return next;
+    }
+
+    /** Nombre libre para un conjunto nuevo: "conjunto 1", "conjunto 2"... */
+    public String freeOutfitName() {
+        for (int i = 1; ; i++) if (!outfits.containsKey("conjunto" + i)) return "conjunto" + i;
+    }
+
+    // ---------------------------------------------------------------- favoritos y variantes
+    public boolean isFavorite(String id) { return id != null && favorites.contains(id); }
+
+    public void toggleFavorite(String id) {
+        if (id == null) return;
+        if (!favorites.remove(id)) favorites.add(id);
+        save();
+    }
+
+    public int getVariant(String id) { return id == null ? 0 : variants.getOrDefault(id, 0); }
+
+    public void setVariant(String id, int v) {
+        if (id == null) return;
+        if (v <= 0) variants.remove(id); else variants.put(id, v);
+        save();
+    }
+
+    public boolean isArmorHidesCosmetics() { return armorHidesCosmetics; }
+
+    public void toggleArmorHidesCosmetics() {
+        armorHidesCosmetics = !armorHidesCosmetics;
+        save();
+    }
+
+    private static String outfitKey(String name) { return name == null ? "" : name.trim().toLowerCase(Locale.ROOT); }
+
+    /** Guarda lo que llevas puesto como conjunto. Devuelve false si ya hay demasiados conjuntos. */
+    public boolean saveOutfit(String name) {
+        String key = outfitKey(name);
+        if (key.isEmpty()) return false;
+        if (!outfits.containsKey(key) && outfits.size() >= MAX_OUTFITS) return false;
+        Map<String, String> set = new LinkedHashMap<>();
+        for (Map.Entry<CosmeticCategory, String> e : equipped.entrySet()) {
+            if (e.getKey().isEquippable()) set.put(e.getKey().name(), e.getValue());
+        }
+        outfits.put(key, set);
+        save();
+        return true;
+    }
+
+    /** Se pone un conjunto guardado. Devuelve cuántos objetos se saltaron por no tenerlos, o -1 si no existe. */
+    public int applyOutfit(String name) {
+        Map<String, String> set = outfits.get(outfitKey(name));
+        if (set == null) return -1;
+        int skipped = 0;
+        for (CosmeticCategory c : CosmeticCategory.values()) {
+            if (!c.isEquippable()) continue;
+            String id = set.get(c.name());
+            CosmeticItem it = id == null ? null : CosmeticsRegistry.getItem(id);
+            if (it == null) { equipped.remove(c); continue; }
+            if (!isUnlocked(id)) { skipped++; continue; }
+            equipped.put(it.getCategory(), id);
+        }
+        save();
+        equipListener.run();
+        return skipped;
+    }
+
+    public boolean deleteOutfit(String name) {
+        if (outfits.remove(outfitKey(name)) == null) return false;
+        favoriteOutfits.remove(outfitKey(name));
+        save();
+        return true;
     }
 
     /** Marca un regalo como entregado. Devuelve false si ya se había entregado antes. */
@@ -112,11 +247,20 @@ public class CosmeticsConfig {
         return equipped.getOrDefault(category, "none");
     }
 
+    /** Último objeto que se quitó por ocupar la misma ranura (para avisar en el menú), o null. */
+    private String lastClash;
+
+    /** Devuelve (y borra) el objeto que se quitó en el último setEquipped por chocar de ranura. */
+    public String takeLastClash() { String c = lastClash; lastClash = null; return c; }
+
     public void setEquipped(CosmeticCategory category, String id) {
         if (id == null || id.isEmpty() || "none".equalsIgnoreCase(id)) {
             equipped.remove(category);
         } else {
             equipped.put(category, id);
+            // v3.6: dos cosas en la misma ranura (p. ej. sombrero y casco en la cabeza) no se llevan juntas
+            CosmeticCategory other = com.joad.client.render.SlotRules.clashOf(category);
+            if (other != null && equipped.remove(other) != null) lastClash = other.getDisplayName();
         }
         save();
         equipListener.run();
@@ -164,6 +308,38 @@ public class CosmeticsConfig {
             if (json.has("effects")) {
                 this.effectsEnabled = json.get("effects").getAsBoolean();
             }
+            if (json.has("showOthers")) {
+                this.showOthers = json.get("showOthers").getAsBoolean();
+            }
+            if (json.has("othersDistance")) {
+                this.othersDistance = Math.max(0, json.get("othersDistance").getAsInt());
+            }
+            if (json.has("outfits") && json.get("outfits").isJsonObject()) {
+                for (Map.Entry<String, JsonElement> o : json.getAsJsonObject("outfits").entrySet()) {
+                    if (!o.getValue().isJsonObject() || outfits.size() >= MAX_OUTFITS) continue;
+                    Map<String, String> set = new LinkedHashMap<>();
+                    for (Map.Entry<String, JsonElement> e : o.getValue().getAsJsonObject().entrySet()) set.put(e.getKey(), e.getValue().getAsString());
+                    outfits.put(outfitKey(o.getKey()), set);
+                }
+            }
+            if (json.has("favorites") && json.get("favorites").isJsonArray()) {
+                for (JsonElement el : json.getAsJsonArray("favorites")) favorites.add(el.getAsString());
+            }
+            if (json.has("favoriteOutfits") && json.get("favoriteOutfits").isJsonArray()) {
+                for (JsonElement el : json.getAsJsonArray("favoriteOutfits")) {
+                    String k = outfitKey(el.getAsString());
+                    if (outfits.containsKey(k)) favoriteOutfits.add(k);
+                }
+            }
+            if (json.has("variants") && json.get("variants").isJsonObject()) {
+                for (Map.Entry<String, JsonElement> e : json.getAsJsonObject("variants").entrySet()) {
+                    int v = e.getValue().getAsInt();
+                    if (v > 0) variants.put(e.getKey(), v);
+                }
+            }
+            if (json.has("armorHidesCosmetics")) {
+                this.armorHidesCosmetics = json.get("armorHidesCosmetics").getAsBoolean();
+            }
             if (json.has("cratesOpened")) {
                 this.cratesOpened = json.get("cratesOpened").getAsInt();
             }
@@ -206,6 +382,25 @@ public class CosmeticsConfig {
             json.addProperty("coins", coins);
             json.addProperty("effects", effectsEnabled);
             json.addProperty("cratesOpened", cratesOpened);
+            json.addProperty("showOthers", showOthers);
+            json.addProperty("othersDistance", othersDistance);
+            JsonObject outfitsObj = new JsonObject();
+            for (Map.Entry<String, Map<String, String>> o : outfits.entrySet()) {
+                JsonObject set = new JsonObject();
+                for (Map.Entry<String, String> e : o.getValue().entrySet()) set.addProperty(e.getKey(), e.getValue());
+                outfitsObj.add(o.getKey(), set);
+            }
+            json.add("outfits", outfitsObj);
+            JsonArray favArr = new JsonArray();
+            for (String f : favorites) favArr.add(f);
+            json.add("favorites", favArr);
+            JsonArray favOutArr = new JsonArray();
+            for (String f : favoriteOutfits) favOutArr.add(f);
+            json.add("favoriteOutfits", favOutArr);
+            JsonObject varObj = new JsonObject();
+            for (Map.Entry<String, Integer> e : variants.entrySet()) varObj.addProperty(e.getKey(), e.getValue());
+            json.add("variants", varObj);
+            json.addProperty("armorHidesCosmetics", armorHidesCosmetics);
 
             JsonArray unlockedArr = new JsonArray();
             for (String id : unlockedIds) {

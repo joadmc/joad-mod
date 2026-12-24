@@ -65,17 +65,33 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
         Sink c = new Sink(out);
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || s.isInvisible || s.isSpectator) return;
-        final java.util.function.Function<CosmeticCategory, String> look = com.joad.client.net.RemoteCosmetics.lookup(s.id);
-        if (look == null) return;
+        final java.util.function.Function<CosmeticCategory, String> lookAll = com.joad.client.net.RemoteCosmetics.lookup(s.id);
+        if (lookAll == null) return;
         try {
             final Inertia.State in = Inertia.update(s.id, s.bodyRot, s.y);
             Models.Ctx ctx = new Models.Ctx(s.ageInTicks, Mth.clamp(s.walkAnimationSpeed, 0.0F, 1.0F), s.isFallFlying,
                 s.isFallFlying ? 0.0F : EquipPulse.jump(in.vy), 0.0F);
 
-            renderArmor(ps, c, light, ctx, look);
+            // v3.6: reglas de ranuras (la armadura de verdad tapa el cosmético de esa ranura)
+            final CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+            final boolean armorRule = cfg.isArmorHidesCosmetics();
+            final boolean aHead = !s.headEquipment.isEmpty(), aChest = !s.chestEquipment.isEmpty() && !isGlider(s);
+            final boolean aLegs = !s.legsEquipment.isEmpty(), aFeet = !s.feetEquipment.isEmpty();
+            final java.util.function.Function<CosmeticCategory, String> look =
+                cat -> SlotRules.visible(cat, armorRule, aHead, aChest, aLegs, aFeet) ? lookAll.apply(cat) : null;
+            // v3.6: variantes de color (solo en tu personaje; los demás ven el color original)
+            final boolean self = s.id == mc.player.getId();
+            // v3.6: estados del jugador que cambian las animaciones
+            final boolean crouch = s.isCrouching;
+            final float crouchK = smooth(s.id, crouch ? 1.0F : 0.0F);
+            final boolean airborne = !s.isFallFlying && Math.abs(in.vy) > 1.5F;
+
+            c.variant = 0;
+            renderArmor(ps, c, light, ctx, look, self, cfg);
 
             CosmeticItem pet = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.PETS));
             if (pet != null) {
+                c.variant = self ? cfg.getVariant(pet.getId()) : 0;
                 final Models.Ctx petCtx = withEquip(ctx, s.id, "pet", pet.getId());
                 float t = ctx.t();
                 ps.pushPose();
@@ -104,11 +120,15 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
             boolean glider = s.chestEquipment.is(net.minecraft.world.item.Items.ELYTRA);
             //? end
             if (cape != null) {
+                c.variant = self ? cfg.getVariant(cape.getId()) : 0;
                 ps.pushPose();
                 getParentModel().body.translateAndRotate(ps);
                 ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
                 ps.translate(0.0F, 0.0F, 3.8F);
                 if (!s.isFallFlying) {
+                    // v3.6: al correr la capa se levanta más con el viento
+                    float run = Mth.clamp((ctx.move() - 0.6F) / 0.4F, 0.0F, 1.0F);
+                    if (run > 0.0F) ps.mulPose(Axis.XP.rotationDegrees(run * (14.0F + Mth.sin(ctx.t() * 0.5F) * 3.0F)));
                     // inercia: al caer la capa se levanta, al saltar cae pegada; al girar se balancea hacia el lado contrario
                     ps.mulPose(Axis.XP.rotationDegrees(Mth.clamp(-in.vy * 3.5F, -6.0F, 35.0F)));
                     ps.mulPose(Axis.ZP.rotationDegrees(Mth.clamp(in.turnLag * 0.35F, -9.0F, 9.0F)));
@@ -124,6 +144,11 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
             boolean chestArmor = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.CHESTPLATES)) != null;
             final float wingZ = BackRenderPolicy.wingDepth(cape != null, chestArmor);
             if (wings != null && BackRenderPolicy.drawCosmeticWings(cape != null, glider)) {
+                c.variant = self ? cfg.getVariant(wings.getId()) : 0;
+                // v3.6: al saltar o caer las alas se abren y aletean como en vuelo; agachado se pliegan
+                final Models.Ctx wctx0 = airborne ? new Models.Ctx(ctx.t(), ctx.move(), true, ctx.jump(), ctx.equip()) : ctx;
+                final Models.Ctx wctx = crouchK > 0.01F ? new Models.Ctx(wctx0.t(), wctx0.move() * (1.0F - crouchK), wctx0.air(), wctx0.jump(), wctx0.equip()) : wctx0;
+                final float fold = 1.0F - 0.18F * crouchK;
                 CosmeticModels.Back back = CosmeticModels.wings(wings.getId());
                 if (DivineWings.has(wings.getId())) {
                     // alas divinas y exclusivas hechas en Blockbench (.bbmodel con huesos animados y brillo)
@@ -131,7 +156,8 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
                     getParentModel().body.translateAndRotate(ps);
                     ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
                     ps.translate(0.0F, 3.0F, wingZ);
-                    DivineWings.submit(wings.getId(), ps, c, light, withEquip(ctx, s.id, "wings", wings.getId()));
+                    if (fold != 1.0F) ps.scale(fold, fold, 1.0F);
+                    DivineWings.submit(wings.getId(), ps, c, light, withEquip(wctx, s.id, "wings", wings.getId()));
                     ps.popPose();
                 } else if (back != null) {
                     ps.pushPose();
@@ -139,23 +165,38 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
                     ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
                     ps.translate(0.0F, back.y(), wingZ);
                     if (back.scale() != 1.0F) ps.scale(back.scale(), back.scale(), back.scale());
-                    submitBoth(ps, c, light, ctx, back.part());
+                    if (fold != 1.0F) ps.scale(fold, fold, 1.0F);
+                    submitBoth(ps, c, light, wctx, back.part());
                     ps.popPose();
                 } else {
-                    renderWings(ps, c, light, s, wings.getIcon(), wingZ + 0.2F);
+                    renderWings(ps, c, light, s, wings.getIcon(), wingZ + 0.2F, airborne, crouchK);
                 }
             }
 
             CosmeticItem hat = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.HATS));
+            if (hat != null) c.variant = self ? cfg.getVariant(hat.getId()) : 0;
             if (hat != null) renderHeadPiece(ps, c, light, withEquip(ctx, s.id, "hat", hat.getId()), hat.getId());
 
             CosmeticItem acc = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.ACCESSORIES));
+            if (acc != null) c.variant = self ? cfg.getVariant(acc.getId()) : 0;
             if (acc != null) renderHeadPiece(ps, c, light, withEquip(ctx, s.id, "acc", acc.getId()), acc.getId());
 
             CosmeticItem spell = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.SPELLS));
+            if (spell != null) c.variant = self ? cfg.getVariant(spell.getId()) : 0;
             if (spell != null) renderSpell(ps, c, light, withEquip(ctx, s.id, "spell", spell.getId()), spell.getId());
 
             CosmeticItem aura = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.AURAS));
+            // v3.6: agachado el aura se encoge y se pega al suelo, más tranquila
+            final float auraK = 1.0F - 0.3F * crouchK;
+            if (aura != null) {
+                c.variant = self ? cfg.getVariant(aura.getId()) : 0;
+                ps.pushPose();
+                if (auraK != 1.0F) {
+                    ps.translate(0.0F, 1.5F, 0.0F);
+                    ps.scale(auraK, auraK, auraK);
+                    ps.translate(0.0F, -1.5F, 0.0F);
+                }
+            }
             if (aura != null && DivineModels.has(aura.getId())) {
                 DivineModels.submit(aura.getId(), ps, c, light, withEquip(ctx, s.id, "aura", aura.getId()), null);
             } else if (aura != null) {
@@ -167,8 +208,27 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
                     ps.popPose();
                 } else renderAura(ps, c, s, aura.getId());
             }
+            if (aura != null) ps.popPose();
+            c.variant = 0;
         } catch (Throwable ignored) {
         }
+    }
+
+    //? >=1.21.2
+    private static boolean isGlider(AvatarRenderState s) { return s.chestEquipment.has(DataComponents.GLIDER); }
+    //? else
+    private static boolean isGlider(AvatarRenderState s) { return s.chestEquipment.is(net.minecraft.world.item.Items.ELYTRA); }
+    //? end
+
+    /** v3.6: valor suavizado por jugador (0..1) para que agacharse no dé saltos bruscos. */
+    private static final java.util.Map<Integer, float[]> SMOOTH = new java.util.HashMap<>();
+
+    private static float smooth(int id, float target) {
+        if (SMOOTH.size() > 256) SMOOTH.clear();
+        float[] v = SMOOTH.computeIfAbsent(id, k -> new float[]{target});
+        v[0] += (target - v[0]) * 0.2F;
+        if (Math.abs(v[0] - target) < 0.005F) v[0] = target;
+        return v[0];
     }
 
     private void renderHeadPiece(PoseStack ps, Sink c, int light, Models.Ctx ctx, String id) {
@@ -212,13 +272,15 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
             (p, vc) -> part.draw(Models.local(p), vc, true, Geo.FULL_BRIGHT, ctx));
     }
 
-    private void renderArmor(PoseStack ps, Sink c, int light, Models.Ctx ctx, java.util.function.Function<CosmeticCategory, String> look) {
+    private void renderArmor(PoseStack ps, Sink c, int light, Models.Ctx ctx, java.util.function.Function<CosmeticCategory, String> look,
+                             boolean self, CosmeticsConfig cfg) {
         PlayerModel model = getParentModel();
         CosmeticCategory[] cats = {CosmeticCategory.HELMETS, CosmeticCategory.CHESTPLATES, CosmeticCategory.ARM_ARMOR, CosmeticCategory.LEG_ARMOR};
         ModelPart[][] parts = {{model.head}, {model.body}, {model.rightArm, model.leftArm}, {model.rightLeg, model.leftLeg}};
         for (int i = 0; i < cats.length; i++) {
             CosmeticItem it = CosmeticsRegistry.getItem(look.apply(cats[i]));
             if (it == null) continue;
+            c.variant = self ? cfg.getVariant(it.getId()) : 0;
             if (DivineModels.has(it.getId())) {
                 DivineModels.submit(it.getId(), ps, c, light, ctx, this::part);
                 continue;
@@ -275,11 +337,12 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
     }
 
     // ===================================================================== ALAS
-    private void renderWings(PoseStack ps, Sink c, int light, AvatarRenderState s, Identifier texture, float depth) {
+    private void renderWings(PoseStack ps, Sink c, int light, AvatarRenderState s, Identifier texture, float depth,
+                             boolean airborne, float crouchK) {
         boolean[][] mask = WingMask.get(texture);
         float t = s.ageInTicks;
-        float move = Mth.clamp(s.walkAnimationSpeed, 0.0F, 1.0F);
-        boolean air = s.isFallFlying;
+        float move = Mth.clamp(s.walkAnimationSpeed, 0.0F, 1.0F) * (1.0F - crouchK);
+        boolean air = s.isFallFlying || airborne;
         float speed = air ? 0.55F : 0.12F + move * 0.25F;
         float amp = air ? 30.0F : 10.0F + move * 14.0F;
         float open = air ? 10.0F : 20.0F + move * 12.0F;

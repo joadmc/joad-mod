@@ -34,6 +34,7 @@ public class CosmeticsScreen extends Screen {
 
     private static CosmeticCategory lastCategory = CosmeticCategory.WINGS;
     private static boolean sortDesc = false; // false: Común → Divino
+    private static CosmeticRarity rarityFilter = null; // v3.6: null = todas las rarezas
     private CosmeticCategory category = lastCategory;
     private double scroll = 0;
     private float yaw = 25.0F;
@@ -197,6 +198,17 @@ public class CosmeticsScreen extends Screen {
         boolean he = in(mx, my, 4, eyb, sideW - 8, 14);
         round(g, 4, eyb, sideW - 8, 14, he ? 0xFF333333 : 0xFF242424);
         g.drawCenteredString(this.font, "Efectos: " + (fx ? "§aON" : "§cOFF"), sideW / 2, eyb + 3, TEXT);
+        // Ver cosméticos de otros jugadores ON/OFF
+        int oyb = othersBtnY();
+        boolean others = CosmeticsConfig.getInstance().isShowOthers();
+        boolean ho = in(mx, my, 4, oyb, sideW - 8, 14);
+        round(g, 4, oyb, sideW - 8, 14, ho ? 0xFF333333 : 0xFF242424);
+        g.drawCenteredString(this.font, "Otros: " + (others ? "§aON" : "§cOFF"), sideW / 2, oyb + 3, TEXT);
+        // v3.6: conjuntos guardados
+        int ob = outfitsBtnY();
+        boolean hob = in(mx, my, 4, ob, sideW - 8, 16);
+        round(g, 4, ob, sideW - 8, 16, hob ? 0xFF3A4FA0 : 0xFF2A3A78);
+        g.drawCenteredString(this.font, "Conjuntos", sideW / 2, ob + 4, TEXT);
         int by = this.height - 22;
         boolean hov = in(mx, my, 4, by, sideW - 8, 16);
         round(g, 4, by, sideW - 8, 16, hov ? 0xFF5A2020 : 0xFF2A1A1A);
@@ -205,25 +217,44 @@ public class CosmeticsScreen extends Screen {
 
     private int rowStep() {
         int n = CosmeticCategory.values().length;
-        int avail = this.height - headerH - 8 - 62;
+        int avail = this.height - headerH - 8 - 96;
         return Math.max(9, Math.min(21, avail / n));
     }
 
     private int effectsBtnY() { return this.height - 38; }
 
-    private int cratesBtnY() { return this.height - 58; }
+    private int outfitsBtnY() { return this.height - 93; }
+
+    private int cratesBtnY() { return this.height - 74; }
+
+    private int othersBtnY() { return this.height - 54; }
 
     private List<CosmeticItem> items() {
-        List<CosmeticItem> sorted = new ArrayList<>(CosmeticsRegistry.getCategoryItems(category));
+        List<CosmeticItem> sorted = new ArrayList<>();
+        for (CosmeticItem it : CosmeticsRegistry.getCategoryItems(category)) {
+            if (rarityFilter == null || it.getRarity() == rarityFilter) sorted.add(it);
+        }
         Comparator<CosmeticItem> cmp = Comparator.comparingInt((CosmeticItem it) -> it.getRarity().getTier())
             .thenComparingInt(CosmeticItem::getCoinPrice);
         sorted.sort(sortDesc ? cmp.reversed() : cmp);
-        return sorted;
+        // v3.6: los favoritos (clic derecho) van primero
+        CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+        List<CosmeticItem> out = new ArrayList<>();
+        for (CosmeticItem it : sorted) if (cfg.isFavorite(it.getId())) out.add(it);
+        for (CosmeticItem it : sorted) if (!cfg.isFavorite(it.getId())) out.add(it);
+        return out;
     }
 
     private String sortLabel() { return sortDesc ? "Rareza ▼" : "Rareza ▲"; }
 
     private int sortBtnX() { return gridX + gridW - this.font.width(sortLabel()) - 10; }
+
+    // v3.6: filtro por rareza (Todas → Común → Raro → ...)
+    private String filterLabel() { return rarityFilter == null ? "Todas" : rarityFilter.getName(); }
+
+    private int filterBtnW() { return this.font.width(filterLabel()) + 8; }
+
+    private int filterBtnX() { return sortBtnX() - filterBtnW() - 4; }
 
     private int maxScroll() {
         int rows = (items().size() + cols - 1) / cols;
@@ -235,12 +266,12 @@ public class CosmeticsScreen extends Screen {
         String sub = category.getDescription();
         int subX = gridX + this.font.width("§l" + category.getDisplayName()) + 8;
         int sbx = sortBtnX();
-        if (subX + this.font.width(sub) < sbx - 70) g.drawString(this.font, sub, subX, headerH + 6, MUTED, false);
+        if (subX + this.font.width(sub) < filterBtnX() - 70) g.drawString(this.font, sub, subX, headerH + 6, MUTED, false);
         // colección
         CosmeticsConfig cfg0 = CosmeticsConfig.getInstance();
         int ownedN = cfg0.getOwnedCount(), total = CosmeticsRegistry.getAllItems().size();
         String col = ownedN + "/" + total;
-        int cw = 60, cx0 = sbx - cw - 6;
+        int cw = 60, cx0 = filterBtnX() - cw - 6;
         if (cx0 > subX) {
             g.fill(cx0, headerH + 12, cx0 + cw, headerH + 15, 0xFF2A2A2A);
             g.fill(cx0, headerH + 12, cx0 + (int) (cw * (ownedN / (float) Math.max(1, total))), headerH + 15, GREEN);
@@ -249,6 +280,11 @@ public class CosmeticsScreen extends Screen {
         boolean hs = in(mx, my, sbx, headerH + 3, this.font.width(sortLabel()) + 8, 12);
         round(g, sbx, headerH + 3, this.font.width(sortLabel()) + 8, 12, hs ? 0xFF8A4FF0 : 0xFF7A3FE0);
         g.drawString(this.font, sortLabel(), sbx + 4, headerH + 5, TEXT, false);
+        int fbx = filterBtnX(), fbw = filterBtnW();
+        boolean hf = in(mx, my, fbx, headerH + 3, fbw, 12);
+        int fcol = rarityFilter == null ? 0x3A3A3A : CosmeticRarity.lerp(rarityFilter.getColor(), 0x000000, hf ? 0.2F : 0.4F);
+        round(g, fbx, headerH + 3, fbw, 12, 0xFF000000 | (rarityFilter == null && hf ? 0x4A4A4A : fcol));
+        g.drawString(this.font, filterLabel(), fbx + 4, headerH + 5, TEXT, false);
 
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         List<CosmeticItem> list = items();
@@ -284,6 +320,7 @@ public class CosmeticsScreen extends Screen {
             String name = it.getName();
             while (this.font.width(name) > cardW - 6 && name.length() > 3) name = name.substring(0, name.length() - 2) + "…";
             g.drawString(this.font, name, cx + 3, cy + cardH - 13, owned ? TEXT : MUTED, false);
+            if (cfg.isFavorite(it.getId())) g.drawString(this.font, "★", cx + 3, cy + 3, 0xFFFFD34D, true);
             // estado
             if (equipped) {
                 g.drawString(this.font, "✔", cx + cardW - 9, cy + 3, GREEN, true);
@@ -342,7 +379,7 @@ public class CosmeticsScreen extends Screen {
         g.fillGradient(prevX, top0, this.width, this.height, 0xFF10101A, 0xFF050508);
         g.fill(prevX - 1, top0, prevX, this.height, LINE);
         int cxp = prevX + prevW / 2;
-        int top = headerH + 30, bottom = this.height - 34;
+        int top = headerH + 46, bottom = this.height - 34;
         // foco de luz desde arriba
         for (int i = 0; i < 10; i++) {
             int hw = 10 + i * (prevW / 22), al = 0x16 - i;
@@ -373,6 +410,15 @@ public class CosmeticsScreen extends Screen {
         }
         g.drawCenteredString(this.font, "§lVista previa", cxp, headerH + 8, TEXT);
         g.drawCenteredString(this.font, "Arrastra: girar · Rueda: zoom", cxp, headerH + 19, MUTED);
+        // v3.6: variante de color del cosmético puesto en esta categoría
+        String vid = variantTarget();
+        if (vid != null) {
+            String vl = variantLabel(vid);
+            int vw = this.font.width(vl) + 10, vx = cxp - vw / 2, vy = headerH + 31;
+            boolean hv = in(mx, my, vx, vy, vw, 12);
+            round(g, vx, vy, vw, 12, hv ? 0xFF3A3A50 : 0xFF26263A);
+            g.drawCenteredString(this.font, vl, cxp, vy + 2, TEXT);
+        }
 
         // gira solo cuando no lo tocas
         if (lastFrame != 0L && !dragging && now - lastTouch > 2500L) yaw += Math.min(100L, now - lastFrame) * 0.03F;
@@ -454,7 +500,39 @@ public class CosmeticsScreen extends Screen {
     public boolean mouseClicked(double joadX, double joadY, int joadB) { MouseButtonEvent e = new MouseButtonEvent(joadX, joadY, joadB); boolean doubleClick = false;
     //? end
         double mx = e.x(), my = e.y();
+        // v3.6: clic derecho en una tarjeta = marcar/desmarcar favorito; en el color = color anterior
+        if (e.button() == com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_RIGHT) {
+            if (variantClick(mx, my, -1)) return true;
+            if (in(mx, my, gridX, gridY, gridW, gridH)) {
+                List<CosmeticItem> list = items();
+                for (int i = 0; i < list.size(); i++) {
+                    int cx = gridX + (i % cols) * (cardW + gap);
+                    int cyy = gridY + (i / cols) * (cardH + gap) - (int) scroll;
+                    if (in(mx, my, cx, cyy, cardW, cardH)) {
+                        click();
+                        CosmeticItem it = list.get(i);
+                        CosmeticsConfig.getInstance().toggleFavorite(it.getId());
+                        toast(CosmeticsConfig.getInstance().isFavorite(it.getId()) ? "★ " + it.getName() + " en favoritos" : it.getName() + " ya no es favorito");
+                        return true;
+                    }
+                }
+            }
+            return super.mouseClicked(e, doubleClick);
+        }
         if (e.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT) return super.mouseClicked(e, doubleClick);
+        if (variantClick(mx, my, 1)) return true;
+        if (in(mx, my, 4, outfitsBtnY(), sideW - 8, 16)) {
+            click();
+            com.joad.client.compat.Mc.setScreen(new OutfitsScreen(this));
+            return true;
+        }
+        if (in(mx, my, filterBtnX(), headerH + 3, filterBtnW(), 12)) {
+            click();
+            CosmeticRarity[] rs = CosmeticRarity.values();
+            rarityFilter = rarityFilter == null ? rs[0] : (rarityFilter.ordinal() + 1 < rs.length ? rs[rarityFilter.ordinal() + 1] : null);
+            scroll = 0;
+            return true;
+        }
         int[] b = headerButtons();
         int y = 4, h = 16;
         if (in(mx, my, b[0], y, 16, h)) { click(); this.onClose(); return true; }
@@ -485,6 +563,12 @@ public class CosmeticsScreen extends Screen {
             click();
             CosmeticsConfig.getInstance().toggleEffects();
             toast(CosmeticsConfig.getInstance().isEffectsEnabled() ? "Efectos activados" : "Efectos desactivados");
+            return true;
+        }
+        if (in(mx, my, 4, othersBtnY(), sideW - 8, 14)) {
+            click();
+            CosmeticsConfig.getInstance().toggleShowOthers();
+            toast(CosmeticsConfig.getInstance().isShowOthers() ? "Ves los cosméticos de los demás" : "Cosméticos de los demás ocultos");
             return true;
         }
         if (in(mx, my, sortBtnX(), headerH + 3, this.font.width(sortLabel()) + 8, 12)) {
@@ -521,13 +605,38 @@ public class CosmeticsScreen extends Screen {
         return super.mouseClicked(e, doubleClick);
     }
 
+    /** v3.6: cosmético al que se le cambia el color (el que llevas en la categoría abierta). */
+    private String variantTarget() {
+        if (!category.isEquippable()) return null;
+        String id = CosmeticsConfig.getInstance().getEquipped(category);
+        return CosmeticsRegistry.getItem(id) == null ? null : id;
+    }
+
+    private String variantLabel(String id) {
+        return "◀ Color: " + com.joad.client.render.Variants.name(CosmeticsConfig.getInstance().getVariant(id)) + " ▶";
+    }
+
     /** De dónde sale un objeto que no se compra. */
     private static String sourceText(CosmeticItem it) {
         com.joad.crate.CrateType ex = com.joad.crate.CrateType.exclusiveCrateOf(it.getId());
         if (ex != null) return "§dExclusivo de la " + ex.getName();
         com.joad.economy.Missions.Mission ms = com.joad.client.economy.MissionManager.missionFor(it.getId());
         if (ms != null) return "§dPremio de misión: " + ms.title();
+        if ("cape_community".equals(it.getId())) return "§dCódigo de la comunidad · únete al Discord de Joad y usa /joad codigo";
         return "§eSolo en Cajas";
+    }
+
+    private boolean variantClick(double mx, double my, int dir) {
+        String vid = variantTarget();
+        if (vid == null) return false;
+        String vl = variantLabel(vid);
+        int vw = this.font.width(vl) + 10, cxp = prevX + prevW / 2;
+        if (!in(mx, my, cxp - vw / 2, headerH + 31, vw, 12)) return false;
+        click();
+        int n = com.joad.client.render.Variants.count();
+        int v = (CosmeticsConfig.getInstance().getVariant(vid) + dir + n) % n;
+        CosmeticsConfig.getInstance().setVariant(vid, v);
+        return true;
     }
 
     private void onCardClicked(CosmeticItem it) {
@@ -562,6 +671,8 @@ public class CosmeticsScreen extends Screen {
             } else {
                 cfg.setEquipped(it.getCategory(), it.getId());
                 com.joad.client.fx.JoadSounds.equip();
+                String clash = cfg.takeLastClash();
+                if (clash != null) toast("Se quitó " + clash + ": va en la misma parte del cuerpo");
             }
         } else {
             if (it.getId().equals(EmoteManager.getCurrent())) EmoteManager.stop();

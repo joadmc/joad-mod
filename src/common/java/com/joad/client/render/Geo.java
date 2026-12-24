@@ -10,8 +10,12 @@ public final class Geo {
 
     private Geo() {}
 
+    /** v3.6: variante de color activa mientras se dibuja un cosmético (0 = original). La pone Sink. */
+    public static int variant = 0;
+
     public static void v(VertexConsumer vc, PoseStack.Pose p, float x, float y, float z, float u, float v,
                          int color, int light, float nx, float ny, float nz) {
+        if (variant != 0) color = Variants.apply(color, variant);
         vc.addVertex(p, x, y, z).setColor(color).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
             .setLight(light).setNormal(p, nx, ny, nz);
     }

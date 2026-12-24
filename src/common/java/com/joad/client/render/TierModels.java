@@ -244,6 +244,7 @@ public final class TierModels {
         Map.entry("cape_candy", new Def(Kind.CAPE, Glow.GOLD)),
         Map.entry("cape_coin_baron", new Def(Kind.CAPE, Glow.GOLD)),
         Map.entry("cape_creeper", new Def(Kind.CAPE, Glow.GOLD)),
+        Map.entry("cape_community", new Def(Kind.CAPE, Glow.GOLD)),
         Map.entry("cape_creeper_green", new Def(Kind.CAPE, Glow.GOLD)),
         Map.entry("cape_crimson_king", new Def(Kind.CAPE, Glow.FLICKER)),
         Map.entry("cape_deep_sea", new Def(Kind.CAPE, Glow.PULSE)),

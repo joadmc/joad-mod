@@ -26,7 +26,16 @@ public final class Sink {
     public Sink(MultiBufferSource c) { this.c = c; }
     //? end
 
-    public void submitCustomGeometry(PoseStack ps, RenderType type, Geom g) {
+    /** v3.6: variante de color para lo que se dibuje a continuación (0 = original). */
+    public int variant = 0;
+
+    public void submitCustomGeometry(PoseStack ps, RenderType type, Geom g0) {
+        final int v = variant;
+        final Geom g = v == 0 ? g0 : (pose, vc) -> {
+            int old = com.joad.client.render.Geo.variant;
+            com.joad.client.render.Geo.variant = v;
+            try { g0.draw(pose, vc); } finally { com.joad.client.render.Geo.variant = old; }
+        };
         //? >=1.21.9
         c.submitCustomGeometry(ps, type, g::draw);
         //? else

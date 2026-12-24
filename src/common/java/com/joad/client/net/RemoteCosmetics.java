@@ -64,8 +64,12 @@ public final class RemoteCosmetics {
             return cfg::getEquipped;
         }
         if (REMOTE.isEmpty() || mc.level == null) return null;
+        CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+        if (!cfg.isShowOthers()) return null; // el jugador eligió no ver los cosméticos de los demás
         Entity e = mc.level.getEntity(entityId);
         if (!(e instanceof Player p)) return null;
+        int maxDist = cfg.getOthersDistance();
+        if (maxDist > 0 && mc.player.distanceToSqr(p) > (double) maxDist * maxDist) return null; // lejos: no se dibujan (rendimiento)
         Map<CosmeticCategory, String> map = REMOTE.get(p.getUUID());
         if (map == null) return null;
         return c -> map.getOrDefault(c, "none");

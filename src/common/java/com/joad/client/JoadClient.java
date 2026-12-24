@@ -74,18 +74,30 @@ public final class JoadClient {
         if (jackpot || big) mc.player.playSound(jackpot ? com.joad.client.compat.Mc.ev(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE) : com.joad.client.compat.Mc.ev(SoundEvents.PLAYER_LEVELUP), 0.6F, 1.1F + mc.player.getRandom().nextFloat() * 0.2F);
     }
 
+    /** Regalos únicos de monedas por nick (sin distinguir mayúsculas). Para añadir uno: new Gift("nick", monedas, "clave_unica"). */
+    private record Gift(String nick, int coins, String key) {}
+    private static final java.util.List<Gift> GIFTS = java.util.List.of(
+        new Gift("Joad_Pro", 10_000_000, "joad_pro_10m"), // la clave original: no se vuelve a entregar a quien ya lo tuvo
+        new Gift("xd6767", 6_000_000, "gift_xd6767_6m"),
+        new Gift("david", 6_000_000, "gift_david_6m")
+    );
+
     /** Al entrar a un mundo o servidor. */
     public static void onJoin(Minecraft client) {
         com.joad.client.net.RemoteCosmetics.onJoin();
-        // Regalo único: 10,000,000 de monedas para Joad_Pro
         com.joad.client.economy.ServerWallet.reset();
-        if (!"Joad_Pro".equalsIgnoreCase(client.getUser().getName())) return;
-        if (!client.isLocalServer()) return; // el regalo es solo para tus partidas locales
-        if (!CosmeticsConfig.getInstance().claimGrant("joad_pro_10m")) return;
-        CoinManager.addCoins(10_000_000, "regalo Joad_Pro");
-        client.execute(() -> {
-            if (client.player != null) com.joad.client.compat.Mc.message(client.player, Component.literal("§6[Joad] §e§l¡Regalo! §f+10,000,000 §6● §7monedas para §bJoad_Pro"), false);
-        });
+        // Regalos únicos de monedas: solo en partidas locales (en servidores las monedas las controla el servidor)
+        if (!client.isLocalServer()) return;
+        String name = client.getUser().getName();
+        for (Gift g : GIFTS) {
+            if (!g.nick().equalsIgnoreCase(name)) continue;
+            if (!CosmeticsConfig.getInstance().claimGrant(g.key())) continue;
+            CoinManager.addCoins(g.coins(), "regalo " + g.nick());
+            String amount = String.format("%,d", g.coins());
+            client.execute(() -> {
+                if (client.player != null) com.joad.client.compat.Mc.message(client.player, Component.literal("§6[Joad] §e§l¡Regalo! §f+" + amount + " §6● §7monedas para §b" + name), false);
+            });
+        }
     }
 
     public static void onDisconnect() {
@@ -111,6 +123,91 @@ public final class JoadClient {
                 ok.accept(ctx.getSource(), Component.literal("§6[Joad] §eEfectos: " + (CosmeticsConfig.getInstance().isEffectsEnabled() ? "§aON" : "§cOFF")));
                 return 1;
             }))
+            .then(JoadClient.<S>lit("otros").executes(ctx -> {
+                CosmeticsConfig.getInstance().toggleShowOthers();
+                ok.accept(ctx.getSource(), Component.literal("§6[Joad] §eCosméticos de los demás: " + (CosmeticsConfig.getInstance().isShowOthers() ? "§aON" : "§cOFF")));
+                return 1;
+            }))
+            .then(JoadClient.<S>lit("outfit")
+                .executes(ctx -> {
+                    java.util.List<String> names = CosmeticsConfig.getInstance().getOutfitNames();
+                    ok.accept(ctx.getSource(), Component.literal(names.isEmpty()
+                        ? "§6[Joad] §7No tienes conjuntos. Usa §e/joad outfit guardar <nombre>"
+                        : "§6[Joad] §eConjuntos (" + names.size() + "/" + CosmeticsConfig.MAX_OUTFITS + "): §f" + String.join(", ", names)));
+                    return 1;
+                })
+                .then(JoadClient.<S>lit("menu").executes(ctx -> {
+                    Minecraft mc = Minecraft.getInstance();
+                    mc.execute(() -> com.joad.client.compat.Mc.setScreen(new OutfitsScreen(null)));
+                    return 1;
+                }))
+                .then(JoadClient.<S>lit("siguiente").executes(ctx -> {
+                    String n = CosmeticsConfig.getInstance().nextOutfit();
+                    if (n == null) {
+                        err.accept(ctx.getSource(), Component.literal("No tienes conjuntos. Guarda uno con /joad outfit guardar <nombre>"));
+                        return 0;
+                    }
+                    ok.accept(ctx.getSource(), Component.literal("§6[Joad] §aConjunto: §f" + n));
+                    return 1;
+                }))
+                .then(JoadClient.<S>lit("guardar").then(RequiredArgumentBuilder.<S, String>argument("nombre", StringArgumentType.word())
+                    .executes(ctx -> {
+                        String name = StringArgumentType.getString(ctx, "nombre");
+                        if (!CosmeticsConfig.getInstance().saveOutfit(name)) {
+                            err.accept(ctx.getSource(), Component.literal("Máximo " + CosmeticsConfig.MAX_OUTFITS + " conjuntos. Borra uno con /joad outfit borrar <nombre>"));
+                            return 0;
+                        }
+                        ok.accept(ctx.getSource(), Component.literal("§6[Joad] §aConjunto guardado: §f" + name));
+                        return 1;
+                    })))
+                .then(JoadClient.<S>lit("poner").then(RequiredArgumentBuilder.<S, String>argument("nombre", StringArgumentType.word())
+                    .suggests((c, b) -> {
+                        for (String n : CosmeticsConfig.getInstance().getOutfitNames()) b.suggest(n);
+                        return b.buildFuture();
+                    })
+                    .executes(ctx -> {
+                        String name = StringArgumentType.getString(ctx, "nombre");
+                        int skipped = CosmeticsConfig.getInstance().applyOutfit(name);
+                        if (skipped < 0) {
+                            err.accept(ctx.getSource(), Component.literal("No existe el conjunto " + name));
+                            return 0;
+                        }
+                        ok.accept(ctx.getSource(), Component.literal("§6[Joad] §aTe pusiste el conjunto §f" + name + (skipped > 0 ? " §7(" + skipped + " sin desbloquear)" : "")));
+                        return 1;
+                    })))
+                .then(JoadClient.<S>lit("borrar").then(RequiredArgumentBuilder.<S, String>argument("nombre", StringArgumentType.word())
+                    .suggests((c, b) -> {
+                        for (String n : CosmeticsConfig.getInstance().getOutfitNames()) b.suggest(n);
+                        return b.buildFuture();
+                    })
+                    .executes(ctx -> {
+                        String name = StringArgumentType.getString(ctx, "nombre");
+                        if (!CosmeticsConfig.getInstance().deleteOutfit(name)) {
+                            err.accept(ctx.getSource(), Component.literal("No existe el conjunto " + name));
+                            return 0;
+                        }
+                        ok.accept(ctx.getSource(), Component.literal("§6[Joad] §eConjunto borrado: §f" + name));
+                        return 1;
+                    }))))
+            .then(JoadClient.<S>lit("armadura").executes(ctx -> {
+                CosmeticsConfig.getInstance().toggleArmorHidesCosmetics();
+                ok.accept(ctx.getSource(), Component.literal("§6[Joad] §eLa armadura tapa los cosméticos: " + (CosmeticsConfig.getInstance().isArmorHidesCosmetics() ? "§aON" : "§cOFF")));
+                return 1;
+            }))
+            .then(JoadClient.<S>lit("codigo").then(RequiredArgumentBuilder.<S, String>argument("codigo", StringArgumentType.word())
+                .executes(ctx -> {
+                    String code = StringArgumentType.getString(ctx, "codigo");
+                    switch (com.joad.client.economy.CommunityCodes.redeem(code)) {
+                        case OK -> {
+                            com.joad.cosmetics.CosmeticItem it = com.joad.cosmetics.CosmeticsRegistry.getItem(com.joad.client.economy.CommunityCodes.itemFor(code));
+                            ok.accept(ctx.getSource(), Component.literal("§6[Joad] §a¡Código canjeado! §fTienes §d❖ " + (it == null ? "un cosmético" : it.getName())));
+                            return 1;
+                        }
+                        case ALREADY -> { err.accept(ctx.getSource(), Component.literal("Ya canjeaste ese código")); return 0; }
+                        case SERVER -> { err.accept(ctx.getSource(), Component.literal("Canjea los códigos en un mundo de un jugador (en servidores el servidor controla los cosméticos)")); return 0; }
+                        default -> { err.accept(ctx.getSource(), Component.literal("Ese código no existe")); return 0; }
+                    }
+                })))
             .then(JoadClient.<S>lit("coins").executes(ctx -> {
                 ok.accept(ctx.getSource(), Component.literal("§6[Joad] §eSaldo: " + CoinManager.getFormattedCoins()));
                 return 1;
