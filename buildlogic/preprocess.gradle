@@ -69,6 +69,17 @@ ext.RENAMES = [
     ['1.21.2', 'PlayerRenderState', 'LegacyPlayerState'],
     ['1.21.2', 'net.minecraft.client.renderer.entity.layers.WingsLayer', 'net.minecraft.client.renderer.entity.layers.ElytraLayer'],
     ['1.21.2', 'WingsLayer', 'ElytraLayer'],
+    // 1.20.x: ResourceLocation se creaba con new
+    ['1.21', ~/(?:net\.minecraft\.resources\.)?ResourceLocation\.(?:fromNamespaceAndPath|withDefaultNamespace|parse)\(/, 'new net.minecraft.resources.ResourceLocation('],
+    // 1.20.2 cambió la rueda del ratón (scroll horizontal) y 1.20.3 renombró copy -> ofFullCopy
+    ['1.20.2', ~/mouseScrolled\(double mx, double my, double h, double v\)/, 'mouseScrolled(double mx, double my, double v)'],
+    ['1.20.2', ~/super\.mouseScrolled\(mx, my, h, v\)/, 'super.mouseScrolled(mx, my, v)'],
+    ['1.20.3', 'Properties.ofFullCopy(', 'Properties.copy('],
+    // 1.20–1.20.4: sin CustomPacketPayload/StreamCodec de 1.20.5; se usan las copias de com.joad.compat.net
+    ['1.20.5', 'net.minecraft.network.protocol.common.custom.CustomPacketPayload', 'com.joad.compat.net.CustomPacketPayload'],
+    ['1.20.5', 'net.minecraft.network.codec.StreamCodec', 'com.joad.compat.net.StreamCodec'],
+    ['1.20.5', 'net.minecraft.network.codec.ByteBufCodecs', 'com.joad.compat.net.ByteBufCodecs'],
+    ['1.20.5', 'UUIDUtil.STREAM_CODEC', 'com.joad.compat.net.ByteBufCodecs.UUID_CODEC'],
 ]
 
 // [versión desde la que aplica, nombre de 1.21.11, nombre nuevo]: lo contrario de RENAMES,
@@ -120,7 +131,8 @@ ext.preprocessText = { String text, String mc, String loader ->
     RENAMES.each { r ->
         if (mcCompare(mc, r[0]) < 0) {
             def from = r[1], to = r[2]
-            if (from.startsWith('.') || from.contains('.')) s = s.replace(from, to)
+            if (from instanceof java.util.regex.Pattern) s = s.replaceAll(from, to)
+            else if (from.startsWith('.') || from.contains('.')) s = s.replace(from, to)
             else s = s.replaceAll(/\b${java.util.regex.Pattern.quote(from)}\b/, to)
         }
     }

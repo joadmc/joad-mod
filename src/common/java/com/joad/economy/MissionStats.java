@@ -2,7 +2,9 @@ package com.joad.economy;
 
 import com.joad.JoadMod;
 import com.joad.economy.Missions.Stat;
+//? >=1.20.5
 import net.minecraft.core.component.DataComponents;
+//? end
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,7 +46,11 @@ public final class MissionStats {
             if (s.is(BlockTags.LOGS)) l.add(b);
         }
         List<Item> f = new ArrayList<>();
+        //? >=1.20.5
         for (Item i : BuiltInRegistries.ITEM) if (i.components().has(DataComponents.FOOD)) f.add(i);
+        //? else
+        for (Item i : BuiltInRegistries.ITEM) if (i.isEdible()) f.add(i);
+        //? end
         List<EntityType<?>> m = new ArrayList<>();
         for (EntityType<?> t : BuiltInRegistries.ENTITY_TYPE) if (t.getCategory() == MobCategory.MONSTER) m.add(t);
         ores = o; logs = l; foods = f; monsters = m;

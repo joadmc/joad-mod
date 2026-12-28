@@ -57,7 +57,9 @@ public class CrateScreen extends Screen {
     @Override
     public boolean isPauseScreen() { return false; }
 
+    //? >=1.20.2
     @Override
+    //? end
     //? >=26.4
     public void extractBackground(GuiGraphics g) { int mouseX = g.mouseX(), mouseY = g.mouseY(); float pt = g.partialTicks(); }
     //? elif >=26.1

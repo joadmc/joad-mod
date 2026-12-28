@@ -1,6 +1,7 @@
 plugins {
     id 'java'
     id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+    id 'net.minecraftforge.renamer' version '1.1.2'
 }
 
 // Versión de Minecraft a compilar:  ./gradlew build -Pmc=1.21.4
@@ -16,7 +17,7 @@ group = modProps.group
 base { archivesName = modProps.archives_base_name }
 // 26.x viene sin ofuscar (nombres de Mojang) y pide Java 25
 def unobf = !mc.startsWith('1.')
-def javaLevel = unobf ? 25 : 21
+def javaLevel = unobf ? 25 : (mcCompare(mc, '1.20.5') < 0 ? 17 : 21)
 java.toolchain.languageVersion = JavaLanguageVersion.of(javaLevel)
 
 def genDir = layout.buildDirectory.dir('gen').get().asFile
@@ -69,9 +70,79 @@ processResources {
     def props = [version: modProps.version, mc_range: vp.forge_mc_range, forge_major: vp.forge_version.tokenize('-')[1].tokenize('.')[0]]
     inputs.properties(props)
     filesMatching('META-INF/mods.toml') { expand props }
+    if (javaLevel < 21) filesMatching('joad.client.mixins.json') { filter { it.replace('"JAVA_21"', '"JAVA_17"') } }
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
     options.release = javaLevel
+}
+
+// Forge 1.20–1.20.4 corre con nombres SRG: el jar se renombra (official -> SRG) y los mixins llevan refmap
+def srgRuntime = !unobf && mcCompare(mc, '1.20.6') < 0
+if (srgRuntime) {
+    def refmapDir = layout.buildDirectory.dir('refmap').get().asFile
+    def mixinRefmap = tasks.register('mixinRefmap') {
+        dependsOn preprocess
+        outputs.dir(refmapDir)
+        doLast {
+            // tsrg2: clase sin sangría, métodos con un tab: "nombre desc srg"
+            def methods = [:]
+            def cls = null
+            new java.util.zip.GZIPInputStream(new FileInputStream(project.file(minecraft.dependency.toSrgFile.get()))).withReader('UTF-8') { r ->
+                r.eachLine { l ->
+                    if (l.startsWith('tsrg2')) return
+                    if (!l.startsWith('\t')) { cls = l.tokenize(' ')[0]; return }
+                    if (l.startsWith('\t\t')) return
+                    def t = l.trim().tokenize(' ')
+                    if (t.size() == 3) methods.computeIfAbsent(cls) { [] } << t
+                }
+            }
+            def maps = [:]
+            fileTree(new File(genDir, 'java/com/joad/client/mixin')).each { f ->
+                def src = f.text
+                def target = (src =~ /@Mixin\((\w+)\.class\)/)
+                if (!target.find()) return
+                def simple = target.group(1)
+                def imp = (src =~ /import\s+([\w.]+\.${simple});/)
+                if (!imp.find()) throw new GradleException("No encuentro el import de ${simple} en ${f.name}")
+                def owner = imp.group(1).replace('.', '/')
+                def entry = [:]
+                (src =~ /method\s*=\s*"([^"]+)"/).each { m ->
+                    def ref = m[1]
+                    def name = ref.contains('(') ? ref.substring(0, ref.indexOf('(')) : ref
+                    def desc = ref.contains('(') ? ref.substring(ref.indexOf('(')) : null
+                    def hits = (methods[owner] ?: []).findAll { it[0] == name && (desc == null || it[1] == desc) }
+                    if (hits.size() != 1) throw new GradleException("Mixin ${f.name}: ${owner}.${ref} -> ${hits.size()} coincidencias SRG")
+                    entry[ref] = "L${owner};${hits[0][2]}${hits[0][1]}".toString()
+                }
+                maps["com/joad/client/mixin/${f.name - '.java'}".toString()] = entry
+            }
+            refmapDir.mkdirs()
+            new File(refmapDir, 'joad.refmap.json').text = groovy.json.JsonOutput.prettyPrint(
+                groovy.json.JsonOutput.toJson([mappings: maps, data: [searge: maps]]))
+        }
+    }
+    processResources {
+        dependsOn mixinRefmap
+        from(refmapDir)
+        filesMatching('joad.client.mixins.json') { filter { it.replace('"package":', '"refmap": "joad.refmap.json",\n  "package":') } }
+        // FML 46–49 lee los mixins del manifiesto, no de mods.toml
+        filesMatching('META-INF/mods.toml') { filter { it.startsWith('[[mixins]]') || it.startsWith('config="joad.client.mixins.json"') ? null : it } }
+    }
+    tasks.named('jar', Jar) { manifest.attributes('MixinConfigs': 'joad.client.mixins.json') }
+    renamer.classes(tasks.named('jar', Jar)) {
+        map.from minecraft.dependency.toSrgFile
+    }
+    // El jar publicado es el renombrado; el de nombres de Mojang no sirve fuera del entorno de desarrollo
+    def srgJar = tasks.register('srgJar') {
+        dependsOn 'renameJar'
+        doLast {
+            def libs = layout.buildDirectory.dir('libs').get().asFile
+            def renamed = new File(libs, "${base.archivesName.get()}-${version}-renamed.jar")
+            def dev = new File(libs, "${base.archivesName.get()}-${version}.jar")
+            dev.delete(); renamed.renameTo(dev)
+        }
+    }
+    tasks.named('build') { finalizedBy srgJar }
 }

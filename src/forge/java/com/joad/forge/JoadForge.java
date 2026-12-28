@@ -62,7 +62,11 @@ public final class JoadForge {
         MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onLeave(sp.level().getServer(), sp); });
         MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent e) -> ServerEconomy.onServerStarted(e.getServer()));
         MinecraftForge.EVENT_BUS.addListener((ServerStoppingEvent e) -> ServerEconomy.onServerStopping(e.getServer()));
+        //? >=1.20.4
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent.Post e) -> ServerEconomy.onServerTick(e.getServer()));
+        //? else
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent e) -> { if (e.phase == TickEvent.Phase.END) ServerEconomy.onServerTick(e.getServer()); });
+        //? end
         MinecraftForge.EVENT_BUS.addListener((AttackEntityEvent e) -> { if (e.getEntity() instanceof ServerPlayer sp) JoadNetwork.onAttack(sp, e.getTarget()); });
         //? end
 

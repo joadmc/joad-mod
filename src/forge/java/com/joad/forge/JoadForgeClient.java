@@ -38,7 +38,11 @@ final class JoadForgeClient {
         //? else
         modBus.addListener(JoadForgeClient::onKeys);
         modBus.addListener(JoadForgeClient::onLayers);
+        //? >=1.20.4
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent.Post e) -> JoadClient.onClientTick(Minecraft.getInstance()));
+        //? else
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> { if (e.phase == TickEvent.Phase.END) JoadClient.onClientTick(Minecraft.getInstance()); });
+        //? end
         MinecraftForge.EVENT_BUS.addListener(JoadForgeClient::onCommands);
         MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn e) -> JoadClient.onJoin(Minecraft.getInstance()));
         MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> JoadClient.onDisconnect());
@@ -55,9 +59,13 @@ final class JoadForgeClient {
         for (var type : e.getModelTypes()) {
             if (e.getPlayerRenderer(type) instanceof AvatarRenderer r) r.addLayer(new JoadCosmeticsLayer(r));
         }
-        //? else
+        //? elif >=1.20.1
         for (var skin : e.getSkins()) {
             if (e.getPlayerSkin(skin) instanceof AvatarRenderer r) r.addLayer(new JoadCosmeticsLayer(r));
+        }
+        //? else
+        for (var skin : e.getSkins()) {
+            if (e.getSkin(skin) instanceof AvatarRenderer r) r.addLayer(new JoadCosmeticsLayer(r));
         }
         //? end
     }

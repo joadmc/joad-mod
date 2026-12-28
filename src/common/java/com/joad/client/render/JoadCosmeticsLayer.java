@@ -21,7 +21,9 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.resources.Identifier;
+//? >=1.20.5
 import net.minecraft.core.component.DataComponents;
+//? end
 import net.minecraft.util.Mth;
 
 /** Dibuja alas, accesorios y auras como modelos 3D reales (sin partículas). */

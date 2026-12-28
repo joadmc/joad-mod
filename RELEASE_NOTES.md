@@ -1,3 +1,10 @@
+## Minecraft 1.20.x (28 dic 2026)
+
+- Nuevo: Joad Cosmetics funciona en Minecraft 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4, 1.20.5 y 1.20.6. Fabric en todas; Forge en todas menos 1.20.5 (Forge no tiene versión para 1.20.5). Cada versión y loader tiene su propio archivo.
+- Requisitos: Java 17 para 1.20–1.20.4 y Java 21 para 1.20.5–1.20.6. En Fabric, Fabric API para tu versión.
+- New: Joad Cosmetics runs on Minecraft 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4, 1.20.5 and 1.20.6. Fabric on all of them; Forge on all except 1.20.5 (Forge has no 1.20.5 release). Each version and loader has its own file.
+- Requirements: Java 17 for 1.20–1.20.4 and Java 21 for 1.20.5–1.20.6. On Fabric, Fabric API for your version.
+
 ## Arreglo / Fix (23 dic 2026)
 
 - Arreglado: el clic izquierdo no funcionaba en el guardarropa, cajas y misiones en Minecraft 26.3, 26.4 y 26.4.1 (Fabric y Forge).

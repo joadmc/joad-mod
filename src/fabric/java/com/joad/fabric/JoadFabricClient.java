@@ -32,9 +32,15 @@ public class JoadFabricClient implements ClientModInitializer {
     @SuppressWarnings({"rawtypes", "unchecked"})
     public void onInitializeClient() {
         Platform.set(new JoadFabric.FabricPlatform() {
+            //? >=1.20.5
             @Override public boolean serverHasMod() { return ClientPlayNetworking.canSend(EquipPayload.TYPE); }
             @Override public void sendToServer(CustomPacketPayload m) { ClientPlayNetworking.send(m); }
             @Override public boolean serverAccepts(CustomPacketPayload.Type<?> t) { return ClientPlayNetworking.canSend(t); }
+            //? else
+            @Override public boolean serverHasMod() { return ClientPlayNetworking.canSend(EquipPayload.TYPE.id()); }
+            @Override public void sendToServer(CustomPacketPayload m) { ClientPlayNetworking.send(m.type().id(), LegacyNet.encode(m)); }
+            @Override public boolean serverAccepts(CustomPacketPayload.Type<?> t) { return ClientPlayNetworking.canSend(t.id()); }
+            //? end
         });
         JoadClient.init();
         //? >=26.1
@@ -43,6 +49,7 @@ public class JoadFabricClient implements ClientModInitializer {
         for (KeyMapping k : JoadClient.createKeys()) KeyBindingHelper.registerKeyBinding(k);
         //? end
 
+        //? >=1.20.5
         ClientPlayNetworking.registerGlobalReceiver(SyncPayload.TYPE, (payload, context) ->
             context.client().execute(() -> RemoteCosmetics.onSync(payload)));
         ClientPlayNetworking.registerGlobalReceiver(com.joad.net.EmoteSyncPayload.TYPE, (payload, context) ->
@@ -53,6 +60,13 @@ public class JoadFabricClient implements ClientModInitializer {
             context.client().execute(() -> com.joad.client.economy.ServerWallet.onWallet(payload)));
         ClientPlayNetworking.registerGlobalReceiver(com.joad.net.CrateResultPayload.TYPE, (payload, context) ->
             context.client().execute(() -> com.joad.client.CrateScreen.onServerResult(payload)));
+        //? else
+        LegacyNetClient.receiver(SyncPayload.TYPE, SyncPayload.CODEC, RemoteCosmetics::onSync);
+        LegacyNetClient.receiver(com.joad.net.EmoteSyncPayload.TYPE, com.joad.net.EmoteSyncPayload.CODEC, com.joad.client.emote.RemoteEmotes::onSync);
+        LegacyNetClient.receiver(CoinRewardPayload.TYPE, CoinRewardPayload.CODEC, JoadClient::onCoinReward);
+        LegacyNetClient.receiver(com.joad.net.WalletPayload.TYPE, com.joad.net.WalletPayload.CODEC, com.joad.client.economy.ServerWallet::onWallet);
+        LegacyNetClient.receiver(com.joad.net.CrateResultPayload.TYPE, com.joad.net.CrateResultPayload.CODEC, com.joad.client.CrateScreen::onServerResult);
+        //? end
         ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> JoadClient.onJoin(client));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> JoadClient.onDisconnect());
 

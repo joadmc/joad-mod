@@ -23,7 +23,9 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 //? else
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 //? end
+//? >=1.20.5
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+//? end
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
@@ -40,9 +42,15 @@ public class JoadFabric implements ModInitializer {
     /** Lo de cliente lo completa JoadFabricClient. */
     static class FabricPlatform implements Platform {
         @Override public Path configDir() { return FabricLoader.getInstance().getConfigDir(); }
+        //? >=1.20.5
         @Override public boolean hasMod(ServerPlayer p) { return ServerPlayNetworking.canSend(p, SyncPayload.TYPE); }
         @Override public void sendToPlayer(ServerPlayer p, CustomPacketPayload m) { ServerPlayNetworking.send(p, m); }
         @Override public boolean canReceive(ServerPlayer p, CustomPacketPayload.Type<?> t) { return ServerPlayNetworking.canSend(p, t); }
+        //? else
+        @Override public boolean hasMod(ServerPlayer p) { return ServerPlayNetworking.canSend(p, SyncPayload.TYPE.id()); }
+        @Override public void sendToPlayer(ServerPlayer p, CustomPacketPayload m) { ServerPlayNetworking.send(p, m.type().id(), LegacyNet.encode(m)); }
+        @Override public boolean canReceive(ServerPlayer p, CustomPacketPayload.Type<?> t) { return ServerPlayNetworking.canSend(p, t.id()); }
+        //? end
         @Override public boolean serverHasMod() { return false; }
         @Override public void sendToServer(CustomPacketPayload m) { }
     }
@@ -85,6 +93,7 @@ public class JoadFabric implements ModInitializer {
             if (player instanceof ServerPlayer sp) JoadMod.onBlockBroken(level, sp, pos, state);
         });
 
+        //? >=1.20.5
         PayloadTypeRegistry.playC2S().register(EquipPayload.TYPE, EquipPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(SyncPayload.TYPE, SyncPayload.CODEC);
         PayloadTypeRegistry.playS2C().register(CoinRewardPayload.TYPE, CoinRewardPayload.CODEC);
@@ -120,6 +129,16 @@ public class JoadFabric implements ModInitializer {
             //? end
             server.execute(() -> JoadNetwork.onEquip(server, player, payload));
         });
+        //? else
+        LegacyNet.register(SyncPayload.TYPE, SyncPayload.CODEC);
+        LegacyNet.register(CoinRewardPayload.TYPE, CoinRewardPayload.CODEC);
+        LegacyNet.register(WalletPayload.TYPE, WalletPayload.CODEC);
+        LegacyNet.register(CrateResultPayload.TYPE, CrateResultPayload.CODEC);
+        LegacyNet.register(com.joad.net.EmoteSyncPayload.TYPE, com.joad.net.EmoteSyncPayload.CODEC);
+        LegacyNet.serverReceiver(com.joad.net.EmotePayload.TYPE, com.joad.net.EmotePayload.CODEC, JoadNetwork::onEmote);
+        LegacyNet.serverReceiver(ShopActionPayload.TYPE, ShopActionPayload.CODEC, (server, player, p) -> JoadNetwork.onShopAction(player, p));
+        LegacyNet.serverReceiver(EquipPayload.TYPE, EquipPayload.CODEC, JoadNetwork::onEquip);
+        //? end
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> JoadNetwork.onJoin(handler.getPlayer()));
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> JoadNetwork.onLeave(server, handler.getPlayer()));
         ServerLifecycleEvents.SERVER_STARTED.register(ServerEconomy::onServerStarted);

@@ -86,7 +86,11 @@ public final class JoadMod {
         //? >=1.21.2
         props = props.setId(ResourceKey.create(Registries.BLOCK, id(name)));
         //? end
+        //? >=1.20.3
         return new DropExperienceBlock(UniformInt.of(2, 6), props);
+        //? else
+        return new DropExperienceBlock(props, UniformInt.of(2, 6));
+        //? end
     }
 
     private static Item simpleItem(String name) {
@@ -123,8 +127,12 @@ public final class JoadMod {
     }
 
     private static boolean hasSilkTouch(ServerPlayer sp) {
+        //? >=1.21
         var silk = sp.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
             .getOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH);
+        //? else
+        var silk = net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH;
+        //? end
         return net.minecraft.world.item.enchantment.EnchantmentHelper.getItemEnchantmentLevel(silk, sp.getMainHandItem()) > 0;
     }
 

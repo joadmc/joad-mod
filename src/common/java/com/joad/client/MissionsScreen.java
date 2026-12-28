@@ -79,7 +79,9 @@ public class MissionsScreen extends Screen {
         return mx >= x && mx < x + w && my >= y && my < y + h;
     }
 
+    //? >=1.20.2
     @Override
+    //? end
     //? >=26.4
     public void extractBackground(GuiGraphics g) { int mouseX = g.mouseX(), mouseY = g.mouseY(); float pt = g.partialTicks();
     //? elif >=26.1

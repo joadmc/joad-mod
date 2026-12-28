@@ -83,7 +83,9 @@ public class CosmeticsScreen extends Screen {
     }
 
     // ------------------------------------------------------------- render
+    //? >=1.20.2
     @Override
+    //? end
     //? >=26.4
     public void extractBackground(GuiGraphics g) { int mouseX = g.mouseX(), mouseY = g.mouseY(); float pt = g.partialTicks();
     //? elif >=26.1
@@ -433,8 +435,10 @@ public class CosmeticsScreen extends Screen {
         try {
             //? >=1.21.6
             InventoryScreen.renderEntityInInventory(g, x1, y1, x2, y2, size, offset, rot, cam, entity);
-            //? else
+            //? elif >=1.20.2
             InventoryScreen.renderEntityInInventory(g, (x1 + x2) / 2.0F, (y1 + y2) / 2.0F, size, offset, rot, cam, entity);
+            //? else
+            InventoryScreen.renderEntityInInventory(g, (int) ((x1 + x2) / 2.0F), (int) ((y1 + y2) / 2.0F + offset.y() * size), (int) size, rot, cam, entity);
             //? end
         } finally {
             entity.yBodyRot = oBody;

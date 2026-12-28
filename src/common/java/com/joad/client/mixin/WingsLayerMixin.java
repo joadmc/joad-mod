@@ -6,7 +6,9 @@ import com.joad.client.render.BackRenderPolicy;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.layers.WingsLayer;
+//? >=1.20.5
 import net.minecraft.core.component.DataComponents;
+//? end
 import net.minecraft.world.item.ItemStack;
 //? >=1.21.9
 import net.minecraft.client.renderer.SubmitNodeCollector;

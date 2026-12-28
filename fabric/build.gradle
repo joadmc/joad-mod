@@ -8,11 +8,11 @@ def mc = (project.findProperty('mc') ?: '1.21.11').toString()
 // 26.x viene sin ofuscar (nombres de Mojang): Loom sin remapeo y Java 25
 def unobf = !mc.startsWith('1.')
 apply plugin: (unobf ? 'net.fabricmc.fabric-loom' : 'net.fabricmc.fabric-loom-remap')
-def javaLevel = unobf ? 25 : 21
 def modProps = new Properties(); file('../gradle.properties').withInputStream { modProps.load(it) }
 def vp = new Properties(); file("../versions/${mc}.properties").withInputStream { vp.load(it) }
 
 apply from: '../buildlogic/preprocess.gradle'
+def javaLevel = unobf ? 25 : (mcCompare(mc, '1.20.5') < 0 ? 17 : 21)
 
 version = "${modProps.version}+fabric-${mc}"
 group = modProps.group
@@ -63,9 +63,10 @@ tasks.named('processResources') { dependsOn preprocess }
 tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn preprocess }
 
 processResources {
-    def props = [version: project.version, mc_range: vp.fabric_mc_range]
+    def props = [version: project.version, mc_range: vp.fabric_mc_range, java_min: javaLevel]
     inputs.properties(props)
     filesMatching('fabric.mod.json') { expand props }
+    if (javaLevel < 21) filesMatching('joad.client.mixins.json') { filter { it.replace('"JAVA_21"', '"JAVA_17"') } }
 }
 
 tasks.withType(JavaCompile).configureEach { it.options.release = javaLevel; it.options.encoding = 'UTF-8' }

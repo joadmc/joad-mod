@@ -12,8 +12,14 @@ public final class Geo {
 
     public static void v(VertexConsumer vc, PoseStack.Pose p, float x, float y, float z, float u, float v,
                          int color, int light, float nx, float ny, float nz) {
+        //? >=1.21
         vc.addVertex(p, x, y, z).setColor(color).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
             .setLight(light).setNormal(p, nx, ny, nz);
+        //? else
+        org.joml.Vector3f n = p.normal().transform(new org.joml.Vector3f(nx, ny, nz));
+        vc.vertex(p.pose(), x, y, z).color((color >> 16) & 255, (color >> 8) & 255, color & 255, (color >>> 24) & 255)
+            .uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n.x(), n.y(), n.z()).endVertex();
+        //? end
     }
 
     /** Caja sólida con textura blanca y color por vértice (coordenadas en píxeles). */
