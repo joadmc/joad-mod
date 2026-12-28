@@ -13,7 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 /** Emotes de los demás jugadores (llegan del servidor) y aviso al servidor de los tuyos. */
 public final class RemoteEmotes {
-    private record Playing(String id, long startMs) {}
+    private record Playing(String id, long startMs, long stopMs) {}
     private static final Map<UUID, Playing> PLAYING = new ConcurrentHashMap<>();
 
     private RemoteEmotes() {}
@@ -30,8 +30,13 @@ public final class RemoteEmotes {
     }
 
     public static void onSync(EmoteSyncPayload p) {
-        if (p.emote() == null || p.emote().isEmpty()) { PLAYING.remove(p.player()); return; }
-        PLAYING.put(p.player(), new Playing(p.emote(), System.currentTimeMillis()));
+        if (p.emote() == null || p.emote().isEmpty()) {
+            // se desvanece en 0.25 s en vez de saltar a la pose normal
+            Playing old = PLAYING.get(p.player());
+            if (old != null && old.stopMs() == 0L) PLAYING.put(p.player(), new Playing(old.id(), old.startMs(), System.currentTimeMillis()));
+            return;
+        }
+        PLAYING.put(p.player(), new Playing(p.emote(), System.currentTimeMillis(), 0L));
         try {
             Minecraft mc = Minecraft.getInstance();
             if (mc.level == null) return;
@@ -51,8 +56,21 @@ public final class RemoteEmotes {
         if (!(e instanceof Player p)) return null;
         Playing pl = PLAYING.get(p.getUUID());
         if (pl == null) return null;
-        if (seconds(pl) > EmoteAnimator.getDuration(pl.id())) { PLAYING.remove(p.getUUID()); return null; }
+        if (seconds(pl) > EmoteAnimator.getDuration(pl.id()) || weight(pl) <= 0.0F) { PLAYING.remove(p.getUUID()); return null; }
         return pl.id();
+    }
+
+    /** 1 mientras suena; baja a 0 en 0.25 s cuando el jugador lo corta. */
+    public static float weight(int entityId) {
+        Minecraft mc = Minecraft.getInstance();
+        Entity e = mc.level == null ? null : mc.level.getEntity(entityId);
+        Playing pl = e == null ? null : PLAYING.get(e.getUUID());
+        return pl == null ? 0.0F : weight(pl);
+    }
+
+    private static float weight(Playing pl) {
+        if (pl.stopMs() == 0L) return 1.0F;
+        return 1.0F - EmoteAnimator.smooth((System.currentTimeMillis() - pl.stopMs()) / 250.0F);
     }
 
     public static float seconds(int entityId) {

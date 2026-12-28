@@ -41,6 +41,8 @@ public class CosmeticsScreen extends Screen {
     private float zoom = 1.0F;          // v3.5: rueda sobre la vista previa = acercar/alejar
     private long lastTouch = 0L, lastFrame = 0L; // gira solo cuando no lo tocas
     private String toast = "";
+    /** v3.6: cosmético bloqueado que te estás probando (botón Comprar en la vista previa). */
+    private CosmeticItem trying = null;
     private long toastUntil = 0L;
 
     // layout
@@ -71,6 +73,27 @@ public class CosmeticsScreen extends Screen {
         cols = Math.max(1, (gridW + gap) / (cardW + gap));
         cardW = (gridW - gap * (cols - 1)) / cols;
         cardW = Math.min(cardW, 76);
+    }
+
+    /** 1500 → "1.5k", 100000 → "100k" para que el precio quepa en la tarjeta. */
+    static String shortPrice(int p) {
+        if (p >= 1_000_000) return trimZero(p / 1_000_000.0) + "M";
+        if (p >= 10_000) return (p / 1000) + "k";
+        if (p >= 1_000) return trimZero(p / 1000.0) + "k";
+        return String.valueOf(p);
+    }
+
+    private static String trimZero(double v) {
+        String t = String.format(java.util.Locale.ROOT, "%.1f", v);
+        return t.endsWith(".0") ? t.substring(0, t.length() - 2) : t;
+    }
+
+    @Override
+    public void removed() {
+        // el probador nunca se queda puesto al cerrar
+        TryOn.clear();
+        trying = null;
+        super.removed();
     }
 
     private void toast(String msg) {
@@ -270,6 +293,7 @@ public class CosmeticsScreen extends Screen {
             long now = System.currentTimeMillis();
             CosmeticRarity rar = it.getRarity();
             if (equipped) round(g, cx - 1, cy - 1, cardW + 2, cardH + 2, CARD_SEL);
+            else if (TryOn.isTrying(it.getId())) round(g, cx - 1, cy - 1, cardW + 2, cardH + 2, 0xFF6FA8FF);
             round(g, cx, cy, cardW, cardH, hov ? CARD_HOVER : CARD);
             // fondo de miniatura con degradado según rareza
             int rc = rar.getAnimatedColor(now);
@@ -296,7 +320,7 @@ public class CosmeticsScreen extends Screen {
                 round(g, cx + cardW - pw - 2, cy + 2, pw, 11, 0xFF000000 | CosmeticRarity.lerp(rc, 0x000000, 0.35F));
                 g.drawString(this.font, tag, cx + cardW - pw + 1, cy + 4, TEXT, false);
             } else if (!owned) {
-                String price = String.valueOf(it.getCoinPrice());
+                String price = shortPrice(it.getCoinPrice());
                 int pw = this.font.width(price) + 12;
                 round(g, cx + cardW - pw - 2, cy + 2, pw, 11, BLUE);
                 g.drawString(this.font, price, cx + cardW - pw + 1, cy + 4, TEXT, false);
@@ -318,7 +342,8 @@ public class CosmeticsScreen extends Screen {
                     Component.literal(it.getRarity().getLabel()).getVisualOrderText(),
                     Component.literal("§7" + it.getDescription()).getVisualOrderText(),
                     Component.literal(CosmeticsConfig.getInstance().isUnlocked(it.getId()) ? "§aEn tu colección"
-                        : (it.isCrateOnly() ? sourceText(it) : "§b" + it.getCoinPrice() + " monedas")).getVisualOrderText()), mx, my);
+                        : (it.isCrateOnly() ? sourceText(it) : "§b" + String.format("%,d", it.getCoinPrice()) + " monedas")).getVisualOrderText(),
+                    Component.literal(CosmeticsConfig.getInstance().isUnlocked(it.getId()) ? "§8Clic: poner / quitar" : "§8Clic: probártelo gratis").getVisualOrderText()), mx, my);
             }
         }
     }
@@ -374,7 +399,7 @@ public class CosmeticsScreen extends Screen {
             g.fill(sx, sy, sx + (i % 3 == 0 ? 2 : 1), sy + (i % 3 == 0 ? 2 : 1), UiUtil.argb(i % 4 == 0 ? 0xFFFFFF : col, a));
         }
         g.drawCenteredString(this.font, "§lVista previa", cxp, headerH + 8, TEXT);
-        g.drawCenteredString(this.font, "Arrastra: girar · Rueda: zoom", cxp, headerH + 19, MUTED);
+        g.drawCenteredString(this.font, trying != null ? "§bProbando: §f" + trying.getName() : "Arrastra: girar · Rueda: zoom", cxp, headerH + 19, MUTED);
 
         // gira solo cuando no lo tocas
         if (lastFrame != 0L && !dragging && now - lastTouch > 2500L) yaw += Math.min(100L, now - lastFrame) * 0.03F;
@@ -387,17 +412,91 @@ public class CosmeticsScreen extends Screen {
             } catch (Throwable ignored) {
             }
             String nm = mc.player.getName().getString();
+            if (trying == null) {
             int nw = this.font.width(nm) + 12;
             UiUtil.round(g, cxp - nw / 2, bottom + 10, nw, 13, 0xC0101016);
             UiUtil.outline(g, cxp - nw / 2, bottom + 10, nw, 13, UiUtil.argb(col, 0x90));
             g.drawCenteredString(this.font, nm, cxp, bottom + 13, TEXT);
+            }
         }
+        if (trying != null) { renderTryBar(g, mx, my, bottom); return; }
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         int eq = 0;
         for (CosmeticCategory c : CosmeticCategory.values()) if (c.isEquippable() && CosmeticsRegistry.getItem(cfg.getEquipped(c)) != null) eq++;
         String sub = eq + " cosmético" + (eq == 1 ? "" : "s") + " equipado" + (eq == 1 ? "" : "s");
         if (sr != null) sub += " · " + sr.getName();
         g.drawCenteredString(this.font, sub, cxp, bottom + 26, MUTED);
+    }
+
+    // ------------------------------------------------------------- probador
+    private int[] buyBtn() { // x, y, w, h
+        int bottom = this.height - 34;
+        int w = Math.min(prevW - 16, 150);
+        return new int[]{prevX + (prevW - w) / 2, bottom + 6, w, 16};
+    }
+
+    private int[] cancelBtn() {
+        int[] b = buyBtn();
+        return new int[]{b[0], b[1] + 18, b[2], 11};
+    }
+
+    private boolean canBuy(CosmeticItem it) { return !it.isCrateOnly(); }
+
+    private void renderTryBar(GuiGraphics g, int mx, int my, int bottom) {
+        CosmeticItem it = trying;
+        int[] b = buyBtn();
+        boolean afford = CoinManager.getCoins() >= it.getCoinPrice();
+        boolean hov = in(mx, my, b[0], b[1], b[2], b[3]);
+        if (canBuy(it)) {
+            int c = afford ? (hov ? 0xFF3FD27A : 0xFF2FB765) : 0xFF3A3A3A;
+            round(g, b[0], b[1], b[2], b[3], c);
+            String label = afford ? "Comprar · " + String.format("%,d", it.getCoinPrice()) + " ●" : "Te faltan " + String.format("%,d", it.getCoinPrice() - CoinManager.getCoins()) + " ●";
+            g.drawCenteredString(this.font, label, b[0] + b[2] / 2, b[1] + 4, afford ? TEXT : 0xFFFF9A9A);
+        } else {
+            round(g, b[0], b[1], b[2], b[3], 0xFF2A2440);
+            g.drawCenteredString(this.font, sourceText(it), b[0] + b[2] / 2, b[1] + 4, TEXT);
+        }
+        int[] x = cancelBtn();
+        boolean hx = in(mx, my, x[0], x[1], x[2], x[3]);
+        g.drawCenteredString(this.font, hx ? "§f✕ Quitar prueba" : "§7✕ Quitar prueba", x[0] + x[2] / 2, x[1] + 1, TEXT);
+    }
+
+    private void startTry(CosmeticItem it) {
+        if (trying != null) TryOn.set(trying.getCategory(), null);
+        trying = it;
+        if (it.getCategory().isEquippable()) TryOn.set(it.getCategory(), it.getId());
+        else EmoteManager.preview(it.getId());
+        toast("§bTe lo estás probando §7· solo lo ves tú");
+    }
+
+    private void stopTry() {
+        if (trying != null) {
+            if (trying.getCategory().isEquippable()) TryOn.set(trying.getCategory(), null);
+            else if (trying.getId().equals(EmoteManager.getCurrent())) EmoteManager.stop();
+        }
+        trying = null;
+    }
+
+    private void buyTrying() {
+        CosmeticItem it = trying;
+        if (it == null || !canBuy(it)) return;
+        CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+        if (CoinManager.getCoins() < it.getCoinPrice()) {
+            toast("Te faltan " + String.format("%,d", it.getCoinPrice() - CoinManager.getCoins()) + " monedas · haz misiones");
+            return;
+        }
+        if (com.joad.client.economy.ServerWallet.isActive()) {
+            stopTry();
+            com.joad.client.economy.ServerWallet.buy(it.getId());
+            toast("Comprando " + it.getName() + "…");
+            return;
+        }
+        if (!CoinManager.spendCoins(it.getCoinPrice())) { toast("No se pudo comprar"); return; }
+        cfg.unlock(it.getId());
+        stopTry();
+        com.joad.client.fx.JoadSounds.unlock();
+        toast("§a¡" + it.getName() + " desbloqueado!");
+        if (it.getCategory().isEquippable()) cfg.setEquipped(it.getCategory(), it.getId());
     }
 
     private void renderPlayer(GuiGraphics g, int x1, int y1, int x2, int y2, int size, LivingEntity entity) {
@@ -499,10 +598,17 @@ public class CosmeticsScreen extends Screen {
         }
         if (in(mx, my, 4, this.height - 22, sideW - 8, 16)) {
             click();
+            stopTry();
             CosmeticsConfig.getInstance().unequipAll();
             EmoteManager.stop();
             toast("Cosméticos quitados");
             return true;
+        }
+        // probador: comprar / quitar prueba
+        if (trying != null) {
+            int[] bb = buyBtn(), xb = cancelBtn();
+            if (in(mx, my, bb[0], bb[1], bb[2], bb[3])) { click(); buyTrying(); return true; }
+            if (in(mx, my, xb[0], xb[1], xb[2], xb[3])) { click(); stopTry(); return true; }
         }
         // tarjetas
         if (in(mx, my, gridX, gridY, gridW, gridH)) {
@@ -536,29 +642,13 @@ public class CosmeticsScreen extends Screen {
 
     private void onCardClicked(CosmeticItem it) {
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
-        if (!cfg.isUnlocked(it.getId()) && it.isCrateOnly()) {
-            toast("§e" + it.getName() + " §7· " + sourceText(it));
-            return;
-        }
-        if (!cfg.isUnlocked(it.getId()) && com.joad.client.economy.ServerWallet.isActive()) {
-            if (CoinManager.getCoins() < it.getCoinPrice()) {
-                toast("Te faltan " + String.format("%,d", it.getCoinPrice() - CoinManager.getCoins()) + " monedas · haz misiones");
-            } else {
-                com.joad.client.economy.ServerWallet.buy(it.getId());
-                toast("Comprando " + it.getName() + "…");
-            }
-            return;
-        }
         if (!cfg.isUnlocked(it.getId())) {
-            if (CoinManager.spendCoins(it.getCoinPrice())) {
-                cfg.unlock(it.getId());
-                com.joad.client.fx.JoadSounds.unlock();
-                toast("¡" + it.getName() + " desbloqueado!");
-            } else {
-                toast("Te faltan " + String.format("%,d", it.getCoinPrice() - CoinManager.getCoins()) + " monedas · haz misiones");
-                return;
-            }
+            // v3.6: un clic en algo que no tienes te lo prueba (gratis, solo lo ves tú); se compra con el botón verde
+            if (trying != null && trying.getId().equals(it.getId())) { stopTry(); return; }
+            startTry(it);
+            return;
         }
+        if (trying != null && trying.getCategory() == it.getCategory()) stopTry();
         if (it.getCategory().isEquippable()) {
             if (it.getId().equals(cfg.getEquipped(it.getCategory()))) {
                 cfg.unequip(it.getCategory());

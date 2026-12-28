@@ -60,6 +60,8 @@ public final class RemoteCosmetics {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return null;
         if (entityId == mc.player.getId()) {
+            // tu personaje: incluye lo que te estás probando en el guardarropa (solo lo ves tú)
+            if (!com.joad.client.cosmetics.TryOn.isEmpty()) return com.joad.client.cosmetics.TryOn::look;
             CosmeticsConfig cfg = CosmeticsConfig.getInstance();
             return cfg::getEquipped;
         }

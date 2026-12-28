@@ -41,10 +41,45 @@ public class EmoteAnimator {
         m.rightLeg.y -= px; m.leftLeg.y -= px;
     }
 
-    public static void apply(PlayerModel m, String id, float t) {
+    /** Curva suave (0..1 → 0..1) sin tirones al empezar ni al terminar. */
+    static float smooth(float x) {
+        x = Mth.clamp(x, 0.0F, 1.0F);
+        return x * x * (3.0F - 2.0F * x);
+    }
+
+    /** Peso de entrada/salida del emote (0..1) con curva suave. */
+    static float blend(float t, float dur) {
+        return smooth(Math.min(t / 0.3F, (dur - t) / 0.35F));
+    }
+
+    /**
+     * Poses por pasos (robot, karate) sin saltos: cada paso dura 1/rate s y el cambio al siguiente
+     * se hace con una curva suave en el primer 35% del paso.
+     */
+    static float steps(float t, float rate, float... poses) {
+        float ph = t * rate;
+        int i = (int) Math.floor(ph);
+        float k = smooth((ph - i) / 0.35F);
+        float prev = poses[Math.floorMod(i - 1, poses.length)], cur = poses[Math.floorMod(i, poses.length)];
+        return Mth.lerp(k, prev, cur);
+    }
+
+    /** Emotes en los que todo el cuerpo se mueve mucho: sin respiración extra. */
+    private static boolean acrobatic(String id) {
+        return switch (id) {
+            case "emote_backflip", "emote_helicopter", "emote_spin", "emote_divine_spin", "emote_worm", "emote_swim", "emote_push_ups" -> true;
+            default -> false;
+        };
+    }
+
+    public static void apply(PlayerModel m, String id, float t) { apply(m, id, t, 1.0F); }
+
+    /** weight: 1 = emote completo; baja a 0 cuando el emote se corta para volver a la pose normal sin saltos. */
+    public static void apply(PlayerModel m, String id, float t, float weight) {
         float dur = getDuration(id);
         // Entrada y salida suaves
-        float e = Mth.clamp(Math.min(t / 0.2F, (dur - t) / 0.25F), 0.0F, 1.0F);
+        float e = blend(t, dur) * Mth.clamp(weight, 0.0F, 1.0F);
+        if (e <= 0.0F) return;
         switch (id) {
             case "emote_backflip" -> {
                 float k = Mth.clamp((t - 0.2F) / 1.1F, 0.0F, 1.0F), up = sin(k * PI);
@@ -56,13 +91,12 @@ public class EmoteAnimator {
                 bounce(m, up * 9.0F * e);
             }
             case "emote_robot" -> {
-                int step = (int) (t * 3.0F) % 4;
-                float ra = step == 0 ? -1.57F : step == 2 ? 0.0F : -0.8F, la = step == 1 ? -1.57F : step == 3 ? 0.0F : -0.8F;
-                rot(m.rightArm, ra, 0.0F, 0.0F, e);
-                rot(m.leftArm, la, 0.0F, 0.0F, e);
-                rot(m.head, 0.0F, step % 2 == 0 ? 0.5F : -0.5F, 0.0F, e);
-                rot(m.rightLeg, step == 1 ? -0.4F : 0.0F, 0.0F, 0.0F, e);
-                rot(m.leftLeg, step == 3 ? -0.4F : 0.0F, 0.0F, 0.0F, e);
+                // movimientos secos de robot, pero cada pose llega con una curva corta (sin saltos)
+                rot(m.rightArm, steps(t, 3.0F, -1.57F, -0.8F, 0.0F, -0.8F), 0.0F, 0.0F, e);
+                rot(m.leftArm, steps(t, 3.0F, -0.8F, -1.57F, -0.8F, 0.0F), 0.0F, 0.0F, e);
+                rot(m.head, 0.0F, steps(t, 3.0F, 0.5F, -0.5F), 0.0F, e);
+                rot(m.rightLeg, steps(t, 3.0F, 0.0F, -0.4F, 0.0F, 0.0F), 0.0F, 0.0F, e);
+                rot(m.leftLeg, steps(t, 3.0F, 0.0F, 0.0F, 0.0F, -0.4F), 0.0F, 0.0F, e);
             }
             case "emote_sit" -> {
                 rot(m.rightLeg, -1.4F, 0.15F, 0.0F, e);
@@ -113,12 +147,11 @@ public class EmoteAnimator {
                 bounce(m, -4.0F * d * e);
             }
             case "emote_karate" -> {
-                int step = (int) (t * 2.5F) % 2;
-                rot(m.rightArm, step == 0 ? -1.57F : -0.4F, 0.0F, step == 0 ? 0.0F : 0.6F, e);
-                rot(m.leftArm, step == 1 ? -1.57F : -0.4F, 0.0F, step == 1 ? 0.0F : -0.6F, e);
-                rot(m.rightLeg, step == 1 ? -1.3F : 0.0F, 0.0F, 0.0F, e);
+                rot(m.rightArm, steps(t, 2.5F, -1.57F, -0.4F), 0.0F, steps(t, 2.5F, 0.0F, 0.6F), e);
+                rot(m.leftArm, steps(t, 2.5F, -0.4F, -1.57F), 0.0F, steps(t, 2.5F, -0.6F, 0.0F), e);
+                rot(m.rightLeg, steps(t, 2.5F, 0.0F, -1.3F), 0.0F, 0.0F, e);
                 rot(m.leftLeg, 0.0F, 0.0F, -0.15F, e);
-                rot(m.body, 0.0F, step == 0 ? -0.3F : 0.3F, 0.0F, e);
+                rot(m.body, 0.0F, steps(t, 2.5F, -0.3F, 0.3F), 0.0F, e);
             }
             case "emote_guitar" -> {
                 float strum = sin(t * 14.0F);
@@ -169,7 +202,7 @@ public class EmoteAnimator {
                 bounce(m, pump * 1.5F * e);
             }
             case "emote_helicopter" -> {
-                float spin = t * 10.0F % (PI * 2);
+                float spin = Mth.wrapDegrees((float) Math.toDegrees(t * 10.0F)) * (PI / 180.0F);
                 rot(m.rightArm, 0.0F, 0.0F, PI / 2.0F, e);
                 rot(m.leftArm, 0.0F, 0.0F, -PI / 2.0F, e);
                 rot(m.body, 0.0F, spin, 0.0F, e);
@@ -198,7 +231,7 @@ public class EmoteAnimator {
             }
             case "emote_divine_spin" -> {
                 float up = Mth.clamp(t / 1.2F, 0.0F, 1.0F);
-                float spin = t * 6.0F % (PI * 2);
+                float spin = Mth.wrapDegrees((float) Math.toDegrees(t * 6.0F)) * (PI / 180.0F);
                 rot(m.body, 0.0F, spin, 0.0F, e);
                 rot(m.head, -0.3F, spin, 0.0F, e);
                 rot(m.rightArm, -0.3F, 0.0F, 2.3F, e);
@@ -210,8 +243,9 @@ public class EmoteAnimator {
             case "emote_spin" -> {
                 rot(m.rightArm, 0.0F, 0.0F, 1.5F, e);
                 rot(m.leftArm, 0.0F, 0.0F, -1.5F, e);
-                rot(m.body, 0.0F, t * 8.0F % (PI * 2), 0.0F, e);
-                rot(m.head, 0.0F, t * 8.0F % (PI * 2), 0.0F, e);
+                float spin = Mth.wrapDegrees((float) Math.toDegrees(t * 8.0F)) * (PI / 180.0F);
+                rot(m.body, 0.0F, spin, 0.0F, e);
+                rot(m.head, 0.0F, spin, 0.0F, e);
             }
             case "emote_jump" -> {
                 float j = Math.abs(sin(t * 5.0F));
@@ -338,6 +372,24 @@ public class EmoteAnimator {
                 rot(m.head, -0.15F, 0.0F, sin(t * 4.0F) * 0.15F, e);
             }
             default -> { }
+        }
+        // Respiración suave encima del emote (se ve más vivo)
+        if (!acrobatic(id)) {
+            float br = sin(t * 2.4F);
+            m.body.xRot += br * 0.012F * e;
+            m.head.xRot += br * 0.02F * e;
+            m.rightArm.zRot += (0.025F + br * 0.02F) * e;
+            m.leftArm.zRot -= (0.025F + br * 0.02F) * e;
+        }
+        // Si el torso gira, los hombros lo siguen (antes los brazos se quedaban flotando fuera del cuerpo)
+        float by = m.body.yRot;
+        if (Math.abs(by) > 1.0E-4F) {
+            m.rightArm.z = sin(by) * 5.0F;
+            m.rightArm.x = -cos(by) * 5.0F;
+            m.leftArm.z = -sin(by) * 5.0F;
+            m.leftArm.x = cos(by) * 5.0F;
+            m.rightArm.yRot += by;
+            m.leftArm.yRot += by;
         }
     }
 }

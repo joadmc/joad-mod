@@ -26,12 +26,32 @@ public abstract class PlayerModelMixin {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         if (joadId == mc.player.getId()) {
-            String emote = EmoteManager.getCurrent();
-            if (emote != null) EmoteAnimator.apply((PlayerModel) (Object) this, emote, EmoteManager.getSeconds());
+            String emote = EmoteManager.animId();
+            if (emote != null) {
+                EmoteAnimator.apply((PlayerModel) (Object) this, emote, EmoteManager.animSeconds(), EmoteManager.animWeight());
+                joad$syncOverlay();
+            }
             return;
         }
         // Emotes de los demás jugadores (los manda el servidor)
         String remote = com.joad.client.emote.RemoteEmotes.current(joadId);
-        if (remote != null) EmoteAnimator.apply((PlayerModel) (Object) this, remote, com.joad.client.emote.RemoteEmotes.seconds(joadId));
+        if (remote != null) {
+            EmoteAnimator.apply((PlayerModel) (Object) this, remote, com.joad.client.emote.RemoteEmotes.seconds(joadId), com.joad.client.emote.RemoteEmotes.weight(joadId));
+            joad$syncOverlay();
+        }
+    }
+
+    /** Antes de 1.21.2 la capa exterior de la skin (mangas, chaqueta, pantalón, gorro) es una copia: se queda atrás si no se copia otra vez. */
+    @org.spongepowered.asm.mixin.Unique
+    private void joad$syncOverlay() {
+        //? <1.21.2
+        PlayerModel m = (PlayerModel) (Object) this;
+        m.hat.copyFrom(m.head);
+        m.jacket.copyFrom(m.body);
+        m.rightSleeve.copyFrom(m.rightArm);
+        m.leftSleeve.copyFrom(m.leftArm);
+        m.rightPants.copyFrom(m.rightLeg);
+        m.leftPants.copyFrom(m.leftLeg);
+        //? end
     }
 }
