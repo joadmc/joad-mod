@@ -14,8 +14,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.io.File;
-import java.io.FileReader;
-import java.io.FileWriter;
 import java.nio.file.Path;
 import java.util.*;
 
@@ -155,7 +153,7 @@ public class CosmeticsConfig {
             return;
         }
 
-        try (FileReader reader = new FileReader(file)) {
+        try (java.io.Reader reader = SafeFiles.reader(file)) {
             JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
             if (json.has("coins")) {
                 // v2.2: sin monedas infinitas y sin límite de saldo
@@ -170,11 +168,11 @@ public class CosmeticsConfig {
             if (json.has("unlocked") && json.get("unlocked").isJsonArray()) {
                 JsonArray arr = json.getAsJsonArray("unlocked");
                 for (JsonElement el : arr) {
-                    unlockedIds.add(el.getAsString());
+                    if (el.isJsonPrimitive()) unlockedIds.add(el.getAsString());
                 }
             }
             if (json.has("grants") && json.get("grants").isJsonArray()) {
-                for (JsonElement el : json.getAsJsonArray("grants")) grants.add(el.getAsString());
+                for (JsonElement el : json.getAsJsonArray("grants")) if (el.isJsonPrimitive()) grants.add(el.getAsString());
             }
             if (json.has("equipped") && json.get("equipped").isJsonObject() && json.has("version") && json.get("version").getAsInt() >= 2) {
                 JsonObject eq = json.getAsJsonObject("equipped");
@@ -189,7 +187,8 @@ public class CosmeticsConfig {
             }
             LOGGER.info("Configuracion de cosmeticos Joad cargada. Monedas: {}", coins);
         } catch (Exception e) {
-            LOGGER.error("Error al cargar joad_cosmetics.json", e);
+            LOGGER.error("Error al cargar joad_cosmetics.json (se guardó una copia .roto)", e);
+            SafeFiles.backupBroken(file);
         }
     }
 
@@ -223,9 +222,7 @@ public class CosmeticsConfig {
             }
             json.add("equipped", eqObj);
 
-            try (FileWriter writer = new FileWriter(file)) {
-                GSON.toJson(json, writer);
-            }
+            SafeFiles.write(file, GSON.toJson(json));
         } catch (Exception e) {
             LOGGER.error("Error al guardar joad_cosmetics.json", e);
         }

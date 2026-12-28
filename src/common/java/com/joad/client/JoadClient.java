@@ -120,6 +120,32 @@ public final class JoadClient {
                 mc.execute(() -> com.joad.client.compat.Mc.setScreen(new MissionsScreen(null)));
                 return 1;
             }))
+            .then(JoadClient.<S>lit("regalar")
+                .then(RequiredArgumentBuilder.<S, String>argument("jugador", StringArgumentType.word())
+                    .suggests((c, b) -> {
+                        Minecraft mc = Minecraft.getInstance();
+                        if (mc.level != null) for (var pl : mc.level.players()) {
+                            String n = pl.getName().getString();
+                            if (mc.player == null || !n.equals(mc.player.getName().getString())) b.suggest(n);
+                        }
+                        return b.buildFuture();
+                    })
+                    .then(RequiredArgumentBuilder.<S, Integer>argument("cantidad", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 1_000_000))
+                        .executes(ctx -> {
+                            if (!com.joad.client.economy.ServerWallet.isActive()) {
+                                err.accept(ctx.getSource(), Component.literal("Los regalos de monedas funcionan en servidores con Joad Cosmetics (el servidor guarda las monedas para que nadie haga trampa)."));
+                                return 0;
+                            }
+                            String to = StringArgumentType.getString(ctx, "jugador");
+                            int amount = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "cantidad");
+                            if (amount > CoinManager.getCoins()) {
+                                err.accept(ctx.getSource(), Component.literal("No tienes suficientes monedas"));
+                                return 0;
+                            }
+                            com.joad.client.economy.ServerWallet.gift(to, amount);
+                            ok.accept(ctx.getSource(), Component.literal("§6[Joad] §7Enviando " + String.format("%,d", amount) + " monedas a §f" + to + "§7…"));
+                            return 1;
+                        }))))
             .then(JoadClient.<S>lit("clear").executes(ctx -> {
                 CosmeticsConfig.getInstance().unequipAll();
                 EmoteManager.stop();

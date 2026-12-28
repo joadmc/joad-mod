@@ -61,6 +61,8 @@ public final class ServerEconomy {
         public final Map<String, Long> base = new HashMap<>();
         public final Map<String, Integer> completions = new HashMap<>();
         public int cratesOpened;
+        /** Regalos de monedas enviados hoy (día UTC en giftDay). */
+        public long giftDay, giftSentToday;
         public long hits, levelsGained, netherSeconds, endSeconds, deepSeconds;
         transient int lastLevel = -1;
         transient long lastActionMs;
@@ -162,6 +164,7 @@ public final class ServerEconomy {
             case ShopActionPayload.BUY -> buy(p, d, a.target());
             case ShopActionPayload.OPEN_CRATE -> openCrate(p, d, a.target());
             case ShopActionPayload.CLAIM_MISSION -> claim(p, d, a.target());
+            case ShopActionPayload.GIFT -> gift(p, d, a.target());
             default -> { }
         }
     }
@@ -178,6 +181,34 @@ public final class ServerEconomy {
         d.owned.add(id);
         dirty = true;
         sync(p, "§a¡" + it.getName() + " desbloqueado!");
+    }
+
+    public static final long MAX_GIFT = 1_000_000L, MAX_GIFT_PER_DAY = 2_000_000L;
+
+    /** Regalo de monedas entre jugadores conectados: lo hace el servidor, así nadie puede inventarse monedas. */
+    private static void gift(ServerPlayer p, PlayerData d, String target) {
+        String[] parts = target == null ? new String[0] : target.trim().split(" ");
+        long amount;
+        try { amount = parts.length == 2 ? Long.parseLong(parts[1]) : -1; } catch (NumberFormatException e) { amount = -1; }
+        if (amount < 1 || amount > MAX_GIFT) { sync(p, "§cCantidad no válida (1 a 1,000,000)"); return; }
+        MinecraftServer server = p.level().getServer();
+        ServerPlayer to = server == null ? null : server.getPlayerList().getPlayerByName(parts[0]);
+        if (to == null) { sync(p, "§cEse jugador no está conectado"); return; }
+        if (to.getUUID().equals(p.getUUID())) { sync(p, "§cNo te puedes regalar monedas a ti mismo"); return; }
+        if (!applies(to)) { sync(p, "§cEse jugador no puede recibir monedas aquí"); return; }
+        long day = System.currentTimeMillis() / 86_400_000L;
+        if (d.giftDay != day) { d.giftDay = day; d.giftSentToday = 0; }
+        if (d.giftSentToday + amount > MAX_GIFT_PER_DAY) { sync(p, "§cLímite de regalos de hoy: 2,000,000 monedas"); return; }
+        if (d.coins < amount) { sync(p, "§cNo tienes suficientes monedas"); return; }
+        PlayerData r = get(to);
+        d.coins -= amount;
+        r.coins = addSafe(r.coins, amount);
+        d.giftSentToday += amount;
+        dirty = true;
+        String n = String.format("%,d", amount);
+        JoadMod.LOGGER.info("Joad: {} regaló {} monedas a {}", p.getName().getString(), amount, to.getName().getString());
+        sync(p, "§a¡Regalaste " + n + " monedas a " + to.getName().getString() + "!");
+        sync(to, "§a¡" + p.getName().getString() + " te regaló " + n + " monedas!");
     }
 
     private static void openCrate(ServerPlayer p, PlayerData d, String name) {
