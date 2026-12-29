@@ -16,7 +16,12 @@ public final class Geo {
         vc.addVertex(p, x, y, z).setColor(color).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
             .setLight(light).setNormal(p, nx, ny, nz);
         //? else
+        //? >=1.19.3
         org.joml.Vector3f n = p.normal().transform(new org.joml.Vector3f(nx, ny, nz));
+        //? else
+        com.mojang.math.Vector3f n = new com.mojang.math.Vector3f(nx, ny, nz);
+        n.transform(p.normal());
+        //? end
         vc.vertex(p.pose(), x, y, z).color((color >> 16) & 255, (color >> 8) & 255, color & 255, (color >>> 24) & 255)
             .uv(u, v).overlayCoords(OverlayTexture.NO_OVERLAY).uv2(light).normal(n.x(), n.y(), n.z()).endVertex();
         //? end

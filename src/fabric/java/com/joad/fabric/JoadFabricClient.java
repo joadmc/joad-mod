@@ -8,7 +8,9 @@ import com.joad.net.CoinRewardPayload;
 import com.joad.net.EquipPayload;
 import com.joad.net.SyncPayload;
 import net.fabricmc.api.ClientModInitializer;
+//? >=1.19
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+//? end
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 //? >=26.1
@@ -81,8 +83,13 @@ public class JoadFabricClient implements ClientModInitializer {
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(JoadClient::onClientTick);
+        //? >=1.19
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
             JoadClient.<FabricClientCommandSource>registerCommands(dispatcher,
                 FabricClientCommandSource::sendFeedback, FabricClientCommandSource::sendError));
+        //? else
+        JoadClient.<FabricClientCommandSource>registerCommands(net.fabricmc.fabric.api.client.command.v1.ClientCommandManager.DISPATCHER,
+            FabricClientCommandSource::sendFeedback, FabricClientCommandSource::sendError);
+        //? end
     }
 }

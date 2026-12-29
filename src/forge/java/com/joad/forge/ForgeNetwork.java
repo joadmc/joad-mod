@@ -136,8 +136,10 @@ final class ForgeNetwork {
             .decoder(buf -> codec.decode(buf))
             //? >=1.20.2
             .consumerMainThread((m, ctx) -> { h.handle(m, ctx.getSender()); ctx.setPacketHandled(true); })
-            //? else
+            //? elif >=1.19
             .consumerMainThread((m, ctx) -> { h.handle(m, ctx.get().getSender()); ctx.get().setPacketHandled(true); })
+            //? else
+            .consumer((m, ctx) -> { var c = ctx.get(); c.enqueueWork(() -> h.handle(m, c.getSender())); c.setPacketHandled(true); })
             //? end
             .add();
     }

@@ -18,8 +18,10 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
+//? >=1.19.4
 import org.joml.Quaternionf;
 import org.joml.Vector3f;
+//? end
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -428,17 +430,21 @@ public class CosmeticsScreen extends Screen {
         entity.setXRot(0.0F);
         entity.yHeadRot = entity.getYRot();
         entity.yHeadRotO = entity.getYRot();
+        //? >=1.19.4
         Quaternionf rot = new Quaternionf().rotateZ((float) Math.PI);
         Quaternionf cam = new Quaternionf().rotateX((float) Math.toRadians(-8));
         rot.mul(cam);
         Vector3f offset = new Vector3f(0.0F, entity.getBbHeight() / 2.0F + 0.0625F, 0.0F);
+        //? end
         try {
             //? >=1.21.6
             InventoryScreen.renderEntityInInventory(g, x1, y1, x2, y2, size, offset, rot, cam, entity);
             //? elif >=1.20.2
             InventoryScreen.renderEntityInInventory(g, (x1 + x2) / 2.0F, (y1 + y2) / 2.0F, size, offset, rot, cam, entity);
-            //? else
+            //? elif >=1.19.4
             InventoryScreen.renderEntityInInventory(g, (int) ((x1 + x2) / 2.0F), (int) ((y1 + y2) / 2.0F + offset.y() * size), (int) size, rot, cam, entity);
+            //? else
+            com.joad.client.compat.EntityPreview.render(g, (int) ((x1 + x2) / 2.0F), (int) ((y1 + y2) / 2.0F + (entity.getBbHeight() / 2.0F + 0.0625F) * size), (int) size, entity);
             //? end
         } finally {
             entity.yBodyRot = oBody;

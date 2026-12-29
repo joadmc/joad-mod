@@ -20,7 +20,7 @@ import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 //? >=26.1
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
-//? else
+//? elif >=1.19.3
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 //? end
 //? >=1.20.5
@@ -33,7 +33,9 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
+//? >=1.19.3
 import net.minecraft.world.item.CreativeModeTabs;
+//? end
 import net.minecraft.world.level.levelgen.GenerationStep;
 
 import java.nio.file.Path;
@@ -69,6 +71,7 @@ public class JoadFabric implements ModInitializer {
         JoadMod.registerFeatures((name, f) -> Registry.register(BuiltInRegistries.FEATURE, JoadMod.id(name), f));
         //? end
 
+        //? >=1.19.3
         //? >=26.1
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(entries -> {
         //? else
@@ -86,8 +89,17 @@ public class JoadFabric implements ModInitializer {
             entries.accept(JoadMod.DEEPSLATE_COIN_ORE_ITEM);
         });
 
+        //? end
+
         // Las menas de monedas solo aparecen pegadas a diamantes y otras menas (después de generar las menas normales)
+        //? >=1.18
         BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_DECORATION, JoadMod.COIN_ORE_PLACED);
+        //? else
+        var coinOre = net.minecraft.resources.ResourceKey.create(net.minecraft.core.Registry.CONFIGURED_FEATURE_REGISTRY, JoadMod.id("coin_ore"));
+        net.minecraft.core.Registry.register(net.minecraft.data.BuiltinRegistries.CONFIGURED_FEATURE, coinOre.location(),
+            com.joad.LegacyOreGen.<net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?, ?>>feature());
+        BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_DECORATION, coinOre);
+        //? end
 
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
             if (player instanceof ServerPlayer sp) JoadMod.onBlockBroken(level, sp, pos, state);

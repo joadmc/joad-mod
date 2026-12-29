@@ -33,7 +33,11 @@ public final class MissionStats {
     private static List<Block> ores = List.of(), logs = List.of(), diamonds = List.of();
     private static List<Item> foods = List.of();
     private static List<EntityType<?>> monsters = List.of();
+    //? >=1.19
     private static final List<EntityType<?>> BOSSES = List.of(EntityType.WITHER, EntityType.ENDER_DRAGON, EntityType.WARDEN, EntityType.ELDER_GUARDIAN);
+    //? else
+    private static final List<EntityType<?>> BOSSES = List.of(EntityType.WITHER, EntityType.ENDER_DRAGON, EntityType.ELDER_GUARDIAN);
+    //? end
 
     /** Arma las listas de menas, troncos, comidas y monstruos (hace falta que las etiquetas ya estén cargadas). */
     public static void rebuildCaches() {

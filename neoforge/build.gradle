@@ -1,0 +1,64 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.152'
+}
+
+// Versión de Minecraft a compilar:  ./gradlew build -Pmc=1.21.1
+def mc = (project.findProperty('mc') ?: '1.21.1').toString()
+def modProps = new Properties(); file('../gradle.properties').withInputStream { modProps.load(it) }
+def vp = new Properties(); file("../versions/${mc}.properties").withInputStream { vp.load(it) }
+if (!vp.neoforge_version) throw new GradleException("NeoForge no tiene versión para Minecraft ${mc}")
+
+apply from: '../buildlogic/preprocess.gradle'
+
+version = "${modProps.version}+neoforge-${mc}"
+group = modProps.group
+base { archivesName = modProps.archives_base_name }
+// 26.x pide Java 25; 1.20.5–1.21.x Java 21
+def javaLevel = mc.startsWith('1.') ? 21 : 25
+java.toolchain.languageVersion = JavaLanguageVersion.of(javaLevel)
+
+def genDir = layout.buildDirectory.dir('gen').get().asFile
+sourceSets.main {
+    java.srcDirs = [new File(genDir, 'java')]
+    resources.srcDirs = [new File(genDir, 'resources')]
+}
+
+neoForge {
+    version = vp.neoforge_version
+    mods { joad { sourceSet sourceSets.main } }
+}
+
+def preprocess = tasks.register('preprocess') {
+    inputs.dir('../src/common'); inputs.dir('../src/neoforge'); inputs.file('../buildlogic/preprocess.gradle')
+    inputs.property('mc', mc)
+    outputs.dir(genDir)
+    doLast {
+        project.delete(genDir)
+        ['common', 'neoforge'].each { s ->
+            ['java', 'resources'].each { k ->
+                def d = file("../src/${s}/${k}")
+                if (d.exists()) preprocessTree(d, new File(genDir, k), mc, 'neoforge')
+            }
+        }
+        int pf = vp.forge_pack as int
+        def meta = mcCompare(mc, '1.21.9') >= 0
+            ? """{"pack":{"description":"Joad Cosmetics","min_format":${pf},"max_format":${pf}}}"""
+            : """{"pack":{"description":"Joad Cosmetics","pack_format":${pf}}}"""
+        new File(genDir, 'resources/pack.mcmeta').text = meta
+    }
+}
+tasks.named('compileJava') { dependsOn preprocess }
+tasks.named('processResources') { dependsOn preprocess }
+tasks.matching { it.name == 'sourcesJar' }.configureEach { dependsOn preprocess }
+
+processResources {
+    def props = [version: modProps.version, mc_range: vp.neoforge_mc_range, neo_range: "[${vp.neoforge_version.tokenize('.')[0..1].join('.')},)".toString()]
+    inputs.properties(props)
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = javaLevel
+}

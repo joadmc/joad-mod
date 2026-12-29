@@ -31,7 +31,11 @@ public final class JoadSoundEvents {
 
     private static SoundEvent reg(JoadMod.Registrar<SoundEvent> r, String name) {
         var id = JoadMod.id(name);
+        //? >=1.19.3
         SoundEvent ev = SoundEvent.createVariableRangeEvent(id);
+        //? else
+        SoundEvent ev = new SoundEvent(id);
+        //? end
         r.accept(name, ev);
         return ev;
     }

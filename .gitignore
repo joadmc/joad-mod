@@ -47,3 +47,5 @@ forge/.gradle/
 tools/hd_textures/.orig/
 tools/**/__pycache__/
 tools/blockbench_divine/out.json
+neoforge/build/
+neoforge/.gradle/

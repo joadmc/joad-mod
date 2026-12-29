@@ -17,8 +17,8 @@ group = modProps.group
 base { archivesName = modProps.archives_base_name }
 // 26.x viene sin ofuscar (nombres de Mojang) y pide Java 25
 def unobf = !mc.startsWith('1.')
-def javaLevel = unobf ? 25 : (mcCompare(mc, '1.20.5') < 0 ? 17 : 21)
-java.toolchain.languageVersion = JavaLanguageVersion.of(javaLevel)
+def javaLevel = unobf ? 25 : (mcCompare(mc, '1.18') < 0 ? 16 : (mcCompare(mc, '1.20.5') < 0 ? 17 : 21))
+java.toolchain.languageVersion = JavaLanguageVersion.of(Math.max(17, javaLevel))   // 1.17: compila con JDK 17 apuntando a Java 16
 
 def genDir = layout.buildDirectory.dir('gen').get().asFile
 sourceSets.main {
@@ -70,7 +70,7 @@ processResources {
     def props = [version: modProps.version, mc_range: vp.forge_mc_range, forge_major: vp.forge_version.tokenize('-')[1].tokenize('.')[0]]
     inputs.properties(props)
     filesMatching('META-INF/mods.toml') { expand props }
-    if (javaLevel < 21) filesMatching('joad.client.mixins.json') { filter { it.replace('"JAVA_21"', '"JAVA_17"') } }
+    if (javaLevel < 21) filesMatching('joad.client.mixins.json') { filter { it.replace('"JAVA_21"', javaLevel < 17 ? '"JAVA_16"' : '"JAVA_17"') } }
 }
 
 tasks.withType(JavaCompile).configureEach {

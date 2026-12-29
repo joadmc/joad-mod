@@ -19,7 +19,9 @@ import net.minecraft.world.level.levelgen.feature.Feature;
 //? <26.3
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 //? end
+//? >=1.18
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+//? end
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -41,7 +43,9 @@ public final class JoadMod {
     //? else
     public static Feature<NoneFeatureConfiguration> COIN_ORE_FEATURE;
     //? end
+    //? >=1.18
     public static final ResourceKey<PlacedFeature> COIN_ORE_PLACED = ResourceKey.create(Registries.PLACED_FEATURE, id("coin_ore"));
+    //? end
 
     private JoadMod() {}
 
@@ -95,6 +99,9 @@ public final class JoadMod {
 
     private static Item simpleItem(String name) {
         Item.Properties props = new Item.Properties().stacksTo(1);
+        //? <1.19.3
+        props = props.tab(net.minecraft.world.item.CreativeModeTab.TAB_COMBAT);
+        //? end
         //? >=1.21.2
         props = props.setId(ResourceKey.create(Registries.ITEM, id(name)));
         //? end
@@ -103,6 +110,9 @@ public final class JoadMod {
 
     private static Item blockItem(String name, Block block) {
         Item.Properties props = new Item.Properties();
+        //? <1.19.3
+        props = props.tab(net.minecraft.world.item.CreativeModeTab.TAB_BUILDING_BLOCKS);
+        //? end
         //? >=1.21.2
         props = props.setId(ResourceKey.create(Registries.ITEM, id(name))).useBlockDescriptionPrefix();
         //? end

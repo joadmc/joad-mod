@@ -1,3 +1,12 @@
+## Minecraft 1.17–1.19.4 y NeoForge (29 dic 2026)
+
+- Nuevo: Joad Cosmetics funciona en Minecraft 1.17, 1.17.1, 1.18, 1.18.1, 1.18.2, 1.19, 1.19.1, 1.19.2, 1.19.3 y 1.19.4. Fabric en todas; Forge en todas menos 1.17 (Forge no tiene versión para 1.17). En Forge 1.18 no hay comandos /joad de cliente (usa la tecla del menú).
+- Nuevo: versión para NeoForge en 1.20.6, 1.21, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2 y 26.3.
+- Requisitos: Java 16 para 1.17.x, Java 17 para 1.18–1.20.4 y Java 21 o más para lo demás. En Fabric, Fabric API para tu versión.
+- New: Joad Cosmetics runs on Minecraft 1.17, 1.17.1, 1.18, 1.18.1, 1.18.2, 1.19, 1.19.1, 1.19.2, 1.19.3 and 1.19.4. Fabric on all of them; Forge on all except 1.17 (Forge has no 1.17 release). Forge 1.18 has no client /joad commands (use the menu key).
+- New: NeoForge builds for 1.20.6, 1.21, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1.2, 26.2 and 26.3.
+- Requirements: Java 16 for 1.17.x, Java 17 for 1.18–1.20.4 and Java 21+ for the rest. On Fabric, Fabric API for your version.
+
 ## Minecraft 1.20.x (28 dic 2026)
 
 - Nuevo: Joad Cosmetics funciona en Minecraft 1.20, 1.20.1, 1.20.2, 1.20.3, 1.20.4, 1.20.5 y 1.20.6. Fabric en todas; Forge en todas menos 1.20.5 (Forge no tiene versión para 1.20.5). Cada versión y loader tiene su propio archivo.

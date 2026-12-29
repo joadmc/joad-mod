@@ -3,7 +3,9 @@ package com.joad.client.compat;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+//? >=1.18.2
 import net.minecraft.core.Holder;
+//? end
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.player.Player;
@@ -38,7 +40,9 @@ public final class Mc {
     }
 
     public static SoundEvent ev(SoundEvent e) { return e; }
+    //? >=1.18.2
     public static SoundEvent ev(Holder<SoundEvent> h) { return h.value(); }
+    //? end
 
     /** Sonido de interfaz (volumen 0.25 = el de forUI(sonido, tono)). */
     public static void ui(SoundEvent e, float pitch, float volume) {
@@ -49,5 +53,7 @@ public final class Mc {
         //? end
     }
 
+    //? >=1.18.2
     public static void ui(Holder<SoundEvent> h, float pitch, float volume) { ui(h.value(), pitch, volume); }
+    //? end
 }

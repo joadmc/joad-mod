@@ -39,7 +39,7 @@ ext.evalCond = { String cond, String mc, String loader ->
                 default: return c == 0
             }
         }
-        if (t in ['fabric', 'forge']) return t == loader
+        if (t in ['fabric', 'forge', 'neoforge']) return t == loader
         throw new GradleException("Condición de preprocesador inválida: '${cond}' (token '${t}')")
     }
     parseAnd = { def v = parseUnary(); while (pos < tokens.size() && tokens[pos] == '&&') { pos++; def r = parseUnary(); v = v && r }; v }
@@ -80,6 +80,45 @@ ext.RENAMES = [
     ['1.20.5', 'net.minecraft.network.codec.StreamCodec', 'com.joad.compat.net.StreamCodec'],
     ['1.20.5', 'net.minecraft.network.codec.ByteBufCodecs', 'com.joad.compat.net.ByteBufCodecs'],
     ['1.20.5', 'UUIDUtil.STREAM_CODEC', 'com.joad.compat.net.ByteBufCodecs.UUID_CODEC'],
+    // 1.19.x y anteriores: sin GuiGraphics (se usa la copia de compat), Entity.level y onGround eran campo/isOnGround
+    ['1.20', ~/public void render\(GuiGraphics g, int (\w+), int (\w+), float (\w+)\) \{/, 'public void render(com.mojang.blaze3d.vertex.PoseStack __ps, int $1, int $2, float $3) { GuiGraphics g = new GuiGraphics(__ps);'],
+    ['1.20', 'net.minecraft.client.gui.GuiGraphics', 'com.joad.client.compat.GuiGraphics'],
+    ['1.20', '.renderEntityInInventory(g,', '.renderEntityInInventory(g.pose(),'],
+    ['1.20', '.onGround()', '.isOnGround()'],
+    // 1.19.2 y anteriores: registros en net.minecraft.core.Registry, matrices de com.mojang.math (load en vez de set)
+    ['1.19.3', 'net.minecraft.core.registries.BuiltInRegistries', 'net.minecraft.core.Registry'],
+    ['1.19.3', 'net.minecraft.core.registries.Registries', 'net.minecraft.core.Registry'],
+    ['1.19.3', 'BuiltInRegistries.', 'Registry.'],
+    ['1.19.3', ~/\bRegistries\.([A-Z_]+)\b/, 'Registry.$1_REGISTRY'],
+    ['1.19.3', 'com.mojang.math.Axis', 'com.joad.client.compat.Axis'],
+    ['1.19.3', '.pose().set(', '.pose().load('],
+    ['1.19.3', '.normal().set(', '.normal().load('],
+    ['1.20', ~/\b(p|sp|player)\.level\(\)/, '$1.level'],
+    // 1.18.2 y anteriores
+    ['1.19', '.entityTranslucentEmissive(', '.entityTranslucent('],
+    ['1.19', 'net.minecraft.util.RandomSource', 'java.util.Random'],
+    ['1.19', ~/\bRandomSource\b/, 'Random'],
+    ['1.19', 'Random.create()', 'new Random()'],
+    ['1.19', ~/getResourceManager\(\)\.open\((\w+)\)/, 'getResourceManager().getResource($1).getInputStream()'],
+    ['1.19', 'Component.literal(', 'new net.minecraft.network.chat.TextComponent('],
+    ['1.19', 'Component.translatable(', 'new net.minecraft.network.chat.TranslatableComponent('],
+    ['1.19', 'Component.empty()', 'net.minecraft.network.chat.TextComponent.EMPTY'],
+    ['1.19', 'net.minecraft.core.UUIDUtil', 'net.minecraft.core.SerializableUUID'],
+    ['1.19', 'ParticleTypes.SCULK_SOUL', 'ParticleTypes.SOUL'],
+    ['1.19', 'ClientPlayerNetworkEvent.LoggingIn', 'ClientPlayerNetworkEvent.LoggedInEvent'],
+    ['1.19', 'ClientPlayerNetworkEvent.LoggingOut', 'ClientPlayerNetworkEvent.LoggedOutEvent'],
+    ['1.19', 'net.minecraft.world.level.block.DropExperienceBlock', 'net.minecraft.world.level.block.OreBlock'],
+    ['1.19', ~/\bDropExperienceBlock\b/, 'OreBlock'],
+    ['1.19', 'net.fabricmc.fabric.api.client.command.v2.', 'net.fabricmc.fabric.api.client.command.v1.'],
+    ['1.18', 'JsonParser.parseReader(', 'new com.google.gson.JsonParser().parse('],
+    // Forge 1.17.1: paquetes "fmllegacy" y eventos de servidor FML
+    ['1.18', 'net.minecraftforge.network.', 'net.minecraftforge.fmllegacy.network.'],
+    ['1.18', 'net.minecraftforge.event.server.ServerStartedEvent', 'net.minecraftforge.fmlserverevents.FMLServerStartedEvent'],
+    ['1.18', 'net.minecraftforge.event.server.ServerStoppingEvent', 'net.minecraftforge.fmlserverevents.FMLServerStoppingEvent'],
+    ['1.18', 'ServerStartedEvent', 'FMLServerStartedEvent'],
+    ['1.18', 'ServerStoppingEvent', 'FMLServerStoppingEvent'],
+    ['1.18', 'net.minecraftforge.client.ClientRegistry', 'net.minecraftforge.fmlclient.registry.ClientRegistry'],
+    ['1.18', 'net.minecraftforge.server.ServerLifecycleHooks', 'net.minecraftforge.fmllegacy.server.ServerLifecycleHooks'],
 ]
 
 // [versión desde la que aplica, nombre de 1.21.11, nombre nuevo]: lo contrario de RENAMES,
@@ -158,6 +197,7 @@ ext.preprocessTree = { File src, File dst, String mc, String loader ->
         def rel = src.toPath().relativize(f.toPath()).toString()
         def target = new File(dst, resourcePath(rel.replace(File.separator, '/'), mc))
         target.parentFile.mkdirs()
+        if (rel.replace(File.separator, '/').contains('worldgen/') && mcCompare(mc, '1.18') < 0) return   // 1.17: la mena se crea en código (LegacyOreGen)
         if (f.name.endsWith('.java')) target.text = preprocessText(f.getText('UTF-8'), mc, loader)
         else if (rel.replace(File.separator, '/').contains('worldgen/configured_feature') && mcCompare(mc, '26.3') >= 0) {
             def j = new groovy.json.JsonSlurper().parse(f)

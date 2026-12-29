@@ -12,7 +12,7 @@ def modProps = new Properties(); file('../gradle.properties').withInputStream { 
 def vp = new Properties(); file("../versions/${mc}.properties").withInputStream { vp.load(it) }
 
 apply from: '../buildlogic/preprocess.gradle'
-def javaLevel = unobf ? 25 : (mcCompare(mc, '1.20.5') < 0 ? 17 : 21)
+def javaLevel = unobf ? 25 : (mcCompare(mc, '1.18') < 0 ? 16 : (mcCompare(mc, '1.20.5') < 0 ? 17 : 21))
 
 version = "${modProps.version}+fabric-${mc}"
 group = modProps.group
@@ -66,7 +66,7 @@ processResources {
     def props = [version: project.version, mc_range: vp.fabric_mc_range, java_min: javaLevel]
     inputs.properties(props)
     filesMatching('fabric.mod.json') { expand props }
-    if (javaLevel < 21) filesMatching('joad.client.mixins.json') { filter { it.replace('"JAVA_21"', '"JAVA_17"') } }
+    if (javaLevel < 21) filesMatching('joad.client.mixins.json') { filter { it.replace('"JAVA_21"', javaLevel < 17 ? '"JAVA_16"' : '"JAVA_17"') } }
 }
 
 tasks.withType(JavaCompile).configureEach { it.options.release = javaLevel; it.options.encoding = 'UTF-8' }
