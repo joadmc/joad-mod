@@ -24,15 +24,21 @@ public class CoinManager {
         long before = config.getCoins();
         long after = before > Long.MAX_VALUE - amount ? Long.MAX_VALUE : before + amount;
         if (after != before) config.setCoins(after);
-        return (int) (after - before);
+        int got = (int) (after - before);
+        com.joad.client.cloud.CloudSync.earn(got, reason);
+        return got;
     }
 
-    public static boolean spendCoins(int amount) {
+    public static boolean spendCoins(int amount) { return spendCoins(amount, "other"); }
+
+    /** what: "item:&lt;id&gt;" para una compra, "crate:&lt;tipo&gt;" para una caja (así la nube sabe qué fue). */
+    public static boolean spendCoins(int amount, String what) {
         if (amount <= 0) return true;
         if (ServerWallet.isActive()) return false; // en servidores se compra con ServerWallet
         CosmeticsConfig config = CosmeticsConfig.getInstance();
         if (config.getCoins() >= amount) {
             config.setCoins(config.getCoins() - amount);
+            com.joad.client.cloud.CloudSync.spend(amount, what);
             return true;
         }
         return false;

@@ -42,7 +42,7 @@ public final class CommunityCodes {
         if (ServerWallet.isActive()) return Result.SERVER;
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         if (cfg.isOwnedForReal(item) || !cfg.claimGrant("code_" + hash(code).substring(0, 12))) return Result.ALREADY;
-        cfg.unlock(item);
+        cfg.unlock(item, "code");
         return Result.OK;
     }
 }

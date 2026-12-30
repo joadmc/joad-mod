@@ -1,3 +1,19 @@
+### Joad Cosmetics v3.8.0 (beta, en preparación)
+
+**Español**
+
+- **Cuenta en la nube (beta, apagada por defecto):** tus cosméticos, monedas, misiones, conjuntos y lo que llevas puesto se guardan en tu cuenta y se bajan en cualquier computadora. Se enciende con `/joad nube activar` y se mira con `/joad nube`.
+- **Premium se vincula solo:** con una cuenta de Minecraft premium no hay que hacer nada; se comprueba con Mojang y tu token de Minecraft nunca sale hacia nuestra web.
+- **No premium, offline o Android:** `/joad vincular` te da un código de 8 caracteres (caduca en 10 minutos, sirve una vez). Lo escribes en la web con tu cuenta de Google o tu correo y confirmas dos veces: en la web y en el juego (`/joad vincular si`).
+- **Sin internet se sigue jugando:** los cambios se guardan y se suben solos después. `/joad sincronizar` sube todo ya. `/joad desvincular` cierra la sesión en ese dispositivo.
+- En servidores con el mod sigue mandando el servidor (sus monedas no se mezclan con la nube).
+
+**English**
+
+- **Cloud account (beta, off by default):** cosmetics, coins, missions, outfits and what you wear are saved to your account. Turn it on with `/joad cloud on`.
+- **Premium links automatically** through Mojang; your Minecraft token is never sent to our website. Non-premium/offline/Android players use `/joad link` and a one-time 8-character code confirmed on the website and in game (`/joad link yes`).
+- Works offline and uploads later (`/joad sync`). `/joad unlink` signs out this device. Modded servers keep their own wallet.
+
 ### Joad Cosmetics v3.7.0 (Minecraft 1.17 – 26.4.1 · Fabric, Forge y NeoForge)
 
 **Español**

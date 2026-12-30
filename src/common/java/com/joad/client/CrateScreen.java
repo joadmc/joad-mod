@@ -256,7 +256,7 @@ public class CrateScreen extends Screen {
             toast(com.joad.cosmetics.Tr.of("gui.joad.opening", "§7Abriendo…"));
             return;
         }
-        if (!CoinManager.spendCoins(t.getPrice())) {
+        if (!CoinManager.spendCoins(t.getPrice(), "crate:" + t.name())) {
             toast(com.joad.cosmetics.Tr.of("gui.joad.not_enough", "§cNo tienes suficientes monedas"));
             return;
         }
@@ -361,7 +361,7 @@ public class CrateScreen extends Screen {
         if (com.joad.client.economy.ServerWallet.isActive()) return; // en servidores ya lo guardó el servidor
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         if (duplicate) CoinManager.addCoins(refund, "crate_dup");
-        else cfg.unlock(won.getId());
+        else cfg.unlock(won.getId(), "crate");
         cfg.addCrateOpened();
     }
 

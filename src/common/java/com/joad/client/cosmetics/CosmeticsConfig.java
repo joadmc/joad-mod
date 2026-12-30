@@ -233,12 +233,100 @@ public class CosmeticsConfig {
         return unlockedIds.contains(id);
     }
 
-    public void unlock(String id) {
+    public void unlock(String id) { unlock(id, "other"); }
+
+    /** source: de dónde salió ("buy", "crate", "mission:&lt;id&gt;", "code"...), para la nube. */
+    public void unlock(String id, String source) {
         if (com.joad.client.economy.ServerWallet.isActive()) return; // en servidores solo desbloquea el servidor
         if (id != null && !id.isEmpty()) {
-            unlockedIds.add(id);
+            boolean isNew = unlockedIds.add(id);
             save();
+            if (isNew) com.joad.client.cloud.CloudSync.unlock(id, source);
         }
+    }
+
+    // ------------------------------------------------------------ nube (v3.8.0)
+    public JsonArray exportCloudOwned() {
+        JsonArray a = new JsonArray();
+        for (String id : unlockedIds) a.add(id);
+        return a;
+    }
+
+    /** Perfil que se sincroniza: equipado, conjuntos, favoritos y variantes de color. */
+    public JsonObject exportCloudProfile() {
+        JsonObject p = new JsonObject();
+        JsonObject eq = new JsonObject();
+        for (Map.Entry<CosmeticCategory, String> e : equipped.entrySet()) eq.addProperty(e.getKey().name(), e.getValue());
+        p.add("equipped", eq);
+        JsonObject outs = new JsonObject();
+        for (Map.Entry<String, Map<String, String>> o : outfits.entrySet()) {
+            JsonObject set = new JsonObject();
+            for (Map.Entry<String, String> e : o.getValue().entrySet()) set.addProperty(e.getKey(), e.getValue());
+            outs.add(o.getKey(), set);
+        }
+        p.add("outfits", outs);
+        JsonArray fav = new JsonArray();
+        for (String f : favorites) fav.add(f);
+        p.add("favorites", fav);
+        JsonArray favOut = new JsonArray();
+        for (String f : favoriteOutfits) favOut.add(f);
+        p.add("favoriteOutfits", favOut);
+        JsonObject vars = new JsonObject();
+        for (Map.Entry<String, Integer> e : variants.entrySet()) vars.addProperty(e.getKey(), e.getValue());
+        p.add("variants", vars);
+        return p;
+    }
+
+    /** Pone lo que dice la nube. profile == null deja el perfil local como está. */
+    public void applyCloud(java.util.Collection<String> owned, long cloudCoins, JsonObject profile) {
+        unlockedIds.clear();
+        unlockedIds.addAll(owned);
+        coins = Math.max(0, cloudCoins);
+        if (profile != null) {
+            try {
+                if (profile.has("equipped") && profile.get("equipped").isJsonObject()) {
+                    equipped.clear();
+                    JsonObject eq = profile.getAsJsonObject("equipped");
+                    for (CosmeticCategory cat : CosmeticCategory.values()) {
+                        if (!eq.has(cat.name())) continue;
+                        String v = eq.get(cat.name()).getAsString();
+                        CosmeticItem it = CosmeticsRegistry.getItem(v);
+                        if (it != null && it.getCategory() == cat && isUnlocked(v)) equipped.put(cat, v);
+                    }
+                }
+                if (profile.has("outfits") && profile.get("outfits").isJsonObject()) {
+                    outfits.clear();
+                    for (Map.Entry<String, JsonElement> o : profile.getAsJsonObject("outfits").entrySet()) {
+                        if (!o.getValue().isJsonObject() || outfits.size() >= MAX_OUTFITS) continue;
+                        Map<String, String> set = new LinkedHashMap<>();
+                        for (Map.Entry<String, JsonElement> e : o.getValue().getAsJsonObject().entrySet()) set.put(e.getKey(), e.getValue().getAsString());
+                        outfits.put(outfitKey(o.getKey()), set);
+                    }
+                }
+                if (profile.has("favorites") && profile.get("favorites").isJsonArray()) {
+                    favorites.clear();
+                    for (JsonElement el : profile.getAsJsonArray("favorites")) favorites.add(el.getAsString());
+                }
+                if (profile.has("favoriteOutfits") && profile.get("favoriteOutfits").isJsonArray()) {
+                    favoriteOutfits.clear();
+                    for (JsonElement el : profile.getAsJsonArray("favoriteOutfits")) {
+                        String k = outfitKey(el.getAsString());
+                        if (outfits.containsKey(k)) favoriteOutfits.add(k);
+                    }
+                }
+                if (profile.has("variants") && profile.get("variants").isJsonObject()) {
+                    variants.clear();
+                    for (Map.Entry<String, JsonElement> e : profile.getAsJsonObject("variants").entrySet()) {
+                        int v = e.getValue().getAsInt();
+                        if (v > 0) variants.put(e.getKey(), v);
+                    }
+                }
+            } catch (Exception e) {
+                LOGGER.warn("Perfil de la nube con un formato raro; se ignoró una parte", e);
+            }
+            equipListener.run();
+        }
+        save();
     }
 
     public String getEquipped(CosmeticCategory category) {
@@ -421,5 +509,6 @@ public class CosmeticsConfig {
         } catch (Exception e) {
             LOGGER.error("Error al guardar joad_cosmetics.json", e);
         }
+        com.joad.client.cloud.CloudSync.markProfileDirty();
     }
 }

@@ -541,8 +541,8 @@ public class CosmeticsScreen extends Screen {
             toast(com.joad.cosmetics.Tr.f("gui.joad.buying", "Comprando %s…", it.getName()));
             return;
         }
-        if (!CoinManager.spendCoins(it.getCoinPrice())) { toast(com.joad.cosmetics.Tr.of("gui.joad.buy_failed", "No se pudo comprar")); return; }
-        cfg.unlock(it.getId());
+        if (!CoinManager.spendCoins(it.getCoinPrice(), "item:" + it.getId())) { toast(com.joad.cosmetics.Tr.of("gui.joad.buy_failed", "No se pudo comprar")); return; }
+        cfg.unlock(it.getId(), "buy");
         stopTry();
         com.joad.client.fx.JoadSounds.unlock();
         toast("§a" + com.joad.cosmetics.Tr.f("gui.joad.unlocked", "¡%s desbloqueado!", it.getName()));

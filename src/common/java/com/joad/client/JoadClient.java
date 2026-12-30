@@ -61,6 +61,7 @@ public final class JoadClient {
         try { com.joad.client.net.RemoteCosmetics.onClientTick(client); } catch (Throwable t) { LOGGER.debug("Joad sync", t); }
         try { CosmeticEffects.onClientTick(client); } catch (Throwable ignored) { }
         try { MissionManager.onClientTick(client); } catch (Throwable t) { LOGGER.debug("Joad misiones", t); }
+        try { com.joad.client.cloud.CloudSync.onClientTick(client); } catch (Throwable t) { LOGGER.debug("Joad nube", t); }
     }
 
     /** Menas de monedas: el servidor sortea el premio (1 a 10) y lo manda aquí. Llamar en el hilo del cliente. */
@@ -110,6 +111,58 @@ public final class JoadClient {
     private static <S> LiteralArgumentBuilder<S> lit(String name) { return LiteralArgumentBuilder.literal(name); }
 
     /** Comandos /joad y /emote, para cualquier tipo de "source" del cargador. */
+    // ------------------------------------------------------------ nube (v3.8.0, beta, apagada por defecto)
+    private static Component cloudMsg(String text) { return Component.literal("§b☁ §f" + text); }
+
+    private static <S> com.mojang.brigadier.builder.LiteralArgumentBuilder<S> cloudCmd(String name, String on, String off, BiConsumer<S, Component> ok) {
+        return JoadClient.<S>lit(name)
+            .executes(ctx -> { ok.accept(ctx.getSource(), cloudMsg(com.joad.client.cloud.CloudSync.statusLine())); return 1; })
+            .then(JoadClient.<S>lit(on).executes(ctx -> {
+                com.joad.client.cloud.CloudSync.setEnabled(true);
+                ok.accept(ctx.getSource(), cloudMsg(com.joad.cosmetics.Tr.of("msg.joad.cloud_on", "Nube encendida (beta). Si eres premium se vincula sola; si no, usa §e/joad vincular§f.")));
+                return 1;
+            }))
+            .then(JoadClient.<S>lit(off).executes(ctx -> {
+                com.joad.client.cloud.CloudSync.setEnabled(false);
+                ok.accept(ctx.getSource(), cloudMsg(com.joad.cosmetics.Tr.of("msg.joad.cloud_off", "Nube apagada. Se juega solo en local (la cuenta sigue vinculada en este dispositivo).")));
+                return 1;
+            }));
+    }
+
+    private static <S> com.mojang.brigadier.builder.LiteralArgumentBuilder<S> linkCmd(String name, String yes, String no, BiConsumer<S, Component> ok, BiConsumer<S, Component> err) {
+        return JoadClient.<S>lit(name)
+            .executes(ctx -> {
+                com.joad.client.cloud.CloudState st = com.joad.client.cloud.CloudSync.state();
+                if (!st.enabled) { err.accept(ctx.getSource(), cloudMsg(com.joad.cosmetics.Tr.of("msg.joad.cloud_need_on", "Primero enciende la nube con §e/joad nube activar§f."))); return 0; }
+                if (st.linked()) { ok.accept(ctx.getSource(), cloudMsg(com.joad.client.cloud.CloudSync.statusLine())); return 1; }
+                if (!com.joad.client.cloud.CloudSync.startLink()) { err.accept(ctx.getSource(), cloudMsg(com.joad.cosmetics.Tr.of("msg.joad.cloud_busy", "Espera un momento y vuelve a probar."))); return 0; }
+                ok.accept(ctx.getSource(), cloudMsg(com.joad.cosmetics.Tr.of("msg.joad.cloud_asking", "Pidiendo un código…")));
+                return 1;
+            })
+            .then(JoadClient.<S>lit(yes).executes(ctx -> confirmCmd(ctx.getSource(), true, err)))
+            .then(JoadClient.<S>lit(no).executes(ctx -> confirmCmd(ctx.getSource(), false, err)));
+    }
+
+    private static <S> int confirmCmd(S src, boolean accept, BiConsumer<S, Component> err) {
+        if (!com.joad.client.cloud.CloudSync.waitingConfirm()) {
+            err.accept(src, cloudMsg(com.joad.cosmetics.Tr.of("msg.joad.cloud_nothing", "No hay ninguna vinculación esperando. Escribe el código en la web primero.")));
+            return 0;
+        }
+        com.joad.client.cloud.CloudSync.confirm(accept);
+        return 1;
+    }
+
+    private static <S> void signOut(S src, BiConsumer<S, Component> ok) {
+        com.joad.client.cloud.CloudSync.signOutDevice();
+        ok.accept(src, cloudMsg(com.joad.cosmetics.Tr.f("msg.joad.cloud_signed_out", "Sesión cerrada en este dispositivo. Tus datos siguen en tu cuenta. Para cambiar o quitar el jugador de la cuenta entra en %s (pide tu login y tarda 24 h).", com.joad.client.cloud.CloudSync.linkPage().replace("/vincular", "/mis-dispositivos"))));
+    }
+
+    private static <S> void syncCmd(S src, BiConsumer<S, Component> ok, BiConsumer<S, Component> err) {
+        if (com.joad.client.economy.ServerWallet.isActive()) { err.accept(src, cloudMsg(com.joad.cosmetics.Tr.of("msg.joad.cloud_server", "En este servidor manda el servidor: la nube espera a que salgas."))); return; }
+        if (com.joad.client.cloud.CloudSync.syncNow()) ok.accept(src, cloudMsg(com.joad.cosmetics.Tr.of("msg.joad.cloud_syncing", "Sincronizando…")));
+        else err.accept(src, cloudMsg(com.joad.client.cloud.CloudSync.statusLine()));
+    }
+
     public static <S> void registerCommands(CommandDispatcher<S> dispatcher, BiConsumer<S, Component> ok, BiConsumer<S, Component> err) {
         dispatcher.register(JoadClient.<S>lit("joad")
             .executes(ctx -> { openMenu(); return 1; })
@@ -291,6 +344,14 @@ public final class JoadClient {
                         default -> { err.accept(ctx.getSource(), Component.literal(com.joad.cosmetics.Tr.of("msg.joad.code_invalid", "Ese código no existe"))); return 0; }
                     }
                 })))
+            .then(JoadClient.<S>cloudCmd("nube", "activar", "desactivar", ok))
+            .then(JoadClient.<S>cloudCmd("cloud", "on", "off", ok))
+            .then(JoadClient.<S>linkCmd("vincular", "si", "no", ok, err))
+            .then(JoadClient.<S>linkCmd("link", "yes", "no", ok, err))
+            .then(JoadClient.<S>lit("desvincular").executes(ctx -> { signOut(ctx.getSource(), ok); return 1; }))
+            .then(JoadClient.<S>lit("unlink").executes(ctx -> { signOut(ctx.getSource(), ok); return 1; }))
+            .then(JoadClient.<S>lit("sincronizar").executes(ctx -> { syncCmd(ctx.getSource(), ok, err); return 1; }))
+            .then(JoadClient.<S>lit("sync").executes(ctx -> { syncCmd(ctx.getSource(), ok, err); return 1; }))
             .then(JoadClient.<S>lit("coins").executes(ctx -> {
                 ok.accept(ctx.getSource(), Component.literal("§6[Joad] §e" + com.joad.cosmetics.Tr.f("msg.joad.balance", "Saldo: %s", CoinManager.getFormattedCoins())));
                 return 1;

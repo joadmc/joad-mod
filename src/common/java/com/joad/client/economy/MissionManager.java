@@ -82,7 +82,7 @@ public final class MissionManager {
         int got = CoinManager.addCoins(m.reward(), "mission:" + m.id());
         if (m.itemId() != null) {
             com.joad.client.cosmetics.CosmeticsConfig cfg = com.joad.client.cosmetics.CosmeticsConfig.getInstance();
-            if (!cfg.isOwnedForReal(m.itemId())) cfg.unlock(m.itemId());
+            if (!cfg.isOwnedForReal(m.itemId())) cfg.unlock(m.itemId(), "mission:" + m.id());
         }
         progress.put(m.id(), 0L);
         completions.merge(m.id(), 1, Integer::sum);
@@ -289,5 +289,37 @@ public final class MissionManager {
         } catch (Exception e) {
             LOGGER.error("Error al guardar joad_missions.json", e);
         }
+        com.joad.client.cloud.CloudSync.markMissionsDirty();
+    }
+
+    /** Nube: progreso y veces completada de cada misión. */
+    public static JsonObject exportCloud() {
+        ensureLoaded();
+        JsonObject json = new JsonObject();
+        JsonObject pr = new JsonObject(), co = new JsonObject();
+        for (Map.Entry<String, Long> e : progress.entrySet()) pr.addProperty(e.getKey(), e.getValue());
+        for (Map.Entry<String, Integer> e : completions.entrySet()) co.addProperty(e.getKey(), e.getValue());
+        json.add("progress", pr);
+        json.add("completions", co);
+        return json;
+    }
+
+    /** Nube: en cada misión gana quien la completó más veces; si empatan, el mayor progreso (así no se cobra dos veces). */
+    public static void applyCloud(JsonObject cloud) {
+        ensureLoaded();
+        JsonObject pr = cloud.has("progress") && cloud.get("progress").isJsonObject() ? cloud.getAsJsonObject("progress") : new JsonObject();
+        JsonObject co = cloud.has("completions") && cloud.get("completions").isJsonObject() ? cloud.getAsJsonObject("completions") : new JsonObject();
+        boolean changed = false;
+        for (Mission m : ALL) {
+            long cp = pr.has(m.id()) ? pr.get(m.id()).getAsLong() : 0L;
+            int cc = co.has(m.id()) ? co.get(m.id()).getAsInt() : 0;
+            long[] win = com.joad.client.cloud.CloudLogic.mergeMission(completions.getOrDefault(m.id(), 0), progress.getOrDefault(m.id(), 0L), cc, cp);
+            if (win[0] != completions.getOrDefault(m.id(), 0) || win[1] != progress.getOrDefault(m.id(), 0L)) {
+                completions.put(m.id(), (int) win[0]);
+                progress.put(m.id(), win[1]);
+                changed = true;
+            }
+        }
+        if (changed) save();
     }
 }
