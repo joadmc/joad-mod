@@ -30,6 +30,8 @@ import java.util.*;
 public final class MissionManager {
     private MissionManager() {}
 
+    /** true si el archivo dañado no se pudo respaldar. */
+    private static boolean saveBlocked;
     private static final Logger LOGGER = LoggerFactory.getLogger("joad-missions");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -268,11 +270,15 @@ public final class MissionManager {
             }
         } catch (Exception e) {
             LOGGER.error("Error al cargar joad_missions.json (se guardó una copia .roto)", e);
-            com.joad.client.cosmetics.SafeFiles.backupBroken(f);
+            if (!com.joad.client.cosmetics.SafeFiles.backupBroken(f)) {
+                saveBlocked = true; // sin copia del archivo roto, nunca lo sobrescribimos
+                LOGGER.error("No se pudo respaldar joad_missions.json; no se sobrescribirá");
+            }
         }
     }
 
     public static void save() {
+        if (saveBlocked) return;
         dirty = false;
         saveTimer = 0;
         File f = file();

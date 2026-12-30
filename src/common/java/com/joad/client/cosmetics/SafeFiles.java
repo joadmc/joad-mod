@@ -35,11 +35,15 @@ public final class SafeFiles {
     }
 
     /** Copia un archivo que no se pudo leer para que nadie pierda sus datos al sobrescribirlo. */
-    public static void backupBroken(File file) {
+    /** @return true si la copia se hizo (o no había archivo); false si falló y no conviene sobrescribirlo. */
+    public static boolean backupBroken(File file) {
         try {
-            if (!file.exists()) return;
+            if (!file.exists()) return true;
             Path b = file.toPath().resolveSibling(file.getName() + ".roto-" + System.currentTimeMillis());
             Files.copy(file.toPath(), b, StandardCopyOption.REPLACE_EXISTING);
-        } catch (Exception ignored) { }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 }

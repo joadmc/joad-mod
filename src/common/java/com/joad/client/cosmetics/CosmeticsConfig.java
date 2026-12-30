@@ -42,6 +42,8 @@ public class CosmeticsConfig {
     private final Map<String, Integer> variants = new HashMap<>();
     /** v3.6: la armadura de verdad tapa los cosméticos de esa ranura. */
     private boolean armorHidesCosmetics = true;
+    /** true si el archivo dañado no se pudo respaldar: así nunca se sobrescribe. */
+    private boolean saveBlocked;
 
     private static Runnable equipListener = () -> { };
 
@@ -352,6 +354,7 @@ public class CosmeticsConfig {
             }
             if (json.has("equipped") && json.get("equipped").isJsonObject() && json.has("version") && json.get("version").getAsInt() >= 2) {
                 JsonObject eq = json.getAsJsonObject("equipped");
+                equipped.clear(); // lo que el jugador se quitó no debe volver con los valores iniciales
                 for (CosmeticCategory cat : CosmeticCategory.values()) {
                     if (eq.has(cat.name())) {
                         String v = eq.get(cat.name()).getAsString();
@@ -364,11 +367,15 @@ public class CosmeticsConfig {
             LOGGER.info("Configuracion de cosmeticos Joad cargada. Monedas: {}", coins);
         } catch (Exception e) {
             LOGGER.error("Error al cargar joad_cosmetics.json (se guardó una copia .roto)", e);
-            SafeFiles.backupBroken(file);
+            if (!SafeFiles.backupBroken(file)) {
+                saveBlocked = true; // sin copia del archivo roto, nunca lo sobrescribimos
+                LOGGER.error("No se pudo respaldar joad_cosmetics.json; no se sobrescribirá");
+            }
         }
     }
 
     public void save() {
+        if (saveBlocked) return;
         File file = getConfigFile();
         try {
             File parent = file.getParentFile();
