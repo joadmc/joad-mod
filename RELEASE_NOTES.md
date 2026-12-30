@@ -6,6 +6,8 @@
 - New: English commands `/joad crates`, `/joad quests` and `/joad effects` (the Spanish ones still work).
 - La descripción del mod (Mod Menu / lista de mods) ahora también está en inglés.
 - The mod description (Mod Menu / mods list) is now in English too.
+- Corregido (30 dic, mismo día): en el primer arreglo los textos nuevos de inglés y español estaban intercambiados.
+- Fixed (30 Dec, same day): in the first build of this fix the new English and Spanish texts were swapped.
 
 ## Minecraft 1.17–1.19.4 y NeoForge (29 dic 2026)
 
