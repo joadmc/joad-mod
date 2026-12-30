@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 
 /**
  * Llamadas HTTP a la API de Joad Cosmetics (y a Mojang para premium). Solo java.base, para que funcione
- * igual en Fabric, Forge, NeoForge y Android. Nunca se registra el cuerpo ni el token en el log.
+ * igual en Fabric, Forge, NeoForge y Android. (parseReader y no parseString: el Gson de 1.17 no lo tiene.) Nunca se registra el cuerpo ni el token en el log.
  */
 public final class CloudApi {
     public static final String MOJANG_JOIN = "https://sessionserver.mojang.com/session/minecraft/join";
@@ -71,7 +71,7 @@ public final class CloudApi {
                 String text = readAll(in, 1 << 20);
                 if (!text.isBlank()) {
                     try {
-                        JsonElement e = JsonParser.parseString(text);
+                        JsonElement e = JsonParser.parseReader(new java.io.StringReader(text));
                         if (e.isJsonObject()) json = e.getAsJsonObject();
                     } catch (Exception ignored) { }
                 }
