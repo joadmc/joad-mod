@@ -50,7 +50,9 @@ public class OutfitsScreen extends Screen {
         return name.equals(cur) ? com.joad.cosmetics.Tr.of("gui.joad.outfit_wearing", "§a✔ Lo llevas puesto") : com.joad.cosmetics.Tr.of("gui.joad.outfit_click_hint", "§7Clic en Poner para cambiar");
     }
 
+    //? >=1.20.2
     @Override
+    //? end
     //? >=26.4
     public void extractBackground(GuiGraphics g) { int mouseX = g.mouseX(), mouseY = g.mouseY(); float pt = g.partialTicks();
     //? elif >=26.1
