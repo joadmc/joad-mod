@@ -3,6 +3,11 @@ package com.joad.cosmetics;
 import java.util.*;
 
 public class CosmeticsRegistry {
+    /** v3.6: cosméticos que solo se consiguen con un código de la comunidad (nunca salen en cajas ni se compran). */
+    private static final java.util.Set<String> CODE_ONLY = java.util.Set.of("cape_community");
+
+    public static boolean isCodeOnly(String id) { return id != null && CODE_ONLY.contains(id); }
+
     private static final Map<String, CosmeticItem> ITEMS_BY_ID = new LinkedHashMap<>();
     private static final Map<CosmeticCategory, List<CosmeticItem>> ITEMS_BY_CATEGORY = new EnumMap<>(CosmeticCategory.class);
 
@@ -285,6 +290,9 @@ public class CosmeticsRegistry {
         reg("acc_legend_crown", "Legend Crown", "Corona de oro con gemas · misión: derrota 10,000 monstruos", A, CosmeticRarity.UNIQUE, 8000, "icons/acc_legend_crown");
         reg("wings_champion", "Champion Wings", "Alas de laurel dorado · misión: vuela 250,000 bloques", W, CosmeticRarity.UNIQUE, 8000, "icons/wings_champion");
         reg("pet_trophy", "Golden Trophy", "Un trofeo de oro que te sigue · misión: mina 500 diamantes", M, CosmeticRarity.UNIQUE, 8000, "icons/pet_trophy");
+
+        // ===== EXCLUSIVO v3.6: código de la comunidad (Discord) =====
+        reg("cape_community", "Community Cape", "Capa morada con la corona de Joad · código de la comunidad", K, CosmeticRarity.MYTHIC, 8000, "icons/cape_community");
 
         // ===== CAPAS v2.3 =====
         reg("cape_creeper", "Creeper Cape", "Capa verde con la cara de un creeper", K, C, 150, "icons/cape_creeper");

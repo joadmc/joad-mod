@@ -44,7 +44,7 @@ public class CrateScreen extends Screen {
     private long lastFrame = 0L;
 
     public CrateScreen(Screen parent) {
-        super(Component.literal("Joad Crates"));
+        super(Component.literal(com.joad.cosmetics.Tr.of("gui.joad.crates_narrator", "Cajas Joad")));
         this.parent = parent;
     }
 
@@ -91,6 +91,10 @@ public class CrateScreen extends Screen {
     public void render(GuiGraphics g, int mx, int my, float pt) {
     //? end
         long now = System.currentTimeMillis();
+        if (waitingServer && now - waitingSince > 5000L) {
+            waitingServer = false;
+            toast(com.joad.cosmetics.Tr.of("gui.joad.server_timeout", "§cEl servidor no respondió. Inténtalo de nuevo"));
+        }
         // fondo con degradado
         g.fillGradient(0, 0, this.width, this.height, 0xF2100C18, 0xF2060608);
         int glowCol = state == State.SELECT ? 0x2F6BEA : (won != null && state == State.REVEAL ? won.getRarity().getAnimatedColor(now) : crate.getColor());
@@ -234,6 +238,9 @@ public class CrateScreen extends Screen {
 
     // ---------------------------------------------------------------- ruleta
     private boolean waitingServer = false;
+    private long waitingSince = 0L;
+    /** false mientras hay un premio de la ruleta sin guardar. */
+    private boolean settled = true;
 
     private void open(CrateType t) {
         if (com.joad.client.economy.ServerWallet.isActive()) {
@@ -244,6 +251,7 @@ public class CrateScreen extends Screen {
                 return;
             }
             waitingServer = true;
+            waitingSince = System.currentTimeMillis();
             com.joad.client.economy.ServerWallet.openCrate(t.name());
             toast(com.joad.cosmetics.Tr.of("gui.joad.opening", "§7Abriendo…"));
             return;
@@ -271,6 +279,8 @@ public class CrateScreen extends Screen {
     }
 
     private void startSpin(CrateType t, CosmeticItem prize, boolean dup, int refundCoins) {
+        settle(); // por si quedaba un premio anterior pendiente
+        settled = false;
         crate = t;
         won = prize;
         duplicate = dup;
@@ -344,14 +354,27 @@ public class CrateScreen extends Screen {
         UiUtil.rarityGlow(g, x, y, w, h, r, now);
     }
 
+    /** Entrega el premio una sola vez. */
+    private void settle() {
+        if (settled) return;
+        settled = true;
+        if (com.joad.client.economy.ServerWallet.isActive()) return; // en servidores ya lo guardó el servidor
+        CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+        if (duplicate) CoinManager.addCoins(refund, "crate_dup");
+        else cfg.unlock(won.getId());
+        cfg.addCrateOpened();
+    }
+
+    /** Si otra pantalla reemplaza a esta a media ruleta, el premio ya pagado no se pierde. */
+    @Override
+    public void removed() {
+        settle();
+        super.removed();
+    }
+
     private void finishSpin() {
         if (state != State.SPIN) return;
-        CosmeticsConfig cfg = CosmeticsConfig.getInstance();
-        if (!com.joad.client.economy.ServerWallet.isActive()) { // en servidores ya lo guardó el servidor
-            if (duplicate) CoinManager.addCoins(refund, "crate_dup");
-            else cfg.unlock(won.getId());
-            cfg.addCrateOpened();
-        }
+        settle();
         state = State.REVEAL;
         revealStart = System.currentTimeMillis();
         boolean high = won.getRarity().getTier() >= CosmeticRarity.LEGENDARY.getTier();

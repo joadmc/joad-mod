@@ -12,8 +12,15 @@ public class EmoteManager {
     private static long startMs = 0L;
     private static CameraType previousCamera = null;
     private static boolean changeCamera = true;
+    private static boolean previewOnly = false;
+    /** Emote que se cortó y se está desvaneciendo (vuelve a la pose normal sin saltos). */
+    private static String fading = null;
+    private static long fadeStartMs = 0L, fadeFromMs = 0L;
+    private static final float FADE_S = 0.25F;
 
     public static void play(String id, boolean switchCamera) {
+        previewOnly = false;
+        fading = null;
         current = id;
         startMs = System.currentTimeMillis();
         try { com.joad.client.fx.JoadSounds.emote(); } catch (Throwable ignored) { }
@@ -27,9 +34,25 @@ public class EmoteManager {
 
     public static void play(String id) { play(id, true); }
 
+    /** Prueba un emote en el guardarropa: solo en tu pantalla, no se manda a nadie. */
+    public static void preview(String id) {
+        fading = null;
+        current = id;
+        startMs = System.currentTimeMillis();
+        previewOnly = true;
+    }
+
     public static void stop() {
-        if (current != null) RemoteEmotes.sendLocal(null);
+        if (current != null) {
+            if (!previewOnly) RemoteEmotes.sendLocal(null);
+            if (getSeconds() < EmoteAnimator.getDuration(current)) {
+                fading = current;
+                fadeFromMs = startMs;
+                fadeStartMs = System.currentTimeMillis();
+            }
+        }
         current = null;
+        previewOnly = false;
         if (previousCamera != null) {
             Minecraft.getInstance().options.setCameraType(previousCamera);
             previousCamera = null;
@@ -37,6 +60,24 @@ public class EmoteManager {
     }
 
     public static String getCurrent() { return current; }
+
+    /** Emote que hay que dibujar (el actual o el que se está desvaneciendo). */
+    public static String animId() {
+        if (current != null) return current;
+        if (fading != null && fadeWeight() <= 0.0F) fading = null;
+        return fading;
+    }
+
+    public static float animSeconds() {
+        return current != null ? getSeconds() : (System.currentTimeMillis() - fadeFromMs) / 1000.0F;
+    }
+
+    public static float animWeight() { return current != null ? 1.0F : fadeWeight(); }
+
+    private static float fadeWeight() {
+        float k = (System.currentTimeMillis() - fadeStartMs) / 1000.0F / FADE_S;
+        return 1.0F - EmoteAnimator.smooth(k);
+    }
 
     public static boolean isPlaying() { return current != null; }
 

@@ -85,6 +85,8 @@ public final class ServerWallet {
 
     public static void claimMission(String missionId) { send(ShopActionPayload.CLAIM_MISSION, missionId); }
 
+    public static void gift(String player, long amount) { send(ShopActionPayload.GIFT, player + " " + amount); }
+
     private static void send(int action, String target) {
         if (Platform.get().serverHasMod()) Platform.get().sendToServer(new ShopActionPayload(action, target));
     }

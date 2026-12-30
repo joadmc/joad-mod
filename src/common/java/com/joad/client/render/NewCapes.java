@@ -16,6 +16,7 @@ public final class NewCapes {
     public static int[] palette(String id) {
         return switch (id) {
             case "cape_creeper" -> new int[]{0xFF3FA83A, 0xFF1E5A1C, 0xFF7AE070};
+            case "cape_community" -> new int[]{0xFF3A2A7A, 0xFF1A1440, 0xFFFFD34D};
             case "cape_lava" -> new int[]{0xFF2A1410, 0xFF140A08, 0xFFFF6A10};
             case "cape_toxic" -> new int[]{0xFF1E2A14, 0xFF0E1408, 0xFF9AFF2A};
             case "cape_amethyst" -> new int[]{0xFF5A2A8A, 0xFF2E1448, 0xFFD49CFF};
@@ -65,6 +66,18 @@ public final class NewCapes {
     public static void glow(String id, PoseStack m, VertexConsumer vc, int l, float t, int i, int rows, float rh, boolean last, int trim) {
         float z0 = 0.72F, z1 = 0.8F;
         switch (id) {
+            case "cape_community" -> {
+                // corona de píxeles dorada de Joad que late, y estrellitas que suben
+                int g = a(lerpRgb(0xE0A420, 0xFFF0A0, pulse(t, 0.12F, 0)), 1.0F);
+                if (i == 1) { bx(m, vc, -3.0F, 0.6F, z0, -2.0F, 2.0F, z1, g, l); bx(m, vc, -0.5F, 0.0F, z0, 0.5F, 2.0F, z1, g, l); bx(m, vc, 2.0F, 0.6F, z0, 3.0F, 2.0F, z1, g, l); }
+                if (i == 2) { bx(m, vc, -3.0F, 0.0F, z0, 3.0F, 1.6F, z1, g, l); bx(m, vc, -0.4F, 0.4F, z1, 0.4F, 1.2F, z1 + 0.03F, a(0xFF3A6A, 1.0F), l); }
+                if (i >= 1 && i <= 2) bx(m, vc, -5, 0, z1, 5, rh, z1 + 0.02F, a(0xFFFFFF, 0.10F * pulse(t, 0.4F, i)), l);
+                for (int k = 0; k < 2; k++) {
+                    float u = frac(t * 0.015F + k * 0.5F + i * 0.21F);
+                    float x = ((i * 37 + k * 61) % 9) - 4.0F;
+                    if (i >= 3) bx(m, vc, x - 0.2F, u * rh, z0, x + 0.2F, u * rh + 0.4F, z1, a(0xFFE07A, 1 - u), l);
+                }
+            }
             case "cape_creeper" -> {
                 int g = a(0x0A1A0A, 0.95F);
                 if (i == 1) { bx(m, vc, -3.0F, 0.2F, z0, -1.0F, 2.0F, z1, g, l); bx(m, vc, 1.0F, 0.2F, z0, 3.0F, 2.0F, z1, g, l); }

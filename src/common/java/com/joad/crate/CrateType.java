@@ -77,7 +77,7 @@ public enum CrateType {
         List<CosmeticItem> list = new ArrayList<>();
         if (r.isExclusive()) return list;
         for (CosmeticItem it : CosmeticsRegistry.getAllItems()) {
-            if (it.getRarity() == r && !it.isFree()) list.add(it);
+            if (it.getRarity() == r && !it.isFree() && !CosmeticsRegistry.isCodeOnly(it.getId())) list.add(it);
         }
         return list;
     }

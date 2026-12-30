@@ -147,9 +147,13 @@ public class MissionsScreen extends Screen {
             UiUtil.round(g, x + 6, y + 4, dw, 10, UiUtil.argb(m.diff().color, 0x55));
             g.drawString(this.font, dl, x + 9, y + 5, dc, false);
             // título y veces completada
-            g.drawString(this.font, m.title(), x + 10 + dw, y + 5, TEXT, false);
             int times = MissionManager.getCompletions(m);
-            if (times > 0) g.drawString(this.font, "×" + times, x + 14 + dw + this.font.width(m.title()), y + 5, MUTED, false);
+            String title = m.title();
+            int maxTitle = w - 60 - 10 - dw - (times > 0 ? this.font.width("×" + times) + 4 : 0);
+            if (this.font.width(title) > maxTitle) title = this.font.plainSubstrByWidth(title, maxTitle - this.font.width("…")) + "…";
+            int titleW = this.font.width(title);
+            g.drawString(this.font, title, x + 10 + dw, y + 5, TEXT, false);
+            if (times > 0) g.drawString(this.font, "×" + times, x + 14 + dw + titleW, y + 5, MUTED, false);
             // barra de progreso
             int bx = x + 6, by = y + 19, bw = w - 100;
             g.fill(bx, by, bx + bw, by + 5, 0xFF333333);
@@ -162,7 +166,7 @@ public class MissionsScreen extends Screen {
                     boolean has = com.joad.client.cosmetics.CosmeticsConfig.getInstance().isOwnedForReal(gift.getId());
                     String gl = (has ? "§a✔ " : "§d❖ ") + gift.getName();
                     int gx = x + w - 60 - this.font.width(gl);
-                    if (gx > x + 14 + dw + this.font.width(m.title()) + 18) g.drawString(this.font, gl, gx, y + 5, TEXT, false);
+                    if (gx > x + 14 + dw + titleW + 18) g.drawString(this.font, gl, gx, y + 5, TEXT, false);
                 }
             }
             // recompensa / botón

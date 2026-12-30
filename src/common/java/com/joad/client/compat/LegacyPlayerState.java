@@ -10,11 +10,11 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class LegacyPlayerState {
     public int id;
-    public boolean isInvisible, isSpectator, isFallFlying;
+    public boolean isInvisible, isSpectator, isFallFlying, isCrouching;
     public float ageInTicks, walkAnimationSpeed, bodyRot;
     public double y;
     public float elytraRotX, elytraRotY, elytraRotZ;
-    public ItemStack chestItem = ItemStack.EMPTY;
+    public ItemStack chestItem = ItemStack.EMPTY, headItem = ItemStack.EMPTY, legsItem = ItemStack.EMPTY, feetItem = ItemStack.EMPTY;
 
     //? <1.21.2
     public static LegacyPlayerState of(AbstractClientPlayer p, float ageInTicks, float limbSwingAmount) {
@@ -32,6 +32,10 @@ public final class LegacyPlayerState {
         s.elytraRotY = p.elytraRotY;
         s.elytraRotZ = p.elytraRotZ;
         s.chestItem = p.getItemBySlot(EquipmentSlot.CHEST);
+        s.headItem = p.getItemBySlot(EquipmentSlot.HEAD);
+        s.legsItem = p.getItemBySlot(EquipmentSlot.LEGS);
+        s.feetItem = p.getItemBySlot(EquipmentSlot.FEET);
+        s.isCrouching = p.isCrouching();
         return s;
     }
     //? end

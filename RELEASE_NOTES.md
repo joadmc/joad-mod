@@ -1,3 +1,37 @@
+### Joad Cosmetics v3.7.0 (Minecraft 1.17 – 26.4.1 · Fabric, Forge y NeoForge)
+
+**Español**
+
+- **Pruébatelo antes de comprar:** clic en un cosmético que no tienes y te lo pones gratis para verlo (solo lo ves tú). Se compra con el botón verde.
+- **Conjuntos:** botón **Conjuntos** en el guardarropa: guarda lo que llevas, márcalo con ★ y póntelo con un clic. Comandos `/joad outfit guardar|poner|borrar <nombre>` y `/joad outfit siguiente` (hasta 10 conjuntos).
+- **Colores:** elige el color de tus cosméticos (Original, Rojo, Azul, Verde, Morado, Dorado, Sombra) con el botón **Color** de la vista previa.
+- **Favoritos y filtros:** clic derecho en una tarjeta para marcarla con ★ (salen primero) y nuevo filtro por rareza.
+- **Animaciones según lo que haces:** al saltar o caer las alas se abren y aletean, agachado se pliegan; al correr la capa se levanta; agachado el aura se encoge.
+- **Emotes más suaves:** movimientos con curvas, sin saltos, los hombros siguen el torso y se funden al cortarlos. Rueda de emotes y giros mejorados.
+- **Reglas de ranuras:** un sombrero y un casco ya no se ponen a la vez. La armadura de verdad tapa el cosmético de su ranura (`/joad armadura` o en Conjuntos para cambiarlo). La capa exterior de tu skin ya no asoma por debajo.
+- **Ver u ocultar los cosméticos de los demás:** botón **Otros** en el menú o `/joad otros`. Los cosméticos de jugadores a más de 64 bloques no se dibujan (más FPS; se cambia con `othersDistance`).
+- **Capa de la Comunidad:** capa morada con la corona de Joad, solo con un código del Discord: `/joad codigo <código>` (en un mundo de un jugador).
+- **Regalar monedas:** `/joad regalar <jugador> <cantidad>` en servidores con el mod (máximo 1,000,000 por regalo y 2,000,000 al día). Regalo único de 6,000,000 monedas para xd6767 y david en partidas locales.
+- **Guardado seguro:** las monedas, misiones y cosméticos se guardan sin perderse si el juego se cierra de golpe; si un archivo se daña se guarda una copia y no se borra nada.
+- **Más estable:** guardarropa más rápido, premios de cajas seguros, títulos largos recortados, troncos de cualquier madera cuentan en misiones y un error al dibujar cosméticos ya no rompe el juego.
+- **Inglés y español:** todo lo nuevo sigue el idioma del juego. Comandos en inglés también: `/joad outfit save|wear|delete|next`, `/joad others`, `/joad armor`, `/joad code`, `/joad gift`.
+
+**English**
+
+- **Try before you buy:** click a cosmetic you don't own to wear it for free and see it (only you can see it). Buy it with the green button.
+- **Outfits:** new **Outfits** button in the wardrobe: save what you're wearing, star it and put it on with one click. Commands `/joad outfit save|wear|delete <name>` and `/joad outfit next` (up to 10 outfits).
+- **Colors:** pick a color for your cosmetics (Original, Red, Blue, Green, Purple, Gold, Shadow) with the **Color** button above the preview.
+- **Favorites and filters:** right-click a card to star it (favorites come first) and a new rarity filter.
+- **Action animations:** wings open and flap when you jump or fall and fold when you crouch; capes lift when you sprint; auras shrink when you crouch.
+- **Smoother emotes:** curved motion with no jumps, shoulders follow the torso and emotes fade out when cancelled. Improved emote wheel and turns.
+- **Slot rules:** a hat and a helmet can't be worn together. Real armor hides the cosmetic in its slot (toggle with `/joad armor` or in Outfits). Your skin's outer layer no longer pokes through.
+- **Show or hide other players' cosmetics:** **Others** button in the menu or `/joad others`. Cosmetics of players more than 64 blocks away aren't drawn (more FPS; change it with `othersDistance`).
+- **Community Cape:** a purple cape with the Joad crown, only with a code from the Discord: `/joad code <code>` (in a singleplayer world).
+- **Gift coins:** `/joad gift <player> <amount>` on servers with the mod (up to 1,000,000 per gift and 2,000,000 per day).
+- **Safe saving:** coins, quests and cosmetics are saved safely even if the game closes suddenly; if a file gets damaged a copy is kept and nothing is deleted.
+- **More stable:** faster wardrobe, safe crate prizes, long titles trimmed, logs of any wood count for quests, and a cosmetic rendering error no longer breaks the game.
+- **English and Spanish:** everything new follows the game language.
+
 ## Arreglo de idioma / Language fix (30 dic 2026)
 
 - Arreglado: con el juego en inglés, casi todo el menú, las cajas, las misiones y los mensajes del mod salían en español. Ahora todo sigue el idioma del juego (inglés o español), en todas las versiones y loaders.

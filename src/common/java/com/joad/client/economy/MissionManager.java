@@ -138,7 +138,7 @@ public final class MissionManager {
         String b = state.getBlock().getDescriptionId();
         if (b.endsWith("_ore") || b.endsWith("ancient_debris")) add(Stat.ORE, 1);
         if (b.endsWith("diamond_ore")) add(Stat.DIAMOND, 1);
-        if (b.endsWith("_log") || b.endsWith("_stem")) add(Stat.LOG, 1);
+        if (state.is(net.minecraft.tags.BlockTags.LOGS)) add(Stat.LOG, 1);
     }
 
     public static void onCrateOpened() {
@@ -152,6 +152,7 @@ public final class MissionManager {
     public static void onClientTick(Minecraft mc) {
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) {
+            if (dirty) save(); // al salir del mundo no se pierde el último progreso
             hasLast = false;
             lastFood = -1;
             lastLevel = -1;
@@ -257,7 +258,7 @@ public final class MissionManager {
         loaded = true;
         File f = file();
         if (!f.exists()) return;
-        try (FileReader r = new FileReader(f)) {
+        try (java.io.Reader r = com.joad.client.cosmetics.SafeFiles.reader(f)) {
             JsonObject json = JsonParser.parseReader(r).getAsJsonObject();
             JsonObject pr = json.has("progress") ? json.getAsJsonObject("progress") : new JsonObject();
             JsonObject co = json.has("completions") ? json.getAsJsonObject("completions") : new JsonObject();
@@ -266,7 +267,8 @@ public final class MissionManager {
                 if (co.has(m.id())) completions.put(m.id(), co.get(m.id()).getAsInt());
             }
         } catch (Exception e) {
-            LOGGER.error("Error al cargar joad_missions.json", e);
+            LOGGER.error("Error al cargar joad_missions.json (se guardó una copia .roto)", e);
+            com.joad.client.cosmetics.SafeFiles.backupBroken(f);
         }
     }
 
@@ -283,9 +285,7 @@ public final class MissionManager {
             for (Map.Entry<String, Integer> e : completions.entrySet()) co.addProperty(e.getKey(), e.getValue());
             json.add("progress", pr);
             json.add("completions", co);
-            try (FileWriter w = new FileWriter(f)) {
-                GSON.toJson(json, w);
-            }
+            com.joad.client.cosmetics.SafeFiles.write(f, GSON.toJson(json));
         } catch (Exception e) {
             LOGGER.error("Error al guardar joad_missions.json", e);
         }
