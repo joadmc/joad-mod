@@ -36,8 +36,19 @@ public final class ServerWallet {
         completions = new HashMap<>(p.completions());
         active = true;
         if (!p.message().isEmpty() && mc.player != null) {
-            com.joad.client.compat.Mc.message(mc.player, Component.literal(p.message()), true);
-            if (p.message().startsWith("§a")) com.joad.client.fx.JoadSounds.unlock();
+            String text = com.joad.cosmetics.Tr.unwire(p.message(), a -> {
+                if (a.startsWith("@item:")) {
+                    com.joad.cosmetics.CosmeticItem it = com.joad.cosmetics.CosmeticsRegistry.getItem(a.substring(6));
+                    return it != null ? it.getName() : a.substring(6);
+                }
+                if (a.startsWith("@mission:")) {
+                    com.joad.economy.Missions.Mission m = com.joad.economy.Missions.byId(a.substring(9));
+                    return m != null ? m.title() : a.substring(9);
+                }
+                return null;
+            });
+            com.joad.client.compat.Mc.message(mc.player, Component.literal(text), true);
+            if (text.startsWith("§a")) com.joad.client.fx.JoadSounds.unlock();
         }
     }
 

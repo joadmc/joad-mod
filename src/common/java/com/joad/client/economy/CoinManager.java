@@ -13,7 +13,7 @@ public class CoinManager {
     }
 
     public static String getFormattedCoins() {
-        return "§6● §e§l" + String.format("%,d", getCoins()) + " §7monedas";
+        return "§6● §e§l" + String.format("%,d", getCoins()) + " §7" + com.joad.cosmetics.Tr.of("gui.joad.coins_word", "monedas");
     }
 
     /** Suma monedas. Devuelve cuántas se sumaron. */

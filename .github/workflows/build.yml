@@ -157,7 +157,7 @@ jobs:
           name: Joad Mod v${{ steps.version.outputs.version }}
           body_path: RELEASE_NOTES.md
           make_latest: true
-          overwrite_files: false
+          overwrite_files: true
           files: jars/joad-*.jar
           fail_on_unmatched_files: true
         env:

@@ -35,10 +35,11 @@ public final class JoadClient {
     private JoadClient() {}
 
     public static void init() {
-        com.joad.cosmetics.Tr.setLookup(k -> net.minecraft.locale.Language.getInstance().has(k) ? net.minecraft.client.resources.language.I18n.get(k) : null);
+        // Language directo (no I18n.get): I18n.get formatea sin argumentos y rompe los textos con %s.
+        com.joad.cosmetics.Tr.setLookup(k -> net.minecraft.locale.Language.getInstance().has(k) ? net.minecraft.locale.Language.getInstance().getOrDefault(k) : null);
         CosmeticsConfig.getInstance();
         com.joad.client.net.RemoteCosmetics.init();
-        LOGGER.info("Joad Cosmetics listo: [J] menú, [B] emotes, /joad cajas, /joad misiones");
+        LOGGER.info("Joad Cosmetics listo: [J] menú, [B] emotes, /joad cajas|crates, /joad misiones|quests");
     }
 
     /** Crea las teclas J y B; el cargador las registra. */
@@ -69,7 +70,7 @@ public final class JoadClient {
         if (mc.player == null || got <= 0) return;
         boolean jackpot = payload.amount() >= 10, big = payload.amount() >= 7;
         String color = jackpot ? "§d§l" : big ? "§6§l" : "§e";
-        com.joad.client.compat.Mc.message(mc.player, Component.literal("§6● " + color + "+" + String.format("%,d", got) + " §7monedas" + (jackpot ? " §d§l¡PREMIO MAYOR!" : "")), true);
+        com.joad.client.compat.Mc.message(mc.player, Component.literal("§6● " + color + "+" + String.format("%,d", got) + " §7" + com.joad.cosmetics.Tr.of("gui.joad.coins_word", "monedas") + (jackpot ? " §d§l" + com.joad.cosmetics.Tr.of("gui.joad.jackpot", "¡PREMIO MAYOR!") : "")), true);
         com.joad.client.fx.JoadSounds.coin();
         if (jackpot || big) mc.player.playSound(jackpot ? com.joad.client.compat.Mc.ev(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE) : com.joad.client.compat.Mc.ev(SoundEvents.PLAYER_LEVELUP), 0.6F, 1.1F + mc.player.getRandom().nextFloat() * 0.2F);
     }
@@ -84,7 +85,7 @@ public final class JoadClient {
         if (!CosmeticsConfig.getInstance().claimGrant("joad_pro_10m")) return;
         CoinManager.addCoins(10_000_000, "regalo Joad_Pro");
         client.execute(() -> {
-            if (client.player != null) com.joad.client.compat.Mc.message(client.player, Component.literal("§6[Joad] §e§l¡Regalo! §f+10,000,000 §6● §7monedas para §bJoad_Pro"), false);
+            if (client.player != null) com.joad.client.compat.Mc.message(client.player, Component.literal(com.joad.cosmetics.Tr.of("msg.joad.gift_joad_pro", "§6[Joad] §e§l¡Regalo! §f+10,000,000 §6● §7monedas para §bJoad_Pro")), false);
         });
     }
 
@@ -106,13 +107,23 @@ public final class JoadClient {
                 mc.execute(() -> com.joad.client.compat.Mc.setScreen(new CrateScreen(null)));
                 return 1;
             }))
+            .then(JoadClient.<S>lit("crates").executes(ctx -> {
+                Minecraft mc = Minecraft.getInstance();
+                mc.execute(() -> com.joad.client.compat.Mc.setScreen(new CrateScreen(null)));
+                return 1;
+            }))
             .then(JoadClient.<S>lit("efectos").executes(ctx -> {
                 CosmeticsConfig.getInstance().toggleEffects();
-                ok.accept(ctx.getSource(), Component.literal("§6[Joad] §eEfectos: " + (CosmeticsConfig.getInstance().isEffectsEnabled() ? "§aON" : "§cOFF")));
+                ok.accept(ctx.getSource(), Component.literal("§6[Joad] §e" + com.joad.cosmetics.Tr.f("gui.joad.effects", "Efectos: %s", (CosmeticsConfig.getInstance().isEffectsEnabled() ? "§aON" : "§cOFF"))));
+                return 1;
+            }))
+            .then(JoadClient.<S>lit("effects").executes(ctx -> {
+                CosmeticsConfig.getInstance().toggleEffects();
+                ok.accept(ctx.getSource(), Component.literal("§6[Joad] §e" + com.joad.cosmetics.Tr.f("gui.joad.effects", "Efectos: %s", (CosmeticsConfig.getInstance().isEffectsEnabled() ? "§aON" : "§cOFF"))));
                 return 1;
             }))
             .then(JoadClient.<S>lit("coins").executes(ctx -> {
-                ok.accept(ctx.getSource(), Component.literal("§6[Joad] §eSaldo: " + CoinManager.getFormattedCoins()));
+                ok.accept(ctx.getSource(), Component.literal("§6[Joad] §e" + com.joad.cosmetics.Tr.f("msg.joad.balance", "Saldo: %s", CoinManager.getFormattedCoins())));
                 return 1;
             }))
             .then(JoadClient.<S>lit("misiones").executes(ctx -> {
@@ -120,10 +131,15 @@ public final class JoadClient {
                 mc.execute(() -> com.joad.client.compat.Mc.setScreen(new MissionsScreen(null)));
                 return 1;
             }))
+            .then(JoadClient.<S>lit("quests").executes(ctx -> {
+                Minecraft mc = Minecraft.getInstance();
+                mc.execute(() -> com.joad.client.compat.Mc.setScreen(new MissionsScreen(null)));
+                return 1;
+            }))
             .then(JoadClient.<S>lit("clear").executes(ctx -> {
                 CosmeticsConfig.getInstance().unequipAll();
                 EmoteManager.stop();
-                ok.accept(ctx.getSource(), Component.literal("§c[Joad] §fCosméticos desactivados."));
+                ok.accept(ctx.getSource(), Component.literal("§c[Joad] §f" + com.joad.cosmetics.Tr.of("msg.joad.cleared", "Cosméticos desactivados.")));
                 return 1;
             })));
 
@@ -143,11 +159,11 @@ public final class JoadClient {
                     String id = "emote_" + StringArgumentType.getString(ctx, "nombre");
                     CosmeticItem it = CosmeticsRegistry.getItem(id);
                     if (it == null) {
-                        err.accept(ctx.getSource(), Component.literal("Emote desconocido"));
+                        err.accept(ctx.getSource(), Component.literal(com.joad.cosmetics.Tr.of("msg.joad.unknown_emote", "Emote desconocido")));
                         return 0;
                     }
                     if (!CosmeticsConfig.getInstance().isUnlocked(id)) {
-                        err.accept(ctx.getSource(), Component.literal("Desbloquea este emote en el menú (J)"));
+                        err.accept(ctx.getSource(), Component.literal(com.joad.cosmetics.Tr.of("msg.joad.locked_emote", "Desbloquea este emote en el menú (J)")));
                         return 0;
                     }
                     Minecraft.getInstance().execute(() -> EmoteManager.play(id));

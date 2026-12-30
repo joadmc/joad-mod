@@ -119,8 +119,8 @@ public class CrateScreen extends Screen {
         g.fill(0, 24, this.width, 25, 0xFF2C2C2C);
         boolean hb = in(mx, my, 4, 4, 52, 16);
         UiUtil.round(g, 4, 4, 52, 16, hb ? 0xFF383838 : 0xFF2A2A2A);
-        g.drawCenteredString(this.font, "← Volver", 30, 8, TEXT);
-        String title = "§l§6CAJAS §r§7· " + CosmeticsConfig.getInstance().getCratesOpened() + " abiertas";
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.back", "← Volver"), 30, 8, TEXT);
+        String title = com.joad.cosmetics.Tr.f("gui.joad.crates_title", "§l§6CAJAS §r§7· %s abiertas", CosmeticsConfig.getInstance().getCratesOpened());
         g.drawString(this.font, title, 64, 8, TEXT, false);
         String c = coinText();
         int cw = this.font.width(c) + 18;
@@ -196,7 +196,7 @@ public class CrateScreen extends Screen {
             g.drawString(this.font, price, px + 5, py + 3, TEXT, false);
             g.drawString(this.font, "●", px + pw - 10, py + 3, 0xFFFFD34D, false);
         }
-        g.drawCenteredString(this.font, "§7Toca una caja · §cMíticos§7 y §fDivinos§7 solo en cajas · los §d❖ Exclusivos§7 solo en su caja", this.width / 2, this.height - 12, MUTED);
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.crates_hint", "§7Toca una caja · §cMíticos§7 y §fDivinos§7 solo en cajas · los §d❖ Exclusivos§7 solo en su caja"), this.width / 2, this.height - 12, MUTED);
     }
 
     /** Dibuja una caja "3D" con tapa, correas, cerradura y brillo. */
@@ -240,16 +240,16 @@ public class CrateScreen extends Screen {
             // en servidores la caja la sortea el servidor: pedimos y esperamos el resultado
             if (waitingServer) return;
             if (CoinManager.getCoins() < t.getPrice()) {
-                toast("§cNo tienes suficientes monedas");
+                toast(com.joad.cosmetics.Tr.of("gui.joad.not_enough", "§cNo tienes suficientes monedas"));
                 return;
             }
             waitingServer = true;
             com.joad.client.economy.ServerWallet.openCrate(t.name());
-            toast("§7Abriendo…");
+            toast(com.joad.cosmetics.Tr.of("gui.joad.opening", "§7Abriendo…"));
             return;
         }
         if (!CoinManager.spendCoins(t.getPrice())) {
-            toast("§cNo tienes suficientes monedas");
+            toast(com.joad.cosmetics.Tr.of("gui.joad.not_enough", "§cNo tienes suficientes monedas"));
             return;
         }
         com.joad.client.economy.MissionManager.onCrateOpened();
@@ -325,7 +325,7 @@ public class CrateScreen extends Screen {
         g.fill(cx - 1, cy - 14, cx + 1, cy + th + 14, 0xFFFFD34D);
         g.fill(cx - 4, cy - 14, cx + 4, cy - 11, 0xFFFFD34D);
         g.fill(cx - 4, cy + th + 11, cx + 4, cy + th + 14, 0xFFFFD34D);
-        g.drawCenteredString(this.font, "§7Toca para saltar", cx, cy + th + 20, MUTED);
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.skip", "§7Toca para saltar"), cx, cy + th + 20, MUTED);
         if (p >= 1.0F) finishSpin();
     }
 
@@ -433,15 +433,15 @@ public class CrateScreen extends Screen {
         ty += 15;
         g.drawCenteredString(this.font, r.getLabel() + " §8· §7" + won.getCategory().getDisplayName(), cx, ty, TEXT);
         ty += 11;
-        if (duplicate) g.drawCenteredString(this.font, "§7Ya lo tenías · §e+" + refund + " monedas", cx, ty, TEXT);
-        else g.drawCenteredString(this.font, "§a§l¡NUEVO!", cx, ty, TEXT);
+        if (duplicate) g.drawCenteredString(this.font, com.joad.cosmetics.Tr.f("gui.joad.duplicate", "§7Ya lo tenías · §e+%s monedas", refund), cx, ty, TEXT);
+        else g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.new", "§a§l¡NUEVO!"), cx, ty, TEXT);
 
         if (age > 0.6F) {
             int[] b = revealButtons();
             boolean eq = won.getCategory().isEquippable();
-            button(g, mx, my, b[0], b[3], b[4], b[5], eq ? "Equipar" : "OK", 0xFF25603A, 0xFF2F7A47);
-            button(g, mx, my, b[1], b[3], b[4], b[5], "Otra (" + shortPrice(crate.getPrice()) + ")", BLUE, 0xFF3B7BFF);
-            button(g, mx, my, b[2], b[3], b[4], b[5], "Cajas", 0xFF2A2A2A, 0xFF383838);
+            button(g, mx, my, b[0], b[3], b[4], b[5], eq ? com.joad.cosmetics.Tr.of("gui.joad.equip", "Equipar") : "OK", 0xFF25603A, 0xFF2F7A47);
+            button(g, mx, my, b[1], b[3], b[4], b[5], com.joad.cosmetics.Tr.f("gui.joad.again", "Otra (%s)", shortPrice(crate.getPrice())), BLUE, 0xFF3B7BFF);
+            button(g, mx, my, b[2], b[3], b[4], b[5], com.joad.cosmetics.Tr.of("gui.joad.crates", "Cajas"), 0xFF2A2A2A, 0xFF383838);
         }
     }
 
@@ -492,7 +492,7 @@ public class CrateScreen extends Screen {
                     click();
                     if (won.getCategory().isEquippable()) {
                         CosmeticsConfig.getInstance().setEquipped(won.getCategory(), won.getId());
-                        toast("§a" + won.getName() + " equipado");
+                        toast(com.joad.cosmetics.Tr.f("gui.joad.equipped_item", "§a%s equipado", won.getName()));
                     }
                     state = State.SELECT;
                     return true;

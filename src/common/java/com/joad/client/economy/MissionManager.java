@@ -109,8 +109,7 @@ public final class MissionManager {
     private static void announce(Mission m) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null) {
-            com.joad.client.compat.Mc.message(mc.player, Component.literal("§6§l[Joad] §a¡Misión completada! §f" + m.title()
-                + " §7· §e+" + String.format("%,d", m.reward()) + " §7(reclámala en §fJ → Misiones§7)"), false);
+            com.joad.client.compat.Mc.message(mc.player, Component.literal(com.joad.cosmetics.Tr.f("msg.joad.mission_done", "§6§l[Joad] §a¡Misión completada! §f%s §7· §e+%s §7(reclámala en §fJ → Misiones§7)", m.title(), String.format("%,d", m.reward()))), false);
         }
     }
 
