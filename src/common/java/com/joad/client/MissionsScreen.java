@@ -24,7 +24,7 @@ public class MissionsScreen extends Screen {
     private long toastUntil = 0L;
 
     public MissionsScreen(Screen parent) {
-        super(Component.literal("Misiones"));
+        super(Component.literal(com.joad.cosmetics.Tr.of("gui.joad.missions", "Misiones")));
         this.parent = parent;
     }
 
@@ -46,9 +46,9 @@ public class MissionsScreen extends Screen {
     private int[][] tabs() {
         com.joad.economy.Missions.Difficulty[] ds = com.joad.economy.Missions.Difficulty.values();
         String[] labels = new String[ds.length + 2];
-        labels[0] = "Todas";
-        for (int i = 0; i < ds.length; i++) labels[i + 1] = ds[i].label;
-        labels[ds.length + 1] = "✔ Listas (" + MissionManager.claimableCount() + ")";
+        labels[0] = com.joad.cosmetics.Tr.of("gui.joad.all", "Todas");
+        for (int i = 0; i < ds.length; i++) labels[i + 1] = ds[i].label();
+        labels[ds.length + 1] = com.joad.cosmetics.Tr.f("gui.joad.ready_count", "✔ Listas (%s)", MissionManager.claimableCount());
         int[][] r = new int[labels.length][2];
         int total = 0;
         for (String lb : labels) total += this.font.width(lb) + 10;
@@ -106,15 +106,15 @@ public class MissionsScreen extends Screen {
         g.fill(0, 24, this.width, 25, 0xFF2C2C2C);
         boolean hb = in(mx, my, 4, 4, 52, 16);
         UiUtil.round(g, 4, 4, 52, 16, hb ? 0xFF383838 : 0xFF2A2A2A);
-        g.drawCenteredString(this.font, "← Volver", 30, 8, TEXT);
-        g.drawString(this.font, "§l§6MISIONES §r§7· más difícil, más monedas", 64, 8, TEXT, false);
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.back", "← Volver"), 30, 8, TEXT);
+        g.drawString(this.font, com.joad.cosmetics.Tr.of("gui.joad.missions_title", "§l§6MISIONES §r§7· más difícil, más monedas"), 64, 8, TEXT, false);
         String c = String.format("%,d", CoinManager.getCoins());
         int cw = this.font.width(c) + 18, cx = this.width - cw - 6;
         UiUtil.round(g, cx, 4, cw, 16, BLUE);
         g.drawString(this.font, c, cx + 6, 8, TEXT, false);
         g.drawString(this.font, "●", cx + cw - 10, 8, 0xFFFFD34D, false);
 
-        g.drawCenteredString(this.font, "§7Juega para completarlas · hasta §e100,000§7 por misión · las §dMíticas§7 dan cosméticos exclusivos", this.width / 2, 29, TEXT);
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.missions_hint", "§7Juega para completarlas · hasta §e100,000§7 por misión · las §dMíticas§7 dan cosméticos exclusivos"), this.width / 2, 29, TEXT);
         int[][] tb = tabs();
         for (int ti = 0; ti < tb.length; ti++) {
             boolean sel = ti == 0 ? (filter == null && !onlyReady)
@@ -131,7 +131,7 @@ public class MissionsScreen extends Screen {
         g.enableScissor(x - 2, y0, x + w + 2, y0 + h);
         int i = 0;
         java.util.List<Mission> vis = visible();
-        if (vis.isEmpty()) g.drawCenteredString(this.font, "§7No hay misiones listas para reclamar todavía", x + w / 2, y0 + 20, TEXT);
+        if (vis.isEmpty()) g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.none_ready", "§7No hay misiones listas para reclamar todavía"), x + w / 2, y0 + 20, TEXT);
         for (Mission m : vis) {
             int y = y0 + i * (ROW_H + GAP) - (int) scroll;
             i++;
@@ -142,7 +142,7 @@ public class MissionsScreen extends Screen {
             UiUtil.round(g, x, y, w, ROW_H, done ? 0xFF1F2A22 : 0xFF222222);
             g.fill(x, y + 1, x + 2, y + ROW_H - 1, dc);
             // dificultad
-            String dl = m.diff().label;
+            String dl = m.diff().label();
             int dw = this.font.width(dl) + 6;
             UiUtil.round(g, x + 6, y + 4, dw, 10, UiUtil.argb(m.diff().color, 0x55));
             g.drawString(this.font, dl, x + 9, y + 5, dc, false);
@@ -172,7 +172,7 @@ public class MissionsScreen extends Screen {
                 boolean hov = in(mx, my, rbx, rby, rbw, 22);
                 float pl = 0.5F + 0.5F * (float) Math.sin(now / 250.0);
                 UiUtil.round(g, rbx, rby, rbw, 22, hov ? 0xFF3FB866 : (0xFF000000 | com.joad.cosmetics.CosmeticRarity.lerp(0x25603A, 0x2F8A4F, pl)));
-                g.drawCenteredString(this.font, "Reclamar", rbx + rbw / 2, rby + 3, TEXT);
+                g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.claim", "Reclamar"), rbx + rbw / 2, rby + 3, TEXT);
                 g.drawCenteredString(this.font, "§e" + rw, rbx + rbw / 2, rby + 12, TEXT);
             } else {
                 UiUtil.round(g, rbx, rby, rbw, 22, 0xFF2A2A2A);
@@ -218,15 +218,15 @@ public class MissionsScreen extends Screen {
                 int rbw = 52, rbx = x + w - rbw - 4, rby = y + 4;
                 if (in(mx, my, rbx, rby, rbw, 22)) {
                     if (!MissionManager.isComplete(m)) {
-                        toast("§7Aún no completas esta misión");
+                        toast(com.joad.cosmetics.Tr.of("gui.joad.not_done", "§7Aún no completas esta misión"));
                     } else {
                         boolean gift = m.itemId() != null && !com.joad.client.cosmetics.CosmeticsConfig.getInstance().isOwnedForReal(m.itemId());
                         int got = MissionManager.claim(m);
                         com.joad.client.compat.Mc.ui(SoundEvents.PLAYER_LEVELUP, 1.4F, 1.0F);
-                        String msg = "§a+" + String.format("%,d", got) + " monedas";
+                        String msg = com.joad.cosmetics.Tr.f("gui.joad.claimed", "§a+%s monedas", String.format("%,d", got));
                         if (gift) {
                             com.joad.cosmetics.CosmeticItem it = com.joad.cosmetics.CosmeticsRegistry.getItem(m.itemId());
-                            if (it != null) msg += " §7y §d❖ " + it.getName();
+                            if (it != null) msg += com.joad.cosmetics.Tr.f("gui.joad.claimed_gift", " §7y §d❖ %s", it.getName());
                         }
                         toast(msg);
                     }

@@ -168,16 +168,16 @@ public final class ServerEconomy {
 
     private static void buy(ServerPlayer p, PlayerData d, String id) {
         CosmeticItem it = CosmeticsRegistry.getItem(id);
-        if (it == null) { sync(p, "§cEse cosmético no existe en este servidor"); return; }
+        if (it == null) { sync(p, com.joad.cosmetics.Tr.wire("§c", "msg.joad.no_such_item")); return; }
         if (d.owns(id)) { sync(p, ""); return; }
         if (it.isCrateOnly() || CrateType.exclusiveCrateOf(id) != null || Missions.missionFor(id) != null) {
-            sync(p, "§cEse cosmético no se puede comprar"); return;
+            sync(p, com.joad.cosmetics.Tr.wire("§c", "msg.joad.not_buyable")); return;
         }
-        if (d.coins < it.getCoinPrice()) { sync(p, "§cNo tienes suficientes monedas"); return; }
+        if (d.coins < it.getCoinPrice()) { sync(p, com.joad.cosmetics.Tr.wire("§c", "gui.joad.not_enough_plain")); return; }
         d.coins -= it.getCoinPrice();
         d.owned.add(id);
         dirty = true;
-        sync(p, "§a¡" + it.getName() + " desbloqueado!");
+        sync(p, com.joad.cosmetics.Tr.wire("§a", "gui.joad.unlocked", "@item:" + it.getId()));
     }
 
     private static void openCrate(ServerPlayer p, PlayerData d, String name) {
@@ -185,7 +185,7 @@ public final class ServerEconomy {
         try { t = CrateType.valueOf(name); } catch (IllegalArgumentException e) { t = null; }
         if (t == null || d.coins < t.getPrice()) {
             Platform.get().sendToPlayer(p, new CrateResultPayload(name, "", false, 0));
-            sync(p, t == null ? "§cEsa caja no existe" : "§cNo tienes suficientes monedas");
+            sync(p, t == null ? com.joad.cosmetics.Tr.wire("§c", "msg.joad.no_such_crate") : com.joad.cosmetics.Tr.wire("§c", "gui.joad.not_enough_plain"));
             return;
         }
         d.coins -= t.getPrice();
@@ -204,13 +204,13 @@ public final class ServerEconomy {
         if (m == null) return;
         Map<Stat, Long> now = MissionStats.read(p, d);
         long cur = now.getOrDefault(m.stat(), 0L);
-        if (cur - d.base.getOrDefault(m.id(), 0L) < m.goal()) { sync(p, "§cTodavía no completaste esa misión"); return; }
+        if (cur - d.base.getOrDefault(m.id(), 0L) < m.goal()) { sync(p, com.joad.cosmetics.Tr.wire("§c", "msg.joad.mission_not_done")); return; }
         d.coins = addSafe(d.coins, m.reward());
         if (m.itemId() != null) d.owned.add(m.itemId());
         d.base.put(m.id(), cur);
         d.completions.merge(m.id(), 1, Integer::sum);
         dirty = true;
-        sync(p, "§6● §e+" + String.format("%,d", m.reward()) + " §7monedas · " + m.title());
+        sync(p, com.joad.cosmetics.Tr.wire("§6● §e", "msg.joad.mission_reward", String.format("%,d", m.reward()), "@mission:" + m.id()));
     }
 
     /** Quita del paquete de equipo lo que el jugador no tiene comprado o no va en esa categoría. */

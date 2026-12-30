@@ -19,8 +19,10 @@ public final class Missions {
         EASY("Fácil", 0x3BD16F), NORMAL("Normal", 0x4FA8FF), HARD("Difícil", 0xB25CFF),
         EXTREME("Extremo", 0xFFAA00), LEGENDARY("Legendario", 0xFF3B4E), MYTHIC("Mítico", 0xFF4FD8);
 
-        public final String label;
+        private final String label;
         public final int color;
+
+        public String label() { return com.joad.cosmetics.Tr.of("difficulty.joad." + name().toLowerCase(java.util.Locale.ROOT), label); }
 
         Difficulty(String label, int color) {
             this.label = label;
@@ -33,6 +35,10 @@ public final class Missions {
         public Mission {
             reward = Math.min(reward, MAX_MISSION_REWARD);
         }
+
+        /** Título en el idioma del juego (en el servidor, el texto original). */
+        @Override
+        public String title() { return com.joad.cosmetics.Tr.of("mission.joad." + id, title); }
     }
 
     public static final List<Mission> ALL = List.of(

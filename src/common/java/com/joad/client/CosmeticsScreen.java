@@ -146,7 +146,7 @@ public class CosmeticsScreen extends Screen {
 
     private String missionText() {
         int n = com.joad.client.economy.MissionManager.claimableCount();
-        return n > 0 ? "★ Misiones (" + n + ")" : "★ Misiones";
+        return n > 0 ? com.joad.cosmetics.Tr.f("gui.joad.missions_count", "★ Misiones (%s)", n) : com.joad.cosmetics.Tr.of("gui.joad.missions_button", "★ Misiones");
     }
 
     private void renderHeader(GuiGraphics g, int mx, int my) {
@@ -194,17 +194,17 @@ public class CosmeticsScreen extends Screen {
         int gold = CosmeticRarity.lerp(0xC07A00, 0xFFB52E, hc ? 1.0F : pl);
         round(g, 4, cyb, sideW - 8, 18, 0xFF000000 | gold);
         UiUtil.shine(g, 5, cyb + 1, sideW - 10, 16, now, 2200L);
-        g.drawCenteredString(this.font, "§l✦ CAJAS ✦", sideW / 2, cyb + 5, TEXT);
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.crates_header", "§l✦ CAJAS ✦"), sideW / 2, cyb + 5, TEXT);
         // Efectos ON/OFF
         int eyb = effectsBtnY();
         boolean fx = CosmeticsConfig.getInstance().isEffectsEnabled();
         boolean he = in(mx, my, 4, eyb, sideW - 8, 14);
         round(g, 4, eyb, sideW - 8, 14, he ? 0xFF333333 : 0xFF242424);
-        g.drawCenteredString(this.font, "Efectos: " + (fx ? "§aON" : "§cOFF"), sideW / 2, eyb + 3, TEXT);
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.f("gui.joad.effects", "Efectos: %s", (fx ? "§aON" : "§cOFF")), sideW / 2, eyb + 3, TEXT);
         int by = this.height - 22;
         boolean hov = in(mx, my, 4, by, sideW - 8, 16);
         round(g, 4, by, sideW - 8, 16, hov ? 0xFF5A2020 : 0xFF2A1A1A);
-        g.drawCenteredString(this.font, "Quitar todo", sideW / 2, by + 4, 0xFFFF8080);
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.remove_all", "Quitar todo"), sideW / 2, by + 4, 0xFFFF8080);
     }
 
     private int rowStep() {
@@ -225,7 +225,7 @@ public class CosmeticsScreen extends Screen {
         return sorted;
     }
 
-    private String sortLabel() { return sortDesc ? "Rareza ▼" : "Rareza ▲"; }
+    private String sortLabel() { return sortDesc ? com.joad.cosmetics.Tr.of("gui.joad.sort_desc", "Rareza ▼") : com.joad.cosmetics.Tr.of("gui.joad.sort_asc", "Rareza ▲"); }
 
     private int sortBtnX() { return gridX + gridW - this.font.width(sortLabel()) - 10; }
 
@@ -293,7 +293,7 @@ public class CosmeticsScreen extends Screen {
                 g.drawString(this.font, "✔", cx + cardW - 9, cy + 3, GREEN, true);
             } else if (!owned && it.isCrateOnly()) {
                 String tag = it.getRarity().isExclusive()
-                    ? (com.joad.client.economy.MissionManager.missionFor(it.getId()) != null ? "MISIÓN" : "EXCL.") : "CAJA";
+                    ? (com.joad.client.economy.MissionManager.missionFor(it.getId()) != null ? com.joad.cosmetics.Tr.of("gui.joad.tag_mission", "MISIÓN") : com.joad.cosmetics.Tr.of("gui.joad.tag_exclusive", "EXCL.")) : com.joad.cosmetics.Tr.of("gui.joad.tag_crate", "CAJA");
                 int pw = this.font.width(tag) + 6;
                 round(g, cx + cardW - pw - 2, cy + 2, pw, 11, 0xFF000000 | CosmeticRarity.lerp(rc, 0x000000, 0.35F));
                 g.drawString(this.font, tag, cx + cardW - pw + 1, cy + 4, TEXT, false);
@@ -319,8 +319,8 @@ public class CosmeticsScreen extends Screen {
                     Component.literal(it.getName()).getVisualOrderText(),
                     Component.literal(it.getRarity().getLabel()).getVisualOrderText(),
                     Component.literal("§7" + it.getDescription()).getVisualOrderText(),
-                    Component.literal(CosmeticsConfig.getInstance().isUnlocked(it.getId()) ? "§aEn tu colección"
-                        : (it.isCrateOnly() ? sourceText(it) : "§b" + it.getCoinPrice() + " monedas")).getVisualOrderText()), mx, my);
+                    Component.literal(CosmeticsConfig.getInstance().isUnlocked(it.getId()) ? com.joad.cosmetics.Tr.of("gui.joad.in_collection", "§aEn tu colección")
+                        : (it.isCrateOnly() ? sourceText(it) : com.joad.cosmetics.Tr.f("gui.joad.price_coins", "§b%s monedas", it.getCoinPrice()))).getVisualOrderText()), mx, my);
             }
         }
     }
@@ -375,8 +375,8 @@ public class CosmeticsScreen extends Screen {
             int a = (int) (0xC0 * Math.sin(ph * Math.PI));
             g.fill(sx, sy, sx + (i % 3 == 0 ? 2 : 1), sy + (i % 3 == 0 ? 2 : 1), UiUtil.argb(i % 4 == 0 ? 0xFFFFFF : col, a));
         }
-        g.drawCenteredString(this.font, "§lVista previa", cxp, headerH + 8, TEXT);
-        g.drawCenteredString(this.font, "Arrastra: girar · Rueda: zoom", cxp, headerH + 19, MUTED);
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.preview", "§lVista previa"), cxp, headerH + 8, TEXT);
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.preview_hint", "Arrastra: girar · Rueda: zoom"), cxp, headerH + 19, MUTED);
 
         // gira solo cuando no lo tocas
         if (lastFrame != 0L && !dragging && now - lastTouch > 2500L) yaw += Math.min(100L, now - lastFrame) * 0.03F;
@@ -397,7 +397,7 @@ public class CosmeticsScreen extends Screen {
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         int eq = 0;
         for (CosmeticCategory c : CosmeticCategory.values()) if (c.isEquippable() && CosmeticsRegistry.getItem(cfg.getEquipped(c)) != null) eq++;
-        String sub = eq + " cosmético" + (eq == 1 ? "" : "s") + " equipado" + (eq == 1 ? "" : "s");
+        String sub = eq == 1 ? com.joad.cosmetics.Tr.of("gui.joad.equipped_one", "1 cosmético equipado") : com.joad.cosmetics.Tr.f("gui.joad.equipped_many", "%s cosméticos equipados", eq);
         if (sr != null) sub += " · " + sr.getName();
         g.drawCenteredString(this.font, sub, cxp, bottom + 26, MUTED);
     }
@@ -494,7 +494,7 @@ public class CosmeticsScreen extends Screen {
         if (in(mx, my, 4, effectsBtnY(), sideW - 8, 14)) {
             click();
             CosmeticsConfig.getInstance().toggleEffects();
-            toast(CosmeticsConfig.getInstance().isEffectsEnabled() ? "Efectos activados" : "Efectos desactivados");
+            toast(CosmeticsConfig.getInstance().isEffectsEnabled() ? com.joad.cosmetics.Tr.of("gui.joad.effects_on", "Efectos activados") : com.joad.cosmetics.Tr.of("gui.joad.effects_off", "Efectos desactivados"));
             return true;
         }
         if (in(mx, my, sortBtnX(), headerH + 3, this.font.width(sortLabel()) + 8, 12)) {
@@ -507,7 +507,7 @@ public class CosmeticsScreen extends Screen {
             click();
             CosmeticsConfig.getInstance().unequipAll();
             EmoteManager.stop();
-            toast("Cosméticos quitados");
+            toast(com.joad.cosmetics.Tr.of("gui.joad.removed", "Cosméticos quitados"));
             return true;
         }
         // tarjetas
@@ -534,10 +534,10 @@ public class CosmeticsScreen extends Screen {
     /** De dónde sale un objeto que no se compra. */
     private static String sourceText(CosmeticItem it) {
         com.joad.crate.CrateType ex = com.joad.crate.CrateType.exclusiveCrateOf(it.getId());
-        if (ex != null) return "§dExclusivo de la " + ex.getName();
+        if (ex != null) return com.joad.cosmetics.Tr.f("gui.joad.source_crate", "§dExclusivo de la %s", ex.getName());
         com.joad.economy.Missions.Mission ms = com.joad.client.economy.MissionManager.missionFor(it.getId());
-        if (ms != null) return "§dPremio de misión: " + ms.title();
-        return "§eSolo en Cajas";
+        if (ms != null) return com.joad.cosmetics.Tr.f("gui.joad.source_mission", "§dPremio de misión: %s", ms.title());
+        return com.joad.cosmetics.Tr.of("gui.joad.source_crates", "§eSolo en Cajas");
     }
 
     private void onCardClicked(CosmeticItem it) {
@@ -548,10 +548,10 @@ public class CosmeticsScreen extends Screen {
         }
         if (!cfg.isUnlocked(it.getId()) && com.joad.client.economy.ServerWallet.isActive()) {
             if (CoinManager.getCoins() < it.getCoinPrice()) {
-                toast("Te faltan " + String.format("%,d", it.getCoinPrice() - CoinManager.getCoins()) + " monedas · haz misiones");
+                toast(com.joad.cosmetics.Tr.f("gui.joad.need_coins", "Te faltan %s monedas · haz misiones", com.joad.cosmetics.Tr.n(it.getCoinPrice() - CoinManager.getCoins())));
             } else {
                 com.joad.client.economy.ServerWallet.buy(it.getId());
-                toast("Comprando " + it.getName() + "…");
+                toast(com.joad.cosmetics.Tr.f("gui.joad.buying", "Comprando %s…", it.getName()));
             }
             return;
         }
@@ -559,9 +559,9 @@ public class CosmeticsScreen extends Screen {
             if (CoinManager.spendCoins(it.getCoinPrice())) {
                 cfg.unlock(it.getId());
                 com.joad.client.fx.JoadSounds.unlock();
-                toast("¡" + it.getName() + " desbloqueado!");
+                toast(com.joad.cosmetics.Tr.f("gui.joad.unlocked", "¡%s desbloqueado!", it.getName()));
             } else {
-                toast("Te faltan " + String.format("%,d", it.getCoinPrice() - CoinManager.getCoins()) + " monedas · haz misiones");
+                toast(com.joad.cosmetics.Tr.f("gui.joad.need_coins", "Te faltan %s monedas · haz misiones", com.joad.cosmetics.Tr.n(it.getCoinPrice() - CoinManager.getCoins())));
                 return;
             }
         }

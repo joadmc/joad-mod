@@ -114,9 +114,9 @@ public class EmoteWheelScreen extends Screen {
         g.fill(cx - 20, cy - 20, cx + 20, cy + 20, 0xEE141414);
         String label = hov >= 0 ? emotes.get(hov).getName() : "Emotes";
         if (hov >= 0 && !CosmeticsConfig.getInstance().isUnlocked(emotes.get(hov).getId()))
-            g.drawCenteredString(this.font, "Bloqueado · desbloquéalo en el menú (J)", cx, cy + 26, 0xFFFF7070);
+            g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.emote_locked", "Bloqueado · desbloquéalo en el menú (J)"), cx, cy + 26, 0xFFFF7070);
         g.drawCenteredString(this.font, label, cx, cy - 4, 0xFFFFFFFF);
-        g.drawCenteredString(this.font, "Haz clic en un emote · ESC para cerrar", cx, this.height - 20, 0xFF9A9A9A);
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.emote_hint", "Haz clic en un emote · ESC para cerrar"), cx, this.height - 20, 0xFF9A9A9A);
     }
 
     @Override

@@ -1,3 +1,12 @@
+## Arreglo de idioma / Language fix (30 dic 2026)
+
+- Arreglado: con el juego en inglés, casi todo el menú, las cajas, las misiones y los mensajes del mod salían en español. Ahora todo sigue el idioma del juego (inglés o español), en todas las versiones y loaders.
+- Fixed: with the game set to English, most of the mod's menu, crates, quests and chat messages were still in Spanish. Everything now follows the game language (English or Spanish) on every version and loader.
+- Nuevo: comandos en inglés `/joad crates`, `/joad quests` y `/joad effects` (siguen los de español).
+- New: English commands `/joad crates`, `/joad quests` and `/joad effects` (the Spanish ones still work).
+- La descripción del mod (Mod Menu / lista de mods) ahora también está en inglés.
+- The mod description (Mod Menu / mods list) is now in English too.
+
 ## Minecraft 1.17–1.19.4 y NeoForge (29 dic 2026)
 
 - Nuevo: Joad Cosmetics funciona en Minecraft 1.17, 1.17.1, 1.18, 1.18.1, 1.18.2, 1.19, 1.19.1, 1.19.2, 1.19.3 y 1.19.4. Fabric en todas; Forge en todas menos 1.17 (Forge no tiene versión para 1.17). En Forge 1.18 no hay comandos /joad de cliente (usa la tecla del menú).
