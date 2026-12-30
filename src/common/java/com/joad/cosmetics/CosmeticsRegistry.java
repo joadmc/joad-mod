@@ -264,6 +264,7 @@ public class CosmeticsRegistry {
         reg("wings_lotus", "Lotus Wings", "Tres capas de pétalos de loto rosa", W, L, 1200, "icons/wings_lotus");
         reg("wings_storm", "Storm Wings", "Alas de nubes con rayos que saltan", W, Y, 3000, "icons/wings_storm");
         reg("wings_solar", "Solar Flare Wings", "Placas doradas que brillan y un sol que gira a tu espalda", W, D, 6000, "icons/wings_solar");
+        reg("wings_royal_eclipse", "Royal Eclipse Wings", "Hueso de oro con gemas y tres capas de plumas moradas con puntas rosas que brillan", W, D, 6000, "icons/wings_royal_eclipse");
         reg("acc_gyro_halo", "Gyro Halo", "Tres anillos de luz que giran como un giroscopio", A, P, 700, "icons/acc_gyro_halo");
         reg("acc_crystal_horns", "Crystal Horns", "Cuernos de cristal morado que brillan", A, R, 350, "icons/acc_crystal_horns");
         reg("acc_nebula_crown", "Nebula Crown", "Corona de gemas arcoíris con estrellas en órbita", A, D, 6000, "icons/acc_nebula_crown");

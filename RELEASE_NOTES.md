@@ -2,6 +2,7 @@
 
 **Español**
 
+- **Nuevas alas divinas «Eclipse Real»:** hueso de oro con gemas rosas y tres capas de plumas que van de negro a morado, con puntas rosas que brillan en la oscuridad. Hechas en Blender cubo por cubo (101 cubos, sin IA) y animadas como las demás alas divinas. Precio: 6000 monedas.
 - **Pruébatelo antes de comprar:** clic en un cosmético que no tienes y te lo pones gratis para verlo (solo lo ves tú). Se compra con el botón verde.
 - **Conjuntos:** botón **Conjuntos** en el guardarropa: guarda lo que llevas, márcalo con ★ y póntelo con un clic. Comandos `/joad outfit guardar|poner|borrar <nombre>` y `/joad outfit siguiente` (hasta 10 conjuntos).
 - **Colores:** elige el color de tus cosméticos (Original, Rojo, Azul, Verde, Morado, Dorado, Sombra) con el botón **Color** de la vista previa.
@@ -18,6 +19,7 @@
 
 **English**
 
+- **New divine Royal Eclipse wings:** gold bones with pink gems and three layers of feathers fading from black to purple, with pink tips that glow in the dark. Built cube by cube in Blender (101 cubes, no AI) and animated like the other divine wings. Price: 6000 coins.
 - **Try before you buy:** click a cosmetic you don't own to wear it for free and see it (only you can see it). Buy it with the green button.
 - **Outfits:** new **Outfits** button in the wardrobe: save what you're wearing, star it and put it on with one click. Commands `/joad outfit save|wear|delete <name>` and `/joad outfit next` (up to 10 outfits).
 - **Colors:** pick a color for your cosmetics (Original, Red, Blue, Green, Purple, Gold, Shadow) with the **Color** button above the preview.
