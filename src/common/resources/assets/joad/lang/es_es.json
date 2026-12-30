@@ -1361,5 +1361,12 @@
   "difficulty.joad.extreme": "Extremo",
   "difficulty.joad.legendary": "Legendario",
   "difficulty.joad.mythic": "Mítico",
-  "modmenu.descriptionTranslation.joad": "Cosméticos 3D para tu personaje: alas 3D, capas, sombreros, armaduras, hechizos, auras, mascotas, cajas, misiones y emotes. Los demás jugadores con el mod ven tus cosméticos."
+  "modmenu.descriptionTranslation.joad": "Cosméticos 3D para tu personaje: alas 3D, capas, sombreros, armaduras, hechizos, auras, mascotas, cajas, misiones y emotes. Los demás jugadores con el mod ven tus cosméticos.",
+  "gui.joad.crates_narrator": "Cajas Joad",
+  "gui.joad.server_timeout": "§cEl servidor no respondió. Inténtalo de nuevo",
+  "gui.joad.emotes": "Emotes",
+  "gui.joad.wardrobe_title": "Guardarropa Joad",
+  "gui.joad.wardrobe_word": "Guardarropa",
+  "gui.joad.on": "§aSÍ",
+  "gui.joad.off": "§cNO"
 }

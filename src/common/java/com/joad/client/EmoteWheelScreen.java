@@ -18,7 +18,7 @@ public class EmoteWheelScreen extends Screen {
     private final List<CosmeticItem> emotes = new ArrayList<>();
 
     public EmoteWheelScreen() {
-        super(Component.literal("Emotes"));
+        super(Component.literal(com.joad.cosmetics.Tr.of("gui.joad.emotes", "Emotes")));
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         for (CosmeticItem it : CosmeticsRegistry.getCategoryItems(CosmeticCategory.EMOTES)) {
             emotes.add(it);
@@ -76,6 +76,8 @@ public class EmoteWheelScreen extends Screen {
             double ex = mx - sl[i][0], ey = my - sl[i][1], d = ex * ex + ey * ey;
             if (d < bd) { bd = d; best = i; }
         }
+        // un clic lejos de todos los iconos no elige nada (así cierra la rueda)
+        if (best >= 0 && bd > (double) sl[best][2] * sl[best][2]) return -1;
         return best;
     }
 
@@ -112,7 +114,7 @@ public class EmoteWheelScreen extends Screen {
             }
         }
         g.fill(cx - 20, cy - 20, cx + 20, cy + 20, 0xEE141414);
-        String label = hov >= 0 ? emotes.get(hov).getName() : "Emotes";
+        String label = hov >= 0 ? emotes.get(hov).getName() : com.joad.cosmetics.Tr.of("gui.joad.emotes", "Emotes");
         if (hov >= 0 && !CosmeticsConfig.getInstance().isUnlocked(emotes.get(hov).getId()))
             g.drawCenteredString(this.font, com.joad.cosmetics.Tr.of("gui.joad.emote_locked", "Bloqueado · desbloquéalo en el menú (J)"), cx, cy + 26, 0xFFFF7070);
         g.drawCenteredString(this.font, label, cx, cy - 4, 0xFFFFFFFF);

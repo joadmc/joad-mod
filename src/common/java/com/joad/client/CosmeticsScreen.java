@@ -49,7 +49,7 @@ public class CosmeticsScreen extends Screen {
     private int headerH, sideW, gridX, gridY, gridW, gridH, prevX, prevW, cardW, cardH, cols, gap;
 
     public CosmeticsScreen() {
-        super(Component.literal("Joad Wardrobe"));
+        super(Component.literal(com.joad.cosmetics.Tr.of("gui.joad.wardrobe_title", "Guardarropa Joad")));
     }
 
     @Override
@@ -153,7 +153,7 @@ public class CosmeticsScreen extends Screen {
         g.fill(0, 0, this.width, headerH, HEADER);
         g.fill(0, headerH, this.width, headerH + 1, LINE);
         g.drawString(this.font, "§lJOAD", 10, 8, TEXT, false);
-        g.drawString(this.font, "Wardrobe", 10 + this.font.width("§lJOAD") + 6, 8, MUTED, false);
+        g.drawString(this.font, com.joad.cosmetics.Tr.of("gui.joad.wardrobe_word", "Guardarropa"), 10 + this.font.width("§lJOAD") + 6, 8, MUTED, false);
 
         int[] b = headerButtons();
         int y = 4, h = 16;
@@ -200,7 +200,7 @@ public class CosmeticsScreen extends Screen {
         boolean fx = CosmeticsConfig.getInstance().isEffectsEnabled();
         boolean he = in(mx, my, 4, eyb, sideW - 8, 14);
         round(g, 4, eyb, sideW - 8, 14, he ? 0xFF333333 : 0xFF242424);
-        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.f("gui.joad.effects", "Efectos: %s", (fx ? "§aON" : "§cOFF")), sideW / 2, eyb + 3, TEXT);
+        g.drawCenteredString(this.font, com.joad.cosmetics.Tr.f("gui.joad.effects", "Efectos: %s", (fx ? com.joad.cosmetics.Tr.of("gui.joad.on", "§aSÍ") : com.joad.cosmetics.Tr.of("gui.joad.off", "§cNO"))), sideW / 2, eyb + 3, TEXT);
         int by = this.height - 22;
         boolean hov = in(mx, my, 4, by, sideW - 8, 16);
         round(g, 4, by, sideW - 8, 16, hov ? 0xFF5A2020 : 0xFF2A1A1A);
@@ -217,12 +217,22 @@ public class CosmeticsScreen extends Screen {
 
     private int cratesBtnY() { return this.height - 58; }
 
+    private List<CosmeticItem> cachedItems;
+    private CosmeticCategory cachedCategory;
+    private boolean cachedDesc;
+
+    /** Lista ordenada de la categoría; solo se reordena si cambia la categoría o el orden. */
     private List<CosmeticItem> items() {
-        List<CosmeticItem> sorted = new ArrayList<>(CosmeticsRegistry.getCategoryItems(category));
-        Comparator<CosmeticItem> cmp = Comparator.comparingInt((CosmeticItem it) -> it.getRarity().getTier())
-            .thenComparingInt(CosmeticItem::getCoinPrice);
-        sorted.sort(sortDesc ? cmp.reversed() : cmp);
-        return sorted;
+        if (cachedItems == null || cachedCategory != category || cachedDesc != sortDesc) {
+            List<CosmeticItem> sorted = new ArrayList<>(CosmeticsRegistry.getCategoryItems(category));
+            Comparator<CosmeticItem> cmp = Comparator.comparingInt((CosmeticItem it) -> it.getRarity().getTier())
+                .thenComparingInt(CosmeticItem::getCoinPrice);
+            sorted.sort(sortDesc ? cmp.reversed() : cmp);
+            cachedItems = sorted;
+            cachedCategory = category;
+            cachedDesc = sortDesc;
+        }
+        return cachedItems;
     }
 
     private String sortLabel() { return sortDesc ? com.joad.cosmetics.Tr.of("gui.joad.sort_desc", "Rareza ▼") : com.joad.cosmetics.Tr.of("gui.joad.sort_asc", "Rareza ▲"); }

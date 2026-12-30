@@ -1361,5 +1361,12 @@
   "difficulty.joad.extreme": "Extreme",
   "difficulty.joad.legendary": "Legendary",
   "difficulty.joad.mythic": "Mythic",
-  "modmenu.descriptionTranslation.joad": "3D cosmetics for your character: 3D wings, capes, hats, armor, spells, auras, pets, crates, quests and emotes. Other players with the mod see your cosmetics."
+  "modmenu.descriptionTranslation.joad": "3D cosmetics for your character: 3D wings, capes, hats, armor, spells, auras, pets, crates, quests and emotes. Other players with the mod see your cosmetics.",
+  "gui.joad.crates_narrator": "Joad Crates",
+  "gui.joad.server_timeout": "§cThe server didn't respond. Try again",
+  "gui.joad.emotes": "Emotes",
+  "gui.joad.wardrobe_title": "Joad Wardrobe",
+  "gui.joad.wardrobe_word": "Wardrobe",
+  "gui.joad.on": "§aON",
+  "gui.joad.off": "§cOFF"
 }

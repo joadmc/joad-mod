@@ -138,7 +138,7 @@ public final class MissionManager {
         String b = state.getBlock().getDescriptionId();
         if (b.endsWith("_ore") || b.endsWith("ancient_debris")) add(Stat.ORE, 1);
         if (b.endsWith("diamond_ore")) add(Stat.DIAMOND, 1);
-        if (b.endsWith("_log") || b.endsWith("_stem")) add(Stat.LOG, 1);
+        if (state.is(net.minecraft.tags.BlockTags.LOGS)) add(Stat.LOG, 1);
     }
 
     public static void onCrateOpened() {
@@ -152,6 +152,7 @@ public final class MissionManager {
     public static void onClientTick(Minecraft mc) {
         LocalPlayer p = mc.player;
         if (p == null || mc.level == null) {
+            if (dirty) save(); // al salir del mundo no se pierde el último progreso
             hasLast = false;
             lastFood = -1;
             lastLevel = -1;
@@ -267,6 +268,11 @@ public final class MissionManager {
             }
         } catch (Exception e) {
             LOGGER.error("Error al cargar joad_missions.json", e);
+            try {
+                java.nio.file.Files.copy(f.toPath(), f.toPath().resolveSibling(f.getName() + ".corrupt-" + System.currentTimeMillis()));
+            } catch (Exception copyError) {
+                LOGGER.error("No se pudo respaldar joad_missions.json", copyError);
+            }
         }
     }
 

@@ -32,7 +32,11 @@ public class EmoteAnimator {
 
     private static void rot(ModelPart p, float x, float y, float z, float e) {
         p.xRot = Mth.lerp(e, p.xRot, x);
-        p.yRot = Mth.lerp(e, p.yRot, y);
+        // ángulo equivalente más corto: al terminar un giro no se "desenrolla" de golpe
+        float turn = (y - p.yRot) % (PI * 2);
+        if (turn > PI) turn -= PI * 2;
+        if (turn < -PI) turn += PI * 2;
+        p.yRot += turn * e;
         p.zRot = Mth.lerp(e, p.zRot, z);
     }
 

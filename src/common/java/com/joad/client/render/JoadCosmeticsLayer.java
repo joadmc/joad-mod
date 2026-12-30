@@ -38,6 +38,7 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
     private static final Identifier RUNE = tex("aura/rune_circle");
     private static final Identifier STAR = tex("aura/star");
     private static final Identifier HEART = tex("aura/heart");
+    private static boolean renderErrorLogged;
     private static final float WING_SIZE = 18.0F; // tamaño de cada ala en píxeles del modelo
 
     //? >=1.21.2
@@ -81,22 +82,25 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
                 final Models.Ctx petCtx = withEquip(ctx, s.id, "pet", pet.getId());
                 float t = ctx.t();
                 ps.pushPose();
-                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                // inercia: se queda atrás al girar y flota hacia arriba al caer (y hacia abajo al saltar)
-                ps.mulPose(Axis.YP.rotationDegrees(in.turnLag * 0.9F));
-                float lift = Mth.clamp(in.vy * 0.45F, -4.0F, 4.0F);
-                ps.translate(-15.0F, -3.0F + Mth.sin(t * 0.08F) * 1.2F + lift, 1.0F);
-                ps.mulPose(Axis.XP.rotationDegrees(Mth.clamp(in.vy * 2.5F, -15.0F, 15.0F)));
-                ps.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.03F) * 20.0F));
-                if (DivineModels.has(pet.getId())) {
-                    // mascotas divinas y exclusivas de Blockbench (DivineModels ya escala a 1/16)
-                    ps.scale(16.0F, 16.0F, 16.0F);
-                    DivineModels.submit(pet.getId(), ps, c, light, petCtx, null);
-                } else {
-                    Models.Part petPart = CosmeticModels.pet(pet.getId());
-                    if (petPart != null) submitBoth(ps, c, light, petCtx, petPart);
+                try {
+                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                    // inercia: se queda atrás al girar y flota hacia arriba al caer (y hacia abajo al saltar)
+                    ps.mulPose(Axis.YP.rotationDegrees(in.turnLag * 0.9F));
+                    float lift = Mth.clamp(in.vy * 0.45F, -4.0F, 4.0F);
+                    ps.translate(-15.0F, -3.0F + Mth.sin(t * 0.08F) * 1.2F + lift, 1.0F);
+                    ps.mulPose(Axis.XP.rotationDegrees(Mth.clamp(in.vy * 2.5F, -15.0F, 15.0F)));
+                    ps.mulPose(Axis.YP.rotationDegrees(Mth.sin(t * 0.03F) * 20.0F));
+                    if (DivineModels.has(pet.getId())) {
+                        // mascotas divinas y exclusivas de Blockbench (DivineModels ya escala a 1/16)
+                        ps.scale(16.0F, 16.0F, 16.0F);
+                        DivineModels.submit(pet.getId(), ps, c, light, petCtx, null);
+                    } else {
+                        Models.Part petPart = CosmeticModels.pet(pet.getId());
+                        if (petPart != null) submitBoth(ps, c, light, petCtx, petPart);
+                    }
+                } finally {
+                    ps.popPose();
                 }
-                ps.popPose();
             }
 
             CosmeticItem cape = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.CAPES));
@@ -107,19 +111,22 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
             //? end
             if (cape != null) {
                 ps.pushPose();
-                getParentModel().body.translateAndRotate(ps);
-                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                ps.translate(0.0F, 0.0F, 3.8F);
-                if (!s.isFallFlying) {
-                    // inercia: al caer la capa se levanta, al saltar cae pegada; al girar se balancea hacia el lado contrario
-                    ps.mulPose(Axis.XP.rotationDegrees(Mth.clamp(-in.vy * 3.5F, -6.0F, 35.0F)));
-                    ps.mulPose(Axis.ZP.rotationDegrees(Mth.clamp(in.turnLag * 0.35F, -9.0F, 9.0F)));
+                try {
+                    getParentModel().body.translateAndRotate(ps);
+                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                    ps.translate(0.0F, 0.0F, 3.8F);
+                    if (!s.isFallFlying) {
+                        // inercia: al caer la capa se levanta, al saltar cae pegada; al girar se balancea hacia el lado contrario
+                        ps.mulPose(Axis.XP.rotationDegrees(Mth.clamp(-in.vy * 3.5F, -6.0F, 35.0F)));
+                        ps.mulPose(Axis.ZP.rotationDegrees(Mth.clamp(in.turnLag * 0.35F, -9.0F, 9.0F)));
+                    }
+                    final String capeId = cape.getId();
+                    final Models.Ctx capeCtx = withEquip(ctx, s.id, "cape", capeId);
+                    if (DivineCapes.has(capeId)) DivineCapes.submit(capeId, ps, c, light, capeCtx); // capas divinas/exclusivas de Blockbench
+                    else submitBoth(ps, c, light, capeCtx, (m, vc, glow, l, x) -> Models.cape(capeId, m, vc, glow, l, x));
+                } finally {
+                    ps.popPose();
                 }
-                final String capeId = cape.getId();
-                final Models.Ctx capeCtx = withEquip(ctx, s.id, "cape", capeId);
-                if (DivineCapes.has(capeId)) DivineCapes.submit(capeId, ps, c, light, capeCtx); // capas divinas/exclusivas de Blockbench
-                else submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.cape(capeId, m, vc, glow, l, x));
-                ps.popPose();
             }
 
             CosmeticItem wings = CosmeticsRegistry.getItem(look.apply(CosmeticCategory.WINGS));
@@ -130,19 +137,25 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
                 if (DivineWings.has(wings.getId())) {
                     // alas divinas y exclusivas hechas en Blockbench (.bbmodel con huesos animados y brillo)
                     ps.pushPose();
-                    getParentModel().body.translateAndRotate(ps);
-                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                    ps.translate(0.0F, 3.0F, wingZ);
-                    DivineWings.submit(wings.getId(), ps, c, light, withEquip(ctx, s.id, "wings", wings.getId()));
-                    ps.popPose();
+                    try {
+                        getParentModel().body.translateAndRotate(ps);
+                        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                        ps.translate(0.0F, 3.0F, wingZ);
+                        DivineWings.submit(wings.getId(), ps, c, light, withEquip(ctx, s.id, "wings", wings.getId()));
+                    } finally {
+                        ps.popPose();
+                    }
                 } else if (back != null) {
                     ps.pushPose();
-                    getParentModel().body.translateAndRotate(ps);
-                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                    ps.translate(0.0F, back.y(), wingZ);
-                    if (back.scale() != 1.0F) ps.scale(back.scale(), back.scale(), back.scale());
-                    submitBoth(ps, c, light, ctx, back.part());
-                    ps.popPose();
+                    try {
+                        getParentModel().body.translateAndRotate(ps);
+                        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                        ps.translate(0.0F, back.y(), wingZ);
+                        if (back.scale() != 1.0F) ps.scale(back.scale(), back.scale(), back.scale());
+                        submitBoth(ps, c, light, withEquip(ctx, s.id, "wings", wings.getId()), back.part());
+                    } finally {
+                        ps.popPose();
+                    }
                 } else {
                     renderWings(ps, c, light, s, wings.getIcon(), wingZ + 0.2F);
                 }
@@ -164,12 +177,19 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
                 Models.Part auraPart = CosmeticModels.aura(aura.getId());
                 if (auraPart != null) {
                     ps.pushPose();
-                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                    submitBoth(ps, c, light, ctx, auraPart);
-                    ps.popPose();
+                    try {
+                        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                        submitBoth(ps, c, light, withEquip(ctx, s.id, "aura", aura.getId()), auraPart);
+                    } finally {
+                        ps.popPose();
+                    }
                 } else renderAura(ps, c, s, aura.getId());
             }
-        } catch (Throwable ignored) {
+        } catch (Throwable t) {
+            if (!renderErrorLogged) { // una sola vez, para no llenar el log cada fotograma
+                renderErrorLogged = true;
+                com.joad.JoadMod.LOGGER.error("Joad: error al dibujar cosméticos", t);
+            }
         }
     }
 
@@ -182,17 +202,23 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
             CosmeticItem acc = CosmeticsRegistry.getItem(id);
             if (acc != null && TexturedHats.has(acc.getId())) {
                 ps.pushPose();
-                getParentModel().head.translateAndRotate(ps);
-                TexturedHats.submit(acc.getId(), ps, c, light);
-                ps.popPose();
+                try {
+                    getParentModel().head.translateAndRotate(ps);
+                    TexturedHats.submit(acc.getId(), ps, c, light);
+                } finally {
+                    ps.popPose();
+                }
             } else if (acc != null) {
                 Models.Part headPart = CosmeticModels.head(acc.getId());
                 if (headPart != null) {
                     ps.pushPose();
-                    getParentModel().head.translateAndRotate(ps);
-                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                    submitBoth(ps, c, light, ctx, headPart);
-                    ps.popPose();
+                    try {
+                        getParentModel().head.translateAndRotate(ps);
+                        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                        submitBoth(ps, c, light, ctx, headPart);
+                    } finally {
+                        ps.popPose();
+                    }
                 } else {
                     renderAccessory(ps, c, light, acc.getId());
                 }
@@ -230,11 +256,14 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
             for (int k = 0; k < parts[i].length; k++) {
                 final boolean mirror = k == 1;
                 ps.pushPose();
-                parts[i][k].translateAndRotate(ps);
-                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                if (mirror) ps.scale(-1.0F, 1.0F, 1.0F);
-                submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> ArmorData.draw(es, m, vc, glow, l, x.t()));
-                ps.popPose();
+                try {
+                    parts[i][k].translateAndRotate(ps);
+                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                    if (mirror) ps.scale(-1.0F, 1.0F, 1.0F);
+                    submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> ArmorData.draw(es, m, vc, glow, l, x.t()));
+                } finally {
+                    ps.popPose();
+                }
             }
         }
     }
@@ -246,10 +275,13 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
             for (int i = 0; i < 2; i++) {
                 final int side = i == 0 ? -1 : 1;
                 ps.pushPose();
-                arms[i].translateAndRotate(ps);
-                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.handSpell(id, m, vc, glow, l, x, side));
-                ps.popPose();
+                try {
+                    arms[i].translateAndRotate(ps);
+                    ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                    submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.handSpell(id, m, vc, glow, l, x, side));
+                } finally {
+                    ps.popPose();
+                }
             }
         }
         if (DivineModels.has(id)) {
@@ -257,9 +289,12 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
             return;
         }
         ps.pushPose();
-        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-        submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.spell(id, m, vc, glow, l, x));
-        ps.popPose();
+        try {
+            ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+            submitBoth(ps, c, light, ctx, (m, vc, glow, l, x) -> Models.spell(id, m, vc, glow, l, x));
+        } finally {
+            ps.popPose();
+        }
     }
 
     /** Parte del jugador para cada grupo raíz pegado al cuerpo de un modelo divino. */
@@ -288,20 +323,26 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
         float angle = open + Mth.sin(t * speed) * amp;
 
         ps.pushPose();
-        getParentModel().body.translateAndRotate(ps);
-        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-        ps.translate(0.0F, 3.0F, depth);
-        for (int side = -1; side <= 1; side += 2) {
-            final int sd = side;
-            ps.pushPose();
-            ps.translate(sd * 0.5F, 0.0F, 0.0F);
-            ps.mulPose(Axis.YP.rotationDegrees(-sd * angle));
-            ps.mulPose(Axis.ZP.rotationDegrees(-sd * 8.0F));
-            c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(texture),
-                (pose, vc) -> drawWing(vc, pose, light, sd, mask));
+        try {
+            getParentModel().body.translateAndRotate(ps);
+            ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+            ps.translate(0.0F, 3.0F, depth);
+            for (int side = -1; side <= 1; side += 2) {
+                final int sd = side;
+                ps.pushPose();
+                try {
+                    ps.translate(sd * 0.5F, 0.0F, 0.0F);
+                    ps.mulPose(Axis.YP.rotationDegrees(-sd * angle));
+                    ps.mulPose(Axis.ZP.rotationDegrees(-sd * 8.0F));
+                    c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(texture),
+                        (pose, vc) -> drawWing(vc, pose, light, sd, mask));
+                } finally {
+                    ps.popPose();
+                }
+            }
+        } finally {
             ps.popPose();
         }
-        ps.popPose();
     }
 
     private static void drawWing(VertexConsumer vc, PoseStack.Pose p, int light, int side, boolean[][] mask) {
@@ -338,10 +379,13 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
     // ================================================================ ACCESORIOS
     private void renderAccessory(PoseStack ps, Sink c, int light, String id) {
         ps.pushPose();
-        getParentModel().head.translateAndRotate(ps);
-        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-        c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(WHITE), (p, vc) -> drawAccessory(vc, p, light, id));
-        ps.popPose();
+        try {
+            getParentModel().head.translateAndRotate(ps);
+            ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+            c.submitCustomGeometry(ps, RenderTypes.entityCutoutNoCull(WHITE), (p, vc) -> drawAccessory(vc, p, light, id));
+        } finally {
+            ps.popPose();
+        }
     }
 
     private static void drawAccessory(VertexConsumer vc, PoseStack.Pose p, int l, String id) {
@@ -415,161 +459,203 @@ public class JoadCosmeticsLayer extends RenderLayer<net.minecraft.client.player.
         float t = s.ageInTicks;
         final int L = Geo.FULL_BRIGHT;
         ps.pushPose();
-        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-        switch (id) {
-            case "aura_halo" -> {
-                ps.pushPose();
-                ps.scale(16.0F, 16.0F, 16.0F);
-                getParentModel().head.translateAndRotate(ps);
-                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                ps.translate(0.0F, -11.0F + Mth.sin(t * 0.1F) * 0.6F, 0.0F);
-                ps.mulPose(Axis.YP.rotationDegrees(t * 2.0F));
-                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(HALO), (p, vc) ->
-                    Geo.quad(vc, p, -5, 0, -5, -5, 0, 5, 5, 0, 5, 5, 0, -5, 0, 0, 1, 1, 0xFFFFFFFF, L, 0, -1, 0));
-                ps.popPose();
-            }
-            case "aura_aurora" -> c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(AURORA), (p, vc) -> {
-                int seg = 36;
-                for (int k = 0; k < seg; k++) {
-                    float a0 = (float) (k * Math.PI * 2 / seg), a1 = (float) ((k + 1) * Math.PI * 2 / seg);
-                    float r0 = 15.0F + Mth.sin(a0 * 3 + t * 0.06F) * 2.5F, r1 = 15.0F + Mth.sin(a1 * 3 + t * 0.06F) * 2.5F;
-                    float top0 = -8.0F + Mth.sin(a0 * 4 + t * 0.09F) * 3.5F, top1 = -8.0F + Mth.sin(a1 * 4 + t * 0.09F) * 3.5F;
-                    float bot = 20.0F;
-                    float u0 = k / (float) seg * 3 + t * 0.004F, u1 = (k + 1) / (float) seg * 3 + t * 0.004F;
-                    float x0 = Mth.cos(a0) * r0, z0 = Mth.sin(a0) * r0, x1 = Mth.cos(a1) * r1, z1 = Mth.sin(a1) * r1;
-                    Geo.v(vc, p, x0, top0, z0, u0, 0, 0xFFFFFFFF, L, 0, 1, 0);
-                    Geo.v(vc, p, x0, bot, z0, u0, 1, 0xFFFFFFFF, L, 0, 1, 0);
-                    Geo.v(vc, p, x1, bot, z1, u1, 1, 0xFFFFFFFF, L, 0, 1, 0);
-                    Geo.v(vc, p, x1, top1, z1, u1, 0, 0xFFFFFFFF, L, 0, 1, 0);
-                }
-            });
-            case "aura_rune_circle" -> {
-                ps.translate(0.0F, 23.7F, 0.0F);
-                ps.mulPose(Axis.YP.rotationDegrees(t * 1.5F));
-                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(RUNE), (p, vc) ->
-                    Geo.quad(vc, p, -20, 0, -20, -20, 0, 20, 20, 0, 20, 20, 0, -20, 0, 0, 1, 1, 0xFFFFFFFF, L, 0, -1, 0));
-            }
-            case "aura_crystals" -> {
-                for (int i = 0; i < 3; i++) {
+        try {
+            ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+            switch (id) {
+                case "aura_halo" -> {
                     ps.pushPose();
-                    float a = t * 3.0F + i * 120.0F;
-                    ps.mulPose(Axis.YP.rotationDegrees(a));
-                    ps.translate(15.0F, 6.0F + Mth.sin(t * 0.1F + i * 2.1F) * 3.0F, 0.0F);
-                    ps.mulPose(Axis.YP.rotationDegrees(t * 6.0F));
-                    int color = i == 0 ? 0xE65AE6FF : (i == 1 ? 0xE6B482FF : 0xE6FF82D2);
-                    c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> crystal(vc, p, color, L));
-                    ps.popPose();
+                    try {
+                        ps.scale(16.0F, 16.0F, 16.0F);
+                        getParentModel().head.translateAndRotate(ps);
+                        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                        ps.translate(0.0F, -11.0F + Mth.sin(t * 0.1F) * 0.6F, 0.0F);
+                        ps.mulPose(Axis.YP.rotationDegrees(t * 2.0F));
+                        c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(HALO), (p, vc) ->
+                            Geo.quad(vc, p, -5, 0, -5, -5, 0, 5, 5, 0, 5, 5, 0, -5, 0, 0, 1, 1, 0xFFFFFFFF, L, 0, -1, 0));
+                    } finally {
+                        ps.popPose();
+                    }
                 }
-            }
-            case "aura_stars" -> {
-                ps.pushPose();
-                ps.scale(16.0F, 16.0F, 16.0F);
-                getParentModel().head.translateAndRotate(ps);
-                ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
-                orbitSprites(ps, c, STAR, 5, 7.5F, -11.0F, t * 3.0F, 3.0F, t, L);
-                ps.popPose();
-            }
-            case "aura_hearts" -> orbitSprites(ps, c, HEART, 4, 14.0F, 2.0F, t * 2.5F, 4.0F, t, L);
-            case "aura_rings" -> {
-                ps.translate(0.0F, 6.0F, 0.0F);
-                ps.pushPose();
-                ps.mulPose(Axis.ZP.rotationDegrees(18.0F));
-                ps.mulPose(Axis.YP.rotationDegrees(t * 2.0F));
-                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 14.5F, 17.0F, 0xC8FFC850, L));
-                ps.popPose();
-                ps.pushPose();
-                ps.mulPose(Axis.XP.rotationDegrees(-14.0F));
-                ps.mulPose(Axis.YP.rotationDegrees(-t * 1.5F));
-                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 18.5F, 20.0F, 0xB4BE78FF, L));
-                ps.popPose();
-            }
-            case "aura_frost" -> {
-                for (int i = 0; i < 8; i++) {
-                    ps.pushPose();
-                    ps.mulPose(Axis.YP.rotationDegrees(t * 2.2F + i * 45.0F));
-                    ps.translate(13.0F + Mth.sin(t * 0.07F + i) * 2.0F, -2.0F + ((i * 7) % 20) + Mth.sin(t * 0.1F + i * 1.3F) * 2.0F, 0.0F);
-                    ps.mulPose(Axis.YP.rotationDegrees(t * 5.0F + i * 20.0F));
-                    final int col = i % 2 == 0 ? 0xDDE8FBFF : 0xCC8FD8FF;
-                    c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> {
-                        crystal(vc, p, col, L);
-                        Geo.box(vc, p, -2.4F, -0.15F, -0.15F, 2.4F, 0.15F, 0.15F, 0xAAFFFFFF, L);
-                        Geo.box(vc, p, -0.15F, -0.15F, -2.4F, 0.15F, 0.15F, 2.4F, 0xAAFFFFFF, L);
-                    });
-                    ps.popPose();
-                }
-                ps.pushPose();
-                ps.translate(0.0F, 23.8F, 0.0F);
-                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 9.0F, 14.0F, 0x5590D8FF, L));
-                ps.popPose();
-            }
-            case "aura_inferno" -> {
-                ps.pushPose();
-                ps.translate(0.0F, 24.0F, 0.0F);
-                ps.mulPose(Axis.YP.rotationDegrees(t * 1.2F));
-                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> {
-                    ring(vc, p, 12.0F, 14.5F, 0x99FF4A10, L);
-                    int n = 24;
-                    for (int k = 0; k < n; k++) {
-                        float ang = (float) (k * Math.PI * 2 / n);
-                        float r = 13.2F;
-                        float x = Mth.cos(ang) * r, z = Mth.sin(ang) * r;
-                        float h = 3.0F + 4.0F * Mth.abs(Mth.sin(t * 0.25F + k * 1.7F));
-                        Geo.box(vc, p, x - 0.9F, -h, z - 0.9F, x + 0.9F, 0.0F, z + 0.9F, 0xB4FF5A10, L);
-                        Geo.box(vc, p, x - 0.5F, -h * 0.65F, z - 0.5F, x + 0.5F, 0.0F, z + 0.5F, 0xE6FFD050, L);
-                        float u = (t * 0.04F + k * 0.37F) % 1.0F;
-                        float e = 0.35F * (1 - u);
-                        Geo.box(vc, p, x - e, -h - u * 10.0F - e, z - e, x + e, -h - u * 10.0F + e, z + e,
-                            ((int) ((1 - u) * 255) << 24) | 0xFF8A20, L);
+                case "aura_aurora" -> c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(AURORA), (p, vc) -> {
+                    int seg = 36;
+                    for (int k = 0; k < seg; k++) {
+                        float a0 = (float) (k * Math.PI * 2 / seg), a1 = (float) ((k + 1) * Math.PI * 2 / seg);
+                        float r0 = 15.0F + Mth.sin(a0 * 3 + t * 0.06F) * 2.5F, r1 = 15.0F + Mth.sin(a1 * 3 + t * 0.06F) * 2.5F;
+                        float top0 = -8.0F + Mth.sin(a0 * 4 + t * 0.09F) * 3.5F, top1 = -8.0F + Mth.sin(a1 * 4 + t * 0.09F) * 3.5F;
+                        float bot = 20.0F;
+                        float u0 = k / (float) seg * 3 + t * 0.004F, u1 = (k + 1) / (float) seg * 3 + t * 0.004F;
+                        float x0 = Mth.cos(a0) * r0, z0 = Mth.sin(a0) * r0, x1 = Mth.cos(a1) * r1, z1 = Mth.sin(a1) * r1;
+                        Geo.v(vc, p, x0, top0, z0, u0, 0, 0xFFFFFFFF, L, 0, 1, 0);
+                        Geo.v(vc, p, x0, bot, z0, u0, 1, 0xFFFFFFFF, L, 0, 1, 0);
+                        Geo.v(vc, p, x1, bot, z1, u1, 1, 0xFFFFFFFF, L, 0, 1, 0);
+                        Geo.v(vc, p, x1, top1, z1, u1, 0, 0xFFFFFFFF, L, 0, 1, 0);
                     }
                 });
-                ps.popPose();
-            }
-            case "aura_divine" -> {
-                ps.translate(0.0F, 6.0F, 0.0F);
-                final int c1 = 0xC8000000 | com.joad.cosmetics.CosmeticRarity.hsv(t * 0.008F, 0.6F, 1.0F);
-                final int c2 = 0xB4000000 | com.joad.cosmetics.CosmeticRarity.hsv(t * 0.008F + 0.5F, 0.6F, 1.0F);
-                ps.pushPose();
-                ps.mulPose(Axis.ZP.rotationDegrees(22.0F));
-                ps.mulPose(Axis.YP.rotationDegrees(t * 2.5F));
-                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 15.5F, 17.0F, c1, L));
-                ps.popPose();
-                ps.pushPose();
-                ps.mulPose(Axis.XP.rotationDegrees(-22.0F));
-                ps.mulPose(Axis.YP.rotationDegrees(-t * 2.0F));
-                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 18.0F, 19.2F, c2, L));
-                ps.popPose();
-                for (int i = 0; i < 6; i++) {
-                    ps.pushPose();
-                    ps.mulPose(Axis.YP.rotationDegrees(t * 3.0F + i * 60.0F));
-                    ps.translate(12.0F, Mth.sin(t * 0.1F + i * 1.1F) * 6.0F, 0.0F);
-                    ps.mulPose(Axis.YP.rotationDegrees(t * 6.0F));
-                    final int cc = 0xE6000000 | com.joad.cosmetics.CosmeticRarity.hsv(t * 0.008F + i / 6.0F, 0.5F, 1.0F);
-                    c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> crystal(vc, p, cc, L));
-                    ps.popPose();
+                case "aura_rune_circle" -> {
+                    ps.translate(0.0F, 23.7F, 0.0F);
+                    ps.mulPose(Axis.YP.rotationDegrees(t * 1.5F));
+                    c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(RUNE), (p, vc) ->
+                        Geo.quad(vc, p, -20, 0, -20, -20, 0, 20, 20, 0, 20, 20, 0, -20, 0, 0, 1, 1, 0xFFFFFFFF, L, 0, -1, 0));
                 }
-                ps.pushPose();
-                ps.translate(0.0F, 17.8F, 0.0F);
-                ps.mulPose(Axis.YP.rotationDegrees(t * 1.5F));
-                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(RUNE), (p, vc) ->
-                    Geo.quad(vc, p, -20, 0, -20, -20, 0, 20, 20, 0, 20, 20, 0, -20, 0, 0, 1, 1, 0xFFFFFFFF, L, 0, -1, 0));
-                ps.popPose();
+                case "aura_crystals" -> {
+                    for (int i = 0; i < 3; i++) {
+                        ps.pushPose();
+                        try {
+                            float a = t * 3.0F + i * 120.0F;
+                            ps.mulPose(Axis.YP.rotationDegrees(a));
+                            ps.translate(15.0F, 6.0F + Mth.sin(t * 0.1F + i * 2.1F) * 3.0F, 0.0F);
+                            ps.mulPose(Axis.YP.rotationDegrees(t * 6.0F));
+                            int color = i == 0 ? 0xE65AE6FF : (i == 1 ? 0xE6B482FF : 0xE6FF82D2);
+                            c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> crystal(vc, p, color, L));
+                        } finally {
+                            ps.popPose();
+                        }
+                    }
+                }
+                case "aura_stars" -> {
+                    ps.pushPose();
+                    try {
+                        ps.scale(16.0F, 16.0F, 16.0F);
+                        getParentModel().head.translateAndRotate(ps);
+                        ps.scale(1.0F / 16.0F, 1.0F / 16.0F, 1.0F / 16.0F);
+                        orbitSprites(ps, c, STAR, 5, 7.5F, -11.0F, t * 3.0F, 3.0F, t, L);
+                    } finally {
+                        ps.popPose();
+                    }
+                }
+                case "aura_hearts" -> orbitSprites(ps, c, HEART, 4, 14.0F, 2.0F, t * 2.5F, 4.0F, t, L);
+                case "aura_rings" -> {
+                    ps.translate(0.0F, 6.0F, 0.0F);
+                    ps.pushPose();
+                    try {
+                        ps.mulPose(Axis.ZP.rotationDegrees(18.0F));
+                        ps.mulPose(Axis.YP.rotationDegrees(t * 2.0F));
+                        c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 14.5F, 17.0F, 0xC8FFC850, L));
+                    } finally {
+                        ps.popPose();
+                    }
+                    ps.pushPose();
+                    try {
+                        ps.mulPose(Axis.XP.rotationDegrees(-14.0F));
+                        ps.mulPose(Axis.YP.rotationDegrees(-t * 1.5F));
+                        c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 18.5F, 20.0F, 0xB4BE78FF, L));
+                    } finally {
+                        ps.popPose();
+                    }
+                }
+                case "aura_frost" -> {
+                    for (int i = 0; i < 8; i++) {
+                        ps.pushPose();
+                        try {
+                            ps.mulPose(Axis.YP.rotationDegrees(t * 2.2F + i * 45.0F));
+                            ps.translate(13.0F + Mth.sin(t * 0.07F + i) * 2.0F, -2.0F + ((i * 7) % 20) + Mth.sin(t * 0.1F + i * 1.3F) * 2.0F, 0.0F);
+                            ps.mulPose(Axis.YP.rotationDegrees(t * 5.0F + i * 20.0F));
+                            final int col = i % 2 == 0 ? 0xDDE8FBFF : 0xCC8FD8FF;
+                            c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> {
+                                crystal(vc, p, col, L);
+                                Geo.box(vc, p, -2.4F, -0.15F, -0.15F, 2.4F, 0.15F, 0.15F, 0xAAFFFFFF, L);
+                                Geo.box(vc, p, -0.15F, -0.15F, -2.4F, 0.15F, 0.15F, 2.4F, 0xAAFFFFFF, L);
+                            });
+                        } finally {
+                            ps.popPose();
+                        }
+                    }
+                    ps.pushPose();
+                    try {
+                        ps.translate(0.0F, 23.8F, 0.0F);
+                        c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 9.0F, 14.0F, 0x5590D8FF, L));
+                    } finally {
+                        ps.popPose();
+                    }
+                }
+                case "aura_inferno" -> {
+                    ps.pushPose();
+                    try {
+                        ps.translate(0.0F, 24.0F, 0.0F);
+                        ps.mulPose(Axis.YP.rotationDegrees(t * 1.2F));
+                        c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> {
+                            ring(vc, p, 12.0F, 14.5F, 0x99FF4A10, L);
+                            int n = 24;
+                            for (int k = 0; k < n; k++) {
+                                float ang = (float) (k * Math.PI * 2 / n);
+                                float r = 13.2F;
+                                float x = Mth.cos(ang) * r, z = Mth.sin(ang) * r;
+                                float h = 3.0F + 4.0F * Mth.abs(Mth.sin(t * 0.25F + k * 1.7F));
+                                Geo.box(vc, p, x - 0.9F, -h, z - 0.9F, x + 0.9F, 0.0F, z + 0.9F, 0xB4FF5A10, L);
+                                Geo.box(vc, p, x - 0.5F, -h * 0.65F, z - 0.5F, x + 0.5F, 0.0F, z + 0.5F, 0xE6FFD050, L);
+                                float u = (t * 0.04F + k * 0.37F) % 1.0F;
+                                float e = 0.35F * (1 - u);
+                                Geo.box(vc, p, x - e, -h - u * 10.0F - e, z - e, x + e, -h - u * 10.0F + e, z + e,
+                                    ((int) ((1 - u) * 255) << 24) | 0xFF8A20, L);
+                            }
+                        });
+                    } finally {
+                        ps.popPose();
+                    }
+                }
+                case "aura_divine" -> {
+                    ps.translate(0.0F, 6.0F, 0.0F);
+                    final int c1 = 0xC8000000 | com.joad.cosmetics.CosmeticRarity.hsv(t * 0.008F, 0.6F, 1.0F);
+                    final int c2 = 0xB4000000 | com.joad.cosmetics.CosmeticRarity.hsv(t * 0.008F + 0.5F, 0.6F, 1.0F);
+                    ps.pushPose();
+                    try {
+                        ps.mulPose(Axis.ZP.rotationDegrees(22.0F));
+                        ps.mulPose(Axis.YP.rotationDegrees(t * 2.5F));
+                        c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 15.5F, 17.0F, c1, L));
+                    } finally {
+                        ps.popPose();
+                    }
+                    ps.pushPose();
+                    try {
+                        ps.mulPose(Axis.XP.rotationDegrees(-22.0F));
+                        ps.mulPose(Axis.YP.rotationDegrees(-t * 2.0F));
+                        c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> ring(vc, p, 18.0F, 19.2F, c2, L));
+                    } finally {
+                        ps.popPose();
+                    }
+                    for (int i = 0; i < 6; i++) {
+                        ps.pushPose();
+                        try {
+                            ps.mulPose(Axis.YP.rotationDegrees(t * 3.0F + i * 60.0F));
+                            ps.translate(12.0F, Mth.sin(t * 0.1F + i * 1.1F) * 6.0F, 0.0F);
+                            ps.mulPose(Axis.YP.rotationDegrees(t * 6.0F));
+                            final int cc = 0xE6000000 | com.joad.cosmetics.CosmeticRarity.hsv(t * 0.008F + i / 6.0F, 0.5F, 1.0F);
+                            c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(WHITE), (p, vc) -> crystal(vc, p, cc, L));
+                        } finally {
+                            ps.popPose();
+                        }
+                    }
+                    ps.pushPose();
+                    try {
+                        ps.translate(0.0F, 17.8F, 0.0F);
+                        ps.mulPose(Axis.YP.rotationDegrees(t * 1.5F));
+                        c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(RUNE), (p, vc) ->
+                            Geo.quad(vc, p, -20, 0, -20, -20, 0, 20, 20, 0, 20, 20, 0, -20, 0, 0, 1, 1, 0xFFFFFFFF, L, 0, -1, 0));
+                    } finally {
+                        ps.popPose();
+                    }
+                }
+                default -> { }
             }
-            default -> { }
+        } finally {
+            ps.popPose();
         }
-        ps.popPose();
     }
 
     private static void orbitSprites(PoseStack ps, Sink c, Identifier tex, int count, float radius,
                                      float y, float rot, float size, float t, int light) {
         for (int i = 0; i < count; i++) {
             ps.pushPose();
-            ps.mulPose(Axis.YP.rotationDegrees(rot + i * (360.0F / count)));
-            ps.translate(radius, y + Mth.sin(t * 0.12F + i * 1.7F) * 1.2F, 0.0F);
-            ps.mulPose(Axis.YP.rotationDegrees(90.0F));
-            float h = size / 2;
-            c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(tex), (p, vc) ->
-                Geo.quad(vc, p, -h, -h, 0, -h, h, 0, h, h, 0, h, -h, 0, 0, 0, 1, 1, 0xFFFFFFFF, light, 0, 0, -1));
-            ps.popPose();
+            try {
+                ps.mulPose(Axis.YP.rotationDegrees(rot + i * (360.0F / count)));
+                ps.translate(radius, y + Mth.sin(t * 0.12F + i * 1.7F) * 1.2F, 0.0F);
+                ps.mulPose(Axis.YP.rotationDegrees(90.0F));
+                float h = size / 2;
+                c.submitCustomGeometry(ps, RenderTypes.entityTranslucentEmissive(tex), (p, vc) ->
+                    Geo.quad(vc, p, -h, -h, 0, -h, h, 0, h, h, 0, h, -h, 0, 0, 0, 1, 1, 0xFFFFFFFF, light, 0, 0, -1));
+            } finally {
+                ps.popPose();
+            }
         }
     }
 

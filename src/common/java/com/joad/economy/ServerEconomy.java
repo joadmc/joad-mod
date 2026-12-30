@@ -53,6 +53,8 @@ public final class ServerEconomy {
     private static Path file;
     private static boolean dirty;
     private static int tick;
+    /** true si no se pudo leer ni respaldar el archivo: así nunca se sobrescribe. */
+    private static boolean saveBlocked;
 
     public static final class PlayerData {
         public long coins;
@@ -76,6 +78,7 @@ public final class ServerEconomy {
         MissionStats.rebuildCaches();
         file = server.getWorldPath(LevelResource.ROOT).resolve("joad_economy.json");
         DATA.clear();
+        saveBlocked = false;
         load();
     }
 
@@ -253,30 +256,51 @@ public final class ServerEconomy {
         try (Reader r = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
             JsonObject root = JsonParser.parseReader(r).getAsJsonObject();
             JsonObject players = root.getAsJsonObject("players");
-            if (players == null) return;
+            if (players == null) { backup(); return; }
+            boolean damaged = false;
             for (Map.Entry<String, JsonElement> e : players.entrySet()) {
-                JsonObject o = e.getValue().getAsJsonObject();
-                PlayerData d = new PlayerData();
-                d.coins = Math.max(0, o.has("coins") ? o.get("coins").getAsLong() : 0);
-                if (o.has("owned")) for (JsonElement el : o.getAsJsonArray("owned")) d.owned.add(el.getAsString());
-                if (o.has("base")) for (var b : o.getAsJsonObject("base").entrySet()) d.base.put(b.getKey(), b.getValue().getAsLong());
-                if (o.has("completions")) for (var b : o.getAsJsonObject("completions").entrySet()) d.completions.put(b.getKey(), b.getValue().getAsInt());
-                d.cratesOpened = o.has("cratesOpened") ? o.get("cratesOpened").getAsInt() : 0;
-                d.hits = o.has("hits") ? o.get("hits").getAsLong() : 0;
-                d.levelsGained = o.has("levelsGained") ? o.get("levelsGained").getAsLong() : 0;
-                d.netherSeconds = o.has("netherSeconds") ? o.get("netherSeconds").getAsLong() : 0;
-                d.endSeconds = o.has("endSeconds") ? o.get("endSeconds").getAsLong() : 0;
-                d.deepSeconds = o.has("deepSeconds") ? o.get("deepSeconds").getAsLong() : 0;
-                DATA.put(UUID.fromString(e.getKey()), d);
+                // cada jugador por separado: una entrada dañada no borra a los demás
+                try {
+                    JsonObject o = e.getValue().getAsJsonObject();
+                    PlayerData d = new PlayerData();
+                    d.coins = Math.max(0, o.has("coins") ? o.get("coins").getAsLong() : 0);
+                    if (o.has("owned")) for (JsonElement el : o.getAsJsonArray("owned")) d.owned.add(el.getAsString());
+                    if (o.has("base")) for (var b : o.getAsJsonObject("base").entrySet()) d.base.put(b.getKey(), b.getValue().getAsLong());
+                    if (o.has("completions")) for (var b : o.getAsJsonObject("completions").entrySet()) d.completions.put(b.getKey(), b.getValue().getAsInt());
+                    d.cratesOpened = o.has("cratesOpened") ? o.get("cratesOpened").getAsInt() : 0;
+                    d.hits = o.has("hits") ? o.get("hits").getAsLong() : 0;
+                    d.levelsGained = o.has("levelsGained") ? o.get("levelsGained").getAsLong() : 0;
+                    d.netherSeconds = o.has("netherSeconds") ? o.get("netherSeconds").getAsLong() : 0;
+                    d.endSeconds = o.has("endSeconds") ? o.get("endSeconds").getAsLong() : 0;
+                    d.deepSeconds = o.has("deepSeconds") ? o.get("deepSeconds").getAsLong() : 0;
+                    DATA.put(UUID.fromString(e.getKey()), d);
+                } catch (Exception ex) {
+                    damaged = true;
+                    JoadMod.LOGGER.error("Joad: datos dañados del jugador {}", e.getKey(), ex);
+                }
             }
+            if (damaged) backup();
             JoadMod.LOGGER.info("Joad: economía del servidor cargada ({} jugadores)", DATA.size());
         } catch (Exception ex) {
             JoadMod.LOGGER.error("Joad: no se pudo leer joad_economy.json", ex);
+            backup();
+        }
+    }
+
+    /** Guarda una copia del archivo dañado; si no se puede, bloquea el guardado para no pisarlo. */
+    private static void backup() {
+        try {
+            Path copy = file.resolveSibling(file.getFileName() + ".corrupt-" + System.currentTimeMillis());
+            Files.copy(file, copy);
+            JoadMod.LOGGER.warn("Joad: copia de seguridad creada en {}", copy);
+        } catch (Exception ex) {
+            saveBlocked = true;
+            JoadMod.LOGGER.error("Joad: no se pudo respaldar joad_economy.json; no se sobrescribirá", ex);
         }
     }
 
     public static void save() {
-        if (file == null) return;
+        if (file == null || saveBlocked) return;
         JsonObject players = new JsonObject();
         for (Map.Entry<UUID, PlayerData> e : DATA.entrySet()) {
             PlayerData d = e.getValue();
@@ -305,7 +329,11 @@ public final class ServerEconomy {
         try {
             Path tmp = file.resolveSibling(file.getFileName() + ".tmp");
             try (Writer w = Files.newBufferedWriter(tmp, StandardCharsets.UTF_8)) { GSON.toJson(root, w); }
-            Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            try {
+                Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
+            } catch (java.nio.file.AtomicMoveNotSupportedException ex) {
+                Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING);
+            }
             dirty = false;
         } catch (Exception ex) {
             JoadMod.LOGGER.error("Joad: no se pudo guardar joad_economy.json", ex);
