@@ -60,7 +60,7 @@ def rod(A, a, b, z, t, patch):
     return A.box(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z), (L + t * 0.5, t, t), patch, (0, 0, ang))
 
 # ------------------------------------------------------------------------------------------ alas de dragón
-def dragon(out, name, pal, seed):
+def dragon(out, name, pal, seed, extra=None):
     random.seed(seed); A = Atlas(); PX = 4
     A.solid('bone', pal['bone']); A.solid('bone_d', pal['bone_d']); A.solid('claw', pal['claw'], pal.get('claw_g'))
     A.solid('edge', pal['edge']); A.solid('gem', pal['gem'], (255, 255, 255))
@@ -132,6 +132,7 @@ def dragon(out, name, pal, seed):
     groups.append({'name': 'spine', 'origin': [0, 22, 2.5], 'rotation': [0, 0, 0], 'children': sp})
     dust = [A.box((x, y, 4.2), (0.45, 0.45, 0.45), 'gem', (45, 0, 45)) for x, y in ((-9, 20), (8, 18), (-4, 15), (11, 24), (3, 13))]
     groups.append({'name': 'bob_flicker_dust', 'origin': [0, 18, 4.2], 'rotation': [0, 0, 0], 'children': dust})
+    if extra: extra(A, groups)
     A.save(name, groups, out)
 
 # ------------------------------------------------------------------------------------------ Galaxy Rift
