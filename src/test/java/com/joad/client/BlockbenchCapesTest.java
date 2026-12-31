@@ -46,7 +46,7 @@ class BlockbenchCapesTest {
                 if (!Files.exists(ASSETS.resolve("textures/cosmetics/capes_bb/" + t + ".png"))) bad.add(e.getKey() + ": falta textura " + t);
             if (CosmeticsRegistry.getItem(e.getKey()) == null) bad.add(e.getKey() + ": no existe en el catálogo");
         }
-        assertEquals(19, DivineCapes.models().size());
+        assertEquals(21, DivineCapes.models().size());
         assertTrue(bad.isEmpty(), String.join("\n", bad));
     }
 

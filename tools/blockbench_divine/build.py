@@ -21,7 +21,10 @@ ai.save(A + '/textures/cosmetics/divine/atlas.png'); gi.save(A + '/textures/cosm
 os.makedirs(A + '/bbmodels/divine', exist_ok=True); os.makedirs(R + '/blockbench/divine', exist_ok=True)
 tiny = Image.new('RGBA', (1, 1))
 out = {}
+ONLY = set(sys.argv[1:])  # v3.7: si se pasan ids, solo se reescriben esos modelos (los demás quedan igual)
 for id, (f, g) in designs.D.items():
+    if ONLY and id not in ONLY:
+        out[id] = (g, 0); continue
     roots = f()
     n = bb.write(A + '/bbmodels/divine/' + id + '.bbmodel', id, roots, tiny, tiny, 'atlas')
     # copia para editar en Blockbench: apunta a la textura del mod en vez de incrustarla

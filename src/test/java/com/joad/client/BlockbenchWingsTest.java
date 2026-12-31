@@ -33,7 +33,7 @@ class BlockbenchWingsTest {
             for (String t : new String[]{e.getValue(), e.getValue() + "_glow"})
                 if (!Files.exists(ASSETS.resolve("textures/cosmetics/wings_bb/" + t + ".png"))) bad.add(e.getKey() + ": falta textura " + t);
         }
-        assertEquals(15, DivineWings.models().size());
+        assertEquals(16, DivineWings.models().size());
         assertTrue(bad.isEmpty(), String.join("\n", bad));
     }
 }

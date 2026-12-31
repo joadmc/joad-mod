@@ -769,3 +769,4 @@ def _():
         a = 2 * math.pi * i / 6; e = r.g('ember%d_fall%d' % (i, i), (3.5 * math.cos(a), 37, 3.5 * math.sin(a)))
         e.cbox((3.5 * math.cos(a), 37, 3.5 * math.sin(a)), (0.5, 0.9, 0.5), ('e_orange', 'fire', 'e_gold')[i % 3])
     return [r]
+import designs_v37  # v3.7: nuevos

@@ -6,7 +6,8 @@ public class CosmeticsRegistry {
     /** v3.6: cosméticos que solo se consiguen con un código de la comunidad (nunca salen en cajas ni se compran). */
     private static final java.util.Set<String> CODE_ONLY = java.util.Set.of("cape_community");
 
-    public static boolean isCodeOnly(String id) { return id != null && CODE_ONLY.contains(id); }
+    /** Solo con código de la comunidad o como regalo de temporada (SeasonGift): nunca en cajas ni en la tienda. */
+    public static boolean isCodeOnly(String id) { return id != null && (CODE_ONLY.contains(id) || SeasonGift.isGiftItem(id)); }
 
     private static final Map<String, CosmeticItem> ITEMS_BY_ID = new LinkedHashMap<>();
     private static final Map<CosmeticCategory, List<CosmeticItem>> ITEMS_BY_CATEGORY = new EnumMap<>(CosmeticCategory.class);
@@ -265,6 +266,22 @@ public class CosmeticsRegistry {
         reg("wings_storm", "Storm Wings", "Alas de nubes con rayos que saltan", W, Y, 3000, "icons/wings_storm");
         reg("wings_solar", "Solar Flare Wings", "Placas doradas que brillan y un sol que gira a tu espalda", W, D, 6000, "icons/wings_solar");
         reg("wings_royal_eclipse", "Royal Eclipse Wings", "Hueso de oro con gemas y tres capas de plumas moradas con puntas rosas que brillan", W, D, 6000, "icons/wings_royal_eclipse");
+        // ===== v3.7: hechos en Blender / cubo por cubo =====
+        reg("wings_glacier_aurora", "Glacier Aurora Wings", "Hueso de hielo con esquirlas y plumas azules con puntas de cristal y borde de aurora", W, D, 6000, "icons/wings_glacier_aurora");
+        reg("cape_starforge", "Starforge Cape", "Tela de hierro con una constelación de fuego, borde de oro y una estrella forjada que gira", K, D, 6000, "icons/cape_starforge");
+        reg("hat_frost_crown", "Frost Crown", "Corona de hielo con picos de cristal y un copo de nieve que flota", Z, D, 6000, "icons/hat_frost_crown");
+        reg("aura_starfall_ring", "Starfall Ring", "Un anillo de estrellas que gira a tu alrededor mientras caen estrellas fugaces", U, D, 6000, "icons/aura_starfall_ring");
+        reg("spell_meteor_rain", "Meteor Rain", "Meteoritos de fuego caen sobre ti dejando una estela", S, D, 6000, "icons/spell_meteor_rain");
+        reg("pet_ember_fox", "Ember Fox", "Un zorrito naranja con la cola en llamas que te sigue", M, D, 6000, "icons/pet_ember_fox");
+        reg("pet_jade_dragon", "Jade Dragon", "Un mini dragón verde jade con alas que aletean y perla brillante", M, D, 6000, "icons/pet_jade_dragon");
+        reg("armor_glacier_knight_head", "Glacier Knight Helmet", "Casco de escamas de hielo con picos de cristal", H, D, 6000, "icons/armor_glacier_knight_head");
+        reg("armor_glacier_knight_chest", "Glacier Knight Chestplate", "Pechera de escamas de hielo con una runa que brilla", T, D, 6000, "icons/armor_glacier_knight_chest");
+        reg("armor_glacier_knight_arm", "Glacier Knight Pauldrons", "Hombreras de hielo con cristales y guanteletes", B, D, 6000, "icons/armor_glacier_knight_arm");
+        reg("armor_glacier_knight_leg", "Glacier Knight Greaves", "Grebas y botas de escamas de hielo con gemas", G, D, 6000, "icons/armor_glacier_knight_leg");
+        // regalo de Año Nuevo (SeasonGift): gratis del 24 dic 2026 al 15 ene 2027, nunca en cajas ni en la tienda
+        reg("hat_newyear_santa", "New Year Santa Hat", "Gorro rojo de Navidad con piel blanca, rayas de oro y cascabel", Z, D, 6000, "icons/hat_newyear_santa");
+        reg("cape_newyear_snow", "New Year Snow Cape", "Capa de noche con copos de nieve, fuegos artificiales y 2027 en oro", K, D, 6000, "icons/cape_newyear_snow");
+        reg("aura_newyear_fireworks", "New Year Fireworks", "Fuegos artificiales que explotan sobre tu cabeza y chispas a tu alrededor", U, D, 6000, "icons/aura_newyear_fireworks");
         reg("acc_gyro_halo", "Gyro Halo", "Tres anillos de luz que giran como un giroscopio", A, P, 700, "icons/acc_gyro_halo");
         reg("acc_crystal_horns", "Crystal Horns", "Cuernos de cristal morado que brillan", A, R, 350, "icons/acc_crystal_horns");
         reg("acc_nebula_crown", "Nebula Crown", "Corona de gemas arcoíris con estrellas en órbita", A, D, 6000, "icons/acc_nebula_crown");

@@ -63,6 +63,8 @@ public final class ServerEconomy {
         public final Map<String, Long> base = new HashMap<>();
         public final Map<String, Integer> completions = new HashMap<>();
         public int cratesOpened;
+        /** v3.7: regalos únicos ya entregados (p. ej. SeasonGift.KEY), para no darlos dos veces. */
+        public final Set<String> grants = new HashSet<>();
         /** Regalos de monedas enviados hoy (día UTC en giftDay). */
         public long giftDay, giftSentToday;
         public long hits, levelsGained, netherSeconds, endSeconds, deepSeconds;
@@ -115,6 +117,12 @@ public final class ServerEconomy {
         if (!applies(p)) return;
         PlayerData d = get(p);
         d.lastLevel = p.experienceLevel;
+        if (com.joad.cosmetics.SeasonGift.active() && d.grants.add(com.joad.cosmetics.SeasonGift.KEY)) {
+            d.owned.addAll(com.joad.cosmetics.SeasonGift.ITEMS);
+            dirty = true;
+            sync(p, com.joad.cosmetics.Tr.wire("§b", "msg.joad.season_gift"));
+            return;
+        }
         sync(p, "");
     }
 
@@ -296,6 +304,7 @@ public final class ServerEconomy {
                     PlayerData d = new PlayerData();
                     d.coins = Math.max(0, o.has("coins") ? o.get("coins").getAsLong() : 0);
                     if (o.has("owned")) for (JsonElement el : o.getAsJsonArray("owned")) d.owned.add(el.getAsString());
+                    if (o.has("grants")) for (JsonElement el : o.getAsJsonArray("grants")) d.grants.add(el.getAsString());
                     if (o.has("base")) for (var b : o.getAsJsonObject("base").entrySet()) d.base.put(b.getKey(), b.getValue().getAsLong());
                     if (o.has("completions")) for (var b : o.getAsJsonObject("completions").entrySet()) d.completions.put(b.getKey(), b.getValue().getAsInt());
                     d.cratesOpened = o.has("cratesOpened") ? o.get("cratesOpened").getAsInt() : 0;
@@ -340,6 +349,9 @@ public final class ServerEconomy {
             JsonArray owned = new JsonArray();
             d.owned.forEach(owned::add);
             o.add("owned", owned);
+            JsonArray grants = new JsonArray();
+            for (String g : d.grants) grants.add(g);
+            o.add("grants", grants);
             JsonObject base = new JsonObject();
             d.base.forEach(base::addProperty);
             o.add("base", base);

@@ -746,6 +746,7 @@ public class CosmeticsScreen extends Screen {
         if (ex != null) return com.joad.cosmetics.Tr.f("gui.joad.source_crate", "§dExclusivo de la %s", ex.getName());
         com.joad.economy.Missions.Mission ms = com.joad.client.economy.MissionManager.missionFor(it.getId());
         if (ms != null) return com.joad.cosmetics.Tr.f("gui.joad.source_mission", "§dPremio de misión: %s", ms.title());
+        if (com.joad.cosmetics.SeasonGift.isGiftItem(it.getId())) return com.joad.cosmetics.Tr.of("gui.joad.source_season_gift", "§bRegalo de Año Nuevo · gratis para todos del 24 dic al 15 ene");
         if ("cape_community".equals(it.getId())) return com.joad.cosmetics.Tr.of("gui.joad.source_community", "§dCódigo de la comunidad · únete al Discord de Joad y usa /joad codigo");
         return com.joad.cosmetics.Tr.of("gui.joad.source_crates", "§eSolo en Cajas");
     }

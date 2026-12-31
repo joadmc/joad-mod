@@ -97,7 +97,19 @@ public final class DivineModels {
         Map.entry("acc_phoenix_plume_divine", Glow.FLICKER),
         Map.entry("pet_phoenix_divine", Glow.FLICKER),
         Map.entry("aura_phoenix_divine", Glow.FLICKER),
-        Map.entry("spell_phoenix_rebirth_divine", Glow.FLICKER)
+        Map.entry("spell_phoenix_rebirth_divine", Glow.FLICKER),
+        // v3.7
+        Map.entry("hat_newyear_santa", Glow.GOLD),
+        Map.entry("aura_newyear_fireworks", Glow.FLICKER),
+        Map.entry("hat_frost_crown", Glow.PULSE),
+        Map.entry("aura_starfall_ring", Glow.RAINBOW),
+        Map.entry("spell_meteor_rain", Glow.FLICKER),
+        Map.entry("pet_ember_fox", Glow.FLICKER),
+        Map.entry("pet_jade_dragon", Glow.PULSE),
+        Map.entry("armor_glacier_knight_head", Glow.PULSE),
+        Map.entry("armor_glacier_knight_chest", Glow.PULSE),
+        Map.entry("armor_glacier_knight_arm", Glow.PULSE),
+        Map.entry("armor_glacier_knight_leg", Glow.PULSE)
     );
 
     /** Grupos raíz válidos y su pivote en coordenadas de Blockbench. */

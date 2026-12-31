@@ -53,7 +53,9 @@ public final class DivineCapes {
         Map.entry("cape_black_hole", new Def("black_hole", Glow.PULSE)),
         Map.entry("cape_diamond_emperor", new Def("diamond_emperor", Glow.RAINBOW)),
         Map.entry("cape_infinity", new Def("infinity", Glow.RAINBOW)),
-        Map.entry("cape_arcane", new Def("arcane", Glow.PULSE))
+        Map.entry("cape_arcane", new Def("arcane", Glow.PULSE)),
+        Map.entry("cape_starforge", new Def("starforge", Glow.FLICKER)),
+        Map.entry("cape_newyear_snow", new Def("newyear_snow", Glow.GOLD))
     );
 
     public static boolean has(String id) { return DEFS.containsKey(id) || TierModels.is(id, TierModels.Kind.CAPE); }

@@ -89,6 +89,13 @@ public final class JoadClient {
         com.joad.client.economy.ServerWallet.reset();
         // Regalos únicos de monedas: solo en partidas locales (en servidores las monedas las controla el servidor)
         if (!client.isLocalServer()) return;
+        // v3.7: regalo de Año Nuevo, una sola vez por partida guardada del jugador
+        if (com.joad.cosmetics.SeasonGift.active() && CosmeticsConfig.getInstance().claimGrant(com.joad.cosmetics.SeasonGift.KEY)) {
+            for (String id : com.joad.cosmetics.SeasonGift.ITEMS) CosmeticsConfig.getInstance().unlock(id);
+            client.execute(() -> {
+                if (client.player != null) com.joad.client.compat.Mc.message(client.player, Component.literal("§b" + com.joad.cosmetics.Tr.of("msg.joad.season_gift", "§l¡Feliz Año Nuevo! §fTe regalamos el gorro, la capa y el aura de Año Nuevo. Míralos en el guardarropa.")), false);
+            });
+        }
         String name = client.getUser().getName();
         for (Gift g : GIFTS) {
             if (!g.nick().equalsIgnoreCase(name)) continue;

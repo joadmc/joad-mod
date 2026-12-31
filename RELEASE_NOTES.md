@@ -3,6 +3,8 @@
 **Español**
 
 - **Nuevas alas divinas «Eclipse Real»:** hueso de oro con gemas rosas y tres capas de plumas que van de negro a morado, con puntas rosas que brillan en la oscuridad. Hechas en Blender cubo por cubo (101 cubos, sin IA) y animadas como las demás alas divinas. Precio: 6000 monedas.
+- **Regalo de Año Nuevo 🎁:** del 24 de diciembre al 15 de enero, todos reciben gratis el **Gorro Navideño**, la **Capa Nevada** (copos, fuegos artificiales y 2027 en oro) y el aura **Fuegos Artificiales de Año Nuevo**, una sola vez al entrar al mundo o servidor. No salen en cajas ni en la tienda.
+- **14 cosméticos divinos nuevos hechos cubo por cubo (sin IA):** alas **Aurora Glaciar** y capa **Forja Estelar** (hechas en Blender), **Corona de Escarcha**, aura **Anillo de Estrellas Fugaces**, hechizo **Lluvia de Meteoritos**, mascotas **Zorro de Brasas** y **Dragón de Jade**, y la armadura completa del **Caballero Glaciar**. Precio de cada uno: 6000 monedas o en la Caja Divina.
 - **Pruébatelo antes de comprar:** clic en un cosmético que no tienes y te lo pones gratis para verlo (solo lo ves tú). Se compra con el botón verde.
 - **Conjuntos:** botón **Conjuntos** en el guardarropa: guarda lo que llevas, márcalo con ★ y póntelo con un clic. Comandos `/joad outfit guardar|poner|borrar <nombre>` y `/joad outfit siguiente` (hasta 10 conjuntos).
 - **Colores:** elige el color de tus cosméticos (Original, Rojo, Azul, Verde, Morado, Dorado, Sombra) con el botón **Color** de la vista previa.
@@ -20,6 +22,8 @@
 **English**
 
 - **New divine Royal Eclipse wings:** gold bones with pink gems and three layers of feathers fading from black to purple, with pink tips that glow in the dark. Built cube by cube in Blender (101 cubes, no AI) and animated like the other divine wings. Price: 6000 coins.
+- **New Year gift 🎁:** from December 24 to January 15 everyone gets the **New Year Santa Hat**, the **New Year Snow Cape** (snowflakes, fireworks and 2027 in gold) and the **New Year Fireworks** aura for free, once, when joining a world or server. They never appear in crates or the shop.
+- **14 new divine cosmetics built cube by cube (no AI):** **Glacier Aurora** wings and **Starforge** cape (made in Blender), **Frost Crown**, **Starfall Ring** aura, **Meteor Rain** spell, **Ember Fox** and **Jade Dragon** pets, and the full **Glacier Knight** armor set. 6000 coins each or from the Divine Crate.
 - **Try before you buy:** click a cosmetic you don't own to wear it for free and see it (only you can see it). Buy it with the green button.
 - **Outfits:** new **Outfits** button in the wardrobe: save what you're wearing, star it and put it on with one click. Commands `/joad outfit save|wear|delete <name>` and `/joad outfit next` (up to 10 outfits).
 - **Colors:** pick a color for your cosmetics (Original, Red, Blue, Green, Purple, Gold, Shadow) with the **Color** button above the preview.

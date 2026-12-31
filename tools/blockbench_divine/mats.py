@@ -246,6 +246,10 @@ def build():
     add('robe', solid(0xF6F4FF)); add('owl', scales(0x7A4ACF, 0x3A1A6A)); add('owl_belly', feather(0xD8C0FF, 0xB89AF0))
     add('beak', solid(0xFFB030)); add('dark_cloud', cloud(0x3A4058, 22)); add('wood', solid(0x6A4428))
     add('core_white', energy(0xFFFFFF), 'full'); add('ring_orange', energy(0xFF9A3A), 'full')
+    # v3.7 (siempre al final: así no se mueve ninguna tesela de los modelos que ya existen)
+    add('fur_white', cloud(0xFFFFFF, 31)); add('pine', velvet(0x1E7A3A, 35))
+    add('scale_ice', scales(0xC8F2FF, 0x5AA0D8)); add('scale_jade', scales(0x34D08A, 0x0C5A3A))
+    add('fur_fox', velvet(0xE8702A, 33)); add('fur_cream', velvet(0xFFF0DC, 34))
     return M
 
 def glow_tile(img, mode):

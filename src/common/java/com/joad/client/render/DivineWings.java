@@ -45,7 +45,8 @@ public final class DivineWings {
         Map.entry("wings_celestial", new Def("celestial", Glow.RAINBOW)),
         Map.entry("wings_solar", new Def("solar", Glow.GOLD)),
         Map.entry("wings_galaxy_rift", new Def("galaxy_rift", Glow.RAINBOW)),
-        Map.entry("wings_royal_eclipse", new Def("royal_eclipse", Glow.PULSE))
+        Map.entry("wings_royal_eclipse", new Def("royal_eclipse", Glow.PULSE)),
+        Map.entry("wings_glacier_aurora", new Def("glacier_aurora", Glow.PULSE))
     );
 
     public static boolean has(String id) { return DEFS.containsKey(id) || TierModels.is(id, TierModels.Kind.WINGS); }
