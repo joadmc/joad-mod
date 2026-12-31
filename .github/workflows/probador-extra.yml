@@ -1,0 +1,31 @@
+# Sube jars extra de la 3.7.0 (último build verde de release-3.7.0) al prerelease probador-3.7.0.
+# Solo para pruebas de Joad: no es una versión para jugadores.
+name: probador-extra
+on:
+  push:
+    branches: [probador-auto-3.7.0]
+    paths: [.github/workflows/probador-extra.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  upload:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RUN_ID: "52789900417"
+    steps:
+      - name: Bajar los jars del build verde de release-3.7.0
+        run: |
+          mkdir jars && cd jars
+          for a in joad-forge-1.20.1 joad-neoforge-1.21.1 joad-fabric-26.4.1 joad-forge-1.18.2; do
+            gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n "$a" -D .
+          done
+          gh release download probador-3.7.0 -R "$GITHUB_REPOSITORY" -p 'joad-3.7.0+fabric-1.21.11.jar' -D .
+          sha256sum joad-*.jar | tee SHA256SUMS.txt
+      - name: Subir al prerelease probador-3.7.0
+        run: |
+          cd jars
+          gh release upload probador-3.7.0 -R "$GITHUB_REPOSITORY" --clobber \
+            joad-3.7.0+forge-1.20.1.jar joad-3.7.0+neoforge-1.21.1.jar joad-3.7.0+fabric-26.4.1.jar joad-3.7.0+forge-1.18.2.jar SHA256SUMS.txt
