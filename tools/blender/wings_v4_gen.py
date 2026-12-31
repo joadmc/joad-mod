@@ -87,5 +87,97 @@ def thunder_god(out):
     groups.append({'name': 'bob_flicker_sparks', 'origin': [0, 22, 4.6], 'rotation': [0, 0, 0], 'children': sparks})
     A.save('thunder_god', groups, out)
 
+# ================================================================ tanda 4: alas de plumas con el método de Celestial, con paleta y adornos propios
+def feathered(out, name, seed, FEATHER, TIP, BONE, BONE_L, GEM, tipglow=True, arc=(22, 35, 46, 52), S=0.6, extra=None, pairs=1):
+    random.seed(seed); A = Atlas()
+    A.solid('bone', BONE); A.solid('bone_l', BONE_L); A.solid('gem', GEM, (255, 255, 255))
+    def strip(W, L, kind, i):
+        x, y = A.alloc(W + 1, L)
+        for v in range(L):
+            t = v / (L - 1)
+            for uu_ in range(W + 1):
+                uu = min(uu_, W - 1)
+                if kind == 'p':
+                    c = FEATHER[min(len(FEATHER) - 1, int(t * len(FEATHER)))]
+                    if t > 0.45: k = min(1, (t - 0.45) / 0.4); tc = TIP(i); c = tuple(int(c[j] * (1 - k) + tc[j] * k) for j in range(3))
+                    if W > 2 and uu == W // 2 and v < L - 2: c = mul(c, 1.1)
+                    if uu in (0, W - 1) and W > 2: c = mul(c, 0.84)
+                    if v >= L - 1 and uu != W // 2: continue
+                else:
+                    c = FEATHER[0] if v < L - 1 else mul(FEATHER[1], 0.85)
+                    if uu == 0: c = mul(c, 0.86)
+                c = mul(c, 1 + random.uniform(-0.04, 0.04)); A.tex.putpixel((x + uu_, y + v), (*c, 255))
+                if kind == 'p' and tipglow and t > 0.6: A.glow.putpixel((x + uu_, y + v), (*TIP(i), int(255 * min(1, (t - 0.6) / 0.4))))
+        return x, y
+    def feather(base, L, W, ang, z, kind, i):
+        x, y = strip(W, L, kind, i); bx, by = base
+        fr = {'uv': [x, y, x + W, y + L], 'texture': 0}; side = {'uv': [x + W, y, x + W + 1, y + L], 'texture': 0}
+        faces = {'north': fr, 'south': dict(fr), 'east': side, 'west': dict(side), 'up': {'uv': [x, y, x + W, y + 1], 'texture': 0}, 'down': {'uv': [x, y + L - 1, x + W, y + L], 'texture': 0}}
+        return A.cube([bx - W / 2, by - L, z], [bx + W / 2, by, z + 0.5], [bx, by, z], [0, 0, ang], faces)
+    def P(px, pz): return (px * S, 21 + (pz - 21) * S)
+    groups = []
+    for pi in range(pairs):
+        lift, BZ, sc = (0, 4.0, 1.0) if pi == 0 else (-7, 3.0, 0.62)   # segundo par: más bajo, pequeño y detrás
+        for side, pre in ((1, 'right'), (-1, 'left')):
+            pre = pre if pi == 0 else pre + '2'
+            pts = [P(side * 2.5 * (1 if pi == 0 else 0.8), 22 + lift * 0.4)] + [P(side * a * sc, 21 + (b - 21) * sc + lift) for a, b in ((10, arc[1]), (19, arc[2]), (28, arc[3]))]
+            seg = [math.dist(pts[i], pts[i + 1]) for i in range(3)]
+            def sample(s):
+                d = s * sum(seg)
+                for i in range(3):
+                    if d <= seg[i] or i == 2:
+                        t = min(1, d / seg[i]); return (pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t), i
+                    d -= seg[i]
+            arm, hand = [], []
+            for i in range(3):
+                a, b = pts[i], pts[i + 1]; L = math.dist(a, b); ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+                sz = [1.4, 1.2, 1.0][i] * (1 if pi == 0 else 0.8); (arm if i == 0 else hand).append(A.box(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, BZ), (L + 0.5, sz, sz), 'bone', (0, 0, ang)))
+            for i, p in enumerate(pts[:3]):
+                s_ = [2.0, 1.8, 1.6][i] * (1 if pi == 0 else 0.7); tgt = arm if i == 0 else hand
+                tgt += [A.box((p[0], p[1], BZ), (s_, s_, s_), 'bone_l', (0, 0, 45)), A.box((p[0], p[1], BZ + s_ / 2 + 0.15), (0.7, 0.7, 0.3), 'gem', (0, 0, 45))]
+            spec = [(13, 'p', BZ - 1.7), (9, 'c', BZ - 1.15), (7, 'c', BZ - 0.6)] if pi == 0 else [(9, 'p', BZ - 1.2), (6, 'c', BZ - 0.65)]
+            for row, (N, kind, z0) in enumerate(spec):
+                for i in range(N):
+                    s_ = 0.04 + 0.9 * i / (N - 1); (bx, by), sg = sample(s_)
+                    ang = -10 + 62 * (s_ ** 1.2) if kind == 'p' else -6 + 60 * (s_ ** 1.2)
+                    if kind == 'p':
+                        L = int(18 + 10 * s_) if s_ < 0.6 else int(28 + 5 * math.sin((s_ - 0.6) / 0.4 * math.pi * 0.8))
+                        L = max(5, round(L * S * sc + random.uniform(-0.5, 0.5))); W = 3
+                    else:
+                        L = max(3, round(([10, 6][row - 1] + 3 * math.sin(s_ * math.pi)) * S * sc)); W = 2
+                    (arm if sg == 0 else hand).append(feather((bx, by - 0.3), L, W, side * ang, z0 + i * 0.012, kind, i))
+            o = [side * 1.0, 23.5 + lift * 0.4, 2.0]
+            groups.append({'name': f'{pre}_arm', 'origin': o, 'rotation': [0, 0, 0], 'children': arm + [
+                {'name': f'{pre}_hand', 'origin': [round(pts[1][0], 3), round(pts[1][1], 3), 2.0], 'rotation': [0, 0, 0], 'children': hand}]})
+    groups.append({'name': 'brooch', 'origin': [0, 20.5, 2], 'rotation': [0, 0, 0], 'children': [A.box((0, 20.5, 2.5), (2.4, 2.4, 0.6), 'bone_l', (0, 0, 45)), A.box((0, 20.5, 2.9), (1.1, 1.1, 0.3), 'gem', (0, 0, 45))]})
+    if extra: extra(A, groups)
+    A.save(name, groups, out)
+
+def champion(out):   # laurel dorado: plumas verde hoja con borde de oro
+    def laurel(A, groups):
+        A.solid('leaf', (110, 170, 60), (200, 240, 140)); A.solid('lgold', (255, 210, 70), (255, 236, 150))
+        lv = []
+        for k in range(9):
+            a = 2 * math.pi * k / 9; x, z = math.cos(a) * 2.6, math.sin(a) * 2.6; y = 34.2
+            lv.append(A.box((x, y, z), (1.1, 0.45, 0.6), 'leaf', (0, -math.degrees(a) + 90, 20)))
+        lv.append(A.box((0, 34.2, -2.7), (0.7, 0.7, 0.4), 'lgold', (0, 0, 45)))
+        groups.append({'name': 'bob_spin_laurel', 'origin': [0, 34.2, 0], 'rotation': [0, 0, 0], 'children': lv})
+    feathered(out, 'champion', 121, [(120, 180, 66), (100, 160, 54), (84, 140, 44), (70, 120, 36)], lambda i: (255, 214, 80),
+              (230, 170, 40), (255, 226, 120), (90, 220, 120), extra=laurel)
+
+def arcane_king(out):   # plumas moradas con runas que giran
+    def runes(A, groups):
+        A.solid('rune', (200, 140, 255), (230, 190, 255))
+        rs = [A.box((math.cos(k * math.pi / 3) * 3.4, 20.5 + math.sin(k * math.pi / 3) * 3.4, 3.0), (0.9, 0.9, 0.3), 'rune', (0, 0, 45)) for k in range(6)]
+        groups.append({'name': 'spinz_runes', 'origin': [0, 20.5, 3.0], 'rotation': [0, 0, 0], 'children': rs})
+        cr = [A.box((0, 33.6, 0), (3.0, 0.7, 3.0), 'bone_l')] + [A.box((x, 34.4, z), (0.5, 1.0, 0.5), 'bone_l') for x, z in ((-1.2, -1.2), (1.2, -1.2), (-1.2, 1.2), (1.2, 1.2), (0, -1.3), (0, 1.3))] + [A.box((0, 33.6, -1.6), (0.6, 0.6, 0.2), 'gem', (0, 0, 45))]
+        groups.append({'name': 'bob_crown', 'origin': [0, 33.6, 0], 'rotation': [0, 0, 0], 'children': cr})
+    feathered(out, 'arcane_king', 131, [(120, 70, 190), (96, 50, 160), (70, 34, 130), (46, 20, 96)], lambda i: (200, 140, 255) if i % 2 else (140, 230, 255),
+              (230, 180, 60), (255, 220, 110), (200, 120, 255), extra=runes)
+
+if __name__ == '__main__' and len(sys.argv) > 2:
+    for n in sys.argv[2:]: globals()[n](sys.argv[1])
+    sys.exit()
+
 if __name__ == '__main__':
     dragon_emperor(sys.argv[1]); thunder_god(sys.argv[1])

@@ -259,5 +259,88 @@ def blackhole_extras(rows, sbox, TRIM, ACC, WHITE):
 ALL = {'solar_divine': (paint_solar, solar_extras), 'cosmos_divine': (paint_cosmos, cosmos_extras), 'phoenix_divine': (paint_phoenix, phoenix_extras),
        'starlight_divine': (paint_starlight, starlight_extras), 'eternal_light_divine': (paint_eternal, eternal_extras), 'joad_king': (paint_king, king_extras),
        'coin_rain': (paint_coinrain, coinrain_extras), 'black_hole': (paint_blackhole, blackhole_extras)}
+# ================================================================ tanda 4
+# ---------------------------------------------------------------- Emperador de Diamante: diamantes tallados arcoíris y corona de diamante
+def paint_diamond():
+    o, inn, g = canvas(); random.seed(91)
+    for y in range(CH):
+        for x in range(CW):
+            c = mix((20, 60, 90), (8, 26, 50), y / CH)
+            if (x + y) % 10 == 0 or (x - y) % 10 == 0: c = (110, 190, 230); glo(g, x, y, (160, 220, 255), 50)     # rejilla de diamante
+            put(o, x, y, c, 0.04)
+    def gem(cx, cy, r, h):
+        for y in range(cy - r, cy + r + 1):
+            for x in range(cx - r, cx + r + 1):
+                d = abs(x - cx) + abs(y - cy)
+                if d <= r:
+                    c = hsv(h, 0.75, 1.0) if d < r else (255, 255, 255)
+                    if x < cx and y < cy: c = mix(c, (255, 255, 255), 0.45)
+                    if x > cx and y > cy: c = mix(c, (40, 60, 120), 0.3)
+                    put(o, x, y, c, 0.02); glo(g, x, y, c, 110 if d < r else 170)
+    gem(30, 42, 11, 0.52)
+    for i, (x, y) in enumerate(((12, 66), (48, 66), (30, 76), (12, 24), (48, 24))): gem(x, y, 4, i / 5)
+    for dx in range(-8, 9):   # corona
+        for dy in range(0, 3): put(o, 30 + dx, 20 + dy, (220, 240, 255))
+    for dx in (-8, -4, 0, 4, 8):
+        for dy in range(1, 5 if dx else 7): put(o, 30 + dx, 20 - dy, (200, 240, 255)); glo(g, 30 + dx, 20 - dy, (255, 255, 255), 160)
+    border(o, g, (200, 240, 255), (255, 255, 255)); lining(inn, (10, 34, 60), (16, 46, 78))
+    return o, inn, g, (196, 236, 255), (255, 255, 255)
+def diamond_extras(rows, sbox, TRIM, ACC, WHITE):
+    rows[0]['children'] += [sbox((0, 23.3, 5.2), (2.8, 0.8, 0.6), ACC)] + [sbox((x, 24.1 + (0.4 if x == 0 else 0), 5.2), (0.6, 1.0 + (0.6 if x == 0 else 0), 0.5), ACC) for x in (-1.2, 0, 1.2)]
+    rows[3]['children'].append({'name': 'spin_diamond', 'origin': [0, 17.0, 5.2], 'rotation': [0, 0, 0], 'children': [
+        sbox((0, 17.0, 5.2), (1.6, 1.6, 1.6), WHITE, (45, 0, 45))]})
+    rows[0]['_free'] = [{'name': 'fall%d_flicker_shard' % (i + 1), 'origin': [x, 21.0, 6.0], 'rotation': [0, 0, 0], 'children': [
+        sbox((x, 20.5 - i * 1.5, 6.0), (0.55, 0.55, 0.55), WHITE, (45, 0, 45))]} for i, x in enumerate((-3.8, -0.5, 3.2))]
+
+# ---------------------------------------------------------------- Infinito: arcoíris sin fin y símbolo ∞ que brilla
+def paint_infinity():
+    o, inn, g = canvas(); random.seed(101)
+    for y in range(CH):
+        for x in range(CW):
+            c = hsv((y * 1.2 + x * 0.6) / 70, 0.55, 0.95); put(o, x, y, c, 0.03)
+    for k in range(700):   # lemniscata
+        t = k / 700 * 2 * math.pi; d = 1 + math.sin(t) ** 2
+        x = 30 + 20 * math.cos(t) / d; y = 42 + 20 * math.sin(t) * math.cos(t) / d
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                put(o, int(x) + dx, int(y) + dy, (255, 255, 255), 0); glo(g, int(x) + dx, int(y) + dy, (255, 255, 255), 240)
+    for _ in range(30): flake(o, g, random.randrange(3, CW - 3), random.randrange(5, CH - 5), (255, 255, 255))
+    border(o, g, (255, 255, 255), (255, 255, 255)); lining(inn, (230, 220, 250), (210, 236, 250))
+    return o, inn, g, (240, 240, 255), (255, 255, 255)
+def infinity_extras(rows, sbox, TRIM, ACC, WHITE):
+    rows[0]['children'] += [sbox((-0.7, 23.0, 5.3), (1.2, 1.2, 0.4), WHITE, (0, 0, 45)), sbox((0.7, 23.0, 5.3), (1.2, 1.2, 0.4), WHITE, (0, 0, 45))]
+    loop = []
+    for k in range(12):
+        t = k / 12 * 2 * math.pi; d = 1 + math.sin(t) ** 2
+        loop.append(sbox((3.6 * math.cos(t) / d, 16.6 + 3.6 * math.sin(t) * math.cos(t) / d, 5.0), (0.7, 0.7, 0.4), WHITE, (0, 0, 45)))
+    rows[3]['children'].append({'name': 'bob_flicker_infinity', 'origin': [0, 16.6, 5.0], 'rotation': [0, 0, 0], 'children': loop})
+    rows[0]['_free'] = []
+
+# ---------------------------------------------------------------- Arcana: círculo de runas que gira y chispas que suben
+def paint_arcane():
+    o, inn, g = canvas(); random.seed(111); cx, cy = 30, 42; nz = noise(112, 10)
+    for y in range(CH):
+        for x in range(CW):
+            c = mix((18, 10, 40), (44, 18, 80), nz(x, y)); d = math.hypot(x - cx, y - cy); a = math.atan2(y - cy, x - cx)
+            if abs(d - 20) < 1 or abs(d - 15) < 0.8: c = (200, 140, 255); glo(g, x, y, (220, 170, 255), 220)
+            elif 15.8 < d < 19.2 and int((a + math.pi) / (2 * math.pi) * 16) % 2 == 0 and int(d * 2) % 2: c = (240, 200, 255); glo(g, x, y, (240, 210, 255), 200)   # runas
+            for k in range(6):   # estrella de seis puntas (dos triángulos)
+                a1, a2 = -math.pi / 2 + k * 2 * math.pi / 3 + (k // 3) * math.pi, -math.pi / 2 + (k + 1) * 2 * math.pi / 3 + (k // 3) * math.pi
+                p1, p2 = (cx + 14 * math.cos(a1), cy + 14 * math.sin(a1)), (cx + 14 * math.cos(a2), cy + 14 * math.sin(a2))
+                vx, vy = p2[0] - p1[0], p2[1] - p1[1]; L = math.hypot(vx, vy); t = max(0, min(1, ((x - p1[0]) * vx + (y - p1[1]) * vy) / L / L))
+                if math.hypot(x - p1[0] - vx * t, y - p1[1] - vy * t) < 0.7: c = (180, 120, 255); glo(g, x, y, (200, 150, 255), 200)
+            if d < 3: c = (255, 230, 255); glo(g, x, y, (255, 240, 255), 240)
+            put(o, x, y, c, 0.03)
+    for _ in range(25): flake(o, g, random.randrange(3, CW - 3), random.randrange(64, CH - 5), (220, 180, 255))
+    border(o, g, (150, 100, 220), (200, 160, 255)); lining(inn, (24, 12, 48), (36, 18, 66))
+    return o, inn, g, (170, 120, 236), (240, 210, 255)
+def arcane_extras(rows, sbox, TRIM, ACC, WHITE):
+    rows[0]['children'] += [sbox((0, 23.0, 5.3), (1.6, 1.6, 0.5), ACC, (0, 0, 45))]
+    ring = [sbox((math.cos(k * math.pi / 4) * 3.4, 17.0 + math.sin(k * math.pi / 4) * 3.4, 5.0), (0.8, 0.8, 0.35), ACC, (0, 0, 45)) for k in range(8)]
+    rows[3]['children'].append({'name': 'spinz_runes', 'origin': [0, 17.0, 5.0], 'rotation': [0, 0, 0], 'children': ring})
+    rows[0]['_free'] = [{'name': 'bob_flicker_spark%d' % i, 'origin': [x, 12.0 + i * 2, 6.0], 'rotation': [0, 0, 0], 'children': [
+        sbox((x, 12.0 + i * 2, 6.0), (0.45, 0.45, 0.45), WHITE, (45, 0, 45))]} for i, x in enumerate((-3.6, 0.8, 3.8))]
+
+ALL.update({'diamond_emperor': (paint_diamond, diamond_extras), 'infinity': (paint_infinity, infinity_extras), 'arcane': (paint_arcane, arcane_extras)})
 if __name__ == '__main__':
     for n in (sys.argv[3:] or ALL): build(n, *ALL[n])
