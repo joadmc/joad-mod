@@ -160,5 +160,6 @@ def forge_extras(rows, sbox, TRIM, ACC, WHITE):
     for x in (-4.0, -2.0, 0.0, 2.0, 4.0): rows[7]['children'].append(sbox((x, 7.5, 4.1), (0.8, 1.0, 0.8), TRIM, (0, 45, 0)))
     rows[0]['_free'] = free
 
-build('newyear_snow', paint_snow, snow_extras)
-build('starforge', paint_forge, forge_extras)
+if __name__ == '__main__':
+    build('newyear_snow', paint_snow, snow_extras)
+    build('starforge', paint_forge, forge_extras)
