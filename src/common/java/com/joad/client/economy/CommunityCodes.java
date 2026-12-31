@@ -31,6 +31,9 @@ public final class CommunityCodes {
         }
     }
 
+    /** Hash → cosmético (para el catálogo que usa el servidor de la nube). */
+    public static Map<String, String> hashes() { return CODES; }
+
     /** Cosmético que da este código, o null si no es válido. */
     public static String itemFor(String code) {
         return code == null ? null : CODES.get(hash(code));
@@ -42,7 +45,8 @@ public final class CommunityCodes {
         if (ServerWallet.isActive()) return Result.SERVER;
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
         if (cfg.isOwnedForReal(item) || !cfg.claimGrant("code_" + hash(code).substring(0, 12))) return Result.ALREADY;
-        cfg.unlock(item, "code");
+        // el servidor de la nube vuelve a comprobar el código (solo guarda su hash, igual que el mod)
+        cfg.unlock(item, "code:" + code.trim().toUpperCase(java.util.Locale.ROOT));
         return Result.OK;
     }
 }

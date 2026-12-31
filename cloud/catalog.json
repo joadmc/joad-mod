@@ -1,0 +1,5839 @@
+{
+  "version": 1,
+  "items": {
+    "acc_angel_wings_head": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "acc_antlers": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "acc_black_cat_ears": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_bunny_ears": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_cat_ears": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_cat_headset": {
+      "price": 0,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": false,
+      "free": true
+    },
+    "acc_celestial_crown": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "acc_chef_hat": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_coin_orbit": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "acc_cool_shades": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_cowboy_hat": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_crown": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "acc_crystal_horns": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_crystal_tiara": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_cyber_visor": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "acc_demon_crown": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "acc_demon_horns": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_devil_horns": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "acc_divine_eye": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "acc_divine_feathers": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "acc_divine_halo": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "acc_dragon_eyes": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_dragon_horns": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "acc_dragon_mask": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "acc_fire_halo": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "acc_flame_crown": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "acc_flower_band": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_flower_crown": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_fox_ears": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_fox_mask": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "acc_galaxy_orbit": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "acc_gyro_halo": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "acc_halo_gold": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_headphones": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_heart_glasses": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_legend_crown": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "acc_monocle": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_mustache": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_nebula_crown": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "acc_nerd_glasses": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_ninja_band": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_ninja_mask": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_oni_mask": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "acc_orbit_gems": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "acc_phoenix_plume_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "acc_pirate_hat": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_planet_orbit": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "acc_rgb_headphones": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "acc_santa_hat": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_scanner_visor": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "acc_seraph_halo": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "acc_skull_mask": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_snow_bunny_ears": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_soul_halo": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "acc_steam_goggles": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_storm_headset": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "acc_sunglasses": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_top_hat": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "acc_viking_helmet": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "acc_void_crown": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "acc_witch_hat": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "acc_wizard_hat": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_amethyst_arm": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_amethyst_chest": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_amethyst_head": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_amethyst_leg": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_angel_arm": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_angel_chest": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_angel_head": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_angel_leg": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_arcane_arm": {
+      "price": 2500,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_arcane_chest": {
+      "price": 2500,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_arcane_head": {
+      "price": 2500,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_arcane_leg": {
+      "price": 2500,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_bamboo_arm": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_bamboo_chest": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_bamboo_head": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_bamboo_leg": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_blood_moon_arm": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_blood_moon_chest": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_blood_moon_head": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_blood_moon_leg": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_celestial_divine_arm": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "armor_celestial_divine_chest": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "armor_celestial_divine_head": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "armor_celestial_divine_leg": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "armor_coin_arm": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_coin_chest": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_coin_head": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_coin_leg": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_copper_arm": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_copper_chest": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_copper_head": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_copper_leg": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_cyber_neon_arm": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_cyber_neon_chest": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_cyber_neon_head": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_cyber_neon_leg": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_dragon_arm": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_dragon_chest": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_dragon_god_divine_arm": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "armor_dragon_god_divine_chest": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "armor_dragon_god_divine_head": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "armor_dragon_god_divine_leg": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "armor_dragon_head": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_dragon_leg": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_druid_arm": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_druid_chest": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_druid_head": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_druid_leg": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_emerald_arm": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_emerald_chest": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_emerald_head": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_emerald_leg": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_frost_arm": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_frost_chest": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_frost_head": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_frost_leg": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_golden_pharaoh_arm": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_golden_pharaoh_chest": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_golden_pharaoh_head": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_golden_pharaoh_leg": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_ice_dragon_arm": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_ice_dragon_chest": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_ice_dragon_head": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_ice_dragon_leg": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_inferno_arm": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_inferno_chest": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_inferno_head": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_inferno_leg": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_iron_guard_arm": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_iron_guard_chest": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_iron_guard_head": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_iron_guard_leg": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_leather_ranger_arm": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_leather_ranger_chest": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_leather_ranger_head": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_leather_ranger_leg": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_magma_arm": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_magma_chest": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_magma_head": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_magma_leg": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_mecha_arm": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_mecha_chest": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_mecha_head": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_mecha_leg": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_netherite_lord_arm": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_netherite_lord_chest": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_netherite_lord_head": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_netherite_lord_leg": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_ninja_arm": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_ninja_chest": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_ninja_head": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_ninja_leg": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_ocean_knight_arm": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_ocean_knight_chest": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_ocean_knight_head": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_ocean_knight_leg": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_rose_knight_arm": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_rose_knight_chest": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_rose_knight_head": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_rose_knight_leg": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_royal_arm": {
+      "price": 0,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": false,
+      "free": true
+    },
+    "armor_royal_chest": {
+      "price": 0,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": false,
+      "free": true
+    },
+    "armor_royal_head": {
+      "price": 0,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": false,
+      "free": true
+    },
+    "armor_royal_leg": {
+      "price": 0,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": false,
+      "free": true
+    },
+    "armor_samurai_arm": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_samurai_chest": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_samurai_head": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_samurai_leg": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "armor_sculk_arm": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_sculk_chest": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_sculk_head": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_sculk_leg": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "armor_shadow_arm": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_shadow_chest": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_shadow_head": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_shadow_leg": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "armor_soul_reaper_arm": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_soul_reaper_chest": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_soul_reaper_head": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_soul_reaper_leg": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "armor_sovereign_arm": {
+      "price": 2500,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_sovereign_chest": {
+      "price": 2500,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_sovereign_head": {
+      "price": 2500,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_sovereign_leg": {
+      "price": 2500,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_thunder_arm": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_thunder_chest": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_thunder_head": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_thunder_leg": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_void_arm": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_void_chest": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_void_head": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "armor_void_leg": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "aura_angel_halo": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "aura_arcane_rift": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_aurora": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "aura_bubbles": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "aura_coins": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "aura_cosmic_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_crystal_ring": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "aura_crystals": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "aura_data": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "aura_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_divine_dragon": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_divine_sun": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_dragon": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "aura_dragon_ring": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "aura_ender_ring": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "aura_fireflies": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "aura_flame_pillars": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "aura_flowers": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "aura_frost": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "aura_frost_ring": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "aura_galaxy": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "aura_glow_bugs": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "aura_gold_helix": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "aura_halo": {
+      "price": 0,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": false,
+      "free": true
+    },
+    "aura_hearts": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "aura_heaven_light_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_helix": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "aura_inferno": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "aura_leaves": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "aura_music": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "aura_petals": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "aura_phoenix_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_rain_cloud": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "aura_rainbow_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_rainbow_helix_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_rings": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "aura_rune_circle": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "aura_sakura": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "aura_sea_bubbles": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "aura_seraph": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_snow": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "aura_soul": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "aura_soul_pillars": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "aura_stars": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "aura_storm_ring": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "aura_supernova": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_swords": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "aura_tempest": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "aura_thunder": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "aura_toxic": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "aura_toxic_ring": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "aura_void_crystals": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "aura_void_rift": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "cape_amethyst": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_angel_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_arcane": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_aurora_borealis": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "cape_aurora_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_autumn": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "cape_black_hole": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_blizzard": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_blood": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "cape_candy": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "cape_celestial": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_celestial_dragon_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_coin_baron": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "cape_coin_rain": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_community": {
+      "price": 8000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "cape_cosmos_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_creeper": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "cape_creeper_green": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "cape_crimson_king": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "cape_deep_sea": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "cape_diamond": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "cape_diamond_emperor": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_dragon": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "cape_dragon_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_dragon_ember": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "cape_emerald": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "cape_emerald_king": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "cape_ender": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_enderman": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "cape_eternal_light_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_fire": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_frost": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_galaxy": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_galaxy_swirl": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_gold": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_ice_king": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_infinity": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_joad_king": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_jungle": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "cape_knight": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_lava": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_lime_neon": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_midnight": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_netherite": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "cape_obsidian_king": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "cape_ocean": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_phoenix_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_phoenix_flame": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_pirate": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_prism_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_rainbow": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "cape_rainbow_dragon_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_royal": {
+      "price": 0,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": false,
+      "free": true
+    },
+    "cape_sakura": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_seraph": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_shadow": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_solar_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_soul": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "cape_soul_lantern": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "cape_starlight_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "cape_storm_god": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "cape_sunset": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_thunder": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_thunder_lord": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_toxic": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_toxic_waste": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "cape_vampire": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "cape_vampire_lord": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "cape_void": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "emote_ascend": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "emote_backflip": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_bow": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_boxing": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "emote_cheer": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_clap": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_coin_flip": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "emote_cry": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_dab": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_dance": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "emote_divine_spin": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "emote_dragon_fly": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "emote_dragon_roar": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "emote_drum": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "emote_facepalm": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_flap": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "emote_floss": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "emote_guitar": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "emote_heart": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "emote_helicopter": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "emote_hula": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "emote_jump": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_karate": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "emote_laugh": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_meditate": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "emote_point": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_push_ups": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "emote_robot": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_salute": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_shrug": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_sit": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_sleep": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "emote_spin": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_swim": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "emote_think": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_tpose": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "emote_victory": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "emote_wave": {
+      "price": 0,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": false,
+      "free": true
+    },
+    "emote_worm": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "emote_zombie": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "hat_arcane_crown": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "hat_arcane_wizard": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "hat_astronaut": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "hat_baseball": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "hat_beanie": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "hat_bear": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "hat_big_frog": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "hat_cap": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "hat_chef": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "hat_coin_crown": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "hat_cosmic_top_hat": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "hat_cowboy": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "hat_divine_dragon": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "hat_divine_halo_crown": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "hat_divine_star": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "hat_divine_sun": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "hat_dragon": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "hat_dragon_hood": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "hat_dragon_skull": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "hat_emperor_crown": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "hat_fedora": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "hat_fire_crown": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "hat_frog": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "hat_graduation": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "hat_halo_crown": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "hat_ice_crown": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "hat_jester": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "hat_kasa": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "hat_mushroom": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "hat_nightmare_raider": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "hat_party": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "hat_party_star": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "hat_phoenix_crown_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "hat_pirate": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "hat_propeller": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "hat_pumpkin": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "hat_red_mushroom": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "hat_samurai_kabuto": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "hat_sombrero": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "hat_storm_cloud": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "hat_thunder_helm": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "hat_ufo": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "hat_viking": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "hat_void_wizard": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "hat_winter_beanie": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "hat_witch_moon": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "pet_amethyst": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "pet_angel_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "pet_arcane_owl": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "pet_axolotl": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "pet_baby_penguin": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "pet_bee": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "pet_blue_ghost": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "pet_bunny": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "pet_cat": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "pet_chick": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "pet_coin": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "pet_cube": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "pet_divine_dragon": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "pet_dragon": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "pet_drone": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "pet_ender_dragon": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "pet_eye": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "pet_fairy": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "pet_fire": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "pet_fox": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "pet_frost_dragon": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "pet_ghost": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "pet_gold_dragon": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "pet_gold_slime": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "pet_green_slime": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "pet_hop_bunny": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "pet_ice_dragon": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "pet_jellyfish": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "pet_lava_dragon": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "pet_lava_slime": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "pet_mini_planet": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "pet_orange_kitten": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "pet_owl": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "pet_penguin": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "pet_phoenix": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "pet_phoenix_chick": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "pet_phoenix_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "pet_pink_jelly": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "pet_rainbow_dragon_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "pet_robot": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "pet_seraph": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "pet_shadow_cat": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "pet_slime": {
+      "price": 0,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": false,
+      "free": true
+    },
+    "pet_star_spirit_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "pet_storm_spirit": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "pet_storm_wisp": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "pet_trophy": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "pet_void_jelly": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "pet_wisp": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "pet_wolf": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_angel_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "spell_arcane_storm": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "spell_bats": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_blackhole": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "spell_blood": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "spell_book": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_bubbles": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "spell_chrono": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "spell_coin_rain": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "spell_coin_storm": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "spell_crystal": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "spell_crystal_orbit": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "spell_dragon": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "spell_dragon_blaze": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "spell_dragon_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "spell_dragon_fire": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "spell_dragon_ice": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "spell_ender": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "spell_fire": {
+      "price": 0,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": false,
+      "free": true
+    },
+    "spell_fire_ring": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_frost_orb": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_galaxy_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "spell_heal": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "spell_hearts": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "spell_holy": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "spell_ice": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "spell_judgment": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "spell_lava": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "spell_leaf_spiral": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "spell_leaves": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "spell_lightning": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "spell_meteor": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "spell_music": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_phoenix_rebirth_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "spell_poison": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_poison_cloud": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_portal": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "spell_rainbow": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "spell_rainbow_dragon_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "spell_rune_circle": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "spell_runes": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "spell_sand": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_shadow": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "spell_shadow_hands": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "spell_snow": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_soul_fire": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_soul_helix": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "spell_sparkle": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "spell_star": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "spell_star_storm_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "spell_supernova": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "spell_sword_orbit": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "spell_swords": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_thunder_strike": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "spell_vines": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_void_orbit": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "spell_water": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_wind": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "spell_wind_helix": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_abyss_sovereign": {
+      "price": 5000,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "wings_amethyst": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_angel": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_arcane_king": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_archangel": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_aurora": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "wings_bat": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_blood": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "wings_bone": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_celestial": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_champion": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_cherry_fairy": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "wings_clockwork": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_coin": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "wings_cosmic": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_crystal": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_cyber": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_dragon": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "wings_dragon_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_dragon_emperor": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_dragon_ender": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "wings_dragon_frost": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_dragonfly": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "wings_ember_butterfly": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_emerald": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_fairy": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "wings_flamingo": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_frost": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_galaxy_rift": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_glacier": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "wings_gold": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "wings_golden_eagle": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "wings_hawk": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_heart": {
+      "price": 0,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": false,
+      "free": true
+    },
+    "wings_holy_light": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_ice_butterfly": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_inferno_demon": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "wings_koi": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_lava_dragon": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "wings_leaf": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "wings_lotus": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "wings_magma": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_mecha_angel": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_monarch": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_moon_moth": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_moth": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "wings_nebula": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "wings_neon": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_owl": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "wings_parrot": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "wings_peacock": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_phoenix": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "wings_rainbow_seraph": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_raven": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_royal_eclipse": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_sakura": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_sapphire": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_sculk": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "wings_seraph": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_shadow": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "wings_snow_owl": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "wings_solar": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_soul_dragon": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_steam": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_storm": {
+      "price": 3000,
+      "rarity": "MYTHIC",
+      "refund": 1500,
+      "buyable": false,
+      "free": false
+    },
+    "wings_swan": {
+      "price": 150,
+      "rarity": "COMMON",
+      "refund": 50,
+      "buyable": true,
+      "free": false
+    },
+    "wings_thunder_god": {
+      "price": 8000,
+      "rarity": "UNIQUE",
+      "refund": 8000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_thunderbird": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_toxic_dragon": {
+      "price": 700,
+      "rarity": "EPIC",
+      "refund": 300,
+      "buyable": true,
+      "free": false
+    },
+    "wings_void": {
+      "price": 1200,
+      "rarity": "LEGENDARY",
+      "refund": 700,
+      "buyable": true,
+      "free": false
+    },
+    "wings_void_dragon_divine": {
+      "price": 6000,
+      "rarity": "DIVINE",
+      "refund": 3000,
+      "buyable": false,
+      "free": false
+    },
+    "wings_warden": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    },
+    "wings_wyvern": {
+      "price": 350,
+      "rarity": "RARE",
+      "refund": 120,
+      "buyable": true,
+      "free": false
+    }
+  },
+  "crates": {
+    "BASIC": {
+      "price": 250,
+      "pool": [
+        "acc_angel_wings_head",
+        "acc_antlers",
+        "acc_black_cat_ears",
+        "acc_bunny_ears",
+        "acc_cat_ears",
+        "acc_chef_hat",
+        "acc_cool_shades",
+        "acc_cowboy_hat",
+        "acc_crown",
+        "acc_crystal_horns",
+        "acc_crystal_tiara",
+        "acc_cyber_visor",
+        "acc_demon_horns",
+        "acc_devil_horns",
+        "acc_dragon_eyes",
+        "acc_dragon_mask",
+        "acc_fire_halo",
+        "acc_flame_crown",
+        "acc_flower_band",
+        "acc_flower_crown",
+        "acc_fox_ears",
+        "acc_fox_mask",
+        "acc_gyro_halo",
+        "acc_halo_gold",
+        "acc_headphones",
+        "acc_heart_glasses",
+        "acc_monocle",
+        "acc_mustache",
+        "acc_nerd_glasses",
+        "acc_ninja_band",
+        "acc_ninja_mask",
+        "acc_oni_mask",
+        "acc_orbit_gems",
+        "acc_pirate_hat",
+        "acc_rgb_headphones",
+        "acc_santa_hat",
+        "acc_scanner_visor",
+        "acc_skull_mask",
+        "acc_snow_bunny_ears",
+        "acc_soul_halo",
+        "acc_steam_goggles",
+        "acc_sunglasses",
+        "acc_top_hat",
+        "acc_viking_helmet",
+        "acc_witch_hat",
+        "acc_wizard_hat",
+        "armor_amethyst_arm",
+        "armor_amethyst_chest",
+        "armor_amethyst_head",
+        "armor_amethyst_leg",
+        "armor_angel_arm",
+        "armor_angel_chest",
+        "armor_angel_head",
+        "armor_angel_leg",
+        "armor_arcane_arm",
+        "armor_arcane_chest",
+        "armor_arcane_head",
+        "armor_arcane_leg",
+        "armor_bamboo_arm",
+        "armor_bamboo_chest",
+        "armor_bamboo_head",
+        "armor_bamboo_leg",
+        "armor_blood_moon_arm",
+        "armor_blood_moon_chest",
+        "armor_blood_moon_head",
+        "armor_blood_moon_leg",
+        "armor_copper_arm",
+        "armor_copper_chest",
+        "armor_copper_head",
+        "armor_copper_leg",
+        "armor_cyber_neon_arm",
+        "armor_cyber_neon_chest",
+        "armor_cyber_neon_head",
+        "armor_cyber_neon_leg",
+        "armor_dragon_arm",
+        "armor_dragon_chest",
+        "armor_dragon_head",
+        "armor_dragon_leg",
+        "armor_druid_arm",
+        "armor_druid_chest",
+        "armor_druid_head",
+        "armor_druid_leg",
+        "armor_emerald_arm",
+        "armor_emerald_chest",
+        "armor_emerald_head",
+        "armor_emerald_leg",
+        "armor_frost_arm",
+        "armor_frost_chest",
+        "armor_frost_head",
+        "armor_frost_leg",
+        "armor_iron_guard_arm",
+        "armor_iron_guard_chest",
+        "armor_iron_guard_head",
+        "armor_iron_guard_leg",
+        "armor_leather_ranger_arm",
+        "armor_leather_ranger_chest",
+        "armor_leather_ranger_head",
+        "armor_leather_ranger_leg",
+        "armor_magma_arm",
+        "armor_magma_chest",
+        "armor_magma_head",
+        "armor_magma_leg",
+        "armor_mecha_arm",
+        "armor_mecha_chest",
+        "armor_mecha_head",
+        "armor_mecha_leg",
+        "armor_netherite_lord_arm",
+        "armor_netherite_lord_chest",
+        "armor_netherite_lord_head",
+        "armor_netherite_lord_leg",
+        "armor_ninja_arm",
+        "armor_ninja_chest",
+        "armor_ninja_head",
+        "armor_ninja_leg",
+        "armor_ocean_knight_arm",
+        "armor_ocean_knight_chest",
+        "armor_ocean_knight_head",
+        "armor_ocean_knight_leg",
+        "armor_rose_knight_arm",
+        "armor_rose_knight_chest",
+        "armor_rose_knight_head",
+        "armor_rose_knight_leg",
+        "armor_samurai_arm",
+        "armor_samurai_chest",
+        "armor_samurai_head",
+        "armor_samurai_leg",
+        "armor_sculk_arm",
+        "armor_sculk_chest",
+        "armor_sculk_head",
+        "armor_sculk_leg",
+        "armor_shadow_arm",
+        "armor_shadow_chest",
+        "armor_shadow_head",
+        "armor_shadow_leg",
+        "armor_sovereign_arm",
+        "armor_sovereign_chest",
+        "armor_sovereign_head",
+        "armor_sovereign_leg",
+        "armor_thunder_arm",
+        "armor_thunder_chest",
+        "armor_thunder_head",
+        "armor_thunder_leg",
+        "armor_void_arm",
+        "armor_void_chest",
+        "armor_void_head",
+        "armor_void_leg",
+        "aura_angel_halo",
+        "aura_aurora",
+        "aura_bubbles",
+        "aura_coins",
+        "aura_crystal_ring",
+        "aura_crystals",
+        "aura_data",
+        "aura_dragon",
+        "aura_dragon_ring",
+        "aura_ender_ring",
+        "aura_fireflies",
+        "aura_flame_pillars",
+        "aura_flowers",
+        "aura_frost",
+        "aura_frost_ring",
+        "aura_galaxy",
+        "aura_glow_bugs",
+        "aura_hearts",
+        "aura_helix",
+        "aura_leaves",
+        "aura_music",
+        "aura_petals",
+        "aura_rain_cloud",
+        "aura_rings",
+        "aura_rune_circle",
+        "aura_sakura",
+        "aura_sea_bubbles",
+        "aura_snow",
+        "aura_soul",
+        "aura_soul_pillars",
+        "aura_stars",
+        "aura_swords",
+        "aura_thunder",
+        "aura_toxic",
+        "aura_toxic_ring",
+        "cape_amethyst",
+        "cape_autumn",
+        "cape_blizzard",
+        "cape_candy",
+        "cape_coin_baron",
+        "cape_creeper",
+        "cape_creeper_green",
+        "cape_deep_sea",
+        "cape_diamond",
+        "cape_dragon",
+        "cape_emerald",
+        "cape_ender",
+        "cape_enderman",
+        "cape_fire",
+        "cape_frost",
+        "cape_galaxy",
+        "cape_galaxy_swirl",
+        "cape_gold",
+        "cape_ice_king",
+        "cape_jungle",
+        "cape_knight",
+        "cape_lava",
+        "cape_lime_neon",
+        "cape_midnight",
+        "cape_ocean",
+        "cape_phoenix_flame",
+        "cape_pirate",
+        "cape_rainbow",
+        "cape_sakura",
+        "cape_shadow",
+        "cape_soul",
+        "cape_soul_lantern",
+        "cape_storm_god",
+        "cape_sunset",
+        "cape_thunder",
+        "cape_thunder_lord",
+        "cape_toxic",
+        "cape_toxic_waste",
+        "cape_vampire",
+        "cape_vampire_lord",
+        "cape_void",
+        "emote_backflip",
+        "emote_bow",
+        "emote_boxing",
+        "emote_cheer",
+        "emote_clap",
+        "emote_coin_flip",
+        "emote_cry",
+        "emote_dab",
+        "emote_dance",
+        "emote_dragon_roar",
+        "emote_drum",
+        "emote_facepalm",
+        "emote_flap",
+        "emote_floss",
+        "emote_guitar",
+        "emote_heart",
+        "emote_helicopter",
+        "emote_hula",
+        "emote_jump",
+        "emote_karate",
+        "emote_laugh",
+        "emote_meditate",
+        "emote_point",
+        "emote_push_ups",
+        "emote_robot",
+        "emote_salute",
+        "emote_shrug",
+        "emote_sit",
+        "emote_sleep",
+        "emote_spin",
+        "emote_swim",
+        "emote_think",
+        "emote_tpose",
+        "emote_victory",
+        "emote_worm",
+        "emote_zombie",
+        "hat_arcane_wizard",
+        "hat_astronaut",
+        "hat_baseball",
+        "hat_beanie",
+        "hat_bear",
+        "hat_big_frog",
+        "hat_cap",
+        "hat_chef",
+        "hat_coin_crown",
+        "hat_cowboy",
+        "hat_dragon",
+        "hat_dragon_hood",
+        "hat_fedora",
+        "hat_fire_crown",
+        "hat_frog",
+        "hat_graduation",
+        "hat_ice_crown",
+        "hat_jester",
+        "hat_kasa",
+        "hat_mushroom",
+        "hat_nightmare_raider",
+        "hat_party",
+        "hat_party_star",
+        "hat_pirate",
+        "hat_propeller",
+        "hat_pumpkin",
+        "hat_red_mushroom",
+        "hat_samurai_kabuto",
+        "hat_sombrero",
+        "hat_ufo",
+        "hat_viking",
+        "hat_winter_beanie",
+        "hat_witch_moon",
+        "pet_amethyst",
+        "pet_axolotl",
+        "pet_baby_penguin",
+        "pet_bee",
+        "pet_blue_ghost",
+        "pet_bunny",
+        "pet_cat",
+        "pet_chick",
+        "pet_coin",
+        "pet_cube",
+        "pet_dragon",
+        "pet_drone",
+        "pet_ender_dragon",
+        "pet_eye",
+        "pet_fairy",
+        "pet_fire",
+        "pet_fox",
+        "pet_frost_dragon",
+        "pet_ghost",
+        "pet_gold_slime",
+        "pet_green_slime",
+        "pet_hop_bunny",
+        "pet_ice_dragon",
+        "pet_jellyfish",
+        "pet_lava_dragon",
+        "pet_lava_slime",
+        "pet_orange_kitten",
+        "pet_owl",
+        "pet_penguin",
+        "pet_phoenix_chick",
+        "pet_pink_jelly",
+        "pet_robot",
+        "pet_shadow_cat",
+        "pet_wisp",
+        "pet_wolf",
+        "spell_bats",
+        "spell_book",
+        "spell_bubbles",
+        "spell_chrono",
+        "spell_coin_storm",
+        "spell_crystal",
+        "spell_crystal_orbit",
+        "spell_dragon_blaze",
+        "spell_dragon_fire",
+        "spell_dragon_ice",
+        "spell_ender",
+        "spell_fire_ring",
+        "spell_frost_orb",
+        "spell_heal",
+        "spell_hearts",
+        "spell_holy",
+        "spell_ice",
+        "spell_lava",
+        "spell_leaf_spiral",
+        "spell_leaves",
+        "spell_lightning",
+        "spell_meteor",
+        "spell_music",
+        "spell_poison",
+        "spell_poison_cloud",
+        "spell_portal",
+        "spell_rainbow",
+        "spell_rune_circle",
+        "spell_runes",
+        "spell_sand",
+        "spell_shadow",
+        "spell_shadow_hands",
+        "spell_snow",
+        "spell_soul_fire",
+        "spell_sparkle",
+        "spell_star",
+        "spell_sword_orbit",
+        "spell_swords",
+        "spell_thunder_strike",
+        "spell_vines",
+        "spell_water",
+        "spell_wind",
+        "spell_wind_helix",
+        "wings_abyss_sovereign",
+        "wings_amethyst",
+        "wings_angel",
+        "wings_bat",
+        "wings_bone",
+        "wings_cherry_fairy",
+        "wings_clockwork",
+        "wings_crystal",
+        "wings_cyber",
+        "wings_dragon",
+        "wings_dragon_ender",
+        "wings_dragon_frost",
+        "wings_dragonfly",
+        "wings_ember_butterfly",
+        "wings_emerald",
+        "wings_fairy",
+        "wings_flamingo",
+        "wings_frost",
+        "wings_gold",
+        "wings_golden_eagle",
+        "wings_hawk",
+        "wings_ice_butterfly",
+        "wings_koi",
+        "wings_lava_dragon",
+        "wings_leaf",
+        "wings_lotus",
+        "wings_magma",
+        "wings_mecha_angel",
+        "wings_monarch",
+        "wings_moon_moth",
+        "wings_moth",
+        "wings_neon",
+        "wings_owl",
+        "wings_parrot",
+        "wings_peacock",
+        "wings_phoenix",
+        "wings_raven",
+        "wings_sakura",
+        "wings_sapphire",
+        "wings_sculk",
+        "wings_snow_owl",
+        "wings_soul_dragon",
+        "wings_steam",
+        "wings_swan",
+        "wings_thunderbird",
+        "wings_toxic_dragon",
+        "wings_void",
+        "wings_warden",
+        "wings_wyvern"
+      ]
+    },
+    "EPIC": {
+      "price": 750,
+      "pool": [
+        "acc_angel_wings_head",
+        "acc_antlers",
+        "acc_coin_orbit",
+        "acc_crown",
+        "acc_crystal_horns",
+        "acc_crystal_tiara",
+        "acc_cyber_visor",
+        "acc_demon_crown",
+        "acc_demon_horns",
+        "acc_devil_horns",
+        "acc_dragon_eyes",
+        "acc_dragon_horns",
+        "acc_dragon_mask",
+        "acc_fire_halo",
+        "acc_flame_crown",
+        "acc_fox_mask",
+        "acc_gyro_halo",
+        "acc_halo_gold",
+        "acc_headphones",
+        "acc_heart_glasses",
+        "acc_nerd_glasses",
+        "acc_ninja_mask",
+        "acc_oni_mask",
+        "acc_orbit_gems",
+        "acc_pirate_hat",
+        "acc_rgb_headphones",
+        "acc_scanner_visor",
+        "acc_skull_mask",
+        "acc_soul_halo",
+        "acc_steam_goggles",
+        "acc_storm_headset",
+        "acc_viking_helmet",
+        "acc_void_crown",
+        "acc_witch_hat",
+        "acc_wizard_hat",
+        "armor_amethyst_arm",
+        "armor_amethyst_chest",
+        "armor_amethyst_head",
+        "armor_amethyst_leg",
+        "armor_angel_arm",
+        "armor_angel_chest",
+        "armor_angel_head",
+        "armor_angel_leg",
+        "armor_arcane_arm",
+        "armor_arcane_chest",
+        "armor_arcane_head",
+        "armor_arcane_leg",
+        "armor_blood_moon_arm",
+        "armor_blood_moon_chest",
+        "armor_blood_moon_head",
+        "armor_blood_moon_leg",
+        "armor_coin_arm",
+        "armor_coin_chest",
+        "armor_coin_head",
+        "armor_coin_leg",
+        "armor_cyber_neon_arm",
+        "armor_cyber_neon_chest",
+        "armor_cyber_neon_head",
+        "armor_cyber_neon_leg",
+        "armor_dragon_arm",
+        "armor_dragon_chest",
+        "armor_dragon_head",
+        "armor_dragon_leg",
+        "armor_druid_arm",
+        "armor_druid_chest",
+        "armor_druid_head",
+        "armor_druid_leg",
+        "armor_emerald_arm",
+        "armor_emerald_chest",
+        "armor_emerald_head",
+        "armor_emerald_leg",
+        "armor_frost_arm",
+        "armor_frost_chest",
+        "armor_frost_head",
+        "armor_frost_leg",
+        "armor_golden_pharaoh_arm",
+        "armor_golden_pharaoh_chest",
+        "armor_golden_pharaoh_head",
+        "armor_golden_pharaoh_leg",
+        "armor_ice_dragon_arm",
+        "armor_ice_dragon_chest",
+        "armor_ice_dragon_head",
+        "armor_ice_dragon_leg",
+        "armor_inferno_arm",
+        "armor_inferno_chest",
+        "armor_inferno_head",
+        "armor_inferno_leg",
+        "armor_magma_arm",
+        "armor_magma_chest",
+        "armor_magma_head",
+        "armor_magma_leg",
+        "armor_mecha_arm",
+        "armor_mecha_chest",
+        "armor_mecha_head",
+        "armor_mecha_leg",
+        "armor_netherite_lord_arm",
+        "armor_netherite_lord_chest",
+        "armor_netherite_lord_head",
+        "armor_netherite_lord_leg",
+        "armor_ninja_arm",
+        "armor_ninja_chest",
+        "armor_ninja_head",
+        "armor_ninja_leg",
+        "armor_ocean_knight_arm",
+        "armor_ocean_knight_chest",
+        "armor_ocean_knight_head",
+        "armor_ocean_knight_leg",
+        "armor_rose_knight_arm",
+        "armor_rose_knight_chest",
+        "armor_rose_knight_head",
+        "armor_rose_knight_leg",
+        "armor_sculk_arm",
+        "armor_sculk_chest",
+        "armor_sculk_head",
+        "armor_sculk_leg",
+        "armor_shadow_arm",
+        "armor_shadow_chest",
+        "armor_shadow_head",
+        "armor_shadow_leg",
+        "armor_soul_reaper_arm",
+        "armor_soul_reaper_chest",
+        "armor_soul_reaper_head",
+        "armor_soul_reaper_leg",
+        "armor_sovereign_arm",
+        "armor_sovereign_chest",
+        "armor_sovereign_head",
+        "armor_sovereign_leg",
+        "armor_thunder_arm",
+        "armor_thunder_chest",
+        "armor_thunder_head",
+        "armor_thunder_leg",
+        "armor_void_arm",
+        "armor_void_chest",
+        "armor_void_head",
+        "armor_void_leg",
+        "aura_angel_halo",
+        "aura_aurora",
+        "aura_coins",
+        "aura_crystal_ring",
+        "aura_crystals",
+        "aura_data",
+        "aura_dragon",
+        "aura_dragon_ring",
+        "aura_ender_ring",
+        "aura_flame_pillars",
+        "aura_frost",
+        "aura_frost_ring",
+        "aura_galaxy",
+        "aura_gold_helix",
+        "aura_helix",
+        "aura_inferno",
+        "aura_music",
+        "aura_rain_cloud",
+        "aura_rings",
+        "aura_rune_circle",
+        "aura_sakura",
+        "aura_snow",
+        "aura_soul",
+        "aura_soul_pillars",
+        "aura_storm_ring",
+        "aura_swords",
+        "aura_thunder",
+        "aura_toxic",
+        "aura_toxic_ring",
+        "aura_void_crystals",
+        "aura_void_rift",
+        "cape_amethyst",
+        "cape_aurora_borealis",
+        "cape_blizzard",
+        "cape_blood",
+        "cape_coin_baron",
+        "cape_crimson_king",
+        "cape_diamond",
+        "cape_dragon",
+        "cape_dragon_ember",
+        "cape_emerald_king",
+        "cape_ender",
+        "cape_enderman",
+        "cape_fire",
+        "cape_frost",
+        "cape_galaxy",
+        "cape_galaxy_swirl",
+        "cape_gold",
+        "cape_ice_king",
+        "cape_knight",
+        "cape_lava",
+        "cape_lime_neon",
+        "cape_midnight",
+        "cape_netherite",
+        "cape_obsidian_king",
+        "cape_ocean",
+        "cape_phoenix_flame",
+        "cape_pirate",
+        "cape_sakura",
+        "cape_shadow",
+        "cape_soul",
+        "cape_soul_lantern",
+        "cape_storm_god",
+        "cape_sunset",
+        "cape_thunder",
+        "cape_thunder_lord",
+        "cape_toxic",
+        "cape_toxic_waste",
+        "cape_vampire",
+        "cape_vampire_lord",
+        "cape_void",
+        "emote_boxing",
+        "emote_coin_flip",
+        "emote_dance",
+        "emote_dragon_fly",
+        "emote_dragon_roar",
+        "emote_drum",
+        "emote_flap",
+        "emote_floss",
+        "emote_guitar",
+        "emote_heart",
+        "emote_helicopter",
+        "emote_hula",
+        "emote_karate",
+        "emote_meditate",
+        "emote_push_ups",
+        "emote_sleep",
+        "emote_swim",
+        "emote_victory",
+        "emote_worm",
+        "hat_arcane_wizard",
+        "hat_astronaut",
+        "hat_big_frog",
+        "hat_coin_crown",
+        "hat_cowboy",
+        "hat_dragon",
+        "hat_dragon_hood",
+        "hat_dragon_skull",
+        "hat_emperor_crown",
+        "hat_fedora",
+        "hat_fire_crown",
+        "hat_frog",
+        "hat_halo_crown",
+        "hat_ice_crown",
+        "hat_jester",
+        "hat_kasa",
+        "hat_mushroom",
+        "hat_nightmare_raider",
+        "hat_party_star",
+        "hat_pirate",
+        "hat_propeller",
+        "hat_red_mushroom",
+        "hat_samurai_kabuto",
+        "hat_sombrero",
+        "hat_thunder_helm",
+        "hat_ufo",
+        "hat_void_wizard",
+        "hat_witch_moon",
+        "pet_amethyst",
+        "pet_axolotl",
+        "pet_baby_penguin",
+        "pet_blue_ghost",
+        "pet_coin",
+        "pet_cube",
+        "pet_dragon",
+        "pet_drone",
+        "pet_ender_dragon",
+        "pet_eye",
+        "pet_fairy",
+        "pet_fire",
+        "pet_frost_dragon",
+        "pet_gold_dragon",
+        "pet_gold_slime",
+        "pet_ice_dragon",
+        "pet_jellyfish",
+        "pet_lava_dragon",
+        "pet_lava_slime",
+        "pet_owl",
+        "pet_penguin",
+        "pet_phoenix",
+        "pet_phoenix_chick",
+        "pet_pink_jelly",
+        "pet_robot",
+        "pet_shadow_cat",
+        "pet_storm_wisp",
+        "pet_void_jelly",
+        "pet_wisp",
+        "pet_wolf",
+        "spell_bats",
+        "spell_blood",
+        "spell_book",
+        "spell_chrono",
+        "spell_coin_rain",
+        "spell_coin_storm",
+        "spell_crystal",
+        "spell_crystal_orbit",
+        "spell_dragon",
+        "spell_dragon_blaze",
+        "spell_dragon_fire",
+        "spell_dragon_ice",
+        "spell_ender",
+        "spell_fire_ring",
+        "spell_frost_orb",
+        "spell_holy",
+        "spell_ice",
+        "spell_lava",
+        "spell_lightning",
+        "spell_meteor",
+        "spell_music",
+        "spell_poison",
+        "spell_poison_cloud",
+        "spell_portal",
+        "spell_rainbow",
+        "spell_rune_circle",
+        "spell_runes",
+        "spell_sand",
+        "spell_shadow",
+        "spell_shadow_hands",
+        "spell_snow",
+        "spell_soul_fire",
+        "spell_soul_helix",
+        "spell_star",
+        "spell_sword_orbit",
+        "spell_swords",
+        "spell_thunder_strike",
+        "spell_vines",
+        "spell_void_orbit",
+        "spell_water",
+        "spell_wind",
+        "spell_wind_helix",
+        "wings_abyss_sovereign",
+        "wings_amethyst",
+        "wings_angel",
+        "wings_aurora",
+        "wings_bat",
+        "wings_blood",
+        "wings_bone",
+        "wings_cherry_fairy",
+        "wings_clockwork",
+        "wings_coin",
+        "wings_crystal",
+        "wings_cyber",
+        "wings_dragon",
+        "wings_dragon_ender",
+        "wings_dragon_frost",
+        "wings_ember_butterfly",
+        "wings_emerald",
+        "wings_flamingo",
+        "wings_frost",
+        "wings_glacier",
+        "wings_gold",
+        "wings_golden_eagle",
+        "wings_hawk",
+        "wings_ice_butterfly",
+        "wings_inferno_demon",
+        "wings_koi",
+        "wings_lava_dragon",
+        "wings_lotus",
+        "wings_magma",
+        "wings_mecha_angel",
+        "wings_monarch",
+        "wings_moon_moth",
+        "wings_nebula",
+        "wings_neon",
+        "wings_peacock",
+        "wings_phoenix",
+        "wings_raven",
+        "wings_sakura",
+        "wings_sapphire",
+        "wings_sculk",
+        "wings_shadow",
+        "wings_soul_dragon",
+        "wings_steam",
+        "wings_storm",
+        "wings_thunderbird",
+        "wings_toxic_dragon",
+        "wings_void",
+        "wings_warden",
+        "wings_wyvern"
+      ]
+    },
+    "LEGENDARY": {
+      "price": 2000,
+      "pool": [
+        "acc_angel_wings_head",
+        "acc_antlers",
+        "acc_celestial_crown",
+        "acc_coin_orbit",
+        "acc_crown",
+        "acc_cyber_visor",
+        "acc_demon_crown",
+        "acc_devil_horns",
+        "acc_divine_eye",
+        "acc_divine_feathers",
+        "acc_divine_halo",
+        "acc_dragon_horns",
+        "acc_dragon_mask",
+        "acc_fire_halo",
+        "acc_flame_crown",
+        "acc_fox_mask",
+        "acc_galaxy_orbit",
+        "acc_gyro_halo",
+        "acc_nebula_crown",
+        "acc_oni_mask",
+        "acc_orbit_gems",
+        "acc_phoenix_plume_divine",
+        "acc_rgb_headphones",
+        "acc_scanner_visor",
+        "acc_seraph_halo",
+        "acc_soul_halo",
+        "acc_storm_headset",
+        "acc_void_crown",
+        "acc_witch_hat",
+        "armor_angel_arm",
+        "armor_angel_chest",
+        "armor_angel_head",
+        "armor_angel_leg",
+        "armor_arcane_arm",
+        "armor_arcane_chest",
+        "armor_arcane_head",
+        "armor_arcane_leg",
+        "armor_blood_moon_arm",
+        "armor_blood_moon_chest",
+        "armor_blood_moon_head",
+        "armor_blood_moon_leg",
+        "armor_celestial_divine_arm",
+        "armor_celestial_divine_chest",
+        "armor_celestial_divine_head",
+        "armor_celestial_divine_leg",
+        "armor_coin_arm",
+        "armor_coin_chest",
+        "armor_coin_head",
+        "armor_coin_leg",
+        "armor_cyber_neon_arm",
+        "armor_cyber_neon_chest",
+        "armor_cyber_neon_head",
+        "armor_cyber_neon_leg",
+        "armor_dragon_arm",
+        "armor_dragon_chest",
+        "armor_dragon_god_divine_arm",
+        "armor_dragon_god_divine_chest",
+        "armor_dragon_god_divine_head",
+        "armor_dragon_god_divine_leg",
+        "armor_dragon_head",
+        "armor_dragon_leg",
+        "armor_golden_pharaoh_arm",
+        "armor_golden_pharaoh_chest",
+        "armor_golden_pharaoh_head",
+        "armor_golden_pharaoh_leg",
+        "armor_ice_dragon_arm",
+        "armor_ice_dragon_chest",
+        "armor_ice_dragon_head",
+        "armor_ice_dragon_leg",
+        "armor_inferno_arm",
+        "armor_inferno_chest",
+        "armor_inferno_head",
+        "armor_inferno_leg",
+        "armor_magma_arm",
+        "armor_magma_chest",
+        "armor_magma_head",
+        "armor_magma_leg",
+        "armor_mecha_arm",
+        "armor_mecha_chest",
+        "armor_mecha_head",
+        "armor_mecha_leg",
+        "armor_netherite_lord_arm",
+        "armor_netherite_lord_chest",
+        "armor_netherite_lord_head",
+        "armor_netherite_lord_leg",
+        "armor_ninja_arm",
+        "armor_ninja_chest",
+        "armor_ninja_head",
+        "armor_ninja_leg",
+        "armor_sculk_arm",
+        "armor_sculk_chest",
+        "armor_sculk_head",
+        "armor_sculk_leg",
+        "armor_soul_reaper_arm",
+        "armor_soul_reaper_chest",
+        "armor_soul_reaper_head",
+        "armor_soul_reaper_leg",
+        "armor_sovereign_arm",
+        "armor_sovereign_chest",
+        "armor_sovereign_head",
+        "armor_sovereign_leg",
+        "armor_thunder_arm",
+        "armor_thunder_chest",
+        "armor_thunder_head",
+        "armor_thunder_leg",
+        "armor_void_arm",
+        "armor_void_chest",
+        "armor_void_head",
+        "armor_void_leg",
+        "aura_angel_halo",
+        "aura_aurora",
+        "aura_coins",
+        "aura_cosmic_divine",
+        "aura_crystal_ring",
+        "aura_crystals",
+        "aura_data",
+        "aura_divine",
+        "aura_divine_dragon",
+        "aura_divine_sun",
+        "aura_dragon",
+        "aura_dragon_ring",
+        "aura_ender_ring",
+        "aura_frost",
+        "aura_galaxy",
+        "aura_gold_helix",
+        "aura_heaven_light_divine",
+        "aura_helix",
+        "aura_inferno",
+        "aura_phoenix_divine",
+        "aura_rainbow_divine",
+        "aura_rainbow_helix_divine",
+        "aura_rings",
+        "aura_seraph",
+        "aura_soul",
+        "aura_soul_pillars",
+        "aura_storm_ring",
+        "aura_swords",
+        "aura_thunder",
+        "aura_toxic_ring",
+        "aura_void_crystals",
+        "aura_void_rift",
+        "cape_amethyst",
+        "cape_angel_divine",
+        "cape_aurora_borealis",
+        "cape_aurora_divine",
+        "cape_blizzard",
+        "cape_blood",
+        "cape_celestial",
+        "cape_celestial_dragon_divine",
+        "cape_coin_baron",
+        "cape_cosmos_divine",
+        "cape_crimson_king",
+        "cape_diamond",
+        "cape_dragon",
+        "cape_dragon_divine",
+        "cape_dragon_ember",
+        "cape_emerald_king",
+        "cape_ender",
+        "cape_enderman",
+        "cape_eternal_light_divine",
+        "cape_fire",
+        "cape_galaxy",
+        "cape_gold",
+        "cape_ice_king",
+        "cape_netherite",
+        "cape_obsidian_king",
+        "cape_ocean",
+        "cape_phoenix_divine",
+        "cape_phoenix_flame",
+        "cape_prism_divine",
+        "cape_rainbow_dragon_divine",
+        "cape_seraph",
+        "cape_solar_divine",
+        "cape_soul",
+        "cape_soul_lantern",
+        "cape_starlight_divine",
+        "cape_storm_god",
+        "cape_thunder",
+        "cape_thunder_lord",
+        "cape_toxic_waste",
+        "cape_vampire",
+        "cape_void",
+        "emote_ascend",
+        "emote_boxing",
+        "emote_divine_spin",
+        "emote_dragon_fly",
+        "emote_dragon_roar",
+        "emote_drum",
+        "emote_floss",
+        "emote_heart",
+        "emote_helicopter",
+        "emote_meditate",
+        "emote_swim",
+        "emote_victory",
+        "emote_worm",
+        "hat_arcane_wizard",
+        "hat_astronaut",
+        "hat_coin_crown",
+        "hat_cosmic_top_hat",
+        "hat_divine_dragon",
+        "hat_divine_halo_crown",
+        "hat_divine_star",
+        "hat_divine_sun",
+        "hat_dragon",
+        "hat_dragon_hood",
+        "hat_dragon_skull",
+        "hat_emperor_crown",
+        "hat_fire_crown",
+        "hat_frog",
+        "hat_halo_crown",
+        "hat_ice_crown",
+        "hat_jester",
+        "hat_nightmare_raider",
+        "hat_phoenix_crown_divine",
+        "hat_propeller",
+        "hat_red_mushroom",
+        "hat_samurai_kabuto",
+        "hat_thunder_helm",
+        "hat_ufo",
+        "hat_void_wizard",
+        "hat_witch_moon",
+        "pet_amethyst",
+        "pet_angel_divine",
+        "pet_divine_dragon",
+        "pet_dragon",
+        "pet_ender_dragon",
+        "pet_eye",
+        "pet_fire",
+        "pet_frost_dragon",
+        "pet_gold_dragon",
+        "pet_gold_slime",
+        "pet_ice_dragon",
+        "pet_jellyfish",
+        "pet_lava_dragon",
+        "pet_lava_slime",
+        "pet_phoenix",
+        "pet_phoenix_chick",
+        "pet_phoenix_divine",
+        "pet_rainbow_dragon_divine",
+        "pet_robot",
+        "pet_seraph",
+        "pet_shadow_cat",
+        "pet_star_spirit_divine",
+        "pet_storm_wisp",
+        "pet_void_jelly",
+        "pet_wisp",
+        "spell_angel_divine",
+        "spell_blackhole",
+        "spell_blood",
+        "spell_chrono",
+        "spell_coin_rain",
+        "spell_coin_storm",
+        "spell_crystal",
+        "spell_crystal_orbit",
+        "spell_dragon",
+        "spell_dragon_blaze",
+        "spell_dragon_divine",
+        "spell_dragon_fire",
+        "spell_dragon_ice",
+        "spell_ender",
+        "spell_galaxy_divine",
+        "spell_holy",
+        "spell_ice",
+        "spell_judgment",
+        "spell_lava",
+        "spell_lightning",
+        "spell_meteor",
+        "spell_phoenix_rebirth_divine",
+        "spell_portal",
+        "spell_rainbow",
+        "spell_rainbow_dragon_divine",
+        "spell_rune_circle",
+        "spell_runes",
+        "spell_shadow",
+        "spell_shadow_hands",
+        "spell_soul_helix",
+        "spell_star",
+        "spell_star_storm_divine",
+        "spell_supernova",
+        "spell_sword_orbit",
+        "spell_thunder_strike",
+        "spell_void_orbit",
+        "spell_wind_helix",
+        "wings_abyss_sovereign",
+        "wings_amethyst",
+        "wings_archangel",
+        "wings_aurora",
+        "wings_blood",
+        "wings_celestial",
+        "wings_cherry_fairy",
+        "wings_clockwork",
+        "wings_coin",
+        "wings_cosmic",
+        "wings_crystal",
+        "wings_cyber",
+        "wings_dragon",
+        "wings_dragon_divine",
+        "wings_dragon_emperor",
+        "wings_dragon_ender",
+        "wings_dragon_frost",
+        "wings_ember_butterfly",
+        "wings_frost",
+        "wings_glacier",
+        "wings_gold",
+        "wings_golden_eagle",
+        "wings_holy_light",
+        "wings_inferno_demon",
+        "wings_lava_dragon",
+        "wings_lotus",
+        "wings_magma",
+        "wings_mecha_angel",
+        "wings_nebula",
+        "wings_neon",
+        "wings_peacock",
+        "wings_phoenix",
+        "wings_rainbow_seraph",
+        "wings_royal_eclipse",
+        "wings_sakura",
+        "wings_sculk",
+        "wings_seraph",
+        "wings_shadow",
+        "wings_solar",
+        "wings_soul_dragon",
+        "wings_storm",
+        "wings_thunderbird",
+        "wings_toxic_dragon",
+        "wings_void",
+        "wings_void_dragon_divine"
+      ]
+    },
+    "MYTHIC": {
+      "price": 6000,
+      "pool": [
+        "acc_antlers",
+        "acc_celestial_crown",
+        "acc_coin_orbit",
+        "acc_demon_crown",
+        "acc_divine_eye",
+        "acc_divine_feathers",
+        "acc_divine_halo",
+        "acc_dragon_horns",
+        "acc_dragon_mask",
+        "acc_flame_crown",
+        "acc_galaxy_orbit",
+        "acc_nebula_crown",
+        "acc_oni_mask",
+        "acc_phoenix_plume_divine",
+        "acc_seraph_halo",
+        "acc_soul_halo",
+        "acc_storm_headset",
+        "acc_void_crown",
+        "armor_arcane_arm",
+        "armor_arcane_chest",
+        "armor_arcane_head",
+        "armor_arcane_leg",
+        "armor_blood_moon_arm",
+        "armor_blood_moon_chest",
+        "armor_blood_moon_head",
+        "armor_blood_moon_leg",
+        "armor_celestial_divine_arm",
+        "armor_celestial_divine_chest",
+        "armor_celestial_divine_head",
+        "armor_celestial_divine_leg",
+        "armor_coin_arm",
+        "armor_coin_chest",
+        "armor_coin_head",
+        "armor_coin_leg",
+        "armor_dragon_arm",
+        "armor_dragon_chest",
+        "armor_dragon_god_divine_arm",
+        "armor_dragon_god_divine_chest",
+        "armor_dragon_god_divine_head",
+        "armor_dragon_god_divine_leg",
+        "armor_dragon_head",
+        "armor_dragon_leg",
+        "armor_golden_pharaoh_arm",
+        "armor_golden_pharaoh_chest",
+        "armor_golden_pharaoh_head",
+        "armor_golden_pharaoh_leg",
+        "armor_ice_dragon_arm",
+        "armor_ice_dragon_chest",
+        "armor_ice_dragon_head",
+        "armor_ice_dragon_leg",
+        "armor_inferno_arm",
+        "armor_inferno_chest",
+        "armor_inferno_head",
+        "armor_inferno_leg",
+        "armor_netherite_lord_arm",
+        "armor_netherite_lord_chest",
+        "armor_netherite_lord_head",
+        "armor_netherite_lord_leg",
+        "armor_soul_reaper_arm",
+        "armor_soul_reaper_chest",
+        "armor_soul_reaper_head",
+        "armor_soul_reaper_leg",
+        "armor_sovereign_arm",
+        "armor_sovereign_chest",
+        "armor_sovereign_head",
+        "armor_sovereign_leg",
+        "armor_thunder_arm",
+        "armor_thunder_chest",
+        "armor_thunder_head",
+        "armor_thunder_leg",
+        "armor_void_arm",
+        "armor_void_chest",
+        "armor_void_head",
+        "armor_void_leg",
+        "aura_aurora",
+        "aura_coins",
+        "aura_cosmic_divine",
+        "aura_divine",
+        "aura_divine_dragon",
+        "aura_divine_sun",
+        "aura_dragon",
+        "aura_dragon_ring",
+        "aura_ender_ring",
+        "aura_frost",
+        "aura_galaxy",
+        "aura_gold_helix",
+        "aura_heaven_light_divine",
+        "aura_inferno",
+        "aura_phoenix_divine",
+        "aura_rainbow_divine",
+        "aura_rainbow_helix_divine",
+        "aura_seraph",
+        "aura_soul_pillars",
+        "aura_storm_ring",
+        "aura_swords",
+        "aura_void_crystals",
+        "aura_void_rift",
+        "cape_angel_divine",
+        "cape_aurora_borealis",
+        "cape_aurora_divine",
+        "cape_blood",
+        "cape_celestial",
+        "cape_celestial_dragon_divine",
+        "cape_coin_baron",
+        "cape_cosmos_divine",
+        "cape_crimson_king",
+        "cape_diamond",
+        "cape_dragon",
+        "cape_dragon_divine",
+        "cape_dragon_ember",
+        "cape_emerald_king",
+        "cape_enderman",
+        "cape_eternal_light_divine",
+        "cape_netherite",
+        "cape_obsidian_king",
+        "cape_phoenix_divine",
+        "cape_prism_divine",
+        "cape_rainbow_dragon_divine",
+        "cape_seraph",
+        "cape_solar_divine",
+        "cape_soul",
+        "cape_soul_lantern",
+        "cape_starlight_divine",
+        "cape_storm_god",
+        "cape_vampire",
+        "cape_void",
+        "emote_ascend",
+        "emote_divine_spin",
+        "emote_dragon_fly",
+        "emote_helicopter",
+        "emote_worm",
+        "hat_astronaut",
+        "hat_coin_crown",
+        "hat_cosmic_top_hat",
+        "hat_divine_dragon",
+        "hat_divine_halo_crown",
+        "hat_divine_star",
+        "hat_divine_sun",
+        "hat_dragon",
+        "hat_dragon_hood",
+        "hat_dragon_skull",
+        "hat_emperor_crown",
+        "hat_fire_crown",
+        "hat_halo_crown",
+        "hat_nightmare_raider",
+        "hat_phoenix_crown_divine",
+        "hat_thunder_helm",
+        "hat_ufo",
+        "hat_void_wizard",
+        "pet_angel_divine",
+        "pet_divine_dragon",
+        "pet_dragon",
+        "pet_ender_dragon",
+        "pet_gold_dragon",
+        "pet_lava_dragon",
+        "pet_lava_slime",
+        "pet_phoenix",
+        "pet_phoenix_chick",
+        "pet_phoenix_divine",
+        "pet_rainbow_dragon_divine",
+        "pet_seraph",
+        "pet_shadow_cat",
+        "pet_star_spirit_divine",
+        "pet_storm_wisp",
+        "pet_void_jelly",
+        "spell_angel_divine",
+        "spell_blackhole",
+        "spell_blood",
+        "spell_chrono",
+        "spell_coin_rain",
+        "spell_coin_storm",
+        "spell_dragon",
+        "spell_dragon_blaze",
+        "spell_dragon_divine",
+        "spell_dragon_fire",
+        "spell_dragon_ice",
+        "spell_galaxy_divine",
+        "spell_judgment",
+        "spell_lightning",
+        "spell_meteor",
+        "spell_phoenix_rebirth_divine",
+        "spell_portal",
+        "spell_rainbow_dragon_divine",
+        "spell_shadow",
+        "spell_soul_helix",
+        "spell_star_storm_divine",
+        "spell_supernova",
+        "spell_sword_orbit",
+        "spell_thunder_strike",
+        "spell_void_orbit",
+        "wings_abyss_sovereign",
+        "wings_archangel",
+        "wings_aurora",
+        "wings_blood",
+        "wings_celestial",
+        "wings_cherry_fairy",
+        "wings_coin",
+        "wings_cosmic",
+        "wings_dragon",
+        "wings_dragon_divine",
+        "wings_dragon_emperor",
+        "wings_dragon_ender",
+        "wings_glacier",
+        "wings_gold",
+        "wings_golden_eagle",
+        "wings_holy_light",
+        "wings_inferno_demon",
+        "wings_lava_dragon",
+        "wings_lotus",
+        "wings_nebula",
+        "wings_phoenix",
+        "wings_rainbow_seraph",
+        "wings_royal_eclipse",
+        "wings_sculk",
+        "wings_seraph",
+        "wings_shadow",
+        "wings_solar",
+        "wings_storm",
+        "wings_void",
+        "wings_void_dragon_divine"
+      ]
+    },
+    "DIVINE": {
+      "price": 15000,
+      "pool": [
+        "acc_celestial_crown",
+        "acc_divine_eye",
+        "acc_divine_feathers",
+        "acc_divine_halo",
+        "acc_galaxy_orbit",
+        "acc_nebula_crown",
+        "acc_phoenix_plume_divine",
+        "acc_seraph_halo",
+        "armor_celestial_divine_arm",
+        "armor_celestial_divine_chest",
+        "armor_celestial_divine_head",
+        "armor_celestial_divine_leg",
+        "armor_dragon_god_divine_arm",
+        "armor_dragon_god_divine_chest",
+        "armor_dragon_god_divine_head",
+        "armor_dragon_god_divine_leg",
+        "aura_cosmic_divine",
+        "aura_divine",
+        "aura_divine_dragon",
+        "aura_divine_sun",
+        "aura_heaven_light_divine",
+        "aura_phoenix_divine",
+        "aura_rainbow_divine",
+        "aura_rainbow_helix_divine",
+        "aura_seraph",
+        "cape_angel_divine",
+        "cape_aurora_divine",
+        "cape_celestial",
+        "cape_celestial_dragon_divine",
+        "cape_cosmos_divine",
+        "cape_dragon_divine",
+        "cape_eternal_light_divine",
+        "cape_phoenix_divine",
+        "cape_prism_divine",
+        "cape_rainbow_dragon_divine",
+        "cape_seraph",
+        "cape_solar_divine",
+        "cape_starlight_divine",
+        "emote_ascend",
+        "emote_divine_spin",
+        "hat_cosmic_top_hat",
+        "hat_divine_dragon",
+        "hat_divine_halo_crown",
+        "hat_divine_star",
+        "hat_divine_sun",
+        "hat_phoenix_crown_divine",
+        "pet_angel_divine",
+        "pet_divine_dragon",
+        "pet_phoenix_divine",
+        "pet_rainbow_dragon_divine",
+        "pet_seraph",
+        "pet_star_spirit_divine",
+        "spell_angel_divine",
+        "spell_blackhole",
+        "spell_dragon_divine",
+        "spell_galaxy_divine",
+        "spell_judgment",
+        "spell_phoenix_rebirth_divine",
+        "spell_rainbow_dragon_divine",
+        "spell_star_storm_divine",
+        "spell_supernova",
+        "wings_archangel",
+        "wings_celestial",
+        "wings_cosmic",
+        "wings_dragon_divine",
+        "wings_dragon_emperor",
+        "wings_holy_light",
+        "wings_rainbow_seraph",
+        "wings_royal_eclipse",
+        "wings_seraph",
+        "wings_solar",
+        "wings_void_dragon_divine"
+      ]
+    },
+    "STORM": {
+      "price": 30000,
+      "pool": [
+        "aura_tempest",
+        "hat_storm_cloud",
+        "pet_storm_spirit",
+        "wings_thunder_god"
+      ]
+    },
+    "COSMOS": {
+      "price": 50000,
+      "pool": [
+        "acc_planet_orbit",
+        "aura_supernova",
+        "pet_mini_planet",
+        "wings_galaxy_rift"
+      ]
+    },
+    "JOAD": {
+      "price": 100000,
+      "pool": [
+        "cape_black_hole",
+        "cape_coin_rain",
+        "cape_diamond_emperor",
+        "cape_infinity",
+        "cape_joad_king"
+      ]
+    },
+    "ARCANE": {
+      "price": 75000,
+      "pool": [
+        "aura_arcane_rift",
+        "cape_arcane",
+        "hat_arcane_crown",
+        "pet_arcane_owl",
+        "spell_arcane_storm",
+        "wings_arcane_king"
+      ]
+    }
+  },
+  "missions": {
+    "walk_1": {
+      "reward": 150,
+      "goal": 500
+    },
+    "jump_1": {
+      "reward": 100,
+      "goal": 100
+    },
+    "mine_1": {
+      "reward": 200,
+      "goal": 64
+    },
+    "play_1": {
+      "reward": 150,
+      "goal": 15
+    },
+    "kill_1": {
+      "reward": 250,
+      "goal": 5
+    },
+    "log_1": {
+      "reward": 200,
+      "goal": 32
+    },
+    "sprint_1": {
+      "reward": 150,
+      "goal": 300
+    },
+    "sneak_1": {
+      "reward": 120,
+      "goal": 50
+    },
+    "eat_1": {
+      "reward": 120,
+      "goal": 10
+    },
+    "hit_1": {
+      "reward": 150,
+      "goal": 50
+    },
+    "climb_1": {
+      "reward": 180,
+      "goal": 30
+    },
+    "zombie_1": {
+      "reward": 300,
+      "goal": 5
+    },
+    "ore_1": {
+      "reward": 350,
+      "goal": 10
+    },
+    "crate_1": {
+      "reward": 100,
+      "goal": 1
+    },
+    "xp_1": {
+      "reward": 400,
+      "goal": 5
+    },
+    "walk_2": {
+      "reward": 600,
+      "goal": 3000
+    },
+    "swim_2": {
+      "reward": 600,
+      "goal": 300
+    },
+    "mine_2": {
+      "reward": 700,
+      "goal": 500
+    },
+    "kill_2": {
+      "reward": 900,
+      "goal": 25
+    },
+    "play_2": {
+      "reward": 800,
+      "goal": 60
+    },
+    "skeleton_2": {
+      "reward": 1000,
+      "goal": 20
+    },
+    "creeper_2": {
+      "reward": 1200,
+      "goal": 15
+    },
+    "log_2": {
+      "reward": 900,
+      "goal": 256
+    },
+    "ore_2": {
+      "reward": 1100,
+      "goal": 64
+    },
+    "ride_2": {
+      "reward": 900,
+      "goal": 1000
+    },
+    "deep_2": {
+      "reward": 1000,
+      "goal": 15
+    },
+    "nether_2": {
+      "reward": 1300,
+      "goal": 10
+    },
+    "crate_2": {
+      "reward": 700,
+      "goal": 5
+    },
+    "eat_2": {
+      "reward": 800,
+      "goal": 64
+    },
+    "xp_2": {
+      "reward": 1500,
+      "goal": 30
+    },
+    "walk_3": {
+      "reward": 2000,
+      "goal": 15000
+    },
+    "mine_3": {
+      "reward": 2500,
+      "goal": 2500
+    },
+    "kill_3": {
+      "reward": 3000,
+      "goal": 150
+    },
+    "jump_3": {
+      "reward": 2000,
+      "goal": 2000
+    },
+    "diamond_3": {
+      "reward": 4000,
+      "goal": 16
+    },
+    "enderman_3": {
+      "reward": 4500,
+      "goal": 20
+    },
+    "fly_3": {
+      "reward": 4000,
+      "goal": 5000
+    },
+    "sprint_3": {
+      "reward": 2500,
+      "goal": 10000
+    },
+    "nether_3": {
+      "reward": 5000,
+      "goal": 60
+    },
+    "climb_3": {
+      "reward": 2500,
+      "goal": 500
+    },
+    "zombie_3": {
+      "reward": 3500,
+      "goal": 100
+    },
+    "mine_4": {
+      "reward": 6000,
+      "goal": 10000
+    },
+    "kill_4": {
+      "reward": 8000,
+      "goal": 600
+    },
+    "swim_4": {
+      "reward": 6000,
+      "goal": 5000
+    },
+    "play_4": {
+      "reward": 7000,
+      "goal": 480
+    },
+    "diamond_4": {
+      "reward": 12000,
+      "goal": 64
+    },
+    "boss_4": {
+      "reward": 15000,
+      "goal": 1
+    },
+    "end_4": {
+      "reward": 9000,
+      "goal": 30
+    },
+    "fly_4": {
+      "reward": 10000,
+      "goal": 25000
+    },
+    "ride_4": {
+      "reward": 8000,
+      "goal": 20000
+    },
+    "xp_4": {
+      "reward": 10000,
+      "goal": 150
+    },
+    "walk_5": {
+      "reward": 20000,
+      "goal": 100000
+    },
+    "mine_5": {
+      "reward": 20000,
+      "goal": 50000
+    },
+    "kill_5": {
+      "reward": 25000,
+      "goal": 2500
+    },
+    "boss_5": {
+      "reward": 40000,
+      "goal": 5
+    },
+    "diamond_5": {
+      "reward": 30000,
+      "goal": 200
+    },
+    "fly_5": {
+      "reward": 30000,
+      "goal": 100000
+    },
+    "play_5": {
+      "reward": 35000,
+      "goal": 2880
+    },
+    "ore_5": {
+      "reward": 25000,
+      "goal": 5000
+    },
+    "kill_6": {
+      "reward": 100000,
+      "goal": 10000,
+      "item": "acc_legend_crown"
+    },
+    "fly_6": {
+      "reward": 80000,
+      "goal": 250000,
+      "item": "wings_champion"
+    },
+    "diamond_6": {
+      "reward": 90000,
+      "goal": 500,
+      "item": "pet_trophy"
+    },
+    "boss_6": {
+      "reward": 100000,
+      "goal": 20
+    },
+    "walk_6": {
+      "reward": 75000,
+      "goal": 500000
+    },
+    "play_6": {
+      "reward": 60000,
+      "goal": 12000
+    }
+  },
+  "codes": {
+    "a8857db0d65c11fafae340df35284a6ce32246c97a8991f0cc6c9890ce31390b": "cape_community"
+  }
+}

@@ -20,7 +20,10 @@ import java.util.UUID;
  * (nunca el login de la web ni contraseñas) y la cola de cambios que faltan por subir.
  */
 public final class CloudState {
-    public static final String DEFAULT_API = "https://joad-cosmic-cosmetics.lovable.app/api/public/joad-api";
+    /** Worker de Cloudflare (repo joadmc/joad-cloud). Las páginas /vincular y /mis-dispositivos viven en la misma dirección sin /api. */
+    public static final String DEFAULT_API = "https://joad-cloud.joadmc.workers.dev/api";
+    /** Dirección de pruebas anterior: si un archivo la tiene guardada se cambia por la nueva. */
+    static final String OLD_API = "https://joad-cosmic-cosmetics.lovable.app/api/public/joad-api";
     /** Máximo de cambios guardados sin conexión (los más viejos no se tiran: se deja de jugar con la nube hasta subirlos). */
     public static final int MAX_PENDING = 2000;
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -59,6 +62,7 @@ public final class CloudState {
                 String a = j.get("api").getAsString().trim();
                 // solo https (o localhost para pruebas): así nadie manda el token a una web sin cifrar
                 if (a.startsWith("https://") || a.startsWith("http://localhost") || a.startsWith("http://127.0.0.1")) s.api = a.replaceAll("/+$", "");
+                if (OLD_API.equals(s.api)) s.api = DEFAULT_API;
             }
             if (j.has("installId")) s.installId = j.get("installId").getAsString();
             s.deviceToken = str(j, "deviceToken");

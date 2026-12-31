@@ -360,8 +360,9 @@ public class CrateScreen extends Screen {
         settled = true;
         if (com.joad.client.economy.ServerWallet.isActive()) return; // en servidores ya lo guardó el servidor
         CosmeticsConfig cfg = CosmeticsConfig.getInstance();
-        if (duplicate) CoinManager.addCoins(refund, "crate_dup");
-        else cfg.unlock(won.getId(), "crate");
+        // la nube comprueba que el premio salga de esa caja y que la caja se pagó
+        if (duplicate) CoinManager.addCoins(refund, "crate_dup:" + crate.name() + ":" + won.getId());
+        else cfg.unlock(won.getId(), "crate:" + crate.name());
         cfg.addCrateOpened();
     }
 
