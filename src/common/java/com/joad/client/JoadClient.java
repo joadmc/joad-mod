@@ -61,6 +61,7 @@ public final class JoadClient {
         try { com.joad.client.net.RemoteCosmetics.onClientTick(client); } catch (Throwable t) { LOGGER.debug("Joad sync", t); }
         try { CosmeticEffects.onClientTick(client); } catch (Throwable ignored) { }
         try { MissionManager.onClientTick(client); } catch (Throwable t) { LOGGER.debug("Joad misiones", t); }
+        com.joad.client.demo.DemoMode.onClientTick(client);
     }
 
     /** Menas de monedas: el servidor sortea el premio (1 a 10) y lo manda aquí. Llamar en el hilo del cliente. */
@@ -114,6 +115,7 @@ public final class JoadClient {
         dispatcher.register(JoadClient.<S>lit("joad")
             .executes(ctx -> { openMenu(); return 1; })
             .then(JoadClient.<S>lit("menu").executes(ctx -> { openMenu(); return 1; }))
+            .then(JoadClient.<S>lit("demo").executes(ctx -> { com.joad.client.demo.DemoMode.startFromCommand(); return 1; }))
             .then(JoadClient.<S>lit("cajas").executes(ctx -> {
                 Minecraft mc = Minecraft.getInstance();
                 mc.execute(() -> com.joad.client.compat.Mc.setScreen(new CrateScreen(null)));

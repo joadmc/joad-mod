@@ -1,0 +1,36 @@
+PROBADOR DE JOAD COSMETICS
+==========================
+
+Cómo se usa
+  Windows: doble clic en  Probar-Windows.bat
+  Linux:   doble clic en  probar-linux.sh  (o en una terminal: ./probar-linux.sh)
+  Luego no toques el teclado ni el ratón hasta que diga "Listo".
+
+Qué hace
+  1. Lee en GitHub (joadmc/joad-mod, rama "pruebas", archivo pruebas/config.json) qué versión probar.
+     Co cambia ese archivo para probar otra versión: no hace falta bajar el probador de nuevo.
+  2. Descarga solo lo que falte, de sitios oficiales: Minecraft y Fabric, Fabric API (Modrinth),
+     el jar de prueba de Joad Cosmetics (releases de joadmc, comprobado con sha256) y ffmpeg.
+     Si el sha256 del jar no coincide, NO lo usa y lo pone en el informe.
+  3. Usa un perfil APARTE, "Joad Pruebas 3.7.0", en la carpeta "datos" de aquí al lado.
+     No toca tus perfiles de Modrinth, tus mundos ni tus mods.
+  4. RAM: 2 GB a Minecraft si la PC tiene menos de 8 GB, 3 GB con 8 GB, 4 GB con 16 GB o más.
+     Graba con ffmpeg a 30 fps y como máximo 1080p para no cargar la PC.
+  5. Entra a un mundo plano de prueba, se pone cada cosmético unos segundos, hace emotes,
+     abre el guardarropa, las cajas y las misiones, cambia el idioma a inglés y español y
+     prueba el guardado. Lo graba todo y corta un clip por cosmético:
+     vertical (1080x1920) y horizontal (1920x1080).
+  6. Sube el informe a GitHub como issue con la etiqueta "prueba-automatica".
+     La primera vez te pide entrar a GitHub una sola vez (o abre el formulario ya escrito:
+     solo pulsa "Submit new issue"). Luego abre el chat de Co.
+
+Dónde queda todo
+  resultados/<fecha>/  informe.md, report.json, latest.log, capturas/ y clips/
+  Los clips se quedan en tu PC: no se suben a ningún lado.
+
+Cosas a saber
+  - Juega con el nombre "JoadPrueba" sin conexión: la Modrinth App no deja que otro programa
+    use tu cuenta, y para un mundo local no hace falta.
+  - La primera vez descarga unos 600-700 MB (Minecraft, Java, Python, ffmpeg).
+  - En Linux con Wayland la grabación puede salir negra: entra con "Xorg" si pasa.
+  - Para borrarlo todo, borra esta carpeta.
