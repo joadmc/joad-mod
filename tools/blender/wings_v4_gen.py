@@ -117,10 +117,11 @@ def feathered(out, name, seed, FEATHER, TIP, BONE, BONE_L, GEM, tipglow=True, ar
     def P(px, pz): return (px * S, 21 + (pz - 21) * S)
     groups = []
     for pi in range(pairs):
-        lift, BZ, sc = (0, 4.0, 1.0) if pi == 0 else (-7, 3.0, 0.62)   # segundo par: más bajo, pequeño y detrás
+        lift, BZ, sc = [(0, 4.0, 1.0), (-4, 3.0, 0.62), (3, 3.2, 0.5)][pi]   # 2.º par más bajo y 3.º más alto, ambos detrás
         for side, pre in ((1, 'right'), (-1, 'left')):
-            pre = pre if pi == 0 else pre + '2'
-            pts = [P(side * 2.5 * (1 if pi == 0 else 0.8), 22 + lift * 0.4)] + [P(side * a * sc, 21 + (b - 21) * sc + lift) for a, b in ((10, arc[1]), (19, arc[2]), (28, arc[3]))]
+            pre = pre if pi == 0 else pre + str(pi + 1)
+            ARC = [((10, arc[1]), (19, arc[2]), (28, arc[3])), ((8, 16), (14, 12), (19, 9)), ((5, 33), (8, 42), (10, 50))][pi]
+            pts = [P(side * 2.5 * (1 if pi == 0 else 0.8), 22 + lift * 0.4)] + [P(side * a, b) for a, b in ARC]
             seg = [math.dist(pts[i], pts[i + 1]) for i in range(3)]
             def sample(s):
                 d = s * sum(seg)
@@ -135,7 +136,7 @@ def feathered(out, name, seed, FEATHER, TIP, BONE, BONE_L, GEM, tipglow=True, ar
             for i, p in enumerate(pts[:3]):
                 s_ = [2.0, 1.8, 1.6][i] * (1 if pi == 0 else 0.7); tgt = arm if i == 0 else hand
                 tgt += [A.box((p[0], p[1], BZ), (s_, s_, s_), 'bone_l', (0, 0, 45)), A.box((p[0], p[1], BZ + s_ / 2 + 0.15), (0.7, 0.7, 0.3), 'gem', (0, 0, 45))]
-            spec = [(13, 'p', BZ - 1.7), (9, 'c', BZ - 1.15), (7, 'c', BZ - 0.6)] if pi == 0 else [(9, 'p', BZ - 1.2), (6, 'c', BZ - 0.65)]
+            spec = [[(13, 'p', BZ - 1.7), (9, 'c', BZ - 1.15), (7, 'c', BZ - 0.6)], [(9, 'p', BZ - 1.2), (6, 'c', BZ - 0.65)], [(7, 'p', BZ - 1.2), (4, 'c', BZ - 0.65)]][pi]
             for row, (N, kind, z0) in enumerate(spec):
                 for i in range(N):
                     s_ = 0.04 + 0.9 * i / (N - 1); (bx, by), sg = sample(s_)
@@ -174,6 +175,34 @@ def arcane_king(out):   # plumas moradas con runas que giran
         groups.append({'name': 'bob_crown', 'origin': [0, 33.6, 0], 'rotation': [0, 0, 0], 'children': cr})
     feathered(out, 'arcane_king', 131, [(120, 70, 190), (96, 50, 160), (70, 34, 130), (46, 20, 96)], lambda i: (200, 140, 255) if i % 2 else (140, 230, 255),
               (230, 180, 60), (255, 220, 110), (200, 120, 255), extra=runes)
+
+import colorsys
+def _rb(i, s=0.55): return tuple(int(c * 255) for c in colorsys.hsv_to_rgb((i % 13) / 13, s, 1.0))
+def _halo(A, groups, col, glowc, y=34.0, r=2.6, n=12, name='spin_bob_halo'):
+    A.solid('halo', col, glowc)
+    hs = [A.box((math.cos(k * 2 * math.pi / n) * r, y, math.sin(k * 2 * math.pi / n) * r), (1.5, 0.45, 0.6), 'halo', (0, -k * 360 / n + 90, 0)) for k in range(n)]
+    groups.append({'name': name, 'origin': [0, y, 0], 'rotation': [0, 0, 0], 'children': hs})
+WHITE_F = [(250, 250, 255), (236, 238, 250), (222, 226, 244), (210, 214, 236)]
+def seraph(out):      # seis alas blancas con puntas doradas y aro de luz
+    feathered(out, 'seraph', 141, WHITE_F, lambda i: (255, 214, 90), (230, 176, 50), (255, 226, 120), (255, 240, 170), pairs=3,
+              extra=lambda A, g: _halo(A, g, (255, 220, 110), (255, 240, 170)))
+def archangel(out):   # cuatro alas doradas con puntas arcoíris y aro
+    feathered(out, 'archangel', 151, [(255, 226, 130), (244, 204, 96), (230, 184, 70), (214, 164, 54)], lambda i: _rb(i), (200, 150, 40), (255, 236, 150), (255, 255, 255), pairs=2,
+              extra=lambda A, g: _halo(A, g, (255, 236, 150), (255, 250, 210)))
+def holy_light(out):  # cuatro alas blancas con luz arcoíris y un anillo de luz detrás
+    def ring(A, g):
+        A.solid('ring', (255, 250, 220), (255, 255, 240))
+        rs = [A.box((math.cos(k * math.pi / 8) * 4.2, 22.0 + math.sin(k * math.pi / 8) * 4.2, 6.2), (1.7, 0.5, 0.4), 'ring', (0, 0, k * 22.5 + 90)) for k in range(16)]
+        g.append({'name': 'spinz_ring', 'origin': [0, 22.0, 6.2], 'rotation': [0, 0, 0], 'children': rs})
+    feathered(out, 'holy_light', 161, WHITE_F, lambda i: _rb(i, 0.4), (220, 220, 236), (255, 255, 255), (200, 240, 255), pairs=2, extra=ring)
+def rainbow_seraph(out):  # cuatro alas que pasan por el arcoíris, con runas que giran
+    def runes(A, g):
+        rs = []
+        for k in range(8):
+            A.solid('rune%d' % k, _rb(k * 13 / 8, 0.9), (255, 255, 255))
+            rs.append(A.box((math.cos(k * math.pi / 4) * 3.6, 21.0 + math.sin(k * math.pi / 4) * 3.6, 6.2), (1.4, 1.4, 0.35), 'rune%d' % k, (0, 0, 45)))
+        g.append({'name': 'spinz_runes', 'origin': [0, 21.0, 6.2], 'rotation': [0, 0, 0], 'children': rs})
+    feathered(out, 'rainbow_seraph', 171, [(255, 140, 160), (255, 200, 120), (150, 230, 150), (130, 180, 255)], lambda i: _rb(i + 8, 0.6), (230, 230, 250), (255, 255, 255), (255, 255, 255), pairs=2, extra=runes)
 
 if __name__ == '__main__' and len(sys.argv) > 2:
     for n in sys.argv[2:]: globals()[n](sys.argv[1])
