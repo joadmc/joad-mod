@@ -85,6 +85,7 @@ public final class DemoMode {
         Step s = steps.get(index);
         stepTick++;
         animate(mc, p, s);
+        during(mc, p, s);
         if (stepTick >= s.ticks()) next(mc);
     }
 
@@ -116,6 +117,7 @@ public final class DemoMode {
     }
 
     private static List<Step> buildSteps() {
+        if (Boolean.getBoolean("joad.demo.showcase")) return showcaseSteps();
         int sec = Integer.getInteger("joad.demo.seconds", 6);
         int t = Math.max(2, sec) * 20;
         List<Step> l = new ArrayList<>();
@@ -153,6 +155,63 @@ public final class DemoMode {
         return l;
     }
 
+    /** Tramos largos (8–15 s) pensados para Shorts. */
+    private static List<Step> showcaseSteps() {
+        List<Step> l = new ArrayList<>();
+        l.add(new Step("intro", "intro", "Inicio", 60));
+        l.add(new Step("fly", "wings_royal_eclipse", "Royal Eclipse", 280));
+        l.add(new Step("try", "wardrobe", "Guardarropa: probarse cosméticos", 260));
+        l.add(new Step("crate", "DIVINE", "Abrir una Caja Divina", 280));
+        l.add(new Step("mission", "walk_1", "Misión y monedas", 260));
+        l.add(new Step("emote", "emote_spin", "Emote", 200));
+        l.add(new Step("cosmetic", "aura_divine_dragon", "Aura Divine Dragon", 220));
+        l.add(new Step("cosmetic", "pet_divine_dragon", "Mascota Divine Baby Dragon", 220));
+        l.add(new Step("save", "save", "Guardado", 20));
+        return l;
+    }
+
+    private static final String[] TRY = {"wings_seraph", "cape_joad_king", "hat_arcane_crown", "aura_divine", "pet_angel_divine", "wings_royal_eclipse"};
+
+    /** Lo que pasa durante un tramo del modo showcase. */
+    private static void during(Minecraft mc, LocalPlayer p, Step s) {
+        switch (s.kind()) {
+            case "try" -> {
+                if (stepTick % 40 == 20) {
+                    CosmeticItem it = CosmeticsRegistry.getItem(TRY[(stepTick / 40) % TRY.length]);
+                    if (it != null) { TryOn.clear(); TryOn.set(it.getCategory(), it.getId()); }
+                }
+            }
+            case "crate" -> {
+                if (stepTick == 40 && com.joad.client.compat.Mc.screen() instanceof CrateScreen cs) {
+                    try {
+                        java.lang.reflect.Method m = CrateScreen.class.getDeclaredMethod("open", com.joad.crate.CrateType.class);
+                        m.setAccessible(true);
+                        m.invoke(cs, com.joad.crate.CrateType.valueOf(s.id()));
+                        check("abre una caja: " + s.id(), true, "");
+                    } catch (Throwable t) { check("abre una caja: " + s.id(), false, String.valueOf(t)); }
+                }
+            }
+            case "mission" -> {
+                if (stepTick == 1) mc.options.keyUp.setDown(true);
+                if (stepTick == 70) {
+                    mc.options.keyUp.setDown(false);
+                    com.joad.client.economy.MissionManager.add(com.joad.economy.Missions.Stat.WALK, 500);
+                }
+                if (stepTick == 130) com.joad.client.compat.Mc.setScreen(new MissionsScreen(null));
+                if (stepTick == 180) {
+                    for (var m : com.joad.client.economy.MissionManager.ALL) {
+                        if (!m.id().equals(s.id())) continue;
+                        long before = com.joad.client.economy.CoinManager.getCoins();
+                        com.joad.client.economy.MissionManager.claim(m);
+                        check("misión cobrada: " + s.id(), com.joad.client.economy.CoinManager.getCoins() > before, "+" + m.reward());
+                    }
+                }
+            }
+            case "emote" -> { if (!EmoteManager.isPlaying()) EmoteManager.play(s.id(), false); }
+            default -> { }
+        }
+    }
+
     private static void next(Minecraft mc) {
         long now = System.currentTimeMillis();
         if (index >= 0) {
@@ -169,6 +228,7 @@ public final class DemoMode {
     }
 
     private static String camFor(Step s) {
+        if ("fly".equals(s.kind())) return "back";
         if (!"cosmetic".equals(s.kind())) return "front";
         CosmeticItem it = CosmeticsRegistry.getItem(s.id());
         if (it == null) return "front";
@@ -178,6 +238,26 @@ public final class DemoMode {
     private static void start(Minecraft mc, Step s) {
         LOGGER.info("[JoadDemo] STEP {} {} {}", index, s.kind(), s.id());
         switch (s.kind()) {
+            case "fly" -> {
+                CosmeticItem it = CosmeticsRegistry.getItem(s.id());
+                TryOn.clear();
+                if (it != null) TryOn.set(it.getCategory(), it.getId());
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+                check("se puede poner: " + s.id(), it != null, "");
+            }
+            case "try" -> {
+                mc.options.hideGui = false;
+                com.joad.client.compat.Mc.setScreen(new CosmeticsScreen());
+            }
+            case "crate" -> {
+                mc.options.hideGui = false;
+                com.joad.client.economy.CoinManager.addCoins(20000, "demo");
+                com.joad.client.compat.Mc.setScreen(new CrateScreen(null));
+            }
+            case "mission" -> {
+                mc.options.hideGui = false;
+                mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            }
             case "cosmetic" -> {
                 com.joad.client.compat.Mc.setScreen(null);
                 CosmeticItem it = CosmeticsRegistry.getItem(s.id());
@@ -220,6 +300,9 @@ public final class DemoMode {
     private static void end(Minecraft mc, Step s) {
         switch (s.kind()) {
             case "cosmetic" -> TryOn.clear();
+            case "fly" -> { TryOn.clear(); mc.player.getAbilities().flying = false; }
+            case "try", "crate" -> { TryOn.clear(); com.joad.client.compat.Mc.setScreen(null); mc.options.hideGui = true; }
+            case "mission" -> { mc.options.keyUp.setDown(false); com.joad.client.compat.Mc.setScreen(null); mc.options.hideGui = true; }
             case "emote" -> EmoteManager.stop();
             case "screen" -> { com.joad.client.compat.Mc.setScreen(null); mc.options.hideGui = true; }
             case "lang" -> {
@@ -235,10 +318,19 @@ public final class DemoMode {
 
     /** Cuerpo y cabeza giran despacio (la cámara queda quieta), así se ve el cosmético desde varios lados. */
     private static void animate(Minecraft mc, LocalPlayer p, Step s) {
-        if ("screen".equals(s.kind()) || "lang".equals(s.kind())) return;
+        if ("screen".equals(s.kind()) || "lang".equals(s.kind()) || "try".equals(s.kind()) || "crate".equals(s.kind())) return;
+        if ("mission".equals(s.kind())) return;
         p.setYRot(baseYaw);
         p.setXRot(0);
         float f = (float) Math.sin(stepTick * 2.0 * Math.PI / Math.max(40, s.ticks())) * 50.0F;
+        if ("fly".equals(s.kind())) {
+            f = stepTick * 360.0F / Math.max(40, s.ticks() / 2);
+            p.getAbilities().mayfly = true;
+            boolean up = stepTick > s.ticks() / 2;
+            p.getAbilities().flying = up;
+            if (up && stepTick == s.ticks() / 2 + 1) p.setPos(p.getX(), p.getY() + 1.5, p.getZ());
+            if (up) p.setDeltaMovement(0, 0, 0);
+        }
         float body = baseYaw + f;
         p.yBodyRotO = p.yBodyRot;
         p.yBodyRot = body;

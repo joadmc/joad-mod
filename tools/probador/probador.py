@@ -295,6 +295,14 @@ def stop_recording(p):
         p.kill()
 
 
+def vertical_filter(kind):
+    """Vertical 1080x1920: el personaje se recorta al centro; las pantallas del mod caben enteras sobre un fondo borroso."""
+    if kind in ("try", "crate", "mission"):
+        return ("split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,boxblur=20:2[bg];"
+                "[b]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2")
+    return "crop=ih*9/16:ih,scale=1080:1920"
+
+
 def cut_clips(ff, video, rec0, report, outdir):
     clips = []
     hdir, vdir, cdir = outdir / "clips" / "horizontal", outdir / "clips" / "vertical", outdir / "capturas"
@@ -308,13 +316,13 @@ def cut_clips(ff, video, rec0, report, outdir):
         if start < 0 or dur < 1.5:
             continue
         name = re.sub(r"[^a-zA-Z0-9_.-]", "_", f"{n:03d}_{s['kind']}_{s['id']}")
-        if s["kind"] in ("cosmetic", "emote"):
+        if s["kind"] in ("cosmetic", "emote", "fly", "try", "crate", "mission"):
             ss, t = start + 0.4, dur - 0.8
             h, v = hdir / f"{name}.mp4", vdir / f"{name}.mp4"
             subprocess.run([str(ff), "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{ss:.2f}", "-i", str(video), "-t", f"{t:.2f}",
                             "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080", "-an", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", str(h)])
             subprocess.run([str(ff), "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{ss:.2f}", "-i", str(video), "-t", f"{t:.2f}",
-                            "-vf", "crop=ih*9/16:ih,scale=1080:1920", "-an", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", str(v)])
+                            "-vf", vertical_filter(s["kind"]), "-an", "-c:v", "libx264", "-crf", "20", "-pix_fmt", "yuv420p", str(v)])
             for c in (h, v):
                 if c.exists():
                     clips.append({"file": str(c), "mb": round(c.stat().st_size / 1e6, 2), "id": s["id"]})
@@ -455,7 +463,7 @@ def main():
         if log.exists():
             log.unlink()
         cmd = portablemc_cmd() + ["--main-dir", str(base / "minecraft"), "start", f"fabric:{MC}", "--mc-dir", str(inst),
-                                  "-u", "JoadPrueba", "--join-world", "JoadDemo",
+                                  "-u", os.environ.get("JOAD_PRUEBAS_NOMBRE", "JoadPrueba"), "--join-world", "JoadDemo",
                                   f"--jvm-arg=-Xmx{info['mc_ram']}G", f"--jvm-arg=-Xms1G", "--jvm-arg=-Djoad.autotest=true"]
         for a in conf.get("jvm_args_demo", []):
             cmd.append(f"--jvm-arg={a}")
