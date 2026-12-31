@@ -17,18 +17,20 @@ def bone_bar(g, x0, x1, y, z, th, mat):
 
 # ------------------------------------------------------------------ alas de plumas
 def feather_wing(t, P, pair=1, scale=1.0, y0=23.5, z0=2.0):
+    """Ala de plumas llena (3.7.0): brazo y mano con plumas largas en abanico y dos filas de coberteras,
+    como las alas divinas rehechas en Blender. Las de más rareza son más grandes y tienen más plumas."""
     nm = 'right' if pair == 1 else 'right%d' % pair
-    s = scale * (1.0 + 0.07 * t)
-    La = 5.6 * s; Lh = 5.4 * s
-    arm = G(nm + '_arm', (1.0, y0, z0), (0, 0, P.get('raise', 34) - (pair - 1) * 30))
-    bone_bar(arm, 1.0, 1.0 + La, y0, z0, 0.8, P['bone'])
-    feathers(arm, 1.4, 0.6 + La, y0, z0 - 0.15, 5 + t // 2, 5.2 * s, 6.8 * s, 2, 12, P['sec'], nm='secondary')
-    feathers(arm, 1.8, 0.4 + La, y0, z0 + 0.25, 4 + t // 2, 2.6 * s, 3.0 * s, 3, 10, P['cov'], w=1.6, nm='covert')
-    if t >= 2: feathers(arm, 2.2, La, y0 + 0.2, z0 + 0.45, 4, 1.4 * s, 1.6 * s, 5, 10, P.get('cov2', P['cov']), w=1.4, nm='scapular')
-    hand = arm.g(nm + '_hand', (1.0 + La, y0, z0), (0, 0, P.get('fold', -14)))
-    bone_bar(hand, 1.0 + La, 1.0 + La + Lh, y0, z0, 0.65, P['bone'])
-    feathers(hand, 1.2 + La, 0.8 + La + Lh, y0, z0 - 0.45, 6 + t, 7.4 * s, (8.6 + t * 0.6) * s, 8, 58 + t * 3, P['pri'], nm='primary')
-    feathers(hand, 1.4 + La, 0.6 + La + Lh, y0, z0 + 0.25, 4 + t // 2, 2.4 * s, 2.8 * s, 8, 34, P['cov'], w=1.5, nm='hcovert')
+    s = scale * (0.82 + 0.06 * t)
+    La = 7.2 * s; Lh = 7.6 * s
+    arm = G(nm + '_arm', (1.0, y0, z0), (0, 0, P.get('raise', 30) - (pair - 1) * 30))
+    bone_bar(arm, 1.0, 1.0 + La, y0, z0, 0.9, P['bone'])
+    feathers(arm, 1.4, 0.6 + La, y0, z0 - 0.3, 5 + t // 2, 7.0 * s, 9.6 * s, 0, 10, P['sec'], w=2.2, nm='secondary')
+    feathers(arm, 1.6, 0.4 + La, y0, z0 + 0.1, 5 + t // 2, 3.8 * s, 4.6 * s, 2, 9, P['cov'], w=1.9, nm='covert')
+    feathers(arm, 2.0, La, y0 + 0.2, z0 + 0.45, 4 + t // 2, 1.8 * s, 2.2 * s, 4, 9, P.get('cov2', P['cov']), w=1.6, nm='scapular')
+    hand = arm.g(nm + '_hand', (1.0 + La, y0, z0), (0, 0, P.get('fold', -6)))
+    bone_bar(hand, 1.0 + La, 1.0 + La + Lh, y0, z0, 0.75, P['bone'])
+    feathers(hand, 1.2 + La, 0.9 + La + Lh, y0, z0 - 0.6, 6 + t, 10.0 * s, (12.6 + t * 0.5) * s, 10, 52 + t * 2, P['pri'], w=2.3, nm='primary')
+    feathers(hand, 1.4 + La, 0.6 + La + Lh, y0, z0 + 0.1, 5 + t // 2, 3.6 * s, 4.2 * s, 10, 40, P['cov'], w=1.8, nm='hcovert')
     if P.get('bonegem'): gem(hand, (1.0 + La, y0, z0 + 0.5), 0.9, P['bonegem'])
     if P.get('tipgem') and t >= 1: gem(hand, (1.0 + La + Lh, y0, z0 + 0.3), 1.0, P['tipgem'])
     for ex in P.get('hand_extra', []): ex(hand, 1.0 + La, 1.0 + La + Lh, y0, z0, t, s)
