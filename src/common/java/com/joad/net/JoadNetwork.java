@@ -29,6 +29,8 @@ public final class JoadNetwork {
 
     public static void onEquip(MinecraftServer server, ServerPlayer sender, EquipPayload payload) {
         Map<String, String> clean = ServerEconomy.filterEquipped(sender, sanitize(payload.equipped()));
+        // v3.7: si no cambió nada no se reenvía (evita inundar a los demás con paquetes repetidos)
+        if (clean.equals(EQUIPPED.getOrDefault(sender.getUUID(), Map.of()))) return;
         if (clean.isEmpty()) EQUIPPED.remove(sender.getUUID());
         else EQUIPPED.put(sender.getUUID(), clean);
         broadcast(server, new SyncPayload(sender.getUUID(), clean), sender);

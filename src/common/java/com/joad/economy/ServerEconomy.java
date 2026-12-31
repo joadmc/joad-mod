@@ -307,6 +307,8 @@ public final class ServerEconomy {
                     if (o.has("grants")) for (JsonElement el : o.getAsJsonArray("grants")) d.grants.add(el.getAsString());
                     if (o.has("base")) for (var b : o.getAsJsonObject("base").entrySet()) d.base.put(b.getKey(), b.getValue().getAsLong());
                     if (o.has("completions")) for (var b : o.getAsJsonObject("completions").entrySet()) d.completions.put(b.getKey(), b.getValue().getAsInt());
+                    d.giftDay = o.has("giftDay") ? o.get("giftDay").getAsLong() : 0;
+                    d.giftSentToday = o.has("giftSentToday") ? o.get("giftSentToday").getAsLong() : 0;
                     d.cratesOpened = o.has("cratesOpened") ? o.get("cratesOpened").getAsInt() : 0;
                     d.hits = o.has("hits") ? o.get("hits").getAsLong() : 0;
                     d.levelsGained = o.has("levelsGained") ? o.get("levelsGained").getAsLong() : 0;
@@ -359,6 +361,8 @@ public final class ServerEconomy {
             d.completions.forEach(comp::addProperty);
             o.add("completions", comp);
             o.addProperty("cratesOpened", d.cratesOpened);
+            o.addProperty("giftDay", d.giftDay);
+            o.addProperty("giftSentToday", d.giftSentToday);
             o.addProperty("hits", d.hits);
             o.addProperty("levelsGained", d.levelsGained);
             o.addProperty("netherSeconds", d.netherSeconds);
