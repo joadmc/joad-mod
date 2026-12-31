@@ -54,6 +54,7 @@ public final class DemoMode {
     private static Path outDir;
     private static java.util.concurrent.CompletableFuture<?> pendingReload;
     private static long startedAt;
+    private static final java.util.Map<CosmeticCategory, String> SAVED = new java.util.EnumMap<>(CosmeticCategory.class);
 
     private DemoMode() {}
 
@@ -96,6 +97,15 @@ public final class DemoMode {
         outDir = com.joad.Platform.get().configDir().getParent().resolve("joad-demo");
         try { Files.createDirectories(outDir); } catch (Exception e) { LOGGER.warn("joad-demo", e); }
         backup();
+        // Para que en los clips solo salga el cosmético de cada tramo: se quita lo equipado y se devuelve al terminar.
+        SAVED.clear();
+        CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+        for (CosmeticCategory c : CosmeticCategory.values()) {
+            if (!c.isEquippable()) continue;
+            String id = cfg.getEquipped(c);
+            if (id != null && !"none".equals(id)) SAVED.put(c, id);
+        }
+        cfg.unequipAll();
         steps = buildSteps();
         LOGGER.info("[JoadDemo] START {} pasos", steps.size());
         mc.options.hideGui = true;
@@ -109,11 +119,12 @@ public final class DemoMode {
         int sec = Integer.getInteger("joad.demo.seconds", 6);
         int t = Math.max(2, sec) * 20;
         List<Step> l = new ArrayList<>();
+        l.add(new Step("intro", "intro", "Inicio", 60)); // 3 s para que el Probador empiece a grabar
         List<CosmeticItem> items = new ArrayList<>();
         String only = System.getProperty("joad.demo.items", "").trim();
         String set = System.getProperty("joad.demo.set", "divinos").trim().toLowerCase(Locale.ROOT);
         if (!only.isEmpty()) {
-            for (String id : only.split(",")) { CosmeticItem it = CosmeticsRegistry.getItem(id.trim()); if (it != null) items.add(it); }
+            for (String id : only.split("[,;+ ]+")) { CosmeticItem it = CosmeticsRegistry.getItem(id.trim()); if (it != null) items.add(it); }
         } else {
             CosmeticItem star = CosmeticsRegistry.getItem("wings_royal_eclipse");
             if (star != null) items.add(star);
@@ -291,6 +302,13 @@ public final class DemoMode {
         armed = false;
         TryOn.clear();
         try { EmoteManager.stop(); } catch (Throwable ignored) { }
+        try {
+            CosmeticsConfig cfg = CosmeticsConfig.getInstance();
+            for (var e : SAVED.entrySet()) cfg.setEquipped(e.getKey(), e.getValue());
+            boolean back = true;
+            for (var e : SAVED.entrySet()) back &= e.getValue().equals(cfg.getEquipped(e.getKey()));
+            check("devuelve lo que tenías equipado", back, SAVED.toString());
+        } catch (Throwable t) { check("devuelve lo que tenías equipado", false, String.valueOf(t)); }
         mc.options.hideGui = false;
         mc.options.setCameraType(CameraType.FIRST_PERSON);
         writeReport(true);

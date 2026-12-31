@@ -18,7 +18,7 @@ from pathlib import Path
 
 REPO = "joadmc/joad-mod"
 # Qué probar NO va fijo aquí: se lee al arrancar de este archivo del repo (Co lo cambia y Joad no baja nada nuevo).
-CONFIG_URL = "https://raw.githubusercontent.com/joadmc/joad-mod/pruebas/pruebas/config.json"
+CONFIG_URL = os.environ.get("JOAD_PRUEBAS_CONFIG") or "https://raw.githubusercontent.com/joadmc/joad-mod/pruebas/pruebas/config.json"
 MC = "?"
 CO_CHAT = "https://lovable.dev/chats/02f47aa1-e39e-557a-8df7-4eb8ffe6eb50"
 PROFILE_NAME = "Joad Pruebas 3.7.0"
@@ -28,6 +28,10 @@ HERE = Path(__file__).resolve().parent
 IS_WIN = os.name == "nt"
 NOTES = []          # decisiones tomadas solas (van al informe)
 STATE = {"fase": "inicio"}
+
+
+class Stop(Exception):
+    """Parada a propósito (ya anotada en el informe)."""
 
 
 def say(msg):
@@ -152,7 +156,7 @@ def load_remote_config():
     """Lee pruebas/config.json del repo. Si no hay internet usa la última copia buena (y lo anota)."""
     cache = home_cfg_dir() / "pruebas_config.json"
     try:
-        req = urllib.request.Request(CONFIG_URL + f"?t={int(time.time())}", headers=dict(UA, **{"Cache-Control": "no-cache"}))
+        req = urllib.request.Request(CONFIG_URL + (f"?t={int(time.time())}" if CONFIG_URL.startswith("http") else ""), headers=dict(UA, **{"Cache-Control": "no-cache"}))
         with urllib.request.urlopen(req, timeout=30) as r:
             raw = r.read().decode("utf-8")
         conf = json.loads(raw)
@@ -178,7 +182,7 @@ def get_test_jar(tools, conf):
         bad = dest.with_name(dest.name + ".no-coincide")
         dest.replace(bad)
         note(f"El jar de Joad Cosmetics descargado NO coincide con el sha256 de la configuración (esperado {want}, salió {got}). No lo usé: quedó apartado como {bad.name}.")
-        raise RuntimeError("sha256 del jar de Joad Cosmetics no coincide")
+        raise Stop("sha256 del jar de Joad Cosmetics no coincide")
     return dest
 
 
@@ -296,12 +300,14 @@ def cut_clips(ff, video, rec0, report, outdir):
     hdir, vdir, cdir = outdir / "clips" / "horizontal", outdir / "clips" / "vertical", outdir / "capturas"
     for d in (hdir, vdir, cdir):
         d.mkdir(parents=True, exist_ok=True)
-    for s in report.get("segments", []):
+    for n, s in enumerate(report.get("segments", [])):
+        if s["kind"] in ("intro", "lang", "save"):
+            continue
         start = s["start_ms"] / 1000 - rec0
         dur = (s["end_ms"] - s["start_ms"]) / 1000
         if start < 0 or dur < 1.5:
             continue
-        name = re.sub(r"[^a-zA-Z0-9_.-]", "_", f"{s['kind']}_{s['id']}")
+        name = re.sub(r"[^a-zA-Z0-9_.-]", "_", f"{n:03d}_{s['kind']}_{s['id']}")
         if s["kind"] in ("cosmetic", "emote"):
             ss, t = start + 0.4, dur - 0.8
             h, v = hdir / f"{name}.mp4", vdir / f"{name}.mp4"
@@ -486,6 +492,8 @@ def main():
             say("Cortando clips…")
             clips = cut_clips(ff, video, rec0, report, out)
         STATE["fase"] = "terminado" if report.get("done") else STATE["fase"]
+    except Stop as e:
+        note(f"Paré la prueba: {e}.")
     except Exception:
         note("El probador se trabó: " + traceback.format_exc(limit=3).replace("\n", " | "))
     finally:
@@ -505,8 +513,9 @@ def main():
         (out / "informe.md").write_text(md, "utf-8")
         ok = report.get("done") and all(c["ok"] for c in report.get("checks", []))
         title = f"Prueba automática {info['fecha']}: " + ("todo bien ✅" if ok else "hay fallos ❌" if report else "se trabó ⚠️")
+        url = None
         try:
-            publish_issue(cfg, title, md)
+            url = publish_issue(cfg, title, md)
         except Exception as e:
             note(f"No se pudo subir a GitHub: {e}")
         say(f"Resultados en: {out}")
@@ -514,7 +523,10 @@ def main():
             webbrowser.open(CO_CHAT)
         except Exception:
             pass
-        say("Listo, el informe está en GitHub.")
+        if url and "/issues/new?" not in url:
+            say("Listo, el informe está en GitHub.")
+        else:
+            say("Listo. Solo falta pulsar «Submit new issue» en la página de GitHub que se abrió.")
         try:
             if IS_WIN:
                 os.startfile(str(out))
