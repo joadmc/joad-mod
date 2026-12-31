@@ -173,8 +173,17 @@ jobs:
         with:
           name: joad-fabric-1.21.11
           path: jars
+      - uses: actions/checkout@v4
+        with:
+          path: src
       - name: sha256
         run: cd jars && sha256sum joad-*.jar | tee SHA256SUMS.txt
+      - name: Zip del probador (Linux y Windows, con permiso de ejecución)
+        run: |
+          mkdir -p pkg/Probador-Joad-Cosmetics
+          cp -r src/tools/probador/. pkg/Probador-Joad-Cosmetics/
+          chmod +x pkg/Probador-Joad-Cosmetics/probar-linux.sh pkg/Probador-Joad-Cosmetics/probador.py
+          cd pkg && zip -qr ../jars/Probador-Joad-Cosmetics.zip Probador-Joad-Cosmetics
       - name: Prerelease probador-3.7.0
         uses: softprops/action-gh-release@v2
         with:
@@ -188,6 +197,7 @@ jobs:
           files: |
             jars/joad-*.jar
             jars/SHA256SUMS.txt
+            jars/Probador-Joad-Cosmetics.zip
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -3,7 +3,13 @@ PROBADOR DE JOAD COSMETICS
 
 Cómo se usa
   Windows: doble clic en  Probar-Windows.bat
-  Linux:   doble clic en  probar-linux.sh  (o en una terminal: ./probar-linux.sh)
+  Linux (Linux Mint, Ubuntu...):
+    1. Descomprime el zip (clic derecho → "Extraer aquí").
+    2. Abre la carpeta y haz doble clic en  probar-linux.sh  → "Ejecutar en terminal".
+       Si en vez de eso se abre como texto: clic derecho en probar-linux.sh → Propiedades →
+       Permisos → marca "Permitir ejecutar el archivo como un programa", y vuelve a hacer doble clic.
+       (O en una terminal dentro de la carpeta: ./probar-linux.sh)
+    No hace falta instalar Java ni nada: Minecraft trae su propio Java y el probador baja lo demás.
   Luego no toques el teclado ni el ratón hasta que diga "Listo".
 
 Qué hace
@@ -29,6 +35,7 @@ Dónde queda todo
   Los clips se quedan en tu PC: no se suben a ningún lado.
 
 Cosas a saber
+  - Graba tu pantalla de verdad (en Linux con ffmpeg x11grab): deja Minecraft en primer plano.
   - Juega con el nombre "JoadPrueba" sin conexión: la Modrinth App no deja que otro programa
     use tu cuenta, y para un mundo local no hace falta.
   - La primera vez descarga unos 600-700 MB (Minecraft, Java, Python, ffmpeg).

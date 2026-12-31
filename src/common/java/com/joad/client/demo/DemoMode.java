@@ -15,6 +15,7 @@ import com.joad.cosmetics.Tr;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -406,7 +407,7 @@ public final class DemoMode {
         writeReport(true);
         LOGGER.info("[JoadDemo] END");
         if (QUIT_AT_END) mc.stop();
-        else if (mc.player != null) com.joad.client.compat.Mc.message(mc.player, net.minecraft.network.chat.Component.literal("§6[Joad] §fDemo: " + outDir.resolve("report.json")), false);
+        else if (mc.player != null) com.joad.client.compat.Mc.message(mc.player, Component.literal("§6[Joad] §fDemo: " + outDir.resolve("report.json")), false);
     }
 
     private static String q(String s) {

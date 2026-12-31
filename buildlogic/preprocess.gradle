@@ -103,6 +103,7 @@ ext.RENAMES = [
     ['1.19', ~/\bRandomSource\b/, 'Random'],
     ['1.19', 'Random.create()', 'new Random()'],
     ['1.19', ~/getResourceManager\(\)\.open\((\w+)\)/, 'getResourceManager().getResource($1).getInputStream()'],
+    ['1.19.4', 'mc.getLanguageManager().setSelected(s.id())', 'mc.getLanguageManager().setSelected(mc.getLanguageManager().getLanguage(s.id()))'],
     ['1.19', 'Component.literal(', 'new net.minecraft.network.chat.TextComponent('],
     ['1.19', 'Component.translatable(', 'new net.minecraft.network.chat.TranslatableComponent('],
     ['1.19', 'Component.empty()', 'net.minecraft.network.chat.TextComponent.EMPTY'],
@@ -139,6 +140,8 @@ ext.FORWARD = [
     ['26.1', 'RegisterKeyMappingsEvent.getBus(modBus)', 'RegisterKeyMappingsEvent.BUS'],
     ['26.1', 'AddLayers.getBus(modBus)', 'AddLayers.BUS'],
     // 26.2 movió las constantes de EntityType a EntityTypes
+    // 26.2 quitó Options.hideGui (ahora lo lleva Hud); el modo demo solo esconde la interfaz donde existe
+    ['26.2', ~/mc\.options\.hideGui = (true|false);/, '/* hideGui: no existe en 26.2+ */'],
     ['26.2', ~/\bEntityType\.([A-Z][A-Z0-9_]+)\b/, 'net.minecraft.world.entity.EntityTypes.$1'],
 ]
 
