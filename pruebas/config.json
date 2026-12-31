@@ -1,0 +1,12 @@
+{
+  "nombre": "Joad Cosmetics 3.7.0 de prueba (Fabric 1.21.11)",
+  "minecraft": "1.21.11",
+  "loader": "fabric",
+  "fabric_api": "auto",
+  "joad_jar": {
+    "archivo": "joad-3.7.0+fabric-1.21.11.jar",
+    "url": "https://github.com/joadmc/joad-mod/releases/download/probador-3.7.0/joad-3.7.0%2Bfabric-1.21.11.jar",
+    "sha256": "5d56ccc34d7c28843247b8e03bc936a140948d47a68752a7e4fca1ac025fbd79"
+  },
+  "jvm_args_demo": []
+}
