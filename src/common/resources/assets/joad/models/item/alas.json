@@ -5,8 +5,8 @@
     64
   ],
   "textures": {
-    "particle": "cosmetics/wings_texture",
-    "wings": "cosmetics/wings_texture"
+    "particle": "joad:item/wings_model",
+    "wings": "joad:item/wings_model"
   },
   "elements": [
     {
@@ -536,6 +536,40 @@
         0.8,
         0.8,
         0.8
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -160,
+        0
+      ],
+      "translation": [
+        1,
+        1.5,
+        -1
+      ],
+      "scale": [
+        0.4,
+        0.4,
+        0.4
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0.5,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
       ]
     }
   }

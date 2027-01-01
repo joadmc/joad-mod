@@ -1,3 +1,19 @@
+### Joad Cosmetics v3.7.1 (Minecraft 1.17 – 26.4.1 · Fabric, Forge y NeoForge)
+
+**Español**
+
+- **Arreglado:** los objetos **Alas Joad** y **Auriculares Gamer Joad** salían como un cubo morado y negro en la mano, la barra y el inventario (Minecraft 1.21.4 y más nuevos, incluido 26.x). Ya se ven bien, también en primera persona y en el suelo.
+- **Arreglado (Minecraft 1.17 – 1.20.6):** las menas de monedas no tenían icono en el inventario, la mena de monedas no soltaba monedas al picarla y no contaba como bloque de pico.
+- **Arreglado (Minecraft 1.17 – 1.21.5):** el modelo de las Alas Joad no cargaba por un giro no admitido.
+
+**English**
+
+- **Fixed:** the **Joad Wings** and **Joad Gamer Headset** items showed as a purple and black cube in hand, in the hotbar and in the inventory (Minecraft 1.21.4 and newer, including 26.x). They now render correctly, in first person and on the ground too.
+- **Fixed (Minecraft 1.17 – 1.20.6):** coin ores had no inventory icon, the coin ore dropped nothing when mined and didn't count as a pickaxe block.
+- **Fixed (Minecraft 1.17 – 1.21.5):** the Joad Wings model failed to load because of an unsupported rotation.
+
+---
+
 ### Joad Cosmetics v3.7.0 (Minecraft 1.17 – 26.4.1 · Fabric, Forge y NeoForge)
 
 **Español**

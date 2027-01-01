@@ -190,9 +190,23 @@ ext.preprocessText = { String text, String mc, String loader ->
 }
 
 // 26.3 quitó configured_feature: los features van directo en worldgen/feature y sin "config".
+// Antes de 1.21 (24w21a) las carpetas de datos iban en plural: loot_tables/, tags/blocks/, tags/items/.
 ext.resourcePath = { String rel, String mc ->
     if (mcCompare(mc, '26.3') >= 0) return rel.replace('worldgen/configured_feature', 'worldgen/feature')
+    if (mcCompare(mc, '1.21') < 0 && rel.startsWith('data/')) {
+        return rel.replace('/loot_table/', '/loot_tables/').replace('/tags/block/', '/tags/blocks/').replace('/tags/item/', '/tags/items/')
+    }
     return rel
+}
+
+// Antes de 1.21.6 (25w16a) los giros de los modelos solo podían ser -45, -22.5, 0, 22.5 o 45;
+// otro valor hace que el modelo no cargue (cuadros morados y negros). Se redondean hacia afuera.
+ext.snapModelAngles = { String text ->
+    return text.replaceAll(/("angle"\s*:\s*)(-?[0-9.]+)/) { all, pre, num ->
+        double a = num as double
+        double snapped = Math.signum(a) * Math.min(45.0d, Math.ceil(Math.abs(a) / 22.5d - 1e-9) * 22.5d)
+        return pre + snapped
+    }
 }
 
 ext.preprocessTree = { File src, File dst, String mc, String loader ->
@@ -206,6 +220,9 @@ ext.preprocessTree = { File src, File dst, String mc, String loader ->
             def j = new groovy.json.JsonSlurper().parse(f)
             j.remove('config')
             target.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(j))
+        }
+        else if (rel.replace(File.separator, '/').contains('/models/') && f.name.endsWith('.json') && mcCompare(mc, '1.21.6') < 0) {
+            target.setText(snapModelAngles(f.getText('UTF-8')), 'UTF-8')
         }
         else java.nio.file.Files.copy(f.toPath(), target.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
     }
