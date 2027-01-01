@@ -162,3 +162,34 @@ jobs:
           fail_on_unmatched_files: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  test-prerelease:
+    needs: build
+    if: always() && github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: jars
+          merge-multiple: true
+
+      - name: Read mod version
+        id: version
+        run: echo "version=$(grep '^version=' gradle.properties | cut -d= -f2 | tr -d '[:space:]')" >> "$GITHUB_OUTPUT"
+
+      - name: Create test prerelease
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}-test
+          target_commitish: ${{ github.sha }}
+          name: Joad Mod v${{ steps.version.outputs.version }} (prueba)
+          body: "Versión de PRUEBA (no es la oficial) de la rama ${{ github.ref_name }}. TEST build, not the official release. Notas: RELEASE_NOTES.md"
+          prerelease: true
+          make_latest: false
+          overwrite_files: true
+          files: jars/joad-*.jar
+          fail_on_unmatched_files: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
